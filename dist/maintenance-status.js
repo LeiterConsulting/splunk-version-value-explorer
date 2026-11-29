@@ -790,10 +790,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "version-release-watch",
       "name": "Version Release Watch",
-      "lastAttempt": "2026-11-28T08:01:34.935558Z",
+      "lastAttempt": "2026-11-29T08:03:04.498071Z",
       "lastSuccess": "2026-11-21T19:40:05.303Z",
       "outcome": "blocked",
-      "summary": "Reviewed 24 sections. Three remain open for missing ES issue rows or live confirmation of staged guide corrections.",
+      "summary": "Verified selected current release answers. Exact Enterprise, ES and SOAR issue rows and the ITSI 10.2 patch pairing still need verification.",
       "history": [
         {
           "at": "2026-09-25T09:49:25.513366+00:00",
@@ -1759,9 +1759,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Reviewed 24 sections. Three remain open for missing ES issue rows or live confirmation of staged guide corrections.",
           "scope": "Release Guide, Exact Releases, 11.x preparation, AI Availability and Advisor."
+        },
+        {
+          "at": "2026-11-29T08:03:04.498071Z",
+          "outcome": "running",
+          "summary": "Started the bounded public release, compatibility, and report review.",
+          "scope": "Release Guide, Exact Releases, Prep for Splunk 11.x, and assigned AI and Advisor claims."
+        },
+        {
+          "at": "2026-11-29T08:16:00Z",
+          "outcome": "blocked",
+          "summary": "Verified selected current release answers. Exact Enterprise, ES and SOAR issue rows and the ITSI 10.2 patch pairing still need verification.",
+          "scope": "Release Guide, Exact Releases, Prep for Splunk 11.x, and assigned AI and Advisor claims."
         }
       ],
-      "scope": "Release Guide, Exact Releases, 11.x preparation, AI Availability and Advisor."
+      "scope": "Release Guide, Exact Releases, Prep for Splunk 11.x, and assigned AI and Advisor claims."
     },
     {
       "id": "es-editions-watch",
