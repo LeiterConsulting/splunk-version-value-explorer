@@ -2634,10 +2634,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "version-guidance-audit",
       "name": "Version Guidance Audit",
-      "lastAttempt": "2026-11-28T11:15:33.166010Z",
-      "lastSuccess": "2026-11-27T11:29:56.503Z",
-      "outcome": "blocked",
-      "summary": "Daily GitHub handoff reconciles owner reviews and retained feed histories. Combined validation remains open.",
+      "lastAttempt": "2026-11-29T11:41:49.727106Z",
+      "lastSuccess": "2026-11-29T11:51:17.578Z",
+      "outcome": "changed",
+      "summary": "Combined four owner review branches with 36 of 40 sections reviewed and four named Release Guide gaps.",
       "history": [
         {
           "at": "2026-09-24T12:45:24.855849+00:00",
@@ -2907,9 +2907,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Daily GitHub handoff reconciles owner reviews and retained feed histories. Combined validation remains open.",
           "scope": "37 of 40 owner sections assessed; three Release Guide gaps retained. No independent Guidance source review."
+        },
+        {
+          "at": "2026-11-29T11:41:49.727106Z",
+          "outcome": "running",
+          "summary": "Reconciling the morning owner reviews and their original report evidence.",
+          "scope": "Daily repository handoff, owner coverage and retained issue history."
+        },
+        {
+          "at": "2026-11-29T11:51:17.578Z",
+          "outcome": "changed",
+          "summary": "Combined four owner review branches with 36 of 40 sections reviewed and four named Release Guide gaps.",
+          "scope": "Daily GitHub handoff only. Independent Guidance source review is due on Monday."
         }
       ],
-      "scope": "37 of 40 owner sections assessed; three Release Guide gaps retained. No independent Guidance source review."
+      "scope": "Daily GitHub handoff only. Independent Guidance source review is due on Monday."
     }
   ]
 };
