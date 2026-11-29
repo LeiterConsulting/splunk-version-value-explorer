@@ -1766,10 +1766,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
-      "lastAttempt": "2026-11-28T09:11:07.916495Z",
-      "lastSuccess": "2026-11-28T09:15:39.249972+00:00",
+      "lastAttempt": "2026-11-29T08:57:09.857291Z",
+      "lastSuccess": "2026-11-29T09:01:39Z",
       "outcome": "no-change",
-      "summary": "The six ES sections retain their qualified answers after fresh source and public report checks.",
+      "summary": "Six ES sections retain their qualified answers after public-source and report checks.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2579,9 +2579,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "The six ES sections retain their qualified answers after fresh source and public report checks.",
           "scope": "Licensing, history, deployment, workflows, ES AI capabilities and the SOC Advisor dependency."
+        },
+        {
+          "at": "2026-11-29T08:57:09.857291Z",
+          "outcome": "running",
+          "summary": "Reviewing the six ES edition and AI sections.",
+          "scope": "Edition licensing, history, deployment, workflows, AI capabilities and SOC prerequisites."
+        },
+        {
+          "at": "2026-11-29T09:01:39Z",
+          "outcome": "no-change",
+          "summary": "Six ES sections retain their qualified answers after public-source and report checks.",
+          "scope": "Edition licensing, history, deployment, workflows, AI capabilities and SOC prerequisites."
         }
       ],
-      "scope": "Licensing, history, deployment, workflows, ES AI capabilities and the SOC Advisor dependency."
+      "scope": "Edition licensing, history, deployment, workflows, AI capabilities and SOC prerequisites."
     },
     {
       "id": "version-guidance-audit",
