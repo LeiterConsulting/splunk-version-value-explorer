@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-11-28T09:57:50.524976Z",
-      "lastSuccess": "2026-11-28T10:09:12.990Z",
+      "lastAttempt": "2026-11-29T09:57:46.925383Z",
+      "lastSuccess": "2026-11-29T10:08:05.033Z",
       "outcome": "no-change",
-      "summary": "Rechecked seven primary sections. Both public report origins and their HTML and PDF exports preserve the supported boundaries and documented uncertainties.",
+      "summary": "Seven Cloud and regional AI sections and the supported SOC prerequisites retained their qualified answers in both public reports.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -783,17 +783,29 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Rechecked seven primary sections. Both public report origins and their HTML and PDF exports preserve the supported boundaries and documented uncertainties.",
           "scope": "Four Cloud Environment sections, three AI regional sections and supporting SOC Advisor prerequisites"
+        },
+        {
+          "at": "2026-11-29T09:57:46.925383Z",
+          "outcome": "running",
+          "summary": "Reviewing cloud authorization, service availability and regional AI guidance.",
+          "scope": "Cloud Environment, regional AI Availability and SOC Advisor prerequisites."
+        },
+        {
+          "at": "2026-11-29T10:08:05.033Z",
+          "outcome": "no-change",
+          "summary": "Seven Cloud and regional AI sections and the supported SOC prerequisites retained their qualified answers in both public reports.",
+          "scope": "FedRAMP, cloud providers and service controls, premium services, regional AI and supporting SOC prerequisites."
         }
       ],
-      "scope": "Four Cloud Environment sections, three AI regional sections and supporting SOC Advisor prerequisites"
+      "scope": "FedRAMP, cloud providers and service controls, premium services, regional AI and supporting SOC prerequisites."
     },
     {
       "id": "version-release-watch",
       "name": "Version Release Watch",
-      "lastAttempt": "2026-11-28T08:01:34.935558Z",
+      "lastAttempt": "2026-11-29T08:03:04.498071Z",
       "lastSuccess": "2026-11-21T19:40:05.303Z",
       "outcome": "blocked",
-      "summary": "Reviewed 24 sections. Three remain open for missing ES issue rows or live confirmation of staged guide corrections.",
+      "summary": "Verified selected current release answers. Exact Enterprise, ES and SOAR issue rows and the ITSI 10.2 patch pairing still need verification.",
       "history": [
         {
           "at": "2026-09-25T09:49:25.513366+00:00",
@@ -1759,17 +1771,29 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Reviewed 24 sections. Three remain open for missing ES issue rows or live confirmation of staged guide corrections.",
           "scope": "Release Guide, Exact Releases, 11.x preparation, AI Availability and Advisor."
+        },
+        {
+          "at": "2026-11-29T08:03:04.498071Z",
+          "outcome": "running",
+          "summary": "Started the bounded public release, compatibility, and report review.",
+          "scope": "Release Guide, Exact Releases, Prep for Splunk 11.x, and assigned AI and Advisor claims."
+        },
+        {
+          "at": "2026-11-29T08:16:00Z",
+          "outcome": "blocked",
+          "summary": "Verified selected current release answers. Exact Enterprise, ES and SOAR issue rows and the ITSI 10.2 patch pairing still need verification.",
+          "scope": "Release Guide, Exact Releases, Prep for Splunk 11.x, and assigned AI and Advisor claims."
         }
       ],
-      "scope": "Release Guide, Exact Releases, 11.x preparation, AI Availability and Advisor."
+      "scope": "Release Guide, Exact Releases, Prep for Splunk 11.x, and assigned AI and Advisor claims."
     },
     {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
-      "lastAttempt": "2026-11-28T09:11:07.916495Z",
-      "lastSuccess": "2026-11-28T09:15:39.249972+00:00",
+      "lastAttempt": "2026-11-29T09:29:44.651019Z",
+      "lastSuccess": "2026-11-29T09:34:27Z",
       "outcome": "no-change",
-      "summary": "The six ES sections retain their qualified answers after fresh source and public report checks.",
+      "summary": "Six ES sections retain their source qualifications after fresh comparison and public report checks.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2579,17 +2603,41 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "The six ES sections retain their qualified answers after fresh source and public report checks.",
           "scope": "Licensing, history, deployment, workflows, ES AI capabilities and the SOC Advisor dependency."
+        },
+        {
+          "at": "2026-11-29T08:57:09.857291Z",
+          "outcome": "running",
+          "summary": "Reviewing the six ES edition and AI sections.",
+          "scope": "Edition licensing, history, deployment, workflows, AI capabilities and SOC prerequisites."
+        },
+        {
+          "at": "2026-11-29T09:01:39Z",
+          "outcome": "no-change",
+          "summary": "Six ES sections retain their qualified answers after public-source and report checks.",
+          "scope": "Edition licensing, history, deployment, workflows, AI capabilities and SOC prerequisites."
+        },
+        {
+          "at": "2026-11-29T09:29:44.651019Z",
+          "outcome": "running",
+          "summary": "Reviewing ES edition and AI source passages and report answers.",
+          "scope": "Licensing, historical entitlements, deployments, feature workflows, ES AI capabilities and SOC prerequisites."
+        },
+        {
+          "at": "2026-11-29T09:34:27Z",
+          "outcome": "no-change",
+          "summary": "Six ES sections retain their source qualifications after fresh comparison and public report checks.",
+          "scope": "Licensing, historical entitlements, deployments, feature workflows, ES AI capabilities and SOC prerequisites."
         }
       ],
-      "scope": "Licensing, history, deployment, workflows, ES AI capabilities and the SOC Advisor dependency."
+      "scope": "Licensing, historical entitlements, deployments, feature workflows, ES AI capabilities and SOC prerequisites."
     },
     {
       "id": "version-guidance-audit",
       "name": "Version Guidance Audit",
-      "lastAttempt": "2026-11-28T11:15:33.166010Z",
-      "lastSuccess": "2026-11-27T11:29:56.503Z",
-      "outcome": "blocked",
-      "summary": "Daily GitHub handoff reconciles owner reviews and retained feed histories. Combined validation remains open.",
+      "lastAttempt": "2026-11-29T11:41:49.727106Z",
+      "lastSuccess": "2026-11-29T11:51:17.578Z",
+      "outcome": "changed",
+      "summary": "Combined four owner review branches with 36 of 40 sections reviewed and four named Release Guide gaps.",
       "history": [
         {
           "at": "2026-09-24T12:45:24.855849+00:00",
@@ -2859,9 +2907,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Daily GitHub handoff reconciles owner reviews and retained feed histories. Combined validation remains open.",
           "scope": "37 of 40 owner sections assessed; three Release Guide gaps retained. No independent Guidance source review."
+        },
+        {
+          "at": "2026-11-29T11:41:49.727106Z",
+          "outcome": "running",
+          "summary": "Reconciling the morning owner reviews and their original report evidence.",
+          "scope": "Daily repository handoff, owner coverage and retained issue history."
+        },
+        {
+          "at": "2026-11-29T11:51:17.578Z",
+          "outcome": "changed",
+          "summary": "Combined four owner review branches with 36 of 40 sections reviewed and four named Release Guide gaps.",
+          "scope": "Daily GitHub handoff only. Independent Guidance source review is due on Monday."
         }
       ],
-      "scope": "37 of 40 owner sections assessed; three Release Guide gaps retained. No independent Guidance source review."
+      "scope": "Daily GitHub handoff only. Independent Guidance source review is due on Monday."
     }
   ]
 };
