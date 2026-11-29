@@ -11,9 +11,17 @@ const routes = require('./routes.json');
 const registry = require('../../content/automation-coverage.json');
 const manifest = require('../../content/publication.json');
 const {coversRoute} = require('../../scripts/lib/reader-review.cjs');
-const [mode, argument, overrideFile] = process.argv.slice(2);
+const {apex,www,fullHosts,redirectStatusAt,ownerBinding,collectRedirect,matchesRedirect} = require('../../scripts/lib/public-host-evidence.cjs');
+const args = process.argv.slice(2);
+const attemptIndex = args.indexOf('--attempt');
+const attempt = attemptIndex < 0 ? null : JSON.parse(fs.readFileSync(args.splice(attemptIndex,2)[1],'utf8'));
+const [mode,argument,overrideFile,...extra] = args;
+assert(!extra.length,'Unexpected owner-reader arguments');
 const questions = require('./owner-questions.json');
-const hosts = ['https://versioncompass.com','https://www.versioncompass.com'];
+const hosts = [apex,www];
+const collectionStart = Date.now();
+const status = redirectStatusAt(collectionStart);
+if (attempt) assert.equal(redirectStatusAt(Date.parse(attempt.startedAt)),status,'Owner attempt crossed a host policy transition');
 const section = id => {
   const cap = registry.capabilities.find(c => c.id === id);
   assert(cap,'Unknown registered section: ' + id);
@@ -43,16 +51,18 @@ if (mode === '--list') {
     console.log(JSON.stringify({watchId:argument, sections:caps.map(({id,sources,claimFamilies}) => ({id,sources,claimFamilies})), questions:inputs}, null, 2));
   } else {
     const reports = [];
-    for (const host of hosts) {
+    for (const host of fullHosts(status)) {
       try { reports.push(await checkOrigin(host,inputs,null)); }
       catch (error) { reports.push({origin:host,status:'failed',error:error.message,checks:[]}); process.exitCode=1; }
     }
-    const samePublication = reports.length === 2 && reports[0].digest && reports[0].digest === reports[1].digest;
+    const samePublication = status === null ? reports[0].digest && reports[0].digest === reports[1]?.digest :
+      reports[0].redirectEvidence && matchesRedirect(reports[0].redirectEvidence,'owner',ownerBinding(reports[0],attempt),status,collectionStart,Date.now());
     if (!samePublication) process.exitCode = 1;
     console.log(JSON.stringify({watchId:argument, registered:caps.length, expectedRevision:manifest.revision, samePublication:!!samePublication, hosts:reports},null,2));
   }
 } else {
   assert(mode && argument,'Supply --owner WATCH, --live WATCH [QUESTIONS.json], --list SECTION or ORIGIN CHECKS.json');
+  assert(!(mode === www && status !== null),'Use the apex origin for the full owner report and its www redirect receipt');
   console.log(JSON.stringify(await checkOrigin(mode,JSON.parse(fs.readFileSync(argument,'utf8'))),null,2));
 }
 
@@ -61,7 +71,7 @@ async function checkOrigin(target, inputs, expected = manifest) {
   assert(target === url.origin && (hosts.includes(target) ||
     url.protocol === 'http:' && ['127.0.0.1','localhost'].includes(url.hostname)), 'Use a public site or local preview origin');
   const checkManifest = async () => {
-    const response = await fetch(target+'/api/content/manifest',{signal:AbortSignal.timeout(15000)});
+    const response = await fetch(target+'/api/content/manifest',{redirect:'error',signal:AbortSignal.timeout(15000)});
     assert(response.ok,'Cannot read content manifest');
     const current = await response.json();
     assert(/^content-[0-9a-f]+$/.test(current.revision) && /^[0-9a-f]{64}$/.test(current.digest), 'Invalid public manifest');
@@ -110,7 +120,14 @@ async function checkOrigin(target, inputs, expected = manifest) {
       }
     }
     assert.deepEqual(await checkManifest(), before, 'Publication changed during verification');
-    return {origin:target,revision:before.revision,digest:before.digest,checkedAt:new Date().toISOString(),checks};
+    const report = {origin:target,revision:before.revision,digest:before.digest,checks};
+    if (target === apex && status !== null) {
+      const binding = ownerBinding(before,attempt);
+      report.redirectEvidence = await collectRedirect('owner',binding);
+      if (!matchesRedirect(report.redirectEvidence,'owner',binding,status,collectionStart,Date.now())) process.exitCode=1;
+    }
+    if (hosts.includes(target)) assert.equal(redirectStatusAt(Date.now()),status,'Host policy changed during verification');
+    return {...report,checkedAt:new Date().toISOString()};
   } finally {
     await browser.close();
     fs.rmSync(directory,{recursive:true,force:true});

@@ -3,7 +3,8 @@ const path = require('node:path');
 const {createHash} = require('node:crypto');
 const {readerChecks} = require('./reader-review.cjs');
 const {sameAttemptStart} = require('./task-runtime.cjs');
-const hosts = ['https://versioncompass.com','https://www.versioncompass.com'];
+const {apex,www,redirectStatusAt,ownerBinding,matchesRedirect} = require('./public-host-evidence.cjs');
+const hosts = [apex,www];
 const hash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 
 function artifact(root, filename, cache) {
@@ -39,16 +40,33 @@ function matches(origin, proof, row, run, cap, record) {
 }
 
 // The caller also checks every accepted observation against the terminal native clock.
-function ownerReaderTimes(root,run,registry,cache = new Map()) {
+function ownerReaderTimes(root,run,registry,cache = new Map(),hostHistory) {
   const bySection = {};
+  const start = Date.parse(run.execution?.startedAt);
+  if (!Number.isFinite(start)) return bySection;
+  const status = redirectStatusAt(start,hostHistory);
   for (const row of run.coverage) {
     if (!row.readerReview || !Array.isArray(row.publicOriginEvidence)) continue;
     const cap = registry.capabilities.find(c => c.id === row.capabilityId);
-    if (!cap) continue;
+    if (!cap || (status !== null && row.publicOriginEvidence.some(ref => ref?.origin === www))) continue;
     const times = [];
     for (const proof of readerChecks(row)) {
       const candidates = row.publicOriginEvidence.filter(origin => hosts.includes(origin?.origin) &&
+        Number.isFinite(Date.parse(origin.checkedAt)) && redirectStatusAt(Date.parse(origin.checkedAt),hostHistory) === status &&
         matches(origin,proof,row,run,cap,artifact(root,origin.receipt,cache)));
+      if (status !== null) {
+        const candidate = candidates.find(origin => {
+          if (origin.origin !== apex) return false;
+          const report = artifact(root,origin.receipt,cache).value.ownerReaderResult;
+          const end = Date.parse(report.checkedAt);
+          return Date.parse(origin.checkedAt) <= end && redirectStatusAt(end,hostHistory) === status &&
+            matchesRedirect(report.redirectEvidence,'owner',ownerBinding(origin,run.execution),status,start,end);
+        });
+        if (!candidate) break;
+        const {redirectEvidence} = artifact(root,candidate.receipt,cache).value.ownerReaderResult;
+        times.push(candidate.checkedAt,redirectEvidence.completedAt);
+        continue;
+      }
       const a = candidates.find(x => x.origin === hosts[0] && candidates.some(y =>
         y.origin === hosts[1] && y.digest === x.digest && y.revision === x.revision));
       if (!a) break;

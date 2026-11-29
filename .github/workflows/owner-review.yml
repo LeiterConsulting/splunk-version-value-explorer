@@ -77,7 +77,7 @@ jobs:
           path: release-issue-tables.jsonl
           if-no-files-found: error
           retention-days: 30
-      - name: Verify both hosts and exports
+      - name: Verify public host policy and exports
         if: "!cancelled() && steps.install.outcome == 'success'"
         env:
           OWNER: ${{ matrix.owner }}

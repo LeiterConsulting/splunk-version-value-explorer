@@ -24,9 +24,9 @@ fs.mkdirSync('dist/.openai', { recursive: true });
 // Preserve historical cross-file globals and named exports inside one generated
 // legacy ESM module. Only the outer host entry is exported to workerd.
 const coreSource = 'const seed = ' + JSON.stringify(bundle) + ';\nconst assets = ' + JSON.stringify(assets) + ';\n' + ['publication-core.mjs', 'content-store.mjs', 'publisher.mjs', 'index.mjs'].map(file => fs.readFileSync('worker/' + file, 'utf8').replace(/^import .*publication-core\.mjs';\n/, '')).join('\n') + '\nexport default createWorker(seed, assets);\n';
-const source = "import core from 'versioncompass:legacy-core';\nimport { withExportIntake } from './worker/export-intake-entry.mjs';\nexport default withExportIntake(core);\n";
+const source = "import core from 'versioncompass:legacy-core';\nimport { withExportIntake } from './worker/export-intake-entry.mjs';\nimport routing from './worker/public-host-routing.cjs';\nconst app = withExportIntake(core);\nexport default {fetch(request, env, ctx) { return routing.wwwRedirect(request) ?? app.fetch(request, env, ctx); }};\n";
 const entryName = 'worker-runtime-entry.mjs';
-const expectedInputs = [entryName, 'vc-legacy:core', 'worker/export-intake-entry.mjs',
+const expectedInputs = [entryName, 'vc-legacy:core', 'worker/public-host-routing.cjs', 'worker/export-intake-entry.mjs',
   'tools/release-coordination/export-intake-route.mjs',
   'tools/release-coordination/protected-export-intake.mjs',
   'tools/release-coordination/publisher-run-identity.mjs',

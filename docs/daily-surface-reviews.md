@@ -116,7 +116,7 @@ reviews. Release (03:00), ES (04:00) and CSP (05:00) assess their registered
 sections. The 06:15 Guidance task owns their daily integration into GitHub.
 Guidance continues its own substantive research on Mondays and Thursdays.
 Ripple retains its separate 07:00 refresh. The 09:00 Sites steward alone publishes.
-The 09:45 audit reads back each stage, including both public hosts.
+The 09:45 audit reads back each stage, including the configured checks for both public hosts.
 
 **Source owners.** Answer a concrete question a visitor would ask. Compare the
 official publication's actual section, the canonical fact, the prominent summary
@@ -169,15 +169,15 @@ qualified release and the outstanding PRs. Preserve ownership and dates for any
 open content gaps that can safely ship with their existing qualifications.
 
 **09:45 public verification.** Compare the source PRs with the actual merge,
-selected main SHA and package, the steward deployment and both public manifests.
+selected main SHA and package, the steward deployment and the public delivery receipt for both host roles.
 Use the existing pipeline diagnostic with the native task, publisher and Sites
 readbacks. From a clean checkout of the selected SHA with the export harness
-installed, run `node tools/export-verification/live-reader.mjs SELECTED_MAIN_SHA YYYY-MM-DD`.
+installed, run `node tools/export-verification/live-reader.mjs SELECTED_MAIN_SHA YYYY-MM-DD STEWARD-AND-DEPLOYMENT.json`.
 The command checks the public About summary and source-linked answers, reopens
 visitor downloads offline and inspects the printed PDF. It emits per-host,
 per-route results and signals partial coverage. Supply its JSON as
 `--reader-evidence FILE` to `scripts/pipeline-status.mjs` alongside the Sites
-and native task evidence to verify the same source receipt on both hosts. Use the real clock on public Advisor
+and native task evidence to verify the source receipts under the [public host policy](release-control.md#public-host-cutover-and-rollback). Use the real clock on public Advisor
 briefs. Inspect Ripple's own daily result separately. Record the first failed
 stage, affected answer, owner, next action and last verified date. Verify the
 correction at the failed stage and close it only after a subsequent live check.
@@ -206,7 +206,19 @@ For a recovery run, search today's release note and dated independent source rev
 
 A replay that cannot obtain a native start can still hand off a cited reader correction. Bind its source and coverage files to the same registered task ID, actual editorial work start and source digest. Record it as an implementation review with no native start, scheduler ID, completion claim or delivery claim. The integrator reports the replay separately and still checks the other owners. Crediting a daily section requires a dated owner execution.
 
-For a same-day owner check, use `node tools/export-verification/owner-reader.mjs --list SECTION` to get valid report IDs and registered source URLs. During the saved owner run, use `node tools/export-verification/owner-reader.mjs ORIGIN CHECKS.json` on both https://versioncompass.com and https://www.versioncompass.com. Retain each host’s content revision, check time, HTML hash and PDF hash with the source assessment. For a pending correction, also test the candidate preview and record the production discrepancy. The steward’s post-release readback confirms when the corrected answer reaches both public sites. Supply an array of objects with `capabilityId`, `routeId`, `sourceId`, `region`, `answer`, and optionally `reportAnswer`. The command checks each selected route once, reopens its downloaded HTML offline, and reads the actual PDF text and links. Its output records the completion time and report hashes. Bind the reader check to the same task occurrence as the source assessment. A subsequent operator check establishes public delivery independently. Review every required source family and retain the actual native owner and date before claiming a completed section. Record detailed runtime and provenance diagnostics in the GitHub audit. Keep public maintenance summaries focused on what changed for readers, when it was checked, and what remains open.
+For a same-day owner check, use `node tools/export-verification/owner-reader.mjs --list SECTION` to get valid report IDs and registered source URLs. During the saved owner run, use `node tools/export-verification/owner-reader.mjs ORIGIN CHECKS.json` on each full-report origin in the public host policy. Retain each host’s content revision, check time, HTML hash and PDF hash with the source assessment. For a pending correction, also test the candidate preview and record the production discrepancy. The steward’s post-release readback confirms when the corrected answer reaches both public sites. Supply an array of objects with `capabilityId`, `routeId`, `sourceId`, `region`, `answer`, and optionally `reportAnswer`. The command checks each selected route once, reopens its downloaded HTML offline, and reads the actual PDF text and links. Its output records the completion time and report hashes. Bind the reader check to the same task occurrence as the source assessment. A subsequent operator check establishes public delivery independently. Review every required source family and retain the actual native owner and date before claiming a completed section. Record detailed runtime and provenance diagnostics in the GitHub audit. Keep public maintenance summaries focused on what changed for readers, when it was checked, and what remains open.
+
+For an activated www redirect, run the full owner command on the apex with
+`--attempt FILE`. Supply the actual native `taskId`, `schedulerRunId` and
+`startedAt` at the top level of that JSON file. The apex report includes its
+own first-hop www evidence for the revision and digest actually observed. Save
+the complete report under `ownerReaderResult` with its existing `attempt`
+wrapper, hash the file, and reference the apex receipt and actual HTML/PDF
+hashes in `publicOriginEvidence`. The morning owner's selected live revision
+can precede the next steward release. Supplemental workflow observations can
+use `--live` without native attempt input. Scheduled credit still requires the
+actual native attempt, its clocks and source receipts. Historical references
+retain their two original host artifacts.
 
 The [November 24 ES citation check](audits/2026-11-24-es-source-locator-recovery.json) records the two retired topics and their verified replacements. After a batch of connection timeouts, retry one outstanding section with at most two simultaneous requests per host and a bounded connection retry. Check the article heading and required passages. Preserve both the original failures and retry times.
 
