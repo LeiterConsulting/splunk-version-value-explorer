@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-11-28T09:57:50.524976Z",
-      "lastSuccess": "2026-11-28T10:09:12.990Z",
+      "lastAttempt": "2026-11-29T09:57:46.925383Z",
+      "lastSuccess": "2026-11-29T10:08:05.033Z",
       "outcome": "no-change",
-      "summary": "Rechecked seven primary sections. Both public report origins and their HTML and PDF exports preserve the supported boundaries and documented uncertainties.",
+      "summary": "Seven Cloud and regional AI sections and the supported SOC prerequisites retained their qualified answers in both public reports.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -783,9 +783,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Rechecked seven primary sections. Both public report origins and their HTML and PDF exports preserve the supported boundaries and documented uncertainties.",
           "scope": "Four Cloud Environment sections, three AI regional sections and supporting SOC Advisor prerequisites"
+        },
+        {
+          "at": "2026-11-29T09:57:46.925383Z",
+          "outcome": "running",
+          "summary": "Reviewing cloud authorization, service availability and regional AI guidance.",
+          "scope": "Cloud Environment, regional AI Availability and SOC Advisor prerequisites."
+        },
+        {
+          "at": "2026-11-29T10:08:05.033Z",
+          "outcome": "no-change",
+          "summary": "Seven Cloud and regional AI sections and the supported SOC prerequisites retained their qualified answers in both public reports.",
+          "scope": "FedRAMP, cloud providers and service controls, premium services, regional AI and supporting SOC prerequisites."
         }
       ],
-      "scope": "Four Cloud Environment sections, three AI regional sections and supporting SOC Advisor prerequisites"
+      "scope": "FedRAMP, cloud providers and service controls, premium services, regional AI and supporting SOC prerequisites."
     },
     {
       "id": "version-release-watch",
