@@ -117,10 +117,10 @@ window.VersionCompassDailyReviews = {
       "owner": "es-editions-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-11-29-es-editions-watch-review-5038621415568-coverage.json",
+      "receipt": "docs/audits/2026-11-29-es-editions-watch-review-148458282310939-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-11-29T09:00:36.711189Z",
-      "lastAssessmentReceipt": "docs/audits/2026-11-29-es-editions-watch-review-5038621415568-coverage.json"
+      "lastAssessedAt": "2026-11-29T09:34:25.831099Z",
+      "lastAssessmentReceipt": "docs/audits/2026-11-29-es-editions-watch-review-148458282310939-coverage.json"
     },
     {
       "id": "exact.identity",
@@ -205,10 +205,10 @@ window.VersionCompassDailyReviews = {
       "owner": "es-editions-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-11-29-es-editions-watch-review-5038621415568-coverage.json",
+      "receipt": "docs/audits/2026-11-29-es-editions-watch-review-148458282310939-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-11-29T09:00:36.711186Z",
-      "lastAssessmentReceipt": "docs/audits/2026-11-29-es-editions-watch-review-5038621415568-coverage.json"
+      "lastAssessedAt": "2026-11-29T09:34:25.831095Z",
+      "lastAssessmentReceipt": "docs/audits/2026-11-29-es-editions-watch-review-148458282310939-coverage.json"
     },
     {
       "id": "ai.observability-capabilities",
@@ -359,10 +359,10 @@ window.VersionCompassDailyReviews = {
       "owner": "es-editions-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-11-29-es-editions-watch-review-5038621415568-coverage.json",
+      "receipt": "docs/audits/2026-11-29-es-editions-watch-review-148458282310939-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-11-29T08:58:56.767379Z",
-      "lastAssessmentReceipt": "docs/audits/2026-11-29-es-editions-watch-review-5038621415568-coverage.json"
+      "lastAssessedAt": "2026-11-29T09:32:40.178462Z",
+      "lastAssessmentReceipt": "docs/audits/2026-11-29-es-editions-watch-review-148458282310939-coverage.json"
     },
     {
       "id": "es-editions.history",
@@ -370,10 +370,10 @@ window.VersionCompassDailyReviews = {
       "owner": "es-editions-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-11-29-es-editions-watch-review-5038621415568-coverage.json",
+      "receipt": "docs/audits/2026-11-29-es-editions-watch-review-148458282310939-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-11-29T09:00:36.683361Z",
-      "lastAssessmentReceipt": "docs/audits/2026-11-29-es-editions-watch-review-5038621415568-coverage.json"
+      "lastAssessedAt": "2026-11-29T09:34:25.798561Z",
+      "lastAssessmentReceipt": "docs/audits/2026-11-29-es-editions-watch-review-148458282310939-coverage.json"
     },
     {
       "id": "es-editions.deployment",
@@ -381,10 +381,10 @@ window.VersionCompassDailyReviews = {
       "owner": "es-editions-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-11-29-es-editions-watch-review-5038621415568-coverage.json",
+      "receipt": "docs/audits/2026-11-29-es-editions-watch-review-148458282310939-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-11-29T09:00:36.683525Z",
-      "lastAssessmentReceipt": "docs/audits/2026-11-29-es-editions-watch-review-5038621415568-coverage.json"
+      "lastAssessedAt": "2026-11-29T09:34:25.798753Z",
+      "lastAssessmentReceipt": "docs/audits/2026-11-29-es-editions-watch-review-148458282310939-coverage.json"
     },
     {
       "id": "es-editions.workflows",
@@ -392,10 +392,10 @@ window.VersionCompassDailyReviews = {
       "owner": "es-editions-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-11-29-es-editions-watch-review-5038621415568-coverage.json",
+      "receipt": "docs/audits/2026-11-29-es-editions-watch-review-148458282310939-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-11-29T09:00:36.711171Z",
-      "lastAssessmentReceipt": "docs/audits/2026-11-29-es-editions-watch-review-5038621415568-coverage.json"
+      "lastAssessedAt": "2026-11-29T09:34:25.831084Z",
+      "lastAssessmentReceipt": "docs/audits/2026-11-29-es-editions-watch-review-148458282310939-coverage.json"
     },
     {
       "id": "cloud-environment.regions",
