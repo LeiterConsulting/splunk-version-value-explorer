@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "findingId": "vci-es-88-triage-credit-revision-scope",
+  "revision": 1,
+  "recordedAt": "2026-11-29T09:42:35.165Z",
+  "assessmentId": "vcia-es-20261129-88864c6d-092944651019-9",
+  "assessedAt": "2026-11-29T09:34:25.831Z",
+  "originalAssessedAt": "2026-11-29T09:34:25.831099Z",
+  "outcome": "still-present",
+  "rationale": "The parent describes 200 analyses per tenant per day and 20 revisions per investigation per day. The linked task still says first ten findings, approximately 200 findings per day and no rerun. Same-version disagreement remains explicit.",
+  "reviewedScope": {
+    "products": [
+      "advisor.soc-workflow"
+    ],
+    "versions": [
+      "Exact ES 8.8 and named historical versions in the source audit"
+    ],
+    "editions": null,
+    "deployments": [
+      "Exact Cloud or Cloud Connected CMP scope in the source audit"
+    ],
+    "regions": null,
+    "audiences": null,
+    "exclusions": [
+      "Scope stays with the named release and deployment. No tenant eligibility, unstated region, undocumented pairing or offering authorization is established."
+    ]
+  },
+  "comparedAssessmentIds": [
+    "vcia-es-20261129-88864c6d-9"
+  ],
+  "remainingConcerns": [
+    "Review the exact documentation and unresolved applicability with ES Editions Watch on November 30. Prior issue evidence retains its original scope and time."
+  ],
+  "evidence": [
+    {
+      "evidenceId": "vcia-es-20261129-88864c6d-092944651019-9-0",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security",
+      "section": "Cloud and CMP prerequisites; existing-finding and per-detection/per-tenant limits; frontier-model, connector, action and asset-role permissions",
+      "statement": "The parent describes 200 analyses per tenant per day and 20 revisions per investigation per day. The linked task still says first ten findings, approximately 200 findings per day and no rerun. Same-version disagreement remains explicit.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-11-29T09:33:07.207Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "944af83531c046ceb4ed061552f8eb944d6af6c5526d4ed4bf38adb1af6418ae",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    },
+    {
+      "evidenceId": "vcia-es-20261129-88864c6d-092944651019-9-1",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/create-custom-dashboards-for-triage-using-the-triage-agent",
+      "section": "Create custom dashboards for triage using the Triage agent",
+      "statement": "Exact supporting or contrasting vendor section examined during this review; see the source audit for release and deployment scope.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-11-29T09:33:15.326Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "f7cbb6a03714d4c541e633626362edb837111091a558932b4b50389cd7ac9ef5",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/d8c4d20797f07931ea3afdf5383a02eb0038685f/docs/audits/2026-11-29-es-editions-watch-review-148458282310939-sources.json",
+      "pointer": "/issueObservations/8",
+      "originalLabel": "still-present"
+    }
+  ]
+}
