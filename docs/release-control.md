@@ -57,7 +57,7 @@ have separate timestamps. See the [schedule and cycle evidence](audits/2026-11-2
    their independent product permissions.
 4. Save the matching archive and check the saved source and deployment identity.
    Promote only that exact saved version with bundled delivery selected. Verify
-   both public hostnames, the exact content bundle, landing review date, Ripple
+   both public hostnames under the release's host policy, the exact content bundle, landing review date, Ripple
    and a representative archived D1 read. An out-of-band runtime or database
    change requires separate coordination. Keep the historical D1 binding and the
    disabled D1 publisher out of the scheduled package promotion path.
@@ -85,13 +85,50 @@ Pass `--sites-evidence FILE` from an exact Git checkout to compare retained
 delivery evidence. The JSON contains a `steward` object with `taskId`,
 `sourceCommit`, `validationRunId`, `versionId`, `deploymentId` and the observed
 `publishedAt` and/or `reconciledAt` timestamps. Supply the matching native Sites
-production `deployment` object and both independently collected
-`diagnose-content.cjs --storage=bundled` reports as `publicChecks`. Use checks
-collected after the latest reported event. The diagnostic resolves the selected
-commit's publication manifest, checks exact-main validation and compares both
-public copies. It can report an initial publication and a later no-change check
-for the same deployment. A successful readback is separate from source
-completeness and native task configuration.
+production `deployment` object. The following commands run from the clean checkout of
+the selected GitHub SHA. Keep input and output files outside that checkout.
+
+```sh
+node scripts/collect-site-delivery.mjs "$RUN/steward-and-deployment.json" > "$RUN/sites.json"
+node tools/export-verification/live-reader.mjs "$SELECTED_MAIN_SHA" "$REVIEW_DATE" "$RUN/sites.json" > "$RUN/readers.json"
+node scripts/pipeline-status.mjs --tasks "$RUN/tasks.json" --sites-evidence "$RUN/sites.json" --reader-evidence "$RUN/readers.json"
+```
+
+The diagnostic checks exact-main validation and the latest steward publication
+or no-change reconciliation. Source completeness and scheduled owner credit are
+separate results.
+
+### Public host cutover and rollback
+
+The checked-in transition list in `worker/public-host-routing.cjs` is empty.
+The 09:00 Eastern steward remains the sole public publisher. A later authorized
+change can append a UTC instant and an exact status, first 307 for temporary
+routing and then 308 for permanent routing. Append a transition with JSON
+`null` to return to two full hosts. Preserve prior entries. Ship a transition in
+the steward's complete validated package before its effective time. Coordinate
+the first subsequent steward reconciliation and 09:45 audit with that time.
+Before activation, confirm that the saved steward and auditor use these receipt
+commands and the morning watches retain the apex report with the native attempt
+input described in [daily surface reviews](daily-surface-reviews.md).
+If a collection straddles the change, repeat it against the reconciled release.
+
+Before activation both hosts require all six delivery checks and the full
+source-bound reader matrix. After activation only the apex runs those checks.
+Each collector independently requests the saved ITSI comparison and
+`/ripple/updates` on www without following redirects. The first response must
+have the configured status and an absolute apex Location preserving every path
+and query byte. A capture includes its two observation times, capture window,
+purpose and binding. Delivery and reader probes bind the selected commit,
+validation run and original attempt, Site project, version, deployment and
+revision. Collect the probes at the end of the full checks and within 15 minutes
+of the diagnostic. Public matrix navigations stop at a redirect. Historical
+outcomes use the policy at their original verified clocks.
+
+The saved comparison retains Enterprise 10.2, ITSI 5.0.2 to 5.0.3, and the
+November 29 review parameters. A later app release can update the displayed
+review date and show its shared-comparison notice. The first-hop Location must
+still preserve the original URL. During a separately authorized activation,
+check that selection and notice and open the Ripple updates page on the apex.
 
 ### November 19 main validation interruption
 

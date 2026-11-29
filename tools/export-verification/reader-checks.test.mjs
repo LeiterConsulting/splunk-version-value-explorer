@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {checkReaderSurface} from './reader-checks.mjs';
-import {checkReaderReport} from './reader-report.mjs';
+import {createServer} from 'node:http';
+import {once} from 'node:events';
+import {checkReaderReport,gotoReaderPage} from './reader-report.mjs';
 
 test('reader checks require the quoted text in its visible region and a usable citation', async () => {
   const browser = await chromium.launch();
@@ -23,4 +25,28 @@ test('additional report citations must belong to the selected route', async () =
   const route = {id:'guide',sourceReadback:{urls:['https://help.splunk.com/editions']}};
   const proof = {additionalCitationUrls:['https://help.splunk.com/unrelated']};
   await assert.rejects(checkReaderReport(null,'',route,[proof],''),/documented on the selected route/);
+});
+
+test('reader navigation stops at the first redirect, including a bookmarked fragment', async () => {
+  let destinationHits=0;
+  const server=createServer((request,response)=>{
+    if (request.url.startsWith('/saved?')) {
+      response.writeHead(307,{Location:'/destination'}).end();
+    } else if (request.url === '/destination') {
+      destinationHits++;
+      response.writeHead(200,{'Content-Type':'text/html'}).end('<h1>Destination</h1><img src="/slow-image">');
+    } else if (request.url !== '/slow-image') response.writeHead(404).end();
+  });
+  server.listen(0,'127.0.0.1'); await once(server,'listening');
+  const browser=await chromium.launch();
+  try {
+    const page=await browser.newPage(), origin='http://127.0.0.1:'+server.address().port;
+    await assert.rejects(gotoReaderPage(page,origin+'/saved?q=one%2Ftwo&q=three#section'));
+    assert.equal(destinationHits,0);
+    const direct=await browser.newPage();
+    direct.setDefaultNavigationTimeout(5000);
+    await gotoReaderPage(direct,origin+'/destination#section');
+    assert.equal(await direct.locator('h1').innerText(),'Destination');
+    assert.equal(destinationHits,1);
+  } finally { await browser.close(); server.closeAllConnections(); server.close(); }
 });

@@ -9,12 +9,12 @@ const {compareInstants} = require('./lib/task-runtime.cjs');
 const repository = 'LeiterConsulting/splunk-version-value-explorer';
 const steward = require('./lib/operational-roles.cjs').roles.find(role => role.roleId === 'github-steward');
 const easternDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', dateStyle: 'short' });
-const publicHosts = ['https://versioncompass.com', 'https://www.versioncompass.com'];
+const {fullHosts,redirectStatusAt,maxProbeAgeMs,releaseBinding,matchesRedirect} = require('./lib/public-host-evidence.cjs');
 const deliveryChecks = ['database-health', 'live-manifest', 'bundle-integrity', 'bounded-record-query', 'read-only-api', 'bundled-fallback-assets'];
 const commitId = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
 const mainValidation = (commit, run) => run.path === '.github/workflows/validate.yml' && run.head_sha === commit && run.event === 'push' && run.head_branch === 'main';
 
-export function summarizeSiteDelivery(evidence, runs, { projectId, publication, now = Date.now() }) {
+export function summarizeSiteDelivery(evidence, runs, { projectId, publication, now = Date.now(), hostHistory }) {
   const unverified = reason => ({ status: 'unverified', reason });
   if (!evidence) return unverified('sites-evidence-unavailable');
   const { steward: receipt, deployment, publicChecks } = evidence;
@@ -39,7 +39,15 @@ export function summarizeSiteDelivery(evidence, runs, { projectId, publication, 
   }
   const matchesPublication = observed => observed?.revision === publication.revision &&
     observed.engineRevision === publication.engineRevision && observed.recordCount === publication.recordCount;
-  if (!Array.isArray(publicChecks) || !publicHosts.every(host => {
+  const status = redirectStatusAt(latest,hostHistory);
+  const binding = releaseBinding(receipt,projectId,publication);
+  if (status !== redirectStatusAt(now,hostHistory)) return unverified('host-policy-transition-needs-reconciliation');
+  if (status !== null) {
+    if (publicChecks?.length !== 1 || !matchesRedirect(evidence.redirectEvidence,'delivery',binding,status,latest,now)) {
+      return unverified('www-delivery-redirect-unverified');
+    }
+  } else if (evidence.redirectEvidence !== undefined) return unverified('unexpected-redirect-receipt');
+  if (!Array.isArray(publicChecks) || !fullHosts(status).every(host => {
     const reports = publicChecks.filter(report => report?.target === host);
     const [report] = reports;
     return reports.length === 1 && report.status === 'delivery-checks-passed' && report.expectedRevision === publication.revision &&
@@ -52,6 +60,7 @@ export function summarizeSiteDelivery(evidence, runs, { projectId, publication, 
       report.checks['bundle-integrity'].evidence?.digest === publication.digest;
   })) return unverified('public-delivery-readback-mismatch');
   return {
+    ...(status !== null ? {redirectBinding:binding} : {}),
     status: 'readback-matched', sourceCommit: receipt.sourceCommit, validationRunId: receipt.validationRunId,
     versionId: receipt.versionId, deploymentId: receipt.deploymentId, revision: publication.revision,
     publishedAt: receipt.publishedAt ?? null, reconciledAt: receipt.reconciledAt ?? null,
@@ -201,7 +210,7 @@ export function dailyReview(registry, receipts, day, runtime, previous = []) {
     nativeReviewMatched: runtime ? sections.filter(row => row.nativeReviewMatched).length : null,
     qualification: 'Primary daily owners only. Retained assessments use their original claim dates. Later gaps remain visible. Guidance and Ripple have separate schedules. Live delivery is verified independently.' };
 }
-export function summarizeReaderDelivery(report, site, daily, now = Date.now()) {
+export function summarizeReaderDelivery(report, site, daily, now = Date.now(), hostHistory) {
   const unknown = reason => ({status:'unverified', verifiedSections:null, reason});
   if (!report || site.status !== 'readback-matched') return unknown('Reader evidence or verified steward delivery unavailable');
   const checked = Date.parse(report.checkedAt);
@@ -209,7 +218,15 @@ export function summarizeReaderDelivery(report, site, daily, now = Date.now()) {
   if (report.sha !== site.sourceCommit || report.date !== daily.date || report.receiptDate !== daily.date ||
       !Number.isFinite(checked) || checked < releaseTime || checked > now || easternDate.format(checked) !== daily.date ||
       report.registered !== daily.registered || !Array.isArray(report.hosts)) return unknown('Reader evidence differs from the selected release or review date');
-  const hosts = publicHosts.map(host => report.hosts.filter(row => row.host === host));
+  const status = redirectStatusAt(releaseTime,hostHistory);
+  if (status !== redirectStatusAt(now,hostHistory)) return unknown('Host policy changed since release reconciliation');
+  if (status !== null) {
+    if (!site.redirectBinding || report.hosts.length !== 1 ||
+        !matchesRedirect(report.redirectEvidence,'reader',site.redirectBinding,status,Math.max(releaseTime,now-maxProbeAgeMs),checked)) {
+      return unknown('www-reader-redirect-unverified');
+    }
+  } else if (report.redirectEvidence !== undefined) return unknown('Unexpected redirect receipt');
+  const hosts = fullHosts(status).map(host => report.hosts.filter(row => row?.host === host));
   if (hosts.some(matches => matches.length !== 1 || !Array.isArray(matches[0].checks) || !Array.isArray(matches[0].issues))) return unknown('Missing or duplicate public host');
   function verifiedEntry(section, entry, scheduled = false) {
     if (entry.supersededBy || !entry.reviewedToday || !entry.readerChecks?.length) return false;
@@ -238,7 +255,7 @@ async function main(args) {
   let tasks, publisherEvidence, sitesEvidence, readerEvidence;
   const readerIndex = args.indexOf('--reader-evidence');
   if (readerIndex >= 0) {
-    if (!args[readerIndex + 1]) throw Error('--reader-evidence requires the retained two-host live-reader result');
+    if (!args[readerIndex + 1]) throw Error('--reader-evidence requires the retained live-reader result');
     readerEvidence = JSON.parse(fs.readFileSync(args[readerIndex + 1]));
     args.splice(readerIndex,2);
   }

@@ -129,6 +129,18 @@ test('scheduled owner evidence binds the actual host receipts, attempt, selected
   assert.deepEqual(accepted([a,b],{readerReview:{...proof,answer:'A different reader-facing answer.'}}),{});
   const malformed = save(b.origin,'malformed',{ownerReaderResult:{origin:b.origin,revision,digest,checks:[null,{...check,expectations:{}}]}});
   assert.deepEqual(accepted([a,malformed]),{});
+  const {apex,www,ownerBinding,probePaths} = require('../scripts/lib/public-host-evidence.cjs');
+  const status=307, history=[{at:startedAt,status}];
+  const redirectEvidence={schemaVersion:1,purpose:'owner',binding:ownerBinding({revision,digest},attempt),startedAt:checkedAt,completedAt:checkedAt,
+    probes:probePaths.map(p=>({requestedUrl:www+p,responseUrl:www+p,redirectMode:'manual',redirected:false,status,location:apex+p,checkedAt}))};
+  const active=redirect=>save(apex,'redirect',{ownerReaderResult:{origin:apex,revision,digest,checkedAt,checks:[check],redirectEvidence:redirect}});
+  const credit=refs=>ownerReaderTimes(root,{execution:attempt,coverage:[{...row,publicOriginEvidence:refs}]},{capabilities:[cap]},new Map(),history);
+  assert.deepEqual(credit([active(redirectEvidence)]),{[cap.id]:[checkedAt,checkedAt]});
+  assert.deepEqual(credit([active(redirectEvidence),b]),{});
+  assert.deepEqual(credit([a,b]),{});
+  for(const change of [e=>e.binding.schedulerRunId='other',e=>delete e.binding.startedAt,e=>e.probes.pop(),e=>e.probes[0].status=200]) {
+    const wrong=structuredClone(redirectEvidence);change(wrong);assert.deepEqual(credit([active(wrong)]),{});
+  }
   const other = save(b.origin,'foreign',{attempt:{...attempt,schedulerRunId:'foreign'}});
   assert.deepEqual(accepted([a,other]),{});
   const later = save(b.origin,'later',{ownerReaderResult:{origin:b.origin,revision:'content-def',digest,checks:[check]}});
