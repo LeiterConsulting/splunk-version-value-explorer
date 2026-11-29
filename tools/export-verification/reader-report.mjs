@@ -19,7 +19,7 @@ export async function gotoReaderPage(page,url) {
       await route.fulfill({response});
     } finally { await response.dispose(); }
   },{times:1});
-  await page.goto(url);
+  await page.goto(url,{waitUntil:'domcontentloaded'});
 }
 
 export async function checkReaderReport(browser, host, route, proofs, directory) {

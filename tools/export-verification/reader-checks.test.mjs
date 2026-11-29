@@ -34,8 +34,8 @@ test('reader navigation stops at the first redirect, including a bookmarked frag
       response.writeHead(307,{Location:'/destination'}).end();
     } else if (request.url === '/destination') {
       destinationHits++;
-      response.writeHead(200,{'Content-Type':'text/html'}).end('<h1>Destination</h1>');
-    } else response.writeHead(404).end();
+      response.writeHead(200,{'Content-Type':'text/html'}).end('<h1>Destination</h1><img src="/slow-image">');
+    } else if (request.url !== '/slow-image') response.writeHead(404).end();
   });
   server.listen(0,'127.0.0.1'); await once(server,'listening');
   const browser=await chromium.launch();
@@ -44,6 +44,7 @@ test('reader navigation stops at the first redirect, including a bookmarked frag
     await assert.rejects(gotoReaderPage(page,origin+'/saved?q=one%2Ftwo&q=three#section'));
     assert.equal(destinationHits,0);
     const direct=await browser.newPage();
+    direct.setDefaultNavigationTimeout(5000);
     await gotoReaderPage(direct,origin+'/destination#section');
     assert.equal(await direct.locator('h1').innerText(),'Destination');
     assert.equal(destinationHits,1);
