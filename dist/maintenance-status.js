@@ -802,10 +802,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "version-release-watch",
       "name": "Version Release Watch",
-      "lastAttempt": "2026-11-29T08:03:04.498071Z",
+      "lastAttempt": "2026-11-30T07:57:23.731297Z",
       "lastSuccess": "2026-11-21T19:40:05.303Z",
-      "outcome": "blocked",
-      "summary": "Verified selected current release answers. Exact Enterprise, ES and SOAR issue rows and the ITSI 10.2 patch pairing still need verification.",
+      "outcome": "running",
+      "summary": "Started the public release-guidance evidence review.",
       "history": [
         {
           "at": "2026-09-25T09:49:25.513366+00:00",
@@ -1783,9 +1783,15 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Verified selected current release answers. Exact Enterprise, ES and SOAR issue rows and the ITSI 10.2 patch pairing still need verification.",
           "scope": "Release Guide, Exact Releases, Prep for Splunk 11.x, and assigned AI and Advisor claims."
+        },
+        {
+          "at": "2026-11-30T07:57:23.731297Z",
+          "outcome": "running",
+          "summary": "Started the public release-guidance evidence review.",
+          "scope": "Prep for Splunk 11.x, Exact Releases, AI Availability and Advisor, and all nine Release Guide tracks."
         }
       ],
-      "scope": "Release Guide, Exact Releases, Prep for Splunk 11.x, and assigned AI and Advisor claims."
+      "scope": "Prep for Splunk 11.x, Exact Releases, AI Availability and Advisor, and all nine Release Guide tracks."
     },
     {
       "id": "es-editions-watch",
