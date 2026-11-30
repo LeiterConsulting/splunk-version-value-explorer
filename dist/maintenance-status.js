@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-11-29T09:57:46.925383Z",
-      "lastSuccess": "2026-11-29T10:08:05.033Z",
+      "lastAttempt": "2026-11-30T09:56:11.802443Z",
+      "lastSuccess": "2026-11-30T10:02:24.903Z",
       "outcome": "no-change",
-      "summary": "Seven Cloud and regional AI sections and the supported SOC prerequisites retained their qualified answers in both public reports.",
+      "summary": "Completed seven official source reviews and both-domain report and citation checks. Dublin SPL and ITSI availability remain unresolved.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -795,17 +795,29 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Seven Cloud and regional AI sections and the supported SOC prerequisites retained their qualified answers in both public reports.",
           "scope": "FedRAMP, cloud providers and service controls, premium services, regional AI and supporting SOC prerequisites."
+        },
+        {
+          "at": "2026-11-30T09:56:11.802443Z",
+          "outcome": "running",
+          "summary": "Started the seven-section public CSP review.",
+          "scope": "Cloud regions and experience, FedRAMP offerings, premium services and three regional AI surfaces."
+        },
+        {
+          "at": "2026-11-30T10:02:24.903Z",
+          "outcome": "no-change",
+          "summary": "Completed seven official source reviews and both-domain report and citation checks. Dublin SPL and ITSI availability remain unresolved.",
+          "scope": "Cloud regions and experience, FedRAMP offerings, premium services and three regional AI surfaces."
         }
       ],
-      "scope": "FedRAMP, cloud providers and service controls, premium services, regional AI and supporting SOC prerequisites."
+      "scope": "Cloud regions and experience, FedRAMP offerings, premium services and three regional AI surfaces."
     },
     {
       "id": "version-release-watch",
       "name": "Version Release Watch",
-      "lastAttempt": "2026-11-29T08:03:04.498071Z",
+      "lastAttempt": "2026-11-30T07:57:23.731297Z",
       "lastSuccess": "2026-11-21T19:40:05.303Z",
       "outcome": "blocked",
-      "summary": "Verified selected current release answers. Exact Enterprise, ES and SOAR issue rows and the ITSI 10.2 patch pairing still need verification.",
+      "summary": "Completed the source and both-domain report checks for 24 of 27 primary sections. Enterprise and SOAR issue rows were recovered. Three Release Guides require follow-up.",
       "history": [
         {
           "at": "2026-09-25T09:49:25.513366+00:00",
@@ -1783,17 +1795,29 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Verified selected current release answers. Exact Enterprise, ES and SOAR issue rows and the ITSI 10.2 patch pairing still need verification.",
           "scope": "Release Guide, Exact Releases, Prep for Splunk 11.x, and assigned AI and Advisor claims."
+        },
+        {
+          "at": "2026-11-30T07:57:23.731297Z",
+          "outcome": "running",
+          "summary": "Started the public release-guidance evidence review.",
+          "scope": "Prep for Splunk 11.x, Exact Releases, AI Availability and Advisor, and all nine Release Guide tracks."
+        },
+        {
+          "at": "2026-11-30T08:11:32.947Z",
+          "outcome": "blocked",
+          "summary": "Completed the source and both-domain report checks for 24 of 27 primary sections. Enterprise and SOAR issue rows were recovered. Three Release Guides require follow-up.",
+          "scope": "ES 8.8 known-issue rows, exact ITSI 5.0.3 pairing on Enterprise 10.2.x, and the App for SOAR tested on-premises cell and SOAR Cloud PDF."
         }
       ],
-      "scope": "Release Guide, Exact Releases, Prep for Splunk 11.x, and assigned AI and Advisor claims."
+      "scope": "ES 8.8 known-issue rows, exact ITSI 5.0.3 pairing on Enterprise 10.2.x, and the App for SOAR tested on-premises cell and SOAR Cloud PDF."
     },
     {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
-      "lastAttempt": "2026-11-29T09:29:44.651019Z",
-      "lastSuccess": "2026-11-29T09:34:27Z",
+      "lastAttempt": "2026-11-30T08:56:20.635102Z",
+      "lastSuccess": "2026-11-30T09:05:05.451Z",
       "outcome": "no-change",
-      "summary": "Six ES sections retain their source qualifications after fresh comparison and public report checks.",
+      "summary": "Reviewed all six ES sections against official sources and verified the selected public answers and citations on both domains, offline HTML and printed PDFs.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2627,17 +2651,29 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Six ES sections retain their source qualifications after fresh comparison and public report checks.",
           "scope": "Licensing, historical entitlements, deployments, feature workflows, ES AI capabilities and SOC prerequisites."
+        },
+        {
+          "at": "2026-11-30T08:56:20.635102Z",
+          "outcome": "running",
+          "summary": "Started the six-section ES Editions evidence and public report review.",
+          "scope": "Licensing, history, deployment, workflows, AI capabilities and SOC prerequisites."
+        },
+        {
+          "at": "2026-11-30T09:05:05.451Z",
+          "outcome": "no-change",
+          "summary": "Reviewed all six ES sections against official sources and verified the selected public answers and citations on both domains, offline HTML and printed PDFs.",
+          "scope": "Licensing, history, deployment, workflows, AI capabilities and SOC prerequisites. Vendor scope disagreements and exact pairing uncertainty remain explicit."
         }
       ],
-      "scope": "Licensing, historical entitlements, deployments, feature workflows, ES AI capabilities and SOC prerequisites."
+      "scope": "Licensing, history, deployment, workflows, AI capabilities and SOC prerequisites. Vendor scope disagreements and exact pairing uncertainty remain explicit."
     },
     {
       "id": "version-guidance-audit",
       "name": "Version Guidance Audit",
-      "lastAttempt": "2026-11-29T11:41:49.727106Z",
+      "lastAttempt": "2026-11-30T12:12:23.074344Z",
       "lastSuccess": "2026-11-29T11:51:17.578Z",
-      "outcome": "changed",
-      "summary": "Combined four owner review branches with 36 of 40 sections reviewed and four named Release Guide gaps.",
+      "outcome": "blocked",
+      "summary": "November 30 daily handoff integrates three owner branches. Three Release sections remain open and independent Guidance assessment is deferred.",
       "history": [
         {
           "at": "2026-09-24T12:45:24.855849+00:00",
@@ -2919,9 +2955,21 @@ window.VersionCompassMaintenance = {
           "outcome": "changed",
           "summary": "Combined four owner review branches with 36 of 40 sections reviewed and four named Release Guide gaps.",
           "scope": "Daily GitHub handoff only. Independent Guidance source review is due on Monday."
+        },
+        {
+          "at": "2026-11-30T12:12:23.074344Z",
+          "outcome": "running",
+          "summary": "November 30 daily handoff integrates three owner branches. Three Release sections remain open and independent Guidance assessment is deferred.",
+          "scope": "24/27 Release, 6/6 ES, 7/7 CSP primary owner sections. Independent Guidance review incomplete."
+        },
+        {
+          "at": "2026-11-30T12:17:12.701Z",
+          "outcome": "blocked",
+          "summary": "November 30 daily handoff integrates three owner branches. Three Release sections remain open and independent Guidance assessment is deferred.",
+          "scope": "24/27 Release, 6/6 ES, 7/7 CSP primary owner sections. Independent Guidance review incomplete."
         }
       ],
-      "scope": "Daily GitHub handoff only. Independent Guidance source review is due on Monday."
+      "scope": "24/27 Release, 6/6 ES, 7/7 CSP primary owner sections. Independent Guidance review incomplete."
     }
   ]
 };
