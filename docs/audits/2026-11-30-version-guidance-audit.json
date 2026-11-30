@@ -9,7 +9,7 @@
   },
   "reviewed": "2026-11-30",
   "outcome": "partial",
-  "scope": "Daily integration of the three source owners. Independent Monday source review remains deferred with every registered disposition explicit.",
+  "scope": "Daily integration plus two independently assessed Prep11 sections. Other 38 independent sections remain deferred. All 73 unique registered official source URLs attempted, with source retrieval separated from claim assessment.",
   "ownerInputs": [
     {
       "pr": 337,
@@ -146,7 +146,8 @@
     "sitesPublished": false
   },
   "validation": {
-    "status": "pending"
+    "local": "maintenance:verify passed",
+    "candidateExports": "pending exact combined export archive"
   },
   "automationCoverage": {
     "runFile": "docs/audits/2026-11-30-version-guidance-audit-coverage.json"
@@ -154,9 +155,9 @@
   "issueFeed": {
     "schemaVersion": 1,
     "watchId": "version-guidance-audit",
-    "status": "no-new-observations",
-    "recordedAt": "2026-11-30T12:17:13.213Z",
-    "reviewDigest": "401ecec6037a3110ea8b3edc366c0b7f953e2447841dbcef2ea18e4dac3faa04",
+    "status": "pending-public-provenance",
+    "recordedAt": "2026-11-30T12:27:19.574Z",
+    "reviewDigest": "2a2c7118ce55e01d4f0d1cacc48064541aa4a1e9467607c36c5297a06da44005",
     "publicationId": "vci-9749e87096e6e2cbeb29b28e2d66a0f13b598f15fb6876e24cac88c7cf8b6a32",
     "recordKeys": [],
     "notReassessedFindingIds": [
@@ -176,7 +177,6 @@
       "vci-observability-rca-custom-metric-scope",
       "vci-es-soc-analyst-version-floor",
       "vci-ai-report-source-directory",
-      "vci-sok-32-compatibility-scope",
       "vci-es-editions-ambiguous-link",
       "vci-saia-agent-runtime-processing-scope",
       "vci-saia-cloud-connected-agent-mode-scope",
@@ -224,8 +224,1713 @@
       "vci-soar-cloud-88-intermittent-blank-pdf"
     ],
     "deferredConcerns": [
-      "Independent Guidance public-source judgment remains incomplete. Each scope has a finite action and December 3 review date."
+      "Append the independent Operator discrepancy assessment immediately after this audit receives its public commit. Guidance owns follow-up today."
     ],
-    "qualification": "Integration retains the three owners original observations. No independent Guidance claim assessment or feed observation asserted."
-  }
+    "qualification": "Two independently assessed Prep11 sections. Existing Operator finding reassessed with both exact source tuples. Other 38 sections remain deferred."
+  },
+  "inventoryRecords": [
+    {
+      "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-delivers-trusted-ai-at-scale-through-new-splunk-advancements.html",
+      "checkedAt": "2026-11-30T12:25:31.183Z",
+      "completedAt": "2026-11-30T12:25:35.459Z",
+      "http": 403,
+      "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+      "bytes": 195,
+      "title": "Site Unavailable",
+      "requiredBy": [
+        {
+          "capabilityId": "prep11.discovery",
+          "sourceId": "prep11ainews",
+          "section": "Self-managed Splunk AI, accelerated by NVIDIA"
+        },
+        {
+          "capabilityId": "prep11.context-ai",
+          "sourceId": "prep11ainews",
+          "section": "Self-managed Splunk AI, accelerated by NVIDIA"
+        }
+      ]
+    },
+    {
+      "url": "https://splunk.github.io/splunk-operator/reference/ChangeLog.html",
+      "checkedAt": "2026-11-30T12:25:31.185Z",
+      "completedAt": "2026-11-30T12:25:35.718Z",
+      "http": 200,
+      "sha256": "26ab5b4459deeb2ae2d6fd8ad0f544e8c7ddbda5d85880e2b6805fffb833908e",
+      "bytes": 83468,
+      "title": "Change Log | Splunk Operator for Kubernetes",
+      "requiredBy": [
+        {
+          "capabilityId": "prep11.operator",
+          "sourceId": "prep11changelog",
+          "section": "3.2.0 (2026-09-08); Breaking Changes; Supported Kubernetes and Splunk versions"
+        }
+      ]
+    },
+    {
+      "url": "https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html",
+      "checkedAt": "2026-11-30T12:25:31.180Z",
+      "completedAt": "2026-11-30T12:25:36.172Z",
+      "http": 200,
+      "sha256": "57ada8d05ff465287dfb02755b580c1d621b04f138b5b3309b7ff2ae4c6528f5",
+      "bytes": 32416,
+      "title": "Announcing Splunk Cloud Platform 10.6 and Splunk Enterprise 10.6 | Splunk",
+      "requiredBy": [
+        {
+          "capabilityId": "prep11.discovery",
+          "sourceId": "prep11platformnews",
+          "section": "Keep Apps and Integrations Ready for Updated Versioning"
+        },
+        {
+          "capabilityId": "prep11.context-versioning",
+          "sourceId": "prep11platformnews",
+          "section": "Keep Apps and Integrations Ready for Updated Versioning"
+        }
+      ]
+    },
+    {
+      "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Readiness",
+      "checkedAt": "2026-11-30T12:25:31.186Z",
+      "completedAt": "2026-11-30T12:25:36.365Z",
+      "http": 200,
+      "sha256": "a2d7e4a4fba5a843132a9be82899687979fe8f7c38f4c5e402614c43bec369aa",
+      "bytes": 84386,
+      "title": "Phase 3: Determining your readiness for Splunk Cloud Platform migration - Splunk Lantern",
+      "requiredBy": [
+        {
+          "capabilityId": "prep11.cloud-option",
+          "sourceId": "prep11migration",
+          "section": "Organizational readiness guide: staffing plan, communications plan and post-migration staffing transition plan"
+        }
+      ]
+    },
+    {
+      "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Prepare",
+      "checkedAt": "2026-11-30T12:25:36.365Z",
+      "completedAt": "2026-11-30T12:25:36.575Z",
+      "http": 200,
+      "sha256": "9d8e2a95971dfea28ac9732b9d927515451b999ec1fd37d3717de71341e3332a",
+      "bytes": 98893,
+      "title": "Phase 4: Preparing for Splunk Cloud Platform migration - Splunk Lantern",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.enterprise-to-cloud",
+          "sourceId": "migrationPrepare",
+          "section": "Preparation, app and data readiness"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/splunk-operator-for-kubernetes-guide/3.2/splunk-operator-for-kubernetes-overview/splunk-operator-compatibility-matrix",
+      "checkedAt": "2026-11-30T12:25:31.184Z",
+      "completedAt": "2026-11-30T12:25:36.651Z",
+      "http": 200,
+      "sha256": "35993cf410355b904c12db527c96de89a2e688604f6b3084e0b8b34e9dc1b9a0",
+      "bytes": 195880,
+      "title": "Splunk Operator compatibility matrix | Platform (last updated 2026-10-22T14:41:47.474Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "prep11.operator",
+          "sourceId": "prep11operator",
+          "section": "SOK to Splunk Enterprise version compatibility; Upgrade path guidance"
+        }
+      ]
+    },
+    {
+      "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Validate",
+      "checkedAt": "2026-11-30T12:25:36.576Z",
+      "completedAt": "2026-11-30T12:25:36.767Z",
+      "http": 200,
+      "sha256": "cf78251c2425b3e0e7e2b2959c7808af8dad6e14760d875d9e0638928affa25c",
+      "bytes": 82121,
+      "title": "Phase 6: Validating your Splunk Cloud Platform deployment - Splunk Lantern",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.enterprise-to-cloud",
+          "sourceId": "migrationValidate",
+          "section": "Validation and transition criteria"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6",
+      "checkedAt": "2026-11-30T12:25:31.158Z",
+      "completedAt": "2026-11-30T12:25:36.917Z",
+      "http": 200,
+      "sha256": "fa9e4202a4996ba91a16a195ec4297dff7db67baec33c5065d2844097df7b02e",
+      "bytes": 169257,
+      "title": "Welcome to Splunk Enterprise 10.6 | Platform (last updated 2026-09-30T17:12:24.690Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "prep11.discovery",
+          "sourceId": "prep11enterprise",
+          "section": "Release introduction; upgrade and system-requirement links"
+        },
+        {
+          "capabilityId": "release-guide.enterprise",
+          "sourceId": "enterprise106Notes",
+          "section": "What’s New headings and maintenance-release markers"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/manage-workloads/10.6/use-workload-management-on-kubernetes",
+      "checkedAt": "2026-11-30T12:25:36.918Z",
+      "completedAt": "2026-11-30T12:25:37.199Z",
+      "http": 200,
+      "sha256": "acccbbf3f3be4788335bfe339210c45c9d084fce58e4fbd98671ce499559d7ef",
+      "bytes": 143957,
+      "title": "Use Workload Management on Kubernetes | Splunk Enterprise (last updated 2026-09-28T16:54:49.625Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "prep11.workload",
+          "sourceId": "prep11workload",
+          "section": "Workload management modes"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+      "checkedAt": "2026-11-30T12:25:37.200Z",
+      "completedAt": "2026-11-30T12:25:37.455Z",
+      "http": 200,
+      "sha256": "687721f75f4e680d00c53253a139de9590d735b5c3d1c14f69fdff78695b3a9d",
+      "bytes": 183823,
+      "title": "Install Splunk AI Assistant for Splunk Cloud customers | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-10-15T00:28:12.903Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "advisor.agent-mode",
+          "sourceId": "aiSaiaInstall",
+          "section": "FedRAMP deployments; supported regions; version compatibility"
+        },
+        {
+          "capabilityId": "advisor.itsi-versions",
+          "sourceId": "aiSaiaInstall",
+          "section": "FedRAMP deployments; supported regions; version compatibility"
+        },
+        {
+          "capabilityId": "advisor.soc-workflow",
+          "sourceId": "aiSaiaInstall",
+          "section": "FedRAMP deployments; supported regions; version compatibility"
+        },
+        {
+          "capabilityId": "ai.saia-itsi",
+          "sourceId": "aiSaiaInstall",
+          "section": "FedRAMP deployments; supported regions; version compatibility"
+        },
+        {
+          "capabilityId": "ai.es-capabilities",
+          "sourceId": "aiSaiaInstall",
+          "section": "FedRAMP deployments; supported regions; version compatibility"
+        },
+        {
+          "capabilityId": "ai.regional-platform",
+          "sourceId": "aiSaiaInstall",
+          "section": "FedRAMP deployments; supported regions; version compatibility"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant",
+      "checkedAt": "2026-11-30T12:25:37.455Z",
+      "completedAt": "2026-11-30T12:25:37.677Z",
+      "http": 200,
+      "sha256": "12ea91970c65deb031c315fd3975b572f82be95d8ce907c544616cd81af156f0",
+      "bytes": 162716,
+      "title": "About Splunk AI Assistant | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-10-15T00:28:12.903Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "advisor.agent-mode",
+          "sourceId": "aiSaiaAbout",
+          "section": "Requirements; features; ITSI subagent; where the assistant runs"
+        },
+        {
+          "capabilityId": "advisor.itsi-versions",
+          "sourceId": "aiSaiaAbout",
+          "section": "Requirements; features; ITSI subagent; where the assistant runs"
+        },
+        {
+          "capabilityId": "ai.discovery",
+          "sourceId": "aiSaiaAbout",
+          "section": "Requirements; features; ITSI subagent; where the assistant runs"
+        },
+        {
+          "capabilityId": "ai.saia-itsi",
+          "sourceId": "aiSaiaAbout",
+          "section": "Requirements; features; ITSI subagent; where the assistant runs"
+        },
+        {
+          "capabilityId": "ai.regional-platform",
+          "sourceId": "aiSaiaAbout",
+          "section": "Requirements; features; ITSI subagent; where the assistant runs"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant",
+      "checkedAt": "2026-11-30T12:25:37.678Z",
+      "completedAt": "2026-11-30T12:25:37.938Z",
+      "http": 200,
+      "sha256": "9e0aa10317c5a8db8152a512e14367e2471ff3584de46742353042a41a6f45f4",
+      "bytes": 202580,
+      "title": "Agent Mode in Splunk AI Assistant | Platform (last updated 2026-10-15T00:28:12.903Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "advisor.agent-mode",
+          "sourceId": "aiSaiaAgentMode",
+          "section": "Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites"
+        },
+        {
+          "capabilityId": "ai.saia-itsi",
+          "sourceId": "aiSaiaAgentMode",
+          "section": "Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites"
+        },
+        {
+          "capabilityId": "ai.regional-platform",
+          "sourceId": "aiSaiaAgentMode",
+          "section": "Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant",
+      "checkedAt": "2026-11-30T12:25:37.939Z",
+      "completedAt": "2026-11-30T12:25:38.171Z",
+      "http": 200,
+      "sha256": "0ec89499321823186194228c34f6f2c3ba747858adc8471bf52ba683a329a54f",
+      "bytes": 175783,
+      "title": "Model Runtime in Splunk AI Assistant | Platform (last updated 2026-10-15T00:28:12.903Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "advisor.agent-mode",
+          "sourceId": "aiSaiaModelRuntime",
+          "section": "Supported regions; Feature availability and region standard; Using Model Runtime; Turn Model Runtime on or off"
+        },
+        {
+          "capabilityId": "ai.saia-itsi",
+          "sourceId": "aiSaiaModelRuntime",
+          "section": "Supported regions; Feature availability and region standard; Using Model Runtime; Turn Model Runtime on or off"
+        },
+        {
+          "capabilityId": "ai.regional-platform",
+          "sourceId": "aiSaiaModelRuntime",
+          "section": "Supported regions; Feature availability and region standard; Using Model Runtime; Turn Model Runtime on or off"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected",
+      "checkedAt": "2026-11-30T12:25:38.172Z",
+      "completedAt": "2026-11-30T12:25:38.379Z",
+      "http": 200,
+      "sha256": "01e747f70b544950366f33594e1e2780aa880974471671425ef5c5ce9c9a6ceb",
+      "bytes": 178985,
+      "title": "Install Splunk AI Assistant for Splunk Enterprise customers with Cloud Connected | Platform (last updated 2026-11-03T19:32:46.083Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "advisor.agent-mode",
+          "sourceId": "aiSaiaCloudConnected",
+          "section": "Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data"
+        },
+        {
+          "capabilityId": "ai.saia-itsi",
+          "sourceId": "aiSaiaCloudConnected",
+          "section": "Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data"
+        },
+        {
+          "capabilityId": "ai.es-capabilities",
+          "sourceId": "aiSaiaCloudConnected",
+          "section": "Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data"
+        },
+        {
+          "capabilityId": "ai.regional-platform",
+          "sourceId": "aiSaiaCloudConnected",
+          "section": "Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data"
+        },
+        {
+          "capabilityId": "ai.regional-es",
+          "sourceId": "aiSaiaCloudConnected",
+          "section": "Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues",
+      "checkedAt": "2026-11-30T12:25:38.380Z",
+      "completedAt": "2026-11-30T12:25:38.604Z",
+      "http": 200,
+      "sha256": "931604b6fc9045ef247c6b16f9a387f36be4968defc7c0f02101dcd75c67825c",
+      "bytes": 143795,
+      "title": "Known issues | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-11-25T20:49:45.554Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "advisor.agent-mode",
+          "sourceId": "aiSaiaKnownIssues",
+          "section": "SAIA-9918 Cloud Connected access and 2.1.1 workaround"
+        },
+        {
+          "capabilityId": "ai.saia-itsi",
+          "sourceId": "aiSaiaKnownIssues",
+          "section": "SAIA-9918 Cloud Connected access and 2.1.1 workaround"
+        },
+        {
+          "capabilityId": "ai.regional-platform",
+          "sourceId": "aiSaiaKnownIssues",
+          "section": "SAIA-9918 Cloud Connected access and 2.1.1 workaround"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+      "checkedAt": "2026-11-30T12:25:38.607Z",
+      "completedAt": "2026-11-30T12:25:38.964Z",
+      "http": 200,
+      "sha256": "6ef065fb3c84384a10e987021151d42828b5ca3ed09c6e19e49b5ba4e994dd96",
+      "bytes": 197046,
+      "title": "Agentic AI offerings in Splunk Enterprise Security | Platform (last updated 2026-11-18T23:29:22.145Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "advisor.soc-workflow",
+          "sourceId": "aiEsAgents88",
+          "section": "Agent and component edition notes; compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, AI SOC Analyst, Malware/Phishing and SOP agents; agentic chat model note"
+        },
+        {
+          "capabilityId": "advisor.soc-workflow",
+          "sourceId": "aiEsTriageNote88",
+          "section": "SOC analyst Triage/Response note; aggregate AI SOC Analyst availability row"
+        },
+        {
+          "capabilityId": "ai.discovery",
+          "sourceId": "aiEsAgents88",
+          "section": "Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage and Response, Malware/Phishing and SOP agents; agentic chat model note"
+        },
+        {
+          "capabilityId": "ai.es-capabilities",
+          "sourceId": "aiEsAgents88",
+          "section": "Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage and Response, Malware/Phishing and SOP agents; agentic chat model note"
+        },
+        {
+          "capabilityId": "ai.es-capabilities",
+          "sourceId": "aiEsTriageNote88",
+          "section": "Triage and Response agent aggregate availability and compatibility row"
+        },
+        {
+          "capabilityId": "es-editions.workflows",
+          "sourceId": "agentic88",
+          "section": "Agentic offerings and their feature-specific scopes"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security",
+      "checkedAt": "2026-11-30T12:25:38.965Z",
+      "completedAt": "2026-11-30T12:25:39.453Z",
+      "http": 200,
+      "sha256": "6dd4a892c40a8365a3da1a035ced8662daad68b6e2d275763dee79d1763addc1",
+      "bytes": 183869,
+      "title": "Setting up the Triage and Response agents in Splunk Enterprise Security | Platform (last updated 2026-11-19T00:56:26.084Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "advisor.soc-workflow",
+          "sourceId": "aiEsSocTask88",
+          "section": "Cloud and CMP prerequisites; existing-finding and per-detection/per-tenant limits; frontier-model, connector, action and asset-role permissions"
+        },
+        {
+          "capabilityId": "ai.es-capabilities",
+          "sourceId": "aiEsSocTask88",
+          "section": "Cloud and CMP prerequisites; existing-finding and per-detection/per-tenant limits; frontier-model, connector, action and asset-role permissions"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.7/ai-assistant-in-security-and-agentic-capabilities/setting-up-the-ai-soc-analyst-agentic-workflow-in-splunk-enterprise-security",
+      "checkedAt": "2026-11-30T12:25:39.454Z",
+      "completedAt": "2026-11-30T12:25:39.827Z",
+      "http": 200,
+      "sha256": "3085183cdadd14ac1abb2f183274f93e7184987d0284380b46f86364fb367175",
+      "bytes": 191729,
+      "title": "Setting up the AI SOC analyst agentic workflow in Splunk Enterprise Security | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-10-26T18:30:10.008Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "advisor.soc-workflow",
+          "sourceId": "aiEsSocTask87",
+          "section": "Cloud prerequisites; existing-finding and per-detection/per-tenant limits; model, connector, action and asset-role permissions"
+        },
+        {
+          "capabilityId": "ai.es-capabilities",
+          "sourceId": "aiEsSocTask87",
+          "section": "Cloud prerequisites; existing-finding and per-detection/per-tenant limits; model, connector, action and asset-role permissions"
+        }
+      ]
+    },
+    {
+      "url": "https://www.splunk.com/en_us/blog/industries/edge-and-ingest-processors-with-spl2-and-splunk-ai-assistant-achieve-fedramp-high.html",
+      "checkedAt": "2026-11-30T12:25:35.719Z",
+      "completedAt": "2026-11-30T12:25:39.987Z",
+      "http": 200,
+      "sha256": "84f760022c12ecdc3511a55256606d0e4263c170a859578946ef69b11690a5fb",
+      "bytes": 26737,
+      "title": "Elevating Public Sector Data Security: Edge and Ingest Processors with SPL2 and Splunk AI Assistant Achieve FedRAMP High | Splunk",
+      "requiredBy": [
+        {
+          "capabilityId": "ai.regional-platform",
+          "sourceId": "aiHighAnnouncement20261019",
+          "section": "Expanding Capabilities in AWS GovCloud with FedRAMP High; SPL authoring and explanation"
+        },
+        {
+          "capabilityId": "cloud-environment.fedramp",
+          "sourceId": "highAnnouncement20261019",
+          "section": "Specifically named features and High scope"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+      "checkedAt": "2026-11-30T12:25:39.828Z",
+      "completedAt": "2026-11-30T12:25:40.186Z",
+      "http": 200,
+      "sha256": "973fa1e099908ed8ade17fc3efbaab4b75f7f41af7a863ed7951eeb0c73b24f5",
+      "bytes": 217623,
+      "title": "Release notes for Splunk Enterprise Security | Splunk Cloud Platform, Splunk Enterprise (last updated 2026-11-25T13:00:08.469Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "advisor.soc-workflow",
+          "sourceId": "aiEsRelease88",
+          "section": "ES 8.8 Controlled Availability"
+        },
+        {
+          "capabilityId": "ai.es-capabilities",
+          "sourceId": "aiEsRelease88",
+          "section": "What's new in 8.8.0 / November 4 General Availability and edition table"
+        },
+        {
+          "capabilityId": "release-guide.es",
+          "sourceId": "rn88",
+          "section": "What’s New, upgrade caveats and release stage"
+        },
+        {
+          "capabilityId": "es-editions.history",
+          "sourceId": "rn88",
+          "section": "8.8 release milestones and edition table"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability",
+      "checkedAt": "2026-11-30T12:25:40.187Z",
+      "completedAt": "2026-11-30T12:25:40.592Z",
+      "http": 200,
+      "sha256": "514d6cce7fa23dce851a6bbee2702298d40405a2623eb5546c80884e99326dda",
+      "bytes": 239101,
+      "title": "Compatibility and regional availability | Splunk Cloud Platform, Splunk Enterprise (last updated 2026-10-21T03:25:41.821Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "advisor.soc-workflow",
+          "sourceId": "aiEsRegions88",
+          "section": "Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility"
+        },
+        {
+          "capabilityId": "ai.es-capabilities",
+          "sourceId": "aiEsRegions88",
+          "section": "Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility"
+        },
+        {
+          "capabilityId": "ai.regional-platform",
+          "sourceId": "aiEsRegions88",
+          "section": "Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility"
+        },
+        {
+          "capabilityId": "ai.regional-es",
+          "sourceId": "aiEsRegions88",
+          "section": "Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility"
+        },
+        {
+          "capabilityId": "es-editions.deployment",
+          "sourceId": "regions88",
+          "section": "Compatibility and Regional Availability tables"
+        },
+        {
+          "capabilityId": "cloud-environment.product-services",
+          "sourceId": "regions88",
+          "section": "Regional version and product compatibility"
+        }
+      ]
+    },
+    {
+      "url": "https://advisory.splunk.com/advisories/SVD-2026-1007",
+      "checkedAt": "2026-11-30T12:25:35.460Z",
+      "completedAt": "2026-11-30T12:25:40.596Z",
+      "http": 200,
+      "sha256": "c0d93b514cc692d38e90880245d68d352cc312298081ed889feac3e062e2386b",
+      "bytes": 46462,
+      "title": " SVD-2026-1007 | Splunk Vulnerability Disclosure",
+      "requiredBy": [
+        {
+          "capabilityId": "exact.identity",
+          "sourceId": "exactSecurity",
+          "section": "Product Status; CVE-2026-76288 Description and Mitigations. Other CVEs are outside this pilot."
+        },
+        {
+          "capabilityId": "exact.branch-security",
+          "sourceId": "exactSecurity",
+          "section": "Product Status; CVE-2026-76288 Description and Mitigations. Other CVEs are outside this pilot."
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions",
+      "checkedAt": "2026-11-30T12:25:40.594Z",
+      "completedAt": "2026-11-30T12:25:40.998Z",
+      "http": 200,
+      "sha256": "662943f2dd654332ad3d38fe47966a4ba9c1e15bb31e860f8fa500c78e5addb1",
+      "bytes": 137982,
+      "title": "Overview of Splunk Enterprise Security Editions | Splunk Cloud Platform, Splunk Enterprise (last updated 2026-10-21T16:26:20.217Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "advisor.soc-workflow",
+          "sourceId": "aiEsEditions",
+          "section": "Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings"
+        },
+        {
+          "capabilityId": "ai.es-capabilities",
+          "sourceId": "aiEsEditions",
+          "section": "Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings"
+        },
+        {
+          "capabilityId": "ai.regional-es",
+          "sourceId": "aiEsEditions",
+          "section": "Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings"
+        },
+        {
+          "capabilityId": "es-editions.licensing",
+          "sourceId": "editions",
+          "section": "Edition definitions and capability table"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes",
+      "checkedAt": "2026-11-30T12:25:36.652Z",
+      "completedAt": "2026-11-30T12:25:41.051Z",
+      "http": 200,
+      "sha256": "7d6ec58ebfa8706478e16654ab56e9b1d7603c7b2f5a1b59f28eaaf05d52d867",
+      "bytes": 188996,
+      "title": "Splunk Operator for Kubernetes | Platform (last updated 2026-02-12T16:51:41.866Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "prep11.architecture",
+          "sourceId": "prep11architecture",
+          "section": "Deployment Options; Storage Considerations; Application Lifecycle Management / App Framework / Premium Apps; Resilience and Scaling"
+        },
+        {
+          "capabilityId": "prep11.app-delivery",
+          "sourceId": "prep11architecture",
+          "section": "Deployment Options; Storage Considerations; Application Lifecycle Management / App Framework / Premium Apps; Resilience and Scaling"
+        }
+      ]
+    },
+    {
+      "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Overview",
+      "checkedAt": "2026-11-30T12:25:36.174Z",
+      "completedAt": "2026-11-30T12:25:41.165Z",
+      "http": 200,
+      "sha256": "8c1c1657375674740b4999071ae4b0bf5b098b80617d6b5bde70f7f3a4bf9804",
+      "bytes": 128109,
+      "title": "Phase 1: Splunk Cloud Platform migration overview - Splunk Lantern",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.enterprise-to-cloud",
+          "sourceId": "migrationOverview",
+          "section": "Migration phases and transition"
+        }
+      ]
+    },
+    {
+      "url": "https://splunkbase.splunk.com/app/1841",
+      "checkedAt": "2026-11-30T12:25:39.987Z",
+      "completedAt": "2026-11-30T12:25:41.240Z",
+      "http": 200,
+      "sha256": "acb3debd2a8ae373b973a9456897c7ffac9736f585882b0b9f459deb88876674",
+      "bytes": 260000,
+      "title": "Splunk IT Service Intelligence | Splunkbase",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.itsi",
+          "sourceId": "itsiPackage",
+          "section": "Release history and Enterprise compatibility"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/whats-new/welcome-to-splunk-enterprise-9.4",
+      "checkedAt": "2026-11-30T12:25:41.000Z",
+      "completedAt": "2026-11-30T12:25:41.343Z",
+      "http": 200,
+      "sha256": "0b2e2121722460774698d5cd57d53b414ee0dcb95f83ce283c366b0f372afe56",
+      "bytes": 173120,
+      "title": "Welcome to Splunk Enterprise 9.4 | Splunk Enterprise (last updated 2025-07-04T12:39:45.989Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "exact.identity",
+          "sourceId": "exact94",
+          "section": "9.4 release headings; 9.4.3 filterType default and later documentation visibility"
+        },
+        {
+          "capabilityId": "exact.capabilities",
+          "sourceId": "exact94",
+          "section": "9.4 release headings; 9.4.3 filterType default and later documentation visibility"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4",
+      "checkedAt": "2026-11-30T12:25:41.052Z",
+      "completedAt": "2026-11-30T12:25:41.346Z",
+      "http": 200,
+      "sha256": "f922cc5bc7f2571da67e215d41cbf6cd5e83eb02f329cde69bb67eb31451c1f3",
+      "bytes": 193359,
+      "title": "Welcome to Splunk Enterprise 10.4 | Platform (last updated 2026-05-17T15:24:22.878Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "exact.identity",
+          "sourceId": "exact104",
+          "section": "10.4 TLS 1.3 and legacy TLS availability; 10.4.2/10.4.3 UF warning; maintenance release headings"
+        },
+        {
+          "capabilityId": "exact.capabilities",
+          "sourceId": "exact104",
+          "section": "10.4 TLS 1.3 and legacy TLS availability; 10.4.2/10.4.3 UF warning; maintenance release headings"
+        },
+        {
+          "capabilityId": "exact.uncertainty-parity",
+          "sourceId": "exact104",
+          "section": "10.4 TLS 1.3 and legacy TLS availability; 10.4.2/10.4.3 UF warning; maintenance release headings"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues",
+      "checkedAt": "2026-11-30T12:25:41.344Z",
+      "completedAt": "2026-11-30T12:25:41.572Z",
+      "http": 200,
+      "sha256": "85e1bf98b36cdd198a129bc4d32d29901c6c40eafbb4e997bbe03c2b987b1d87",
+      "bytes": 144851,
+      "title": "Splunk Enterprise 10.4.3 fixed issues | Platform (last updated 2026-10-16T22:47:08.814Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "exact.identity",
+          "sourceId": "exactUF",
+          "section": "Important: UF 10.4.2 warning; fixed in UF 10.4.3; receiver acknowledgements"
+        },
+        {
+          "capabilityId": "exact.uf-useack",
+          "sourceId": "exactUF",
+          "section": "Important: UF 10.4.2 warning; fixed in UF 10.4.3; receiver acknowledgements"
+        },
+        {
+          "capabilityId": "release-guide.universal-forwarder",
+          "sourceId": "ack",
+          "section": "Universal Forwarder receiver acknowledgment warning and resolution"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/deprecated-features/deprecated-and-removed-in-version-9.4",
+      "checkedAt": "2026-11-30T12:25:41.347Z",
+      "completedAt": "2026-11-30T12:25:41.639Z",
+      "http": 200,
+      "sha256": "32a7a5befc0624611d34b223ca4bec9057cc3124bf00bbdb7caa005fea90e216",
+      "bytes": 210390,
+      "title": "Deprecated and removed in version 9.4 | Splunk Enterprise (last updated 2025-07-04T12:39:55.544Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "exact.capabilities",
+          "sourceId": "exactDeprecated",
+          "section": "Still deprecated: HTML dashboards"
+        }
+      ]
+    },
+    {
+      "url": "https://splunkbase.splunk.com/app/4974",
+      "checkedAt": "2026-11-30T12:25:36.768Z",
+      "completedAt": "2026-11-30T12:25:41.791Z",
+      "http": 200,
+      "sha256": "071957640aeadaefbcd825c10abb2956724a67b224c5013ee57d2c5d0ee833dc",
+      "bytes": 236589,
+      "title": "Cloud Migration Assessment App for Splunk (SCMA) | Splunkbase",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.enterprise-to-cloud",
+          "sourceId": "scma",
+          "section": "Release history and Splunk Enterprise compatibility"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/deprecated-features/deprecated-and-removed-in-version-10.4",
+      "checkedAt": "2026-11-30T12:25:41.573Z",
+      "completedAt": "2026-11-30T12:25:41.895Z",
+      "http": 200,
+      "sha256": "e8034a53633a8ddb43417c763ba9c5af3d9109a3aa0520a02fdb23245eb7483f",
+      "bytes": 201434,
+      "title": "Deprecated and removed in version 10.4 | Platform (last updated 2026-05-17T15:24:22.953Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "exact.capabilities",
+          "sourceId": "exactRemoved",
+          "section": "Removed features: HTML dashboards"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/install-and-upgrade/10.4/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.4-read-this-first",
+      "checkedAt": "2026-11-30T12:25:41.640Z",
+      "completedAt": "2026-11-30T12:25:41.979Z",
+      "http": 200,
+      "sha256": "4269502e557870de30f77f1bf7d732e558e98aa3ac3205c0ec327fad5d5c076c",
+      "bytes": 219595,
+      "title": "About upgrading to 10.4 READ THIS FIRST | Splunk Enterprise (last updated 2026-05-19T04:12:16.159Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "exact.uncertainty-parity",
+          "sourceId": "exactUpgrade",
+          "section": "Splunk has removed support for versions 1.0 and 1.1 of TLS; Enterprise component, all operating systems, introduced 10.4"
+        }
+      ]
+    },
+    {
+      "url": "https://www.splunk.com/en_us/products/user-and-entity-behavior-analytics.html",
+      "checkedAt": "2026-11-30T12:25:41.166Z",
+      "completedAt": "2026-11-30T12:25:42.204Z",
+      "http": 200,
+      "sha256": "d58a53447e2c028b715c1e1dd34dca1586c5450f7dee1c39c3223f866c4a591d",
+      "bytes": 279510,
+      "title": "Splunk User and Entity Behavior Analytics (UEBA) | Splunk",
+      "requiredBy": [
+        {
+          "capabilityId": "es-editions.workflows",
+          "sourceId": "ueba",
+          "section": "UEBA capabilities and prerequisites"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan",
+      "checkedAt": "2026-11-30T12:25:41.980Z",
+      "completedAt": "2026-11-30T12:25:42.307Z",
+      "http": 200,
+      "sha256": "89e5367813cd3e9f24f9e0cd22d725b7c70cf90be343dd6b3167a044ca267536",
+      "bytes": 172548,
+      "title": "AI troubleshooting agent and remediation plan | Observability Cloud (last updated 2026-07-07T17:58:22.465Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "ai.discovery",
+          "sourceId": "aiObsRca",
+          "section": "Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans"
+        },
+        {
+          "capabilityId": "ai.observability-capabilities",
+          "sourceId": "aiObsRca",
+          "section": "Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans"
+        },
+        {
+          "capabilityId": "ai.regional-observability",
+          "sourceId": "aiObsRca",
+          "section": "Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud",
+      "checkedAt": "2026-11-30T12:25:41.896Z",
+      "completedAt": "2026-11-30T12:25:42.353Z",
+      "http": 200,
+      "sha256": "76cf1263cddce869660d2d640deceb1ee9ee3cc83ddd6155621022977dbfa622",
+      "bytes": 162114,
+      "title": "AI Assistant in Observability Cloud | Observability Cloud (last updated 2026-10-28T14:53:13.206Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "ai.discovery",
+          "sourceId": "aiObsAssistant",
+          "section": "Availability; supported realms and product areas; access; context limitations; data sharing and use"
+        },
+        {
+          "capabilityId": "ai.observability-capabilities",
+          "sourceId": "aiObsAssistant",
+          "section": "Availability; supported realms and product areas; access; context limitations; data sharing and use"
+        },
+        {
+          "capabilityId": "ai.regional-platform",
+          "sourceId": "aiObsAssistant",
+          "section": "Availability; supported realms and product areas; access; context limitations; data sharing and use"
+        },
+        {
+          "capabilityId": "ai.regional-observability",
+          "sourceId": "aiObsAssistant",
+          "section": "Availability; supported realms and product areas; access; context limitations; data sharing and use"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/set-up-splunk-cloud-connect-to-use-the-agentic-soc",
+      "checkedAt": "2026-11-30T12:25:42.308Z",
+      "completedAt": "2026-11-30T12:25:42.664Z",
+      "http": 200,
+      "sha256": "24936ad7fa7737c9531386bd7edb3773675fbe90493fa3af81c0545186559d05",
+      "bytes": 191957,
+      "title": "Set up Splunk Cloud Connect to use the agentic SOC | Platform (last updated 2026-11-18T23:29:23.671Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "ai.es-capabilities",
+          "sourceId": "aiEsCloudConnectAgentic88",
+          "section": "Platform, ES, Cloud Connect and Splunk AI Assistant floors; installation, service activation and token certificate setup"
+        },
+        {
+          "capabilityId": "ai.regional-es",
+          "sourceId": "aiEsCloudConnectAgentic88",
+          "section": "Platform, ES, Cloud Connect and Splunk AI Assistant floors; installation, service activation and token certificate setup"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/surface-findings-based-on-risk-using-the-ai-threat-graph-detection-agent",
+      "checkedAt": "2026-11-30T12:25:42.354Z",
+      "completedAt": "2026-11-30T12:25:42.762Z",
+      "http": 200,
+      "sha256": "98f1b7d9f5ee2fd06c712c9631bdd5de3c974e0d6f00bc319e18cf69941d6186",
+      "bytes": 172986,
+      "title": "Surface findings based on risk using the AI Threat Graph Detection agent | Platform (last updated 2026-11-04T20:01:07.869Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "ai.es-capabilities",
+          "sourceId": "aiEsThreatGraph88",
+          "section": "Alpha stage; risk-based detection and event-volume prerequisites; enablement and test mode"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description",
+      "checkedAt": "2026-11-30T12:25:42.666Z",
+      "completedAt": "2026-11-30T12:25:42.996Z",
+      "http": 200,
+      "sha256": "4e1f567c7079417dd69db294dac271d4c8e7f8e35be84d167444168eaf894990",
+      "bytes": 237868,
+      "title": "Splunk Observability Cloud service description | Observability Cloud (last updated 2026-11-16T19:49:27.176Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "ai.observability-capabilities",
+          "sourceId": "aiObsServiceDetails",
+          "section": "Available regions or realms; realm-to-region equivalence; available components per realm"
+        },
+        {
+          "capabilityId": "ai.regional-observability",
+          "sourceId": "aiObsServiceDetails",
+          "section": "Available regions or realms; realm-to-region equivalence; available components per realm"
+        },
+        {
+          "capabilityId": "release-guide.observability",
+          "sourceId": "o11y",
+          "section": "Available components, regions and realms"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/july-2026",
+      "checkedAt": "2026-11-30T12:25:42.763Z",
+      "completedAt": "2026-11-30T12:25:43.055Z",
+      "http": 200,
+      "sha256": "421e040376e8a83c09e0a757b9512468d368265cec0155b3282d7590847edc35",
+      "bytes": 169049,
+      "title": "July 2026 | Platform (last updated 2026-11-05T21:36:21.337Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "ai.observability-capabilities",
+          "sourceId": "aiObsJulyRelease",
+          "section": "July 8 AI troubleshooting agent and remediation plan milestone"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.7/splunk-cloud-platform-release-notes/whats-new",
+      "checkedAt": "2026-11-30T12:25:43.058Z",
+      "completedAt": "2026-11-30T12:25:43.303Z",
+      "http": 200,
+      "sha256": "ec167c9b4e8c747f2157c83ec633cf5848f545589a2aa773a6804253189af0f2",
+      "bytes": 157912,
+      "title": "What&#39;s new | Splunk Cloud Platform (last updated 2026-10-17T14:19:49.252Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.cloud",
+          "sourceId": "cloud107Notes",
+          "section": "What’s New and release headings"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/how-to-upgrade-splunk-enterprise",
+      "checkedAt": "2026-11-30T12:25:42.997Z",
+      "completedAt": "2026-11-30T12:25:43.309Z",
+      "http": 200,
+      "sha256": "8dad9c7dea05a1ebb03fc08519bbace0f9f6ae521574a56d19cf477ce6247501",
+      "bytes": 178459,
+      "title": "How to upgrade Splunk Enterprise | Splunk Enterprise (last updated 2026-09-09T14:36:24.551Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.enterprise",
+          "sourceId": "enterprise106Upgrade",
+          "section": "Supported upgrade paths and upgrade planning"
+        },
+        {
+          "capabilityId": "release-guide.heavy-forwarder",
+          "sourceId": "enterprise106",
+          "section": "Enterprise upgrade path and Heavy Forwarder applicability"
+        }
+      ]
+    },
+    {
+      "url": "https://www.splunk.com/en_us/about-splunk/splunk-data-security-and-privacy/compliance-at-splunk.html",
+      "checkedAt": "2026-11-30T12:25:42.206Z",
+      "completedAt": "2026-11-30T12:25:43.395Z",
+      "http": 200,
+      "sha256": "0daba4b561833d7f04f1a2503cef29aa154fc32fdc49f9e88287a0bab15ca34a",
+      "bytes": 388443,
+      "title": "Compliance at Splunk | Splunk",
+      "requiredBy": [
+        {
+          "capabilityId": "cloud-environment.fedramp",
+          "sourceId": "compliance",
+          "section": "FedRAMP scope by product and level"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
+      "checkedAt": "2026-11-30T12:25:43.310Z",
+      "completedAt": "2026-11-30T12:25:43.591Z",
+      "http": 200,
+      "sha256": "e93bf4b38e3b990e107d089ca5ae9cf1d096ccd7396b8b6f23f29a0f183ae9dd",
+      "bytes": 155959,
+      "title": "Splunk products version compatibility matrix | Platform (last updated 2025-11-20T16:59:37.288Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.es",
+          "sourceId": "esCompatibility",
+          "section": "Enterprise Security compatibility rows"
+        },
+        {
+          "capabilityId": "release-guide.itsi",
+          "sourceId": "itsiCompatibility",
+          "section": "ITSI compatibility rows"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details",
+      "checkedAt": "2026-11-30T12:25:43.306Z",
+      "completedAt": "2026-11-30T12:25:43.617Z",
+      "http": 200,
+      "sha256": "bb6930fe4dd937c000671dcd777e4cfd3c11ed762ef957dafd974684cd3979b5",
+      "bytes": 509444,
+      "title": "Splunk Cloud Platform Service Details | Splunk Cloud Platform (last updated 2026-10-19T21:58:00.210Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.cloud",
+          "sourceId": "service107",
+          "section": "Splunk Cloud Platform versions and feature availability"
+        },
+        {
+          "capabilityId": "release-guide.es",
+          "sourceId": "service107",
+          "section": "Premium solutions and Splunk-managed service compatibility"
+        },
+        {
+          "capabilityId": "release-guide.itsi",
+          "sourceId": "service107",
+          "section": "Premium solutions and Splunk-managed service compatibility"
+        },
+        {
+          "capabilityId": "cloud-environment.regions",
+          "sourceId": "service107",
+          "section": "Available regions and region differences"
+        },
+        {
+          "capabilityId": "cloud-environment.experience",
+          "sourceId": "service107",
+          "section": "Classic and Victoria experience, availability and service controls"
+        },
+        {
+          "capabilityId": "cloud-environment.product-services",
+          "sourceId": "service107",
+          "section": "Premium solutions and availability by service and region"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-it-service-intelligence/splunk-it-service-intelligence/install-and-upgrade/5.0/planning/itsi-compatibility-with-related-apps-and-add-ons",
+      "checkedAt": "2026-11-30T12:25:43.592Z",
+      "completedAt": "2026-11-30T12:25:43.874Z",
+      "http": 200,
+      "sha256": "0173d852de29946ea794a1206e9dd51191330798b7618601c0ff126bb46f5b1c",
+      "bytes": 156692,
+      "title": "ITSI compatibility with related apps and add-ons | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-11-27T08:52:02.163Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.itsi",
+          "sourceId": "itsiRelatedApps",
+          "section": "Related apps and add-ons compatibility"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/release-notes-overview",
+      "checkedAt": "2026-11-30T12:25:43.620Z",
+      "completedAt": "2026-11-30T12:25:43.918Z",
+      "http": 200,
+      "sha256": "f477f4ccaf9ae19368b853ac69e4ece9aac5c85a61ed5249c079ad81a745b8f2",
+      "bytes": 170717,
+      "title": "Release notes overview | Observability Cloud (last updated 2026-11-12T21:43:26.328Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.observability",
+          "sourceId": "observabilityNotes",
+          "section": "Latest monthly release-note headings and component changes"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/manage-data/splunk-distribution-of-the-opentelemetry-collector/get-started-with-the-splunk-distribution-of-the-opentelemetry-collector",
+      "checkedAt": "2026-11-30T12:25:43.875Z",
+      "completedAt": "2026-11-30T12:25:44.160Z",
+      "http": 200,
+      "sha256": "54d7938c43dd83e6f2d23abb6c9e946ad5701012ae17f3e26c7d38bed106ce02",
+      "bytes": 183814,
+      "title": "Get started with the Splunk Distribution of the OpenTelemetry Collector | Observability Cloud (last updated 2026-04-29T23:49:09.994Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.observability",
+          "sourceId": "collectorDocs",
+          "section": "Collector installation, deployment and linked component releases"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-soar/soar-cloud/release-notes/splunk-soar-cloud-release-notes/welcome-to-splunk-soar-cloud",
+      "checkedAt": "2026-11-30T12:25:43.919Z",
+      "completedAt": "2026-11-30T12:25:44.430Z",
+      "http": 200,
+      "sha256": "f36ab12975e0c8b78e9fc8ebfd69e19debde891016dd80b32aac3be80ce563f2",
+      "bytes": 417452,
+      "title": "Welcome to Splunk SOAR (Cloud) | Splunk Cloud Platform, Splunk Enterprise (last updated 2026-10-27T21:50:26.852Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.soar",
+          "sourceId": "cloud88Ga",
+          "section": "Current release and Cloud release history"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.7.0/splunk-soar-on-premises-release-notes/welcome-to-splunk-soar-on-premises",
+      "checkedAt": "2026-11-30T12:25:44.162Z",
+      "completedAt": "2026-11-30T12:25:44.535Z",
+      "http": 200,
+      "sha256": "e5997b7094ffe481d00d88ddff6e49fc81cc936d5cbc1da4a50f4b38dd0cc545",
+      "bytes": 145564,
+      "title": "Welcome to Splunk SOAR (On-premises) | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-09-01T19:55:13.529Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.soar",
+          "sourceId": "on87",
+          "section": "On-premises release version, changes and prerequisites"
+        }
+      ]
+    },
+    {
+      "url": "https://www.splunk.com/en_us/products/pricing.html",
+      "checkedAt": "2026-11-30T12:25:40.597Z",
+      "completedAt": "2026-11-30T12:25:44.755Z",
+      "http": 200,
+      "sha256": "bd40390e346f2cb916ee82461e97acc1b000343f4a140399ba8b9695262b7b2f",
+      "bytes": 525170,
+      "title": "Pricing | Splunk",
+      "requiredBy": [
+        {
+          "capabilityId": "es-editions.licensing",
+          "sourceId": "pricing",
+          "section": "Enterprise Security and SOAR pricing models"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/install-and-upgrade-soar-on-premises/8.7.0/upgrade-splunk-soar-on-premises/upgrade-path-for-splunk-soar-on-premises-unprivileged-installations",
+      "checkedAt": "2026-11-30T12:25:44.431Z",
+      "completedAt": "2026-11-30T12:25:44.812Z",
+      "http": 200,
+      "sha256": "b37b76158f8d045ff1b72ddce57fb17c3789eb1fd01f36dfae3963ef22c2333a",
+      "bytes": 219962,
+      "title": "Upgrade path for Splunk SOAR (On-premises) unprivileged installations | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-09-01T20:32:59.681Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.soar",
+          "sourceId": "path87",
+          "section": "Supported paths for unprivileged on-premises installations"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-soar/soar-cloud/soar-cloud-service-description/the-splunk-soar-service/splunk-soar-cloud-introduction",
+      "checkedAt": "2026-11-30T12:25:44.537Z",
+      "completedAt": "2026-11-30T12:25:44.914Z",
+      "http": 200,
+      "sha256": "a85d235b85b766d0908d0a24292c65d20256325b928e033d0c65de8ce39da60e",
+      "bytes": 239540,
+      "title": "Splunk SOAR (Cloud) introduction | Splunk Cloud Platform (last updated 2026-04-07T22:36:14.804Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.soar",
+          "sourceId": "cloud88Service",
+          "section": "SOAR Cloud service availability and supported versions"
+        },
+        {
+          "capabilityId": "cloud-environment.product-services",
+          "sourceId": "cloud88Service",
+          "section": "SOAR Cloud service scope"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.6-read-this-first",
+      "checkedAt": "2026-11-30T12:25:44.813Z",
+      "completedAt": "2026-11-30T12:25:45.020Z",
+      "http": 200,
+      "sha256": "4c9815b9cf1b4d2bbd05de70239ecd315295e264164edfba804d5306bc1c0f26",
+      "bytes": 203922,
+      "title": "About upgrading to 10.6 READ THIS FIRST | Splunk Enterprise (last updated 2026-09-16T00:00:40.014Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.universal-forwarder",
+          "sourceId": "upgrade106",
+          "section": "Universal Forwarder release upgrade paths"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/plan-your-splunk-enterprise-installation/system-requirements-for-use-of-splunk-enterprise-on-premises",
+      "checkedAt": "2026-11-30T12:25:45.021Z",
+      "completedAt": "2026-11-30T12:25:45.114Z",
+      "http": 200,
+      "sha256": "f12dc0686d52a17a2199efc3faaf79fb6617e7137fe2c5069f5437aeffde4871",
+      "bytes": 256204,
+      "title": "System requirements for use of Splunk Enterprise on-premises | Splunk Enterprise (last updated 2026-09-09T14:39:55.705Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.universal-forwarder",
+          "sourceId": "os106",
+          "section": "Supported operating systems for Universal Forwarder"
+        },
+        {
+          "capabilityId": "release-guide.heavy-forwarder",
+          "sourceId": "os106",
+          "section": "Splunk Enterprise system requirements"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/compatibility-between-forwarders-and-splunk-enterprise-indexers#ariaid-title2",
+      "checkedAt": "2026-11-30T12:25:44.915Z",
+      "completedAt": "2026-11-30T12:25:45.156Z",
+      "http": 200,
+      "sha256": "ff36f7fe8eeb7185d1df6c319cb68ee5ba3274ada519d463fd1b7ac090c52c7a",
+      "bytes": 172869,
+      "title": "Compatibility between forwarders and Splunk Enterprise indexers | Platform (last updated 2025-11-20T16:59:37.313Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.universal-forwarder",
+          "sourceId": "receiver",
+          "section": "Forwarder-to-indexer compatibility"
+        },
+        {
+          "capabilityId": "release-guide.heavy-forwarder",
+          "sourceId": "receiver",
+          "section": "Forwarding and receiver compatibility"
+        }
+      ]
+    },
+    {
+      "url": "https://www.fedramp.gov/marketplace/products/F1607197917/",
+      "checkedAt": "2026-11-30T12:25:41.241Z",
+      "completedAt": "2026-11-30T12:25:45.304Z",
+      "http": 200,
+      "sha256": "16354679d263ba3bb433f1bdba806653a4c7f557ee66a3b97a89eed56ccb3a21",
+      "bytes": 46534,
+      "title": "Splunk Cloud Platform for FedRAMP Moderate | FedRAMP Marketplace",
+      "requiredBy": [
+        {
+          "capabilityId": "cloud-environment.fedramp",
+          "sourceId": "moderate",
+          "section": "Cloud Platform Moderate product and authorization attributes"
+        }
+      ]
+    },
+    {
+      "url": "https://www.fedramp.gov/marketplace/products/FR2314156865/",
+      "checkedAt": "2026-11-30T12:25:41.794Z",
+      "completedAt": "2026-11-30T12:25:45.311Z",
+      "http": 200,
+      "sha256": "9914d9af37502cb42816f1546683ee4f88db0c8b1f7de75cda26e58421a7dfab",
+      "bytes": 44164,
+      "title": "Splunk Cloud Platform for FedRAMP High | FedRAMP Marketplace",
+      "requiredBy": [
+        {
+          "capabilityId": "cloud-environment.fedramp",
+          "sourceId": "high",
+          "section": "Cloud Platform High product and authorization attributes"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details#supported-forwarder-versions-0",
+      "checkedAt": "2026-11-30T12:25:45.116Z",
+      "completedAt": "2026-11-30T12:25:45.371Z",
+      "http": 200,
+      "sha256": "b3ea610895d9a4e4d8d19c1e34f81a4ef7d0da60245d59320e25a11fe79e12fa",
+      "bytes": 509444,
+      "title": "Splunk Cloud Platform Service Details | Splunk Cloud Platform (last updated 2026-10-19T21:58:00.210Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.universal-forwarder",
+          "sourceId": "cloud107",
+          "section": "Supported forwarder versions and Cloud credentials"
+        },
+        {
+          "capabilityId": "release-guide.heavy-forwarder",
+          "sourceId": "cloud107",
+          "section": "Supported forwarder versions for Cloud destinations"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/data-management/splunk-enterprise-admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store",
+      "checkedAt": "2026-11-30T12:25:45.157Z",
+      "completedAt": "2026-11-30T12:25:45.446Z",
+      "http": 200,
+      "sha256": "b88895bcaaeadf72d415138e05f73717a5ceba822e979161ea69682803c052a9",
+      "bytes": 174987,
+      "title": "Upgrade to a cohosted KV store | Splunk Enterprise (last updated 2026-11-23T23:34:45.316Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "release-guide.heavy-forwarder",
+          "sourceId": "kv106",
+          "section": "Co-hosted KV store migration requirements and scope"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/licensing-for-splunk-enterprise-security",
+      "checkedAt": "2026-11-30T12:25:45.374Z",
+      "completedAt": "2026-11-30T12:25:45.793Z",
+      "http": 200,
+      "sha256": "09e04aa5728608b8df014df21444093ee44c3b85eaef95f7ea2d2c1c6ae72ec1",
+      "bytes": 154394,
+      "title": "Licensing for Splunk Enterprise Security | Splunk Cloud Platform, Splunk Enterprise (last updated 2026-10-21T03:25:38.111Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "es-editions.licensing",
+          "sourceId": "licensing88",
+          "section": "Licenses, editions and trial prerequisites"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.7/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+      "checkedAt": "2026-11-30T12:25:45.448Z",
+      "completedAt": "2026-11-30T12:25:45.858Z",
+      "http": 200,
+      "sha256": "96f3f42cc1d641eb5c6b8e224d0e007138a6dbfbc66727446f9b75efcf94d942",
+      "bytes": 200902,
+      "title": "Release notes for Splunk Enterprise Security | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-09-03T19:36:19.361Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "es-editions.history",
+          "sourceId": "rn87",
+          "section": "8.7 release milestones and edition table"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/splunk-enterprise-security-editions-cloud-capability-matrix",
+      "checkedAt": "2026-11-30T12:25:45.795Z",
+      "completedAt": "2026-11-30T12:25:46.210Z",
+      "http": 200,
+      "sha256": "f5b11a557f3d9df030ca2acabf50e60861ff0958dad54b7770716dd29bf331d0",
+      "bytes": 151106,
+      "title": "Splunk Enterprise Security Editions Cloud Capability Matrix | Platform (last updated 2026-10-21T03:25:41.821Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "es-editions.deployment",
+          "sourceId": "matrix88",
+          "section": "Edition and Cloud capability rows"
+        },
+        {
+          "capabilityId": "es-editions.workflows",
+          "sourceId": "matrix88",
+          "section": "Workflow and feature availability by edition"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/access-splunk-cloud-connect-in-splunk-enterprise-security-to-access-cloud-extensions",
+      "checkedAt": "2026-11-30T12:25:45.859Z",
+      "completedAt": "2026-11-30T12:25:46.274Z",
+      "http": 200,
+      "sha256": "32056e8e0a39a7657a64477dc0f7b1af901d33ed6b38960147a5b5558eb3660a",
+      "bytes": 167372,
+      "title": "Access Splunk Cloud Connect in Splunk Enterprise Security to access Cloud extensions | Splunk Cloud Platform, Splunk Enterprise (last updated 2026-11-03T23:48:09.806Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "es-editions.deployment",
+          "sourceId": "cloudcx88",
+          "section": "Cloud Connect scope and access prerequisites"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar/install-and-configure/8.8.0/install-splunk-app-for-soar/check-prerequisites-for-splunk-app-for-soar",
+      "checkedAt": "2026-11-30T12:25:46.211Z",
+      "completedAt": "2026-11-30T12:25:46.576Z",
+      "http": 200,
+      "sha256": "295ca0243a5a27e0b70d9e276349495cdf261fa9448f36161b00bdfb633561c3",
+      "bytes": 152651,
+      "title": "Check prerequisites for Splunk App for SOAR | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-10-23T23:38:43.578Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "es-editions.workflows",
+          "sourceId": "appForSoar88",
+          "section": "App for SOAR prerequisites, compatibility and required ports"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar-export/8.8.0/install-or-upgrade-the-splunk-app-for-soar-export-on-splunk-cloud-platform/check-prerequisites-for-splunk-app-for-soar-export-on-splunk-cloud-platform",
+      "checkedAt": "2026-11-30T12:25:46.275Z",
+      "completedAt": "2026-11-30T12:25:46.714Z",
+      "http": 200,
+      "sha256": "fcb6e1499f1873d6479cc09182180296d7062cf5f6cc2279eda06cd797c60abf",
+      "bytes": 156026,
+      "title": "Check prerequisites for Splunk App for SOAR Export on Splunk Cloud Platform | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-10-19T23:11:29.073Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "es-editions.workflows",
+          "sourceId": "soarExportCloud88",
+          "section": "Cloud Platform prerequisites and functionality-tested pairings"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar-export/8.8.0/install-or-upgrade-the-splunk-app-for-soar-export-on-splunk-enterprise/check-prerequisites-for-splunk-app-for-soar-export-on-splunk-enterprise",
+      "checkedAt": "2026-11-30T12:25:46.577Z",
+      "completedAt": "2026-11-30T12:25:46.937Z",
+      "http": 200,
+      "sha256": "2f7dde8c72aeffd19c69520908261862593519920e3ff3e258c5d2b97496a11e",
+      "bytes": 155986,
+      "title": "Check prerequisites for Splunk App for SOAR Export on Splunk Enterprise | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-10-19T23:11:29.073Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "es-editions.workflows",
+          "sourceId": "soarExportEnterprise88",
+          "section": "Enterprise prerequisites and functionality-tested pairings"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-service-description-change-log",
+      "checkedAt": "2026-11-30T12:25:46.715Z",
+      "completedAt": "2026-11-30T12:25:46.966Z",
+      "http": 200,
+      "sha256": "0c38b0abc2469ad6c9eff6635693b52397fc5d3b6de9ec323435a2aa60d71ada",
+      "bytes": 411573,
+      "title": "Splunk Cloud Service Description Change Log | Splunk Cloud Platform (last updated 2026-10-17T14:19:49.252Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "cloud-environment.regions",
+          "sourceId": "changes107",
+          "section": "Dated provider and region changes"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/administer/admin-config-service-manual/10.6/using-the-admin-config-service-acs--api/admin-config-service-acs-requirements-and-compatibility-matrix",
+      "checkedAt": "2026-11-30T12:25:46.940Z",
+      "completedAt": "2026-11-30T12:25:47.266Z",
+      "http": 200,
+      "sha256": "d5a09cb22f68280af2958dab1d6a81498628cf1df9ef1456f66fb87949f68d87",
+      "bytes": 189787,
+      "title": "Admin Config Service (ACS) requirements and compatibility matrix | Splunk Cloud Platform (last updated 2026-09-14T19:15:57.121Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "cloud-environment.experience",
+          "sourceId": "acs",
+          "section": "Requirements and compatibility matrix"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/administer/admin-config-service-manual/10.6/administer-splunk-cloud-platform-using-the-admin-config-service-acs-api/manage-maintenance-windows-for-splunk-cloud-platform",
+      "checkedAt": "2026-11-30T12:25:46.969Z",
+      "completedAt": "2026-11-30T12:25:47.298Z",
+      "http": 200,
+      "sha256": "bc0326a5f73d35fcd19bc1df4d5fc422349dc765e0acc6e8087b5f33d9774c0a",
+      "bytes": 220177,
+      "title": "Manage maintenance windows for Splunk Cloud Platform | Splunk Cloud Platform (last updated 2026-09-14T19:15:57.121Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "cloud-environment.experience",
+          "sourceId": "acsMaintenance",
+          "section": "Maintenance window requirements and limitations"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/process-data-at-ingest-time/use-ingest-processors/introduction/about-ingest-processor",
+      "checkedAt": "2026-11-30T12:25:47.268Z",
+      "completedAt": "2026-11-30T12:25:47.544Z",
+      "http": 200,
+      "sha256": "3de2756c9f87b53f0d801fc8ca699da83dd20158f434e862ca4f47f81e1bacc6",
+      "bytes": 165298,
+      "title": "About Ingest Processor | Splunk Cloud Platform (last updated 2026-06-16T02:25:33.481Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "cloud-environment.experience",
+          "sourceId": "ingest",
+          "section": "Ingest Processor availability and deployment prerequisites"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description#realm-to-region-equivalence-0",
+      "checkedAt": "2026-11-30T12:25:47.303Z",
+      "completedAt": "2026-11-30T12:25:47.644Z",
+      "http": 200,
+      "sha256": "99c4ffbb6def8aa48b058799385e2b7a839270d4e4250ec7509fa3b99c98aa18",
+      "bytes": 237868,
+      "title": "Splunk Observability Cloud service description | Observability Cloud (last updated 2026-11-16T19:49:27.176Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "cloud-environment.product-services",
+          "sourceId": "o11yRealmUs2",
+          "section": "Realm-to-region equivalence"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description#available-components-per-region-or-realm-0",
+      "checkedAt": "2026-11-30T12:25:47.548Z",
+      "completedAt": "2026-11-30T12:25:47.814Z",
+      "http": 200,
+      "sha256": "656e85177ac90a918ff02f914d3ae75022accd19f2ceb684e862fcb4027ec867",
+      "bytes": 237868,
+      "title": "Splunk Observability Cloud service description | Observability Cloud (last updated 2026-11-16T19:49:27.176Z)",
+      "requiredBy": [
+        {
+          "capabilityId": "cloud-environment.product-services",
+          "sourceId": "o11yDatabaseRegions",
+          "section": "Available components per region or realm"
+        }
+      ]
+    }
+  ],
+  "independentAssessments": [
+    {
+      "capabilityId": "prep11.operator",
+      "disposition": "assessed-no-change",
+      "discoveredAt": null,
+      "retrievedAt": "2026-11-30T12:25:31.185Z",
+      "assessedAt": "2026-11-30T12:27:18.864Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11operator",
+          "retrievedAt": "2026-11-30T12:25:31.184Z",
+          "outcome": "retrieved",
+          "evidence": "Direct official response bytes SHA-256 35993cf410355b904c12db527c96de89a2e688604f6b3084e0b8b34e9dc1b9a0. Transport receipt only until claim assessment."
+        },
+        {
+          "sourceId": "prep11changelog",
+          "retrievedAt": "2026-11-30T12:25:31.185Z",
+          "outcome": "retrieved",
+          "evidence": "Direct official response bytes SHA-256 26ab5b4459deeb2ae2d6fd8ad0f544e8c7ddbda5d85880e2b6805fffb833908e. Transport receipt only until claim assessment."
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-operator-baseline",
+          "outcome": "assessed-no-change",
+          "assessedAt": "2026-11-30T12:27:18.864Z",
+          "sourceIds": [
+            "prep11operator",
+            "prep11changelog"
+          ],
+          "evidence": "The Help 3.2 matrix gives SOK 3.2.0 / September 24 / Kubernetes 1.32–1.37 / Enterprise 10.0.12–10.6.0. Its linked changelog gives September 8 / Kubernetes 1.32–1.36 / Enterprise 10.6.0. Both name the secretKeyRef queue change. The upgrade section requires Operator before Enterprise. The canonical card preserves both date and tuple readings, no 11.x compatibility.",
+          "qualification": "Independently read the exact official passages and compared the canonical card. Original Release archive verified, selected PDF pages 2 and 3 visually inspected. Public owner reader proofs retain their original dates and authorship."
+        }
+      ],
+      "qualification": "The Help 3.2 matrix gives SOK 3.2.0 / September 24 / Kubernetes 1.32–1.37 / Enterprise 10.0.12–10.6.0. Its linked changelog gives September 8 / Kubernetes 1.32–1.36 / Enterprise 10.6.0. Both name the secretKeyRef queue change. The upgrade section requires Operator before Enterprise. The canonical card preserves both date and tuple readings, no 11.x compatibility."
+    },
+    {
+      "capabilityId": "prep11.workload",
+      "disposition": "assessed-no-change",
+      "discoveredAt": null,
+      "retrievedAt": "2026-11-30T12:25:36.918Z",
+      "assessedAt": "2026-11-30T12:27:18.864Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11workload",
+          "retrievedAt": "2026-11-30T12:25:36.918Z",
+          "outcome": "retrieved",
+          "evidence": "Direct official response bytes SHA-256 acccbbf3f3be4788335bfe339210c45c9d084fce58e4fbd98671ce499559d7ef. Transport receipt only until claim assessment."
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-workload-baseline",
+          "outcome": "assessed-no-change",
+          "assessedAt": "2026-11-30T12:27:18.864Z",
+          "sourceIds": [
+            "prep11workload"
+          ],
+          "evidence": "The exact 10.6 topic supports Advanced only with writable CPU and memory cgroup controllers, full categories/pools and placement/monitoring/admission rules. Basic supports admission only and allow_basic fallback defaults false. The CLI Mode identifies the mode, Basic omits categories/pools, rule listing needs search_filter, and expected Advanced preflight warnings do not disprove intentional Basic operation. The canonical card accurately retains current-release and no 11.x scope.",
+          "qualification": "Independently read the exact official passages and compared the canonical card. Original Release archive verified, selected PDF pages 2 and 3 visually inspected. Public owner reader proofs retain their original dates and authorship."
+        }
+      ],
+      "qualification": "The exact 10.6 topic supports Advanced only with writable CPU and memory cgroup controllers, full categories/pools and placement/monitoring/admission rules. Basic supports admission only and allow_basic fallback defaults false. The CLI Mode identifies the mode, Basic omits categories/pools, rule listing needs search_filter, and expected Advanced preflight warnings do not disprove intentional Basic operation. The canonical card accurately retains current-release and no 11.x scope."
+    }
+  ],
+  "originalArchiveReadbacks": [
+    {
+      "pr": 337,
+      "commit": "1a54ba971890dbd7d8115bc3e9a4f2a0307d9037",
+      "tree": "c1619b4fa8cdab31f56c1670b1c75e55ecfd13e9",
+      "fingerprint": "bb9bd3aaccb992d1a1af684d5ae3d8401214ba993c31b84c94db438eba88905f",
+      "cases": 248,
+      "verifiedAt": "2026-11-30T12:27:18.864Z"
+    },
+    {
+      "pr": 338,
+      "commit": "7498aafbadd5a12959cdf11f8d6d1b44daf7d791",
+      "tree": "018f9e6e3db9c28cb96869a9142d1ba5ed0240f7",
+      "fingerprint": "0ff826a7988df032d72d0f42f2008c87f44d1689cd0a3fe36ecda9145b23a151",
+      "cases": 248,
+      "verifiedAt": "2026-11-30T12:27:18.864Z"
+    },
+    {
+      "pr": 339,
+      "commit": "0eea45dada58b43a897cfeb93c3c770a6ef14ed0",
+      "tree": "676824bca3ec6a84c5cecf7ef2d4a58e0131ed08",
+      "fingerprint": "e48888ddb77916ace40866eebbe2ab81b7840d2e223b0d0d4c2566650c7544e4",
+      "cases": 248,
+      "verifiedAt": "2026-11-30T12:27:18.864Z"
+    }
+  ],
+  "publicPublicationReadback": [
+    {
+      "origin": "https://versioncompass.com",
+      "checkedAt": "2026-11-30T12:26:11.850Z",
+      "manifest": {
+        "http": 200,
+        "sha256": "f741a1e8019d9292e5605b044a7e4ff131beb0d26789a5f4391e5bfe7244d796",
+        "data": {
+          "schemaVersion": 1,
+          "revision": "content-e96a4c0be4c76109ea283ebc",
+          "digest": "38cd76e946e8788ff51c974394693f593e94e800da51738f2c32386474f6b357",
+          "engineRevision": "engine-a92bd9e4c16db7677d94",
+          "datasetHashes": {
+            "platform": "27499f8a5a3ca756abf447c12e876341a20a0ccc3cacf4852353dddbcd50b60b",
+            "products": "d1809aacf7c081e2a3569c98e8573e98d8b9327a87f210a704e206c27ec94d69",
+            "guidance": "243db758d2cc1e166b9ad17ec599430bc9176224ff9f6cfeeac203251d33d696",
+            "environment": "eaa93e0752311530f72e5974c435d0be2aebeb29815b6a4dbd2f59ae17029da5",
+            "editions": "bb12a1b0b6545ea59f0f3c370da2174dc16e8eb58c658cff19c37a37cc005bcc",
+            "forwarders": "ce7572f1f419a259a470fbe4bc3ff044de730c8282537f999bbf8436e57ac4f1",
+            "soar": "3d671ff5a70ab903d8aac1a9dd8d1f268b4ce2e1418627f09a69bb0d6d8b49c0"
+          },
+          "recordCount": 1044,
+          "provenance": "Canonical content/datasets JSON in the public VersionCompass repository",
+          "verificationPolicy": "Migration and delivery do not create verification dates",
+          "phase": "content-model-and-database-delivery"
+        }
+      },
+      "health": {
+        "http": 200,
+        "sha256": "1bd8ee4a745a228dacbba39ef8144b311365f54ed6aacb0d43ae0ce6648f018e",
+        "data": {
+          "status": "ready",
+          "storage": "bundled",
+          "revision": "content-e96a4c0be4c76109ea283ebc",
+          "engineRevision": "engine-a92bd9e4c16db7677d94",
+          "recordCount": 1044
+        }
+      },
+      "bundle": {
+        "http": 200,
+        "sha256": "896c11c5043a4ed02470c777e8ee9544867da7e75d305f836a55db83cdb9fa80",
+        "data": {}
+      }
+    },
+    {
+      "origin": "https://www.versioncompass.com",
+      "checkedAt": "2026-11-30T12:26:16.664Z",
+      "manifest": {
+        "http": 200,
+        "sha256": "f741a1e8019d9292e5605b044a7e4ff131beb0d26789a5f4391e5bfe7244d796",
+        "data": {
+          "schemaVersion": 1,
+          "revision": "content-e96a4c0be4c76109ea283ebc",
+          "digest": "38cd76e946e8788ff51c974394693f593e94e800da51738f2c32386474f6b357",
+          "engineRevision": "engine-a92bd9e4c16db7677d94",
+          "datasetHashes": {
+            "platform": "27499f8a5a3ca756abf447c12e876341a20a0ccc3cacf4852353dddbcd50b60b",
+            "products": "d1809aacf7c081e2a3569c98e8573e98d8b9327a87f210a704e206c27ec94d69",
+            "guidance": "243db758d2cc1e166b9ad17ec599430bc9176224ff9f6cfeeac203251d33d696",
+            "environment": "eaa93e0752311530f72e5974c435d0be2aebeb29815b6a4dbd2f59ae17029da5",
+            "editions": "bb12a1b0b6545ea59f0f3c370da2174dc16e8eb58c658cff19c37a37cc005bcc",
+            "forwarders": "ce7572f1f419a259a470fbe4bc3ff044de730c8282537f999bbf8436e57ac4f1",
+            "soar": "3d671ff5a70ab903d8aac1a9dd8d1f268b4ce2e1418627f09a69bb0d6d8b49c0"
+          },
+          "recordCount": 1044,
+          "provenance": "Canonical content/datasets JSON in the public VersionCompass repository",
+          "verificationPolicy": "Migration and delivery do not create verification dates",
+          "phase": "content-model-and-database-delivery"
+        }
+      },
+      "health": {
+        "http": 200,
+        "sha256": "1bd8ee4a745a228dacbba39ef8144b311365f54ed6aacb0d43ae0ce6648f018e",
+        "data": {
+          "status": "ready",
+          "storage": "bundled",
+          "revision": "content-e96a4c0be4c76109ea283ebc",
+          "engineRevision": "engine-a92bd9e4c16db7677d94",
+          "recordCount": 1044
+        }
+      },
+      "bundle": {
+        "http": 200,
+        "sha256": "896c11c5043a4ed02470c777e8ee9544867da7e75d305f836a55db83cdb9fa80",
+        "data": {}
+      }
+    }
+  ],
+  "issueObservations": [
+    {
+      "findingId": "vci-sok-32-compatibility-scope",
+      "outcome": "still-present",
+      "assessedAt": "2026-11-30T12:27:18.864Z",
+      "rationale": "The Help 3.2 matrix gives SOK 3.2.0 / September 24 / Kubernetes 1.32–1.37 / Enterprise 10.0.12–10.6.0. Its linked changelog gives September 8 / Kubernetes 1.32–1.36 / Enterprise 10.6.0. Both name the secretKeyRef queue change. The upgrade section requires Operator before Enterprise. The canonical card preserves both date and tuple readings, no 11.x compatibility.",
+      "sourceIds": [
+        "prep11operator",
+        "prep11changelog"
+      ]
+    }
+  ]
 }
