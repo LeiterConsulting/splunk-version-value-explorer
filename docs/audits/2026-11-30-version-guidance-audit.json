@@ -147,7 +147,65 @@
   },
   "validation": {
     "local": "maintenance:verify passed",
-    "candidateExports": "pending exact combined export archive"
+    "candidateExports": "pending exact combined export archive",
+    "originalArchives": [
+      {
+        "pr": 337,
+        "run": 46380429553,
+        "artifactId": 15359600437,
+        "artifactDigest": "sha256:73e11a0b3158df8bdcc93887e445c24e33e5de33874b930d9e8169944b3b10f3",
+        "artifactCommit": "3dc84ca15612e0dc0e70438e95ccdd3307efeba5",
+        "verification": "Downloaded original full archive, digest matched, all 248 cases validated against exact original owner head."
+      },
+      {
+        "pr": 338,
+        "run": 46387900096,
+        "artifactId": 15362930159,
+        "artifactDigest": "sha256:bafe1c11cfa740e219d1212cff3d2e6e50b326b8125836c652441352ce78a916",
+        "artifactCommit": "0d69b7a4284bbcfda40a3cf7f4e105f23925f7bb",
+        "verification": "Downloaded original full archive, digest matched, all 248 cases validated against exact original owner head."
+      },
+      {
+        "pr": 339,
+        "run": 46396673498,
+        "artifactId": 15368812312,
+        "artifactDigest": "sha256:2306ed67c4efe0aa3e2b715494011825993b331aca327204e87231d46f4b81c6",
+        "artifactCommit": "b6db05e74721b93158f0873ea1de0ae425e128f4",
+        "verification": "Downloaded original full archive, digest matched, all 248 cases validated against exact original owner head."
+      }
+    ],
+    "ownerAssociationReadback": [
+      {
+        "watch": "version-release-watch",
+        "receipt": "docs/audits/2026-11-30-version-release-watch-review-58556494033816-coverage.json",
+        "taskMatches": true,
+        "attemptMatches": true,
+        "startMatches": true,
+        "resultMatches": true,
+        "status": "completed",
+        "qualification": "A changed start is a distinct attempt. Receipt retains the original assessed occurrence without reassignment."
+      },
+      {
+        "watch": "es-editions-watch",
+        "receipt": "docs/audits/2026-11-30-es-editions-watch-review-229473354995952-coverage.json",
+        "taskMatches": true,
+        "attemptMatches": true,
+        "startMatches": true,
+        "resultMatches": true,
+        "status": "completed",
+        "qualification": "A changed start is a distinct attempt. Receipt retains the original assessed occurrence without reassignment."
+      },
+      {
+        "watch": "csp-fedramp-watch",
+        "receipt": "docs/audits/2026-11-30-csp-fedramp-watch-review-70530907819742-coverage.json",
+        "taskMatches": true,
+        "attemptMatches": true,
+        "startMatches": true,
+        "resultMatches": true,
+        "status": "completed",
+        "qualification": "A changed start is a distinct attempt. Receipt retains the original assessed occurrence without reassignment."
+      }
+    ]
   },
   "automationCoverage": {
     "runFile": "docs/audits/2026-11-30-version-guidance-audit-coverage.json"
@@ -155,11 +213,13 @@
   "issueFeed": {
     "schemaVersion": 1,
     "watchId": "version-guidance-audit",
-    "status": "pending-public-provenance",
-    "recordedAt": "2026-11-30T12:27:19.574Z",
+    "status": "published",
+    "recordedAt": "2026-11-30T12:29:02.258Z",
     "reviewDigest": "2a2c7118ce55e01d4f0d1cacc48064541aa4a1e9467607c36c5297a06da44005",
-    "publicationId": "vci-9749e87096e6e2cbeb29b28e2d66a0f13b598f15fb6876e24cac88c7cf8b6a32",
-    "recordKeys": [],
+    "publicationId": "vci-3c0fec52b33bf7135326999e752840f7ccf6a50dbab97bfa8f57c6eba49fd902",
+    "recordKeys": [
+      "assessment:vcia-guidance-20261130-sok32@1"
+    ],
     "notReassessedFindingIds": [
       "vci-soar-cloud-880-release-stage",
       "vci-itsi-subagent-region",
@@ -224,9 +284,9 @@
       "vci-soar-cloud-88-intermittent-blank-pdf"
     ],
     "deferredConcerns": [
-      "Append the independent Operator discrepancy assessment immediately after this audit receives its public commit. Guidance owns follow-up today."
+      "Two CSP supporting SOC appends remain with their original owner until the ES checkpoint is on canonical main. Other 38 independent Guidance sections retain their finite follow-ups."
     ],
-    "qualification": "Two independently assessed Prep11 sections. Existing Operator finding reassessed with both exact source tuples. Other 38 sections remain deferred."
+    "qualification": "Independent Operator observation cites the public immutable Guidance audit at 16127adcc7b8999008734b7dbd9927106f359eca. Original owner records and every fork checkpoint retained."
   },
   "inventoryRecords": [
     {

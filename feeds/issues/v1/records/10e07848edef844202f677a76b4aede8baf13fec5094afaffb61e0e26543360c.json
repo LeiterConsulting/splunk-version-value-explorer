@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "synthetic": false,
+  "findingId": "vci-sok-32-compatibility-scope",
+  "revision": 1,
+  "recordedAt": "2026-11-30T12:28:25.141Z",
+  "evidence": [
+    {
+      "evidenceId": "guidance-sok32-20261130-0",
+      "url": "https://help.splunk.com/en/splunk-enterprise/splunk-operator-for-kubernetes-guide/3.2/splunk-operator-for-kubernetes-overview/splunk-operator-compatibility-matrix",
+      "section": "SOK to Splunk Enterprise version compatibility; Upgrade path guidance",
+      "statement": "The 3.2.0 first-party matrix and changelog disagree on date and Kubernetes range. Preserve both tuples without establishing 11.x compatibility.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-11-30T12:25:31.184Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "35993cf410355b904c12db527c96de89a2e688604f6b3084e0b8b34e9dc1b9a0",
+        "qualification": "Direct public response bytes. Publisher revision not exposed."
+      },
+      "qualification": "Direct response bytes; publisher document revision unknown."
+    },
+    {
+      "evidenceId": "guidance-sok32-20261130-1",
+      "url": "https://splunk.github.io/splunk-operator/reference/ChangeLog.html",
+      "section": "3.2.0 (2026-09-08); Breaking Changes; Supported Kubernetes and Splunk versions",
+      "statement": "Supporting or contrasting official section within the scope of this assessment.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-11-30T12:25:31.185Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "26ab5b4459deeb2ae2d6fd8ad0f544e8c7ddbda5d85880e2b6805fffb833908e",
+        "qualification": "Direct public response bytes. Publisher revision not exposed."
+      },
+      "qualification": "Direct response bytes; publisher document revision unknown."
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/16127adcc7b8999008734b7dbd9927106f359eca/docs/audits/2026-11-30-version-guidance-audit.json",
+      "pointer": "/issueObservations/0",
+      "originalLabel": "still-present"
+    }
+  ],
+  "kind": "assessment",
+  "assessmentId": "vcia-guidance-20261130-sok32",
+  "assessedAt": "2026-11-30T12:27:18.864Z",
+  "outcome": "still-present",
+  "rationale": "The Help 3.2 matrix gives SOK 3.2.0 / September 24 / Kubernetes 1.32–1.37 / Enterprise 10.0.12–10.6.0. Its linked changelog gives September 8 / Kubernetes 1.32–1.36 / Enterprise 10.6.0. Both name the secretKeyRef queue change. The upgrade section requires Operator before Enterprise. The canonical card preserves both date and tuple readings, no 11.x compatibility.",
+  "reviewedScope": {
+    "products": [
+      "prep11.operator"
+    ],
+    "versions": [
+      "3.2.0"
+    ],
+    "editions": null,
+    "deployments": [
+      "Kubernetes"
+    ],
+    "regions": null,
+    "audiences": null,
+    "exclusions": [
+      "No unlisted exact package applicability, deployment, entitlement or customer authorization is established."
+    ]
+  },
+  "comparedAssessmentIds": [
+    "vcia-release-20261130-4bf648ca-1"
+  ],
+  "remainingConcerns": [
+    "Both publisher tuples remain in conflict. Resolve the exact intended package combination before relying on the disputed range. Guidance reviews by December 3."
+  ]
+}
