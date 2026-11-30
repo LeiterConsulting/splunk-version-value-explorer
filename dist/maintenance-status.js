@@ -1791,9 +1791,9 @@ window.VersionCompassMaintenance = {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
       "lastAttempt": "2026-11-30T08:56:20.635102Z",
-      "lastSuccess": "2026-11-29T09:34:27Z",
-      "outcome": "running",
-      "summary": "Started the six-section ES Editions evidence and public report review.",
+      "lastSuccess": "2026-11-30T09:05:05.451Z",
+      "outcome": "no-change",
+      "summary": "Reviewed all six ES sections against official sources and verified the selected public answers and citations on both domains, offline HTML and printed PDFs.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2633,9 +2633,15 @@ window.VersionCompassMaintenance = {
           "outcome": "running",
           "summary": "Started the six-section ES Editions evidence and public report review.",
           "scope": "Licensing, history, deployment, workflows, AI capabilities and SOC prerequisites."
+        },
+        {
+          "at": "2026-11-30T09:05:05.451Z",
+          "outcome": "no-change",
+          "summary": "Reviewed all six ES sections against official sources and verified the selected public answers and citations on both domains, offline HTML and printed PDFs.",
+          "scope": "Licensing, history, deployment, workflows, AI capabilities and SOC prerequisites. Vendor scope disagreements and exact pairing uncertainty remain explicit."
         }
       ],
-      "scope": "Licensing, history, deployment, workflows, AI capabilities and SOC prerequisites."
+      "scope": "Licensing, history, deployment, workflows, AI capabilities and SOC prerequisites. Vendor scope disagreements and exact pairing uncertainty remain explicit."
     },
     {
       "id": "version-guidance-audit",

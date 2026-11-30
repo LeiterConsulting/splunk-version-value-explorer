@@ -115,15 +115,12 @@ window.VersionCompassDailyReviews = {
       "id": "advisor.soc-workflow",
       "title": "Untangle ES AI SOC requirements",
       "owner": "es-editions-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-11-30-es-editions-watch-review-229473354995952-coverage.json",
-      "followUp": {
-        "owner": "es-editions-watch",
-        "reviewBy": "2026-12-01"
-      },
-      "lastAssessedAt": "2026-11-29T09:34:25.831099Z",
-      "lastAssessmentReceipt": "docs/audits/2026-11-29-es-editions-watch-review-148458282310939-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-11-30T08:59:19.222420Z",
+      "lastAssessmentReceipt": "docs/audits/2026-11-30-es-editions-watch-review-229473354995952-coverage.json"
     },
     {
       "id": "exact.identity",
@@ -206,15 +203,12 @@ window.VersionCompassDailyReviews = {
       "id": "ai.es-capabilities",
       "title": "ES AI capabilities, editions and dependencies",
       "owner": "es-editions-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-11-30-es-editions-watch-review-229473354995952-coverage.json",
-      "followUp": {
-        "owner": "es-editions-watch",
-        "reviewBy": "2026-12-01"
-      },
-      "lastAssessedAt": "2026-11-29T09:34:25.831095Z",
-      "lastAssessmentReceipt": "docs/audits/2026-11-29-es-editions-watch-review-148458282310939-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-11-30T08:59:19.222417Z",
+      "lastAssessmentReceipt": "docs/audits/2026-11-30-es-editions-watch-review-229473354995952-coverage.json"
     },
     {
       "id": "ai.observability-capabilities",
@@ -374,43 +368,34 @@ window.VersionCompassDailyReviews = {
       "id": "es-editions.history",
       "title": "Release history and entitlement changes",
       "owner": "es-editions-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-11-30-es-editions-watch-review-229473354995952-coverage.json",
-      "followUp": {
-        "owner": "es-editions-watch",
-        "reviewBy": "2026-12-01"
-      },
-      "lastAssessedAt": "2026-11-29T09:34:25.798561Z",
-      "lastAssessmentReceipt": "docs/audits/2026-11-29-es-editions-watch-review-148458282310939-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-11-30T08:58:45.143911Z",
+      "lastAssessmentReceipt": "docs/audits/2026-11-30-es-editions-watch-review-229473354995952-coverage.json"
     },
     {
       "id": "es-editions.deployment",
       "title": "ES deployment and regional prerequisites",
       "owner": "es-editions-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-11-30-es-editions-watch-review-229473354995952-coverage.json",
-      "followUp": {
-        "owner": "es-editions-watch",
-        "reviewBy": "2026-12-01"
-      },
-      "lastAssessedAt": "2026-11-29T09:34:25.798753Z",
-      "lastAssessmentReceipt": "docs/audits/2026-11-29-es-editions-watch-review-148458282310939-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-11-30T08:58:45.144139Z",
+      "lastAssessmentReceipt": "docs/audits/2026-11-30-es-editions-watch-review-229473354995952-coverage.json"
     },
     {
       "id": "es-editions.workflows",
       "title": "ES feature and workflow dependencies",
       "owner": "es-editions-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-11-30-es-editions-watch-review-229473354995952-coverage.json",
-      "followUp": {
-        "owner": "es-editions-watch",
-        "reviewBy": "2026-12-01"
-      },
-      "lastAssessedAt": "2026-11-29T09:34:25.831084Z",
-      "lastAssessmentReceipt": "docs/audits/2026-11-29-es-editions-watch-review-148458282310939-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-11-30T09:04:10.569002Z",
+      "lastAssessmentReceipt": "docs/audits/2026-11-30-es-editions-watch-review-229473354995952-coverage.json"
     },
     {
       "id": "cloud-environment.regions",
