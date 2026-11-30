@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-11-29T09:57:46.925383Z",
-      "lastSuccess": "2026-11-29T10:08:05.033Z",
+      "lastAttempt": "2026-11-30T09:56:11.802443Z",
+      "lastSuccess": "2026-11-30T10:02:24.903Z",
       "outcome": "no-change",
-      "summary": "Seven Cloud and regional AI sections and the supported SOC prerequisites retained their qualified answers in both public reports.",
+      "summary": "Completed seven official source reviews and both-domain report and citation checks. Dublin SPL and ITSI availability remain unresolved.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -795,9 +795,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Seven Cloud and regional AI sections and the supported SOC prerequisites retained their qualified answers in both public reports.",
           "scope": "FedRAMP, cloud providers and service controls, premium services, regional AI and supporting SOC prerequisites."
+        },
+        {
+          "at": "2026-11-30T09:56:11.802443Z",
+          "outcome": "running",
+          "summary": "Started the seven-section public CSP review.",
+          "scope": "Cloud regions and experience, FedRAMP offerings, premium services and three regional AI surfaces."
+        },
+        {
+          "at": "2026-11-30T10:02:24.903Z",
+          "outcome": "no-change",
+          "summary": "Completed seven official source reviews and both-domain report and citation checks. Dublin SPL and ITSI availability remain unresolved.",
+          "scope": "Cloud regions and experience, FedRAMP offerings, premium services and three regional AI surfaces."
         }
       ],
-      "scope": "FedRAMP, cloud providers and service controls, premium services, regional AI and supporting SOC prerequisites."
+      "scope": "Cloud regions and experience, FedRAMP offerings, premium services and three regional AI surfaces."
     },
     {
       "id": "version-release-watch",
