@@ -1790,10 +1790,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
-      "lastAttempt": "2026-11-29T09:29:44.651019Z",
+      "lastAttempt": "2026-11-30T08:56:20.635102Z",
       "lastSuccess": "2026-11-29T09:34:27Z",
-      "outcome": "no-change",
-      "summary": "Six ES sections retain their source qualifications after fresh comparison and public report checks.",
+      "outcome": "running",
+      "summary": "Started the six-section ES Editions evidence and public report review.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2627,9 +2627,15 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Six ES sections retain their source qualifications after fresh comparison and public report checks.",
           "scope": "Licensing, historical entitlements, deployments, feature workflows, ES AI capabilities and SOC prerequisites."
+        },
+        {
+          "at": "2026-11-30T08:56:20.635102Z",
+          "outcome": "running",
+          "summary": "Started the six-section ES Editions evidence and public report review.",
+          "scope": "Licensing, history, deployment, workflows, AI capabilities and SOC prerequisites."
         }
       ],
-      "scope": "Licensing, historical entitlements, deployments, feature workflows, ES AI capabilities and SOC prerequisites."
+      "scope": "Licensing, history, deployment, workflows, AI capabilities and SOC prerequisites."
     },
     {
       "id": "version-guidance-audit",
