@@ -27,8 +27,25 @@
     "status": "earlier-result-isolated",
     "qualification": "The latest result on entry belongs to the prior attempt and has a distinct run identity. It supplies historical evidence only."
   },
-  "handoffObservation": null,
-  "batch": "full-owner-evidence",
+  "handoffObservation": {
+    "taskId": "6aa950be0884819196ca3f8ae776f49b",
+    "last": {
+      "id": "4bf648ca-38d8-832a-ab9b-4b89999f797e",
+      "recorded_status": "in_progress",
+      "scheduled_for": "2026-11-30T08:00:00Z",
+      "started_at": "2026-11-30T07:57:23.731297Z",
+      "completed_at": null
+    },
+    "latest": {
+      "run_id": "1df5232b-c948-8323-9e93-7c0a0f2fd7c8",
+      "created_at": "2026-11-29T08:27:42.972682Z",
+      "completed_at": "2026-11-29T08:27:43.640238Z",
+      "heading": "Version Release Watch — version-release-watch",
+      "failed": false
+    },
+    "observedAt": "2026-11-30T08:12:11.683Z"
+  },
+  "batch": "final-owner-evidence",
   "baseline": {
     "main": "f5bcfdbab302184df00b9a9b9f4409a1e99e429f",
     "tree": "0f066dc1f54c105607cfcc6f8c5af2c36ebf133a",
@@ -2578,12 +2595,12 @@
     {
       "capabilityId": "release-guide.soar",
       "disposition": "deferred",
-      "qualification": "Cloud 8.8.0 General Availability November 4 is a service milestone. The on-premises path and prerequisites are separate: privileged conversion, pre-7.0/Python bridge, optional PostgreSQL 15/OS bridges and 8.7 build-history qualifiers apply in their documented scope. The App for SOAR 8.8 tested on-premises cell reads 8..0. The distinct Export Cloud and Enterprise prerequisites and 8.8.1 PAPP-38632 fix do not establish an App for SOAR pairing. Broker 8.7.0.245 is the Docker Hub maintenance distribution. The fixed-issues heading says on-premises Release 8.8.0 and its introduction says 8.7.0. WebKit recovered PSAAS-37235 under the on-premises Release 8.8.0 known-issues heading: affected cluster bridges involve RabbitMQ flags, with 6.4.1 the verified starting point and older paths handled after reaching it. It also recovered PSAAS-36070 and PSAAS-36084 under the fixed article Release 8.8.0 heading, explicitly labelled Cloud and on-premises, while the article introduction says 8.7.0. Chromium reached both exact headings and separately recorded 403 for issue data. The App for SOAR 8.8 tested on-premises cell still reads 8..0. Exact supported pairing remains undocumented in its current representation. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "qualification": "Cloud 8.8.0 General Availability November 4 is a service milestone. The on-premises path and prerequisites are separate: privileged conversion, pre-7.0/Python bridge, optional PostgreSQL 15/OS bridges and 8.7 build-history qualifiers apply in their documented scope. The App for SOAR 8.8 tested on-premises cell reads 8..0. The distinct Export Cloud and Enterprise prerequisites and 8.8.1 PAPP-38632 fix do not establish an App for SOAR pairing. Broker 8.7.0.245 is the Docker Hub maintenance distribution. The fixed-issues heading says on-premises Release 8.8.0 and its introduction says 8.7.0. WebKit recovered PSAAS-37235 under the on-premises Release 8.8.0 known-issues heading: affected cluster bridges involve RabbitMQ flags, with 6.4.1 the verified starting point and older paths handled after reaching it. It also recovered PSAAS-36070 and PSAAS-36084 under the fixed article Release 8.8.0 heading, explicitly labelled Cloud and on-premises, while the article introduction says 8.7.0. Chromium reached both exact headings and separately recorded 403 for issue data. The App for SOAR 8.8 tested on-premises cell still reads 8..0. Exact supported pairing remains undocumented in its current representation.",
       "discoveredAt": null,
       "retrievedAt": "2026-11-30T08:00:39.213206Z",
       "assessedAt": "2026-11-30T08:10:55.370840Z",
       "publishedAt": null,
-      "liveVerifiedAt": null,
+      "liveVerifiedAt": "2026-11-30T08:12:50.057Z",
       "retrievals": [
         {
           "sourceId": "cloud88Ga",
@@ -2637,6 +2654,18 @@
           "sourceId": "cloud88Ga",
           "htmlSha256": "1f9b37c1bb3a62dfb081992aba3c9a70451093180b724b6b7779e6657f3c8418",
           "pdfSha256": "018a637fc40427ca664f636202cb4a61d9df30b74f133160b53f7f4daf122228"
+        },
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-11-30-version-release-watch-review-58556494033816-reader-owner-workflow-followup-apex.json",
+          "receiptSha256": "10dda90ccb0c5d9fc46c175ed01ac485ede720860a1dc3b85156129dd2b5ed8e",
+          "revision": "content-e96a4c0be4c76109ea283ebc",
+          "digest": "38cd76e946e8788ff51c974394693f593e94e800da51738f2c32386474f6b357",
+          "checkedAt": "2026-11-30T08:12:50.057Z",
+          "routeId": "soar-cloud-88",
+          "sourceId": "cloud88Ga",
+          "htmlSha256": "45cb541327a1ac71ca861b97d32653a606d708d724d05d744efee7bd99aa1711",
+          "pdfSha256": "a8c413bd0f54fcd9f8da4a2d20f5e667b27838216a32e821e0094c8b299c7b07"
         },
         {
           "origin": "https://versioncompass.com",
@@ -7879,6 +7908,19 @@
           "htmlSha256": "d802c328f85ceedfbee909d9090069ac405b4624922eb0a51e372cab1052f537"
         }
       ]
+    },
+    {
+      "run": 46379326725,
+      "id": 15357852751,
+      "checkedHead": "8f0804ce1a444ecee8551ae2bc69486d9d8177cd",
+      "base": "f5bcfdbab302184df00b9a9b9f4409a1e99e429f",
+      "sourceBlob": "753c8c9ab07d5a383296d3ce11e234dabbf51a34",
+      "coverageBlob": "10e0b2ea86d81ebbb7c015d6ea46f275a533c9ed",
+      "sourceAuditBindsAttempt": true,
+      "sha256": "276083fc8f1aec57f25c32670270a8c7a8edb092bd9a0e909a64e4a96cf5fda0",
+      "inspectedAt": "2026-11-30T08:15:58.102996+00:00",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/actions/runs/46379326725/artifacts/15357852751",
+      "qualification": "Retry checked the same live revision. SOAR Cloud 8.8 date and official citation passed on both public origins, downloaded HTML reopened offline and printed PDFs. The earlier blank result remains separately documented."
     }
   ],
   "readerEvidence": [
@@ -7897,18 +7939,45 @@
       "revision": "content-e96a4c0be4c76109ea283ebc",
       "digest": "38cd76e946e8788ff51c974394693f593e94e800da51738f2c32386474f6b357",
       "checkedAt": "2026-11-30T08:06:02.230Z"
+    },
+    {
+      "origin": "https://versioncompass.com",
+      "file": "docs/audits/2026-11-30-version-release-watch-review-58556494033816-reader-owner-workflow-followup-apex.json",
+      "sha256": "10dda90ccb0c5d9fc46c175ed01ac485ede720860a1dc3b85156129dd2b5ed8e",
+      "revision": "content-e96a4c0be4c76109ea283ebc",
+      "digest": "38cd76e946e8788ff51c974394693f593e94e800da51738f2c32386474f6b357",
+      "checkedAt": "2026-11-30T08:12:54.434Z"
+    },
+    {
+      "origin": "https://www.versioncompass.com",
+      "file": "docs/audits/2026-11-30-version-release-watch-review-58556494033816-reader-owner-workflow-followup-www.json",
+      "sha256": "da79325407012775d8c4b20290b2ff6c77f84ef39af77273bb8ab37276eed221",
+      "revision": "content-e96a4c0be4c76109ea283ebc",
+      "digest": "38cd76e946e8788ff51c974394693f593e94e800da51738f2c32386474f6b357",
+      "checkedAt": "2026-11-30T08:13:26.887Z"
     }
   ],
   "outcome": "partial",
   "validation": {
-    "candidateExport": "pending"
+    "localPreparation": "Scoped content sync and coverage gate passed.",
+    "unitAndBuild": "Passed before the additive feed and final reader receipt; rerun on the final tree.",
+    "publicReportOriginal": "24 complete primary sections; one original SOAR Cloud apex PDF failure retained.",
+    "publicReportRetry": "All 22 selected routes passed on each public host at the same admitted revision, including SOAR Cloud.",
+    "candidateExport": "Exact final tree application workflow and original archive readback remain required.",
+    "publication": "Held for Guidance integration and steward selection."
   },
   "publication": {
     "claimedDelivered": false,
     "status": "held",
     "owner": "Maintain VersionCompass GitHub"
   },
-  "localReaderDiagnostics": null,
+  "localReaderDiagnostics": {
+    "firstLocal": "Chromium not installed; downloads could not start",
+    "secondLocal": "Recovered Chromium could not launch due local operating-system socket restrictions; two hosts attempted.",
+    "priorRelatedPublicReview": "https://github.com/LeiterConsulting/splunk-version-value-explorer/pull/300",
+    "historicalUpstreamReadback": "https://github.com/LeiterConsulting/splunk-version-value-explorer/pull/301",
+    "verifiedOO": "Independent exact owner artifact receipts retained at both hosts."
+  },
   "inventoryChangeScan": {
     "qualification": "Bounded public change scan across the maintained Platform, product, SOAR, forwarder and current guidance source inventory. Transport and body checks are distinct from registered claim assessments.",
     "checkedAt": "2026-11-30T08:09:16.129031Z",
@@ -12525,17 +12594,477 @@
       }
     ]
   },
+  "pipelineDiagnostic": {
+    "evaluatedAt": "2026-11-30T08:13:20.145Z",
+    "main": "f5bcfdbab302184df00b9a9b9f4409a1e99e429f",
+    "validation": {
+      "status": "success",
+      "runId": 46260477882,
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/actions/runs/46260477882"
+    },
+    "evidence": [
+      {
+        "file": "docs/audits/2026-11-29-version-guidance-audit-review-132043424145891-coverage.json",
+        "runId": "2026-11-29-guidance-daily-handoff",
+        "watchId": "version-guidance-audit",
+        "coverageComplete": false,
+        "deliveryComplete": false,
+        "gaps": [
+          {
+            "capabilityId": "prep11.discovery",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "prep11.operator",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "prep11.architecture",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "prep11.app-delivery",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "prep11.workload",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "prep11.cloud-option",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "prep11.context-versioning",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "prep11.context-ai",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "advisor.agent-mode",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "advisor.itsi-versions",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "advisor.soc-workflow",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "exact.identity",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "exact.capabilities",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "exact.branch-security",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "exact.uf-useack",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "exact.uncertainty-parity",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "ai.discovery",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "ai.saia-itsi",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "ai.es-capabilities",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "ai.observability-capabilities",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "ai.regional-platform",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "ai.regional-es",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "ai.regional-observability",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "release-guide.enterprise",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "release-guide.cloud",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "release-guide.enterprise-to-cloud",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "release-guide.es",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "release-guide.itsi",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "release-guide.observability",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "release-guide.soar",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "release-guide.universal-forwarder",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "release-guide.heavy-forwarder",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "es-editions.licensing",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "es-editions.history",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "es-editions.deployment",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "es-editions.workflows",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "cloud-environment.regions",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "cloud-environment.experience",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "cloud-environment.fedramp",
+            "disposition": "out-of-scope"
+          },
+          {
+            "capabilityId": "cloud-environment.product-services",
+            "disposition": "out-of-scope"
+          }
+        ],
+        "qualification": "Structural coverage accounting only; source truth and independent judgment require actual review.",
+        "boundAttempt": true,
+        "ownerReaderTimes": {},
+        "cutoff": 1795952873399,
+        "registryVersion": "1.5.2",
+        "currentRegistry": true,
+        "overdue": []
+      },
+      {
+        "file": "docs/audits/2026-11-30-version-release-watch-review-58556494033816-coverage.json",
+        "runId": "2026-11-30-version-release-watch-4bf648ca",
+        "watchId": "version-release-watch",
+        "coverageComplete": false,
+        "deliveryComplete": false,
+        "gaps": [
+          {
+            "capabilityId": "release-guide.es",
+            "disposition": "deferred"
+          },
+          {
+            "capabilityId": "release-guide.itsi",
+            "disposition": "deferred"
+          },
+          {
+            "capabilityId": "release-guide.soar",
+            "disposition": "deferred"
+          }
+        ],
+        "qualification": "Structural coverage accounting only; source truth and independent judgment require actual review.",
+        "boundAttempt": true,
+        "ownerReaderTimes": {
+          "prep11.discovery": [
+            "2026-11-30T08:05:07.156Z",
+            "2026-11-30T08:05:35.315Z"
+          ],
+          "prep11.operator": [
+            "2026-11-30T08:05:07.156Z",
+            "2026-11-30T08:05:35.315Z"
+          ],
+          "prep11.architecture": [
+            "2026-11-30T08:05:07.156Z",
+            "2026-11-30T08:05:35.315Z"
+          ],
+          "prep11.app-delivery": [
+            "2026-11-30T08:05:07.156Z",
+            "2026-11-30T08:05:35.315Z"
+          ],
+          "prep11.workload": [
+            "2026-11-30T08:05:07.156Z",
+            "2026-11-30T08:05:35.315Z"
+          ],
+          "prep11.cloud-option": [
+            "2026-11-30T08:05:07.156Z",
+            "2026-11-30T08:05:35.315Z"
+          ],
+          "prep11.context-versioning": [
+            "2026-11-30T08:05:07.156Z",
+            "2026-11-30T08:05:35.315Z"
+          ],
+          "prep11.context-ai": [
+            "2026-11-30T08:05:07.156Z",
+            "2026-11-30T08:05:35.315Z"
+          ],
+          "advisor.agent-mode": [
+            "2026-11-30T08:05:11.832Z",
+            "2026-11-30T08:05:39.762Z"
+          ],
+          "advisor.itsi-versions": [
+            "2026-11-30T08:05:12.861Z",
+            "2026-11-30T08:05:42.711Z"
+          ],
+          "exact.identity": [
+            "2026-11-30T08:05:13.797Z",
+            "2026-11-30T08:05:43.975Z"
+          ],
+          "exact.capabilities": [
+            "2026-11-30T08:05:14.657Z",
+            "2026-11-30T08:05:44.879Z"
+          ],
+          "exact.branch-security": [
+            "2026-11-30T08:05:15.846Z",
+            "2026-11-30T08:05:45.694Z"
+          ],
+          "exact.uf-useack": [
+            "2026-11-30T08:05:16.807Z",
+            "2026-11-30T08:05:46.504Z"
+          ],
+          "exact.uncertainty-parity": [
+            "2026-11-30T08:05:17.632Z",
+            "2026-11-30T08:05:47.316Z"
+          ],
+          "ai.discovery": [
+            "2026-11-30T08:05:18.436Z",
+            "2026-11-30T08:05:48.272Z"
+          ],
+          "ai.saia-itsi": [
+            "2026-11-30T08:05:19.248Z",
+            "2026-11-30T08:05:49.036Z"
+          ],
+          "ai.observability-capabilities": [
+            "2026-11-30T08:05:20.016Z",
+            "2026-11-30T08:05:49.832Z",
+            "2026-11-30T08:05:20.802Z",
+            "2026-11-30T08:05:50.615Z"
+          ],
+          "release-guide.enterprise": [
+            "2026-11-30T08:05:22.565Z",
+            "2026-11-30T08:05:52.178Z",
+            "2026-11-30T08:05:22.565Z",
+            "2026-11-30T08:05:52.178Z",
+            "2026-11-30T08:05:22.565Z",
+            "2026-11-30T08:05:52.178Z",
+            "2026-11-30T08:05:22.565Z",
+            "2026-11-30T08:05:52.178Z"
+          ],
+          "release-guide.cloud": [
+            "2026-11-30T08:05:23.554Z",
+            "2026-11-30T08:05:53.477Z",
+            "2026-11-30T08:05:23.554Z",
+            "2026-11-30T08:05:53.477Z",
+            "2026-11-30T08:05:23.554Z",
+            "2026-11-30T08:05:53.477Z"
+          ],
+          "release-guide.enterprise-to-cloud": [
+            "2026-11-30T08:05:25.119Z",
+            "2026-11-30T08:05:54.835Z"
+          ],
+          "release-guide.observability": [
+            "2026-11-30T08:05:29.048Z",
+            "2026-11-30T08:05:58.577Z",
+            "2026-11-30T08:05:29.048Z",
+            "2026-11-30T08:05:58.577Z",
+            "2026-11-30T08:05:29.048Z",
+            "2026-11-30T08:05:58.577Z"
+          ],
+          "release-guide.universal-forwarder": [
+            "2026-11-30T08:05:30.608Z",
+            "2026-11-30T08:06:00.124Z"
+          ],
+          "release-guide.heavy-forwarder": [
+            "2026-11-30T08:05:31.500Z",
+            "2026-11-30T08:06:00.966Z"
+          ]
+        },
+        "cutoff": 1796026275112,
+        "registryVersion": "1.5.2",
+        "currentRegistry": true,
+        "overdue": []
+      },
+      {
+        "file": "docs/audits/2026-11-29-csp-fedramp-watch-review-44526934005068-coverage.json",
+        "runId": "2026-11-29-csp-fedramp-watch-3212c2e7",
+        "watchId": "csp-fedramp-watch",
+        "coverageComplete": true,
+        "deliveryComplete": false,
+        "gaps": [],
+        "qualification": "Structural coverage accounting only; source truth and independent judgment require actual review.",
+        "boundAttempt": true,
+        "ownerReaderTimes": {
+          "ai.regional-platform": [
+            "2026-11-29T10:02:42.748Z",
+            "2026-11-29T10:02:58.433Z",
+            "2026-11-29T10:02:54.403Z",
+            "2026-11-29T10:03:12.043Z",
+            "2026-11-29T10:02:54.403Z",
+            "2026-11-29T10:03:12.043Z",
+            "2026-11-29T10:02:54.403Z",
+            "2026-11-29T10:03:12.043Z",
+            "2026-11-29T10:02:55.448Z",
+            "2026-11-29T10:03:13.117Z",
+            "2026-11-29T10:02:42.748Z",
+            "2026-11-29T10:02:58.433Z",
+            "2026-11-29T10:02:56.548Z",
+            "2026-11-29T10:03:14.292Z",
+            "2026-11-29T10:02:55.448Z",
+            "2026-11-29T10:03:13.117Z"
+          ],
+          "ai.regional-es": [
+            "2026-11-29T10:02:43.976Z",
+            "2026-11-29T10:03:00.387Z"
+          ],
+          "ai.regional-observability": [
+            "2026-11-29T10:02:45.379Z",
+            "2026-11-29T10:03:01.371Z"
+          ],
+          "cloud-environment.regions": [
+            "2026-11-29T10:02:47.337Z",
+            "2026-11-29T10:03:03.215Z"
+          ],
+          "cloud-environment.experience": [
+            "2026-11-29T10:02:49.412Z",
+            "2026-11-29T10:03:06.263Z"
+          ],
+          "cloud-environment.fedramp": [
+            "2026-11-29T10:02:51.284Z",
+            "2026-11-29T10:03:09.462Z",
+            "2026-11-29T10:02:51.284Z",
+            "2026-11-29T10:03:09.462Z"
+          ],
+          "cloud-environment.product-services": [
+            "2026-11-29T10:02:53.293Z",
+            "2026-11-29T10:03:11.078Z"
+          ]
+        },
+        "cutoff": 1795946883817,
+        "registryVersion": "1.5.2",
+        "currentRegistry": true,
+        "overdue": []
+      },
+      {
+        "file": "docs/audits/2026-11-29-es-editions-watch-review-148458282310939-coverage.json",
+        "runId": "2026-11-29-es-editions-watch-88864c6d-092944651019",
+        "watchId": "es-editions-watch",
+        "coverageComplete": true,
+        "deliveryComplete": false,
+        "gaps": [],
+        "qualification": "Structural coverage accounting only; source truth and independent judgment require actual review.",
+        "boundAttempt": true,
+        "ownerReaderTimes": {
+          "advisor.soc-workflow": [
+            "2026-11-29T09:32:23.097Z",
+            "2026-11-29T09:32:56.623Z"
+          ],
+          "ai.es-capabilities": [
+            "2026-11-29T09:32:28.763Z",
+            "2026-11-29T09:33:01.333Z",
+            "2026-11-29T09:32:28.763Z",
+            "2026-11-29T09:33:01.333Z",
+            "2026-11-29T09:32:28.763Z",
+            "2026-11-29T09:33:01.333Z",
+            "2026-11-29T09:32:28.763Z",
+            "2026-11-29T09:33:01.333Z",
+            "2026-11-29T09:32:28.763Z",
+            "2026-11-29T09:33:01.333Z",
+            "2026-11-29T09:32:28.763Z",
+            "2026-11-29T09:33:01.333Z"
+          ],
+          "es-editions.licensing": [
+            "2026-11-29T09:32:34.579Z",
+            "2026-11-29T09:33:07.572Z"
+          ],
+          "es-editions.history": [
+            "2026-11-29T09:32:34.579Z",
+            "2026-11-29T09:33:07.572Z"
+          ],
+          "es-editions.deployment": [
+            "2026-11-29T09:32:34.579Z",
+            "2026-11-29T09:33:07.572Z"
+          ],
+          "es-editions.workflows": [
+            "2026-11-29T09:32:34.579Z",
+            "2026-11-29T09:33:07.572Z"
+          ]
+        },
+        "cutoff": 1795945154563,
+        "registryVersion": "1.5.2",
+        "currentRegistry": true,
+        "overdue": []
+      }
+    ],
+    "qualification": "Private scheduled readback was scoped to Release Watch. Repository CI status and native result association are separate; peers are outside this snapshot."
+  },
   "automationCoverage": {
     "runFile": "docs/audits/2026-11-30-version-release-watch-review-58556494033816-coverage.json"
   },
   "issueFeed": {
     "schemaVersion": 1,
     "watchId": "version-release-watch",
-    "status": "pending-public-provenance",
-    "recordedAt": "2026-11-30T08:11:15.586Z",
-    "reviewDigest": "1c22d3e6ad25881fec91cfde8d33732be0fd5707cb3f85f5e0c87d4440ab4ca6",
-    "publicationId": "vci-d67b5966550e4032ba881ced73145f173d6ba3392d006011a25ae66f7164d577",
-    "recordKeys": [],
+    "status": "published",
+    "recordedAt": "2026-11-30T08:16:14.465Z",
+    "reviewDigest": "464ef05d549c5eae384a151bdb47bf93aec9ec22410141583eadc3db5ff5bd76",
+    "publicationId": "vci-28360bb751167d8aac4250f8fe4805a57afbd60030ac9944a5179007865a7659",
+    "recordKeys": [
+      "assessment:vcia-release-20261130-4bf648ca-1@1",
+      "assessment:vcia-release-20261130-4bf648ca-2@1",
+      "assessment:vcia-release-20261130-4bf648ca-3@1",
+      "assessment:vcia-release-20261130-4bf648ca-4@1",
+      "assessment:vcia-release-20261130-4bf648ca-5@1",
+      "assessment:vcia-release-20261130-4bf648ca-6@1",
+      "assessment:vcia-release-20261130-4bf648ca-7@1",
+      "assessment:vcia-release-20261130-4bf648ca-8@1",
+      "assessment:vcia-release-20261130-4bf648ca-9@1",
+      "assessment:vcia-release-20261130-4bf648ca-10@1",
+      "assessment:vcia-release-20261130-4bf648ca-11@1",
+      "assessment:vcia-release-20261130-4bf648ca-12@1",
+      "assessment:vcia-release-20261130-4bf648ca-13@1",
+      "assessment:vcia-release-20261130-4bf648ca-14@1",
+      "assessment:vcia-release-20261130-4bf648ca-15@1",
+      "assessment:vcia-release-20261130-4bf648ca-16@1",
+      "assessment:vcia-release-20261130-4bf648ca-17@1",
+      "assessment:vcia-release-20261130-4bf648ca-18@1",
+      "assessment:vcia-release-20261130-4bf648ca-19@1",
+      "finding:vci-soar-cloud-88-intermittent-blank-pdf@1"
+    ],
     "notReassessedFindingIds": [
       "vci-acs-fedramp-high-victoria-conflict",
       "vci-ai-report-source-directory",
@@ -12581,8 +13110,8 @@
       "vci-uf-remote-upgrader-route-coverage"
     ],
     "deferredConcerns": [
-      "Append supported assessments to the verified canonical checkpoint after this source audit becomes public. Version Release Watch. Review by December 1."
+      "Guidance integrates the branch checkpoint and verifies retained history. Release Watch rechecks the three open guide rows and the intermittent PDF symptom by December 1."
     ],
-    "qualification": "Retain the current checkpoint and all existing immutable histories."
+    "qualification": "Nineteen assessments and one reproduced SOAR Cloud PDF finding use the immutable public November 30 source audit. This checkpoint is queued on the owner branch for canonical integration."
   }
 }

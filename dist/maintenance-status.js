@@ -804,8 +804,8 @@ window.VersionCompassMaintenance = {
       "name": "Version Release Watch",
       "lastAttempt": "2026-11-30T07:57:23.731297Z",
       "lastSuccess": "2026-11-21T19:40:05.303Z",
-      "outcome": "running",
-      "summary": "Started the public release-guidance evidence review.",
+      "outcome": "blocked",
+      "summary": "Completed the source and both-domain report checks for 24 of 27 primary sections. Enterprise and SOAR issue rows were recovered. Three Release Guides require follow-up.",
       "history": [
         {
           "at": "2026-09-25T09:49:25.513366+00:00",
@@ -1789,9 +1789,15 @@ window.VersionCompassMaintenance = {
           "outcome": "running",
           "summary": "Started the public release-guidance evidence review.",
           "scope": "Prep for Splunk 11.x, Exact Releases, AI Availability and Advisor, and all nine Release Guide tracks."
+        },
+        {
+          "at": "2026-11-30T08:11:32.947Z",
+          "outcome": "blocked",
+          "summary": "Completed the source and both-domain report checks for 24 of 27 primary sections. Enterprise and SOAR issue rows were recovered. Three Release Guides require follow-up.",
+          "scope": "ES 8.8 known-issue rows, exact ITSI 5.0.3 pairing on Enterprise 10.2.x, and the App for SOAR tested on-premises cell and SOAR Cloud PDF."
         }
       ],
-      "scope": "Prep for Splunk 11.x, Exact Releases, AI Availability and Advisor, and all nine Release Guide tracks."
+      "scope": "ES 8.8 known-issue rows, exact ITSI 5.0.3 pairing on Enterprise 10.2.x, and the App for SOAR tested on-premises cell and SOAR Cloud PDF."
     },
     {
       "id": "es-editions-watch",
