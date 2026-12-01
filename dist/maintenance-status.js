@@ -1814,10 +1814,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
-      "lastAttempt": "2026-11-30T08:56:20.635102Z",
+      "lastAttempt": "2026-12-01T09:05:02.671433+00:00",
       "lastSuccess": "2026-11-30T09:05:05.451Z",
-      "outcome": "no-change",
-      "summary": "Reviewed all six ES sections against official sources and verified the selected public answers and citations on both domains, offline HTML and printed PDFs.",
+      "outcome": "blocked",
+      "summary": "Five ES review sections verified; historical TAXII protocol comparison remains incomplete because the ES 8.2 release source was unavailable.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2663,9 +2663,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Reviewed all six ES sections against official sources and verified the selected public answers and citations on both domains, offline HTML and printed PDFs.",
           "scope": "Licensing, history, deployment, workflows, AI capabilities and SOC prerequisites. Vendor scope disagreements and exact pairing uncertainty remain explicit."
+        },
+        {
+          "at": "2026-12-01T09:05:02.671433+00:00",
+          "outcome": "running",
+          "summary": "Reviewing ES edition, release, deployment and agent prerequisites against public documentation.",
+          "scope": "Essentials and Premier licensing, release history, deployment and regions, workflows, five ES AI capability records and the SOC Advisor dependency. Existing conflicts and qualifications retained."
+        },
+        {
+          "at": "2026-12-01T09:05:02.839348+00:00",
+          "outcome": "blocked",
+          "summary": "Five ES review sections verified; historical TAXII protocol comparison remains incomplete because the ES 8.2 release source was unavailable.",
+          "scope": "Essentials and Premier licensing, release history, deployment and regions, workflows, five ES AI capability records and the SOC Advisor dependency. Existing conflicts and qualifications retained."
         }
       ],
-      "scope": "Licensing, history, deployment, workflows, AI capabilities and SOC prerequisites. Vendor scope disagreements and exact pairing uncertainty remain explicit."
+      "scope": "Essentials and Premier licensing, release history, deployment and regions, workflows, five ES AI capability records and the SOC Advisor dependency. Existing conflicts and qualifications retained."
     },
     {
       "id": "version-guidance-audit",
