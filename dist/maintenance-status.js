@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-11-30T09:56:11.802443Z",
-      "lastSuccess": "2026-11-30T10:02:24.903Z",
+      "lastAttempt": "2026-12-01T09:59:35.676578Z",
+      "lastSuccess": "2026-12-01T10:08:31.930315+00:00",
       "outcome": "no-change",
-      "summary": "Completed seven official source reviews and both-domain report and citation checks. Dublin SPL and ITSI availability remain unresolved.",
+      "summary": "Verified seven Cloud Environment and AI sections with their bounded qualifications. Current source disagreements and unknown availability remain documented.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -807,9 +807,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Completed seven official source reviews and both-domain report and citation checks. Dublin SPL and ITSI availability remain unresolved.",
           "scope": "Cloud regions and experience, FedRAMP offerings, premium services and three regional AI surfaces."
+        },
+        {
+          "at": "2026-12-01T09:59:35.676578Z",
+          "outcome": "running",
+          "summary": "Reviewing service, regulated offerings and AI region evidence against the official public sections.",
+          "scope": "Provider regions, experience and service controls, FedRAMP offerings, premium products, Platform/ES/Observability AI regions, and the supporting SOC workflow."
+        },
+        {
+          "at": "2026-12-01T10:08:31.930315+00:00",
+          "outcome": "no-change",
+          "summary": "Verified seven Cloud Environment and AI sections with their bounded qualifications. Current source disagreements and unknown availability remain documented.",
+          "scope": "Provider regions, experience and service controls, FedRAMP offerings, premium products, Platform/ES/Observability AI regions, and the supporting SOC workflow."
         }
       ],
-      "scope": "Cloud regions and experience, FedRAMP offerings, premium services and three regional AI surfaces."
+      "scope": "Provider regions, experience and service controls, FedRAMP offerings, premium products, Platform/ES/Observability AI regions, and the supporting SOC workflow."
     },
     {
       "id": "version-release-watch",
