@@ -11626,14 +11626,14 @@ window.VersionCompassSources = {
       ],
       "reviews": [],
       "usage": "In use",
-      "reviewed": "2026-11-24",
+      "reviewed": "2026-12-01",
       "status": "Reviewed",
       "firstRecorded": "2026-11-08",
       "firstUsed": null,
       "outdatedAsOf": null,
       "reason": "Splunkbase compatibility is kept separate from exact customer-managed patch pairing and Splunk-managed Cloud availability.",
       "section": "Public appDetails.releases entry for 5.0.3; versionCompatibility",
-      "verificationScope": "The exact 5.0.3 package entry lists platform lines 10.2, 10.3, 10.4, 10.5, 10.6, 10.7 and 10.8. The November 8 review recorded 10.2–10.7. The date the 10.8 listing was added is unknown. Exact customer-managed patch pairing, managed stack rollout and authorization remain separate.",
+      "verificationScope": "On December 1, the ITSI 5.0.3 package entry listed platform lines 10.4, 10.5, 10.6, 10.7 and 10.8. The November 25 capture also listed 10.2 and 10.3, and the November 8 review recorded 10.2–10.7. The date of the listing change is unknown. Confirm exact customer-managed patch pairing, managed stack rollout and authorization separately.",
       "events": [
         {
           "date": "2026-11-08",
@@ -11642,6 +11642,10 @@ window.VersionCompassSources = {
         {
           "date": "2026-11-24",
           "event": "Review status updated: Reviewed · 2026-11-24"
+        },
+        {
+          "date": "2026-12-01",
+          "event": "Review status updated: Reviewed · 2026-12-01"
         }
       ]
     },
