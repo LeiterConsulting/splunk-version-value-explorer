@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-11-30T09:56:11.802443Z",
-      "lastSuccess": "2026-11-30T10:02:24.903Z",
+      "lastAttempt": "2026-12-01T09:59:35.676578Z",
+      "lastSuccess": "2026-12-01T10:08:31.930315+00:00",
       "outcome": "no-change",
-      "summary": "Completed seven official source reviews and both-domain report and citation checks. Dublin SPL and ITSI availability remain unresolved.",
+      "summary": "Verified seven Cloud Environment and AI sections with their bounded qualifications. Current source disagreements and unknown availability remain documented.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -807,17 +807,29 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Completed seven official source reviews and both-domain report and citation checks. Dublin SPL and ITSI availability remain unresolved.",
           "scope": "Cloud regions and experience, FedRAMP offerings, premium services and three regional AI surfaces."
+        },
+        {
+          "at": "2026-12-01T09:59:35.676578Z",
+          "outcome": "running",
+          "summary": "Reviewing service, regulated offerings and AI region evidence against the official public sections.",
+          "scope": "Provider regions, experience and service controls, FedRAMP offerings, premium products, Platform/ES/Observability AI regions, and the supporting SOC workflow."
+        },
+        {
+          "at": "2026-12-01T10:08:31.930315+00:00",
+          "outcome": "no-change",
+          "summary": "Verified seven Cloud Environment and AI sections with their bounded qualifications. Current source disagreements and unknown availability remain documented.",
+          "scope": "Provider regions, experience and service controls, FedRAMP offerings, premium products, Platform/ES/Observability AI regions, and the supporting SOC workflow."
         }
       ],
-      "scope": "Cloud regions and experience, FedRAMP offerings, premium services and three regional AI surfaces."
+      "scope": "Provider regions, experience and service controls, FedRAMP offerings, premium products, Platform/ES/Observability AI regions, and the supporting SOC workflow."
     },
     {
       "id": "version-release-watch",
       "name": "Version Release Watch",
-      "lastAttempt": "2026-11-30T07:57:23.731297Z",
+      "lastAttempt": "2026-12-01T07:55:26.760992Z",
       "lastSuccess": "2026-11-21T19:40:05.303Z",
       "outcome": "blocked",
-      "summary": "Completed the source and both-domain report checks for 24 of 27 primary sections. Enterprise and SOAR issue rows were recovered. Three Release Guides require follow-up.",
+      "summary": "Reviewed registered Release sections. ES known issues, exact ITSI pairing and the malformed SOAR matrix remain open. ITSI source-history correction awaits candidate export qualification.",
       "history": [
         {
           "at": "2026-09-25T09:49:25.513366+00:00",
@@ -1807,17 +1819,29 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Completed the source and both-domain report checks for 24 of 27 primary sections. Enterprise and SOAR issue rows were recovered. Three Release Guides require follow-up.",
           "scope": "ES 8.8 known-issue rows, exact ITSI 5.0.3 pairing on Enterprise 10.2.x, and the App for SOAR tested on-premises cell and SOAR Cloud PDF."
+        },
+        {
+          "at": "2026-12-01T07:55:26.760992Z",
+          "outcome": "running",
+          "summary": "Opened the December 1 public source and reader review.",
+          "scope": "27 primary Release Watch sections, corresponding owner questions and supporting SOC prerequisites."
+        },
+        {
+          "at": "2026-12-01T08:05:59.299839Z",
+          "outcome": "blocked",
+          "summary": "Reviewed registered Release sections. ES known issues, exact ITSI pairing and the malformed SOAR matrix remain open. ITSI source-history correction awaits candidate export qualification.",
+          "scope": "27 primary Release Watch sections, corresponding owner questions and supporting SOC prerequisites."
         }
       ],
-      "scope": "ES 8.8 known-issue rows, exact ITSI 5.0.3 pairing on Enterprise 10.2.x, and the App for SOAR tested on-premises cell and SOAR Cloud PDF."
+      "scope": "27 primary Release Watch sections, corresponding owner questions and supporting SOC prerequisites."
     },
     {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
-      "lastAttempt": "2026-11-30T08:56:20.635102Z",
+      "lastAttempt": "2026-12-01T09:05:02.671433+00:00",
       "lastSuccess": "2026-11-30T09:05:05.451Z",
-      "outcome": "no-change",
-      "summary": "Reviewed all six ES sections against official sources and verified the selected public answers and citations on both domains, offline HTML and printed PDFs.",
+      "outcome": "blocked",
+      "summary": "Five ES review sections verified; historical TAXII protocol comparison remains incomplete because the ES 8.2 release source was unavailable.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2663,9 +2687,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Reviewed all six ES sections against official sources and verified the selected public answers and citations on both domains, offline HTML and printed PDFs.",
           "scope": "Licensing, history, deployment, workflows, AI capabilities and SOC prerequisites. Vendor scope disagreements and exact pairing uncertainty remain explicit."
+        },
+        {
+          "at": "2026-12-01T09:05:02.671433+00:00",
+          "outcome": "running",
+          "summary": "Reviewing ES edition, release, deployment and agent prerequisites against public documentation.",
+          "scope": "Essentials and Premier licensing, release history, deployment and regions, workflows, five ES AI capability records and the SOC Advisor dependency. Existing conflicts and qualifications retained."
+        },
+        {
+          "at": "2026-12-01T09:05:02.839348+00:00",
+          "outcome": "blocked",
+          "summary": "Five ES review sections verified; historical TAXII protocol comparison remains incomplete because the ES 8.2 release source was unavailable.",
+          "scope": "Essentials and Premier licensing, release history, deployment and regions, workflows, five ES AI capability records and the SOC Advisor dependency. Existing conflicts and qualifications retained."
         }
       ],
-      "scope": "Licensing, history, deployment, workflows, AI capabilities and SOC prerequisites. Vendor scope disagreements and exact pairing uncertainty remain explicit."
+      "scope": "Essentials and Premier licensing, release history, deployment and regions, workflows, five ES AI capability records and the SOC Advisor dependency. Existing conflicts and qualifications retained."
     },
     {
       "id": "version-guidance-audit",
