@@ -16,11 +16,11 @@
   "coverage": [
     {
       "capabilityId": "advisor.soc-workflow",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "disposition": "assessed-no-change",
+      "qualification": "Freshly reassessed the admitted SOC dependency against parent/aggregate, separate Triage/Autonomous Response and historical8.7 passages, edition/region and installation scope. Current public answer retains Cloud8.6 versus detailed8.7, conditional CMP10.4/ES8.8/Cloud Connect2.0/SAIA2.4, paired SOAR and enablement. Parent200analyses/20revisions disagrees with detailed first10/about200findings/no-rerun. CA Response, frontier models and asset access stay explicit. Excluded exact pairing, per-agent rollout, component entitlement and customer authorization remain unresolved.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-02T09:33:05.388481Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-02T09:35:06.590070Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-02T09:32:17.978Z",
       "retrievals": [
@@ -73,7 +73,25 @@
           "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions | Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings | HTTP 200 | 137948 bytes | SHA-256 d33fe4ac2a0e2adeff4dd8335a729376e73306d641c49bfdf6f8e96d34d98334"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "ai-es-soc",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiEsAgents88",
+            "aiEsSocTask88",
+            "aiEsSocTask87",
+            "aiEsRelease88",
+            "aiEsTriageNote88",
+            "aiSaiaInstall",
+            "aiEsRegions88",
+            "aiEsEditions"
+          ],
+          "assessedAt": "2026-12-02T09:35:06.590070Z",
+          "evidence": "Freshly reassessed the admitted SOC dependency against parent/aggregate, separate Triage/Autonomous Response and historical8.7 passages, edition/region and installation scope. Current public answer retains Cloud8.6 versus detailed8.7, conditional CMP10.4/ES8.8/Cloud Connect2.0/SAIA2.4, paired SOAR and enablement. Parent200analyses/20revisions disagrees with detailed first10/about200findings/no-rerun. CA Response, frontier models and asset access stay explicit. Excluded exact pairing, per-agent rollout, component entitlement and customer authorization remain unresolved.",
+          "qualification": "Assessed deployment-specific prerequisites, the current Cloud version discrepancy and the corrected historical Triage wording. Exclusions: Exact SOAR pairing, agent-specific regional rollout, component entitlement and customer authorization remain separate."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -100,24 +118,27 @@
           "pdfSha256": "ab58683d8561fb8e0d9f4155c763ae3aaf26ae06e9ff87423c4b64516a12b9fd"
         }
       ],
-      "followUp": {
-        "owner": "es-editions-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Untangle ES AI SOC requirements.",
-        "reviewBy": "2026-12-03"
-      },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-02-es-editions-watch-review-29859052458503-coverage.json",
-        "assessmentAt": "2026-12-02T09:02:55.492617Z",
-        "disposition": "assessed-no-change"
+      "readerReview": {
+        "question": "Can I select the lower Cloud ES minimum when the aggregate and detailed workflow guides disagree?",
+        "routeId": "advisor-conflict",
+        "region": "#advisor-result",
+        "answer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+        "reportAnswer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+        "claimIds": [
+          "ai-es-soc"
+        ],
+        "sourceId": "aiEsAgents88",
+        "sourceSection": "Agent and component edition notes; compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, AI SOC Analyst, Malware/Phishing and SOP agents; agentic chat model note",
+        "checkedAt": "2026-12-02T09:32:17.978Z"
       }
     },
     {
       "capabilityId": "ai.es-capabilities",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "disposition": "assessed-no-change",
+      "qualification": "Independently reassessed all five ES AI families against fresh exact sections, retaining edition, stage, deployment, installation, permissions, model and entitlement boundaries. The SOP retry succeeded after two failed requests, so its actual upload/Considerations discrepancy was read in this occurrence.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-02T09:33:05.388481Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-02T09:35:06.590059Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-02T09:32:19.077Z",
       "retrievals": [
@@ -188,7 +209,74 @@
           "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected | Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data | HTTP 200 | 178951 bytes | SHA-256 4b8c6453a61ea0a59d10b47ca36eba21aa1cccdd76b9a74a969c006da7f5ac10"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "ai-es-assistant",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiEsRegions88",
+            "aiEsEditions",
+            "aiEsRelease88",
+            "aiEsAgents88",
+            "aiEsCloudConnectAgentic88"
+          ],
+          "assessedAt": "2026-12-02T09:35:06.590059Z",
+          "evidence": "Read editions/regions,8.8 release and agentic Cloud Connect setup plus current2.4 installer. Conditional Essentials Cloud/Premier CMP; licensed supported ES and enablement remain prerequisites. CMP Platform10.4/ES8.8/Cloud Connect2.0/SAIA2.4 chain additionally requires paid license, fresh setup, outbound443, STC/OAuth certificate, four admin capabilities, license-domain email and supported AWS commercial region. Installation is not per-feature availability or customer authorization.",
+          "qualification": "Assistant edition, entitlement, Cloud/CMP and exact enablement prerequisites."
+        },
+        {
+          "claimId": "ai-es-detection",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiEsAgents88",
+            "aiEsRelease88",
+            "aiEsCloudConnectAgentic88"
+          ],
+          "assessedAt": "2026-12-02T09:35:06.590059Z",
+          "evidence": "Both-edition Detection Builder requires Cloud10.1+/ES8.6+ or CMP10.4+/ES8.8+/Cloud Connect2.0+; agentic setup addsSAIA2.4. Read actual task limitations: finding-based detections off in8.8 and chat cannot save/clone/change version/status/test detections. Keep enablement and feature-specific eligibility separate.",
+          "qualification": "Detection Builder Cloud/CMP, version, edition, stage and setup prerequisites."
+        },
+        {
+          "claimId": "ai-es-sop",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiEsAgents88",
+            "aiEsRelease88"
+          ],
+          "assessedAt": "2026-12-02T09:35:06.590059Z",
+          "evidence": "Fresh retry retrieved response-plan task. Both-edition Cloud/Assistant and template view/edit prerequisites remain. Initial upload list includes ZIP but Considerations omits it. Preserve50MB/text-only, draft review, potentially incorrect SPL/SOAR mapping and independent JSON import; do not resolve format disagreement from silence.",
+          "qualification": "SOP deployment, edition and Assistant dependency."
+        },
+        {
+          "claimId": "ai-es-threat-graph",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiEsAgents88",
+            "aiEsThreatGraph88",
+            "aiEsRelease88"
+          ],
+          "assessedAt": "2026-12-02T09:35:06.590059Z",
+          "evidence": "Premier8.8 Cloud alpha, at least one risk-based detection and approximately1m-event baseline. Exact task distinguishes On/Test queues and1–1000daily maximum. Representative enablement, entitlement and authorization remain separate; product GA does not promote the alpha feature.",
+          "qualification": "Threat Graph documented stage, prerequisites, eligibility and enablement."
+        },
+        {
+          "claimId": "ai-es-soc",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiEsAgents88",
+            "aiEsSocTask88",
+            "aiEsSocTask87",
+            "aiEsRelease88",
+            "aiEsTriageNote88",
+            "aiEsCloudConnectAgentic88",
+            "aiSaiaInstall",
+            "aiSaiaCloudConnected"
+          ],
+          "assessedAt": "2026-12-02T09:35:06.590059Z",
+          "evidence": "Read aggregate plus separate Triage/Response tasks and historical8.7 guide. CloudES8.6 aggregate versus detailed8.7 and CA Response Cloud-only availability versus CMP prerequisite bullets remain conflicts. Parent200analyses/20revisions versus detailed first10/about200findings/no-rerun is unresolved. Response frontier-only, existing finding, connector/action and es_soar_integration_user_role asset permissions are distinct from exact pairing and entitlement.",
+          "qualification": "SOC workflow stage, edition, paired dependencies, limits, model and asset or connector permissions. Keep current and historical guide conflicts scoped."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -335,16 +423,82 @@
           "pdfSha256": "72752192ee7464cbd8c226ff13fa99552f69d88376dadbedf105b575b2b042e7"
         }
       ],
-      "followUp": {
-        "owner": "es-editions-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for ES AI capabilities, editions and dependencies.",
-        "reviewBy": "2026-12-03"
+      "readerReview": {
+        "question": "Does ES 8.8 GA make Threat Graph generally available for every edition and deployment?",
+        "routeId": "ai-overview",
+        "region": "#ai-es-threat-graph",
+        "answer": "Alpha feature · ES 8.8 release General Availability",
+        "reportAnswer": "Alpha feature · ES 8.8 release General Availability",
+        "claimIds": [
+          "ai-es-threat-graph"
+        ],
+        "sourceId": "aiEsAgents88",
+        "sourceSection": "Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage and Response, Malware/Phishing and SOP agents; agentic chat model note",
+        "checkedAt": "2026-12-02T09:32:19.077Z"
       },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-02-es-editions-watch-review-29859052458503-coverage.json",
-        "assessmentAt": "2026-12-02T09:02:55.492613Z",
-        "disposition": "assessed-no-change"
-      }
+      "additionalReaderReviews": [
+        {
+          "question": "What prerequisites does the current Alpha Threat Graph Detection guide document?",
+          "routeId": "ai-overview",
+          "region": "#ai-es-threat-graph",
+          "answer": "Turn on at least one risk-based detection",
+          "reportAnswer": "Turn on at least one risk-based detection",
+          "claimIds": [
+            "ai-es-threat-graph"
+          ],
+          "sourceId": "aiEsThreatGraph88",
+          "sourceSection": "Alpha stage; risk-based detection and event-volume prerequisites; enablement and test mode",
+          "checkedAt": "2026-12-02T09:32:19.077Z"
+        },
+        {
+          "question": "Which edition and deployment paths apply to the ES Security AI Assistant?",
+          "routeId": "ai-overview",
+          "region": "#ai-es-assistant",
+          "sourceId": "aiEsEditions",
+          "answer": "Essentials: Cloud only where available; Premier: Cloud or Cloud Connected CMP through Cloud Connect.",
+          "claimIds": [
+            "ai-es-assistant"
+          ],
+          "sourceSection": "Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings",
+          "checkedAt": "2026-12-02T09:32:19.077Z"
+        },
+        {
+          "question": "What does the current Detection Builder task require for Cloud?",
+          "routeId": "ai-overview",
+          "region": "#ai-es-detection",
+          "sourceId": "aiEsAgents88",
+          "answer": "Cloud: Platform 10.1.x+ and ES 8.6+",
+          "claimIds": [
+            "ai-es-detection"
+          ],
+          "sourceSection": "Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage and Response, Malware/Phishing and SOP agents; agentic chat model note",
+          "checkedAt": "2026-12-02T09:32:19.077Z"
+        },
+        {
+          "question": "What access is required for the SOP agent?",
+          "routeId": "ai-overview",
+          "region": "#ai-es-sop",
+          "sourceId": "aiEsAgents88",
+          "answer": "Response-template view and edit permissions.",
+          "claimIds": [
+            "ai-es-sop"
+          ],
+          "sourceSection": "Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage and Response, Malware/Phishing and SOP agents; agentic chat model note",
+          "checkedAt": "2026-12-02T09:32:19.077Z"
+        },
+        {
+          "question": "Can Autonomous Response rerun or process later findings?",
+          "routeId": "ai-overview",
+          "region": "#ai-es-soc",
+          "sourceId": "aiEsSocTask88",
+          "answer": "In ES 8.8, the Response agent cannot rerun or process findings added after it has already processed the investigation.",
+          "claimIds": [
+            "ai-es-soc"
+          ],
+          "sourceSection": "Cloud and CMP prerequisites; existing-finding and per-detection/per-tenant limits; frontier-model, connector, action and asset-role permissions",
+          "checkedAt": "2026-12-02T09:32:19.077Z"
+        }
+      ]
     },
     {
       "capabilityId": "es-editions.licensing",
@@ -700,12 +854,12 @@
     "claimedDelivered": false,
     "status": "held"
   },
-  "recordedAt": "2026-12-02T09:33:56.987Z",
+  "recordedAt": "2026-12-02T09:35:33.041Z",
   "auditBindings": [
     {
       "file": "docs/audits/2026-12-02-es-editions-watch-review-64883449772167-sources.json",
-      "reviewDigest": "46f0932994a2ea0bb855909cacc0f9b0dc7ca1e41def70daedde8f38cd58c3b3"
+      "reviewDigest": "496bc6940a7877cf4e109236d051641dbe318e607be2c37d89f5131a5dc1e6d9"
     }
   ],
-  "reviewDigest": "7e37b97ddb1e0ac60d5bdf669879816cc062ba0d629ed3c97443c110a106d5b6"
+  "reviewDigest": "297b9298d967731240f7c5353eb23bb35e244f387e96a6062a67d68da1d6f7ee"
 }
