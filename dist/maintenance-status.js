@@ -1838,10 +1838,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
-      "lastAttempt": "2026-12-02T08:55:32.064763Z",
-      "lastSuccess": "2026-12-02T09:17:56.553922Z",
+      "lastAttempt": "2026-12-02T09:28:19.456202Z",
+      "lastSuccess": "2026-12-02T09:39:31.204792Z",
       "outcome": "no-change",
-      "summary": "Six ES sections assessed; historical TAXII source recovered with protocol disagreement preserved. Both public reports and selected exports verified. Candidate validation is separate.",
+      "summary": "Six ES sections reassessed against official passages. SOP source recovered after bounded retries; existing edition, deployment and protocol conflicts remain explicit. Public report and selected export checks passed.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2711,9 +2711,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Six ES sections assessed; historical TAXII source recovered with protocol disagreement preserved. Both public reports and selected exports verified. Candidate validation is separate.",
           "scope": "Edition licensing, history, deployment, workflows, five ES AI records and the SOC Advisor dependency."
+        },
+        {
+          "at": "2026-12-02T09:28:19.456202Z",
+          "outcome": "running",
+          "summary": "Reviewing ES edition evidence and public report answers.",
+          "scope": "Licensing, history, deployment, workflows, ES AI capabilities and SOC Advisor dependency."
+        },
+        {
+          "at": "2026-12-02T09:39:31.204792Z",
+          "outcome": "no-change",
+          "summary": "Six ES sections reassessed against official passages. SOP source recovered after bounded retries; existing edition, deployment and protocol conflicts remain explicit. Public report and selected export checks passed.",
+          "scope": "Licensing, history, deployment, workflows, ES AI capabilities and SOC Advisor dependency."
         }
       ],
-      "scope": "Edition licensing, history, deployment, workflows, five ES AI records and the SOC Advisor dependency."
+      "scope": "Licensing, history, deployment, workflows, ES AI capabilities and SOC Advisor dependency."
     },
     {
       "id": "version-guidance-audit",
