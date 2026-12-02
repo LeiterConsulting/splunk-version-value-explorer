@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "findingId": "vci-es-activity-pricing-deployment-scope",
+  "revision": 1,
+  "recordedAt": "2026-12-02T09:05:33.114Z",
+  "assessmentId": "vcia-es-20261202-bd7e6442-5",
+  "assessedAt": "2026-12-02T08:59:38.897Z",
+  "originalAssessedAt": "2026-12-02T08:59:38.897040Z",
+  "outcome": "still-present",
+  "rationale": "The pricing overview lists multiple models, while the detailed activity FAQ is scoped to Cloud Platform. ES deployment and individual contract eligibility need their own evidence.",
+  "reviewedScope": {
+    "products": [
+      "es-editions.licensing"
+    ],
+    "versions": [
+      "Exact ES 8.8 and named historical versions in the source audit"
+    ],
+    "editions": null,
+    "deployments": [
+      "Exact Cloud or Cloud Connected CMP scope in the source audit"
+    ],
+    "regions": null,
+    "audiences": null,
+    "exclusions": [
+      "Scope stays with the named release and deployment. No tenant eligibility, unstated region, undocumented pairing or offering authorization is established."
+    ]
+  },
+  "comparedAssessmentIds": [
+    "vcia-es-20261201-c6061643-5"
+  ],
+  "remainingConcerns": [
+    "Review the exact documentation and unresolved applicability with ES Editions Watch on December 3. Prior issue evidence retains its original scope and time."
+  ],
+  "evidence": [
+    {
+      "evidenceId": "vcia-es-20261202-bd7e6442-5-0",
+      "url": "https://www.splunk.com/en_us/products/pricing.html",
+      "section": "Enterprise Security and SOAR pricing models",
+      "statement": "The pricing overview lists multiple models, while the detailed activity FAQ is scoped to Cloud Platform. ES deployment and individual contract eligibility need their own evidence.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-12-02T08:58:52.579Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "dffb4d631f6c1f0d22ee221107cc4eb571288f212bad93e7d6e9a7fff92e6c90",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    },
+    {
+      "evidenceId": "vcia-es-20261202-bd7e6442-5-1",
+      "url": "https://www.splunk.com/en_us/products/pricing/pricing-models.html",
+      "section": "Pricing Models",
+      "statement": "Exact supporting or contrasting vendor section examined during this review; see the source audit for release and deployment scope.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-12-02T08:58:52.559Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "907a60c05e24c08d95a2387293c7ce2ec406721d1b83c81b583dde2e9c56d3cb",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/7366156da7f4890b6b929d4e8f10dee76cde9ca3/docs/audits/2026-12-02-es-editions-watch-review-29859052458503-sources.json",
+      "pointer": "/issueObservations/4",
+      "originalLabel": "still-present"
+    }
+  ]
+}
