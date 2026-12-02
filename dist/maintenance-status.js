@@ -826,10 +826,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "version-release-watch",
       "name": "Version Release Watch",
-      "lastAttempt": "2026-12-01T07:55:26.760992Z",
+      "lastAttempt": "2026-12-02T08:04:46.366776Z",
       "lastSuccess": "2026-11-21T19:40:05.303Z",
       "outcome": "blocked",
-      "summary": "Reviewed registered Release sections. ES known issues, exact ITSI pairing and the malformed SOAR matrix remain open. ITSI source-history correction awaits candidate export qualification.",
+      "summary": "Reviewed 24 of 27 primary sections. Three guides retain incomplete source scope.",
       "history": [
         {
           "at": "2026-09-25T09:49:25.513366+00:00",
@@ -1831,9 +1831,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Reviewed registered Release sections. ES known issues, exact ITSI pairing and the malformed SOAR matrix remain open. ITSI source-history correction awaits candidate export qualification.",
           "scope": "27 primary Release Watch sections, corresponding owner questions and supporting SOC prerequisites."
+        },
+        {
+          "at": "2026-12-02T08:04:46.366776Z",
+          "outcome": "running",
+          "summary": "Reviewing current release evidence and reader reports.",
+          "scope": "Registered Release Watch sections and supporting SOC workflow."
+        },
+        {
+          "at": "2026-12-02T08:15:26.999Z",
+          "outcome": "blocked",
+          "summary": "Reviewed 24 of 27 primary sections. Three guides retain incomplete source scope.",
+          "scope": "ES 8.8 known-issue rows and deployment scope, exact ITSI 5.0.3 and Enterprise 10.2.x patch pairing, and SOAR 8.8 tested pairing and fixed-issue version disagreement."
         }
       ],
-      "scope": "27 primary Release Watch sections, corresponding owner questions and supporting SOC prerequisites."
+      "scope": "ES 8.8 known-issue rows and deployment scope, exact ITSI 5.0.3 and Enterprise 10.2.x patch pairing, and SOAR 8.8 tested pairing and fixed-issue version disagreement."
     },
     {
       "id": "es-editions-watch",
