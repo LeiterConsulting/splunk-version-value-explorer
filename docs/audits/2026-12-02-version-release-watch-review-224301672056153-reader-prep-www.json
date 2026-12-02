@@ -1,0 +1,158 @@
+{
+  "watchId": "version-release-watch",
+  "attempt": {
+    "taskId": "6aa950be0884819196ca3f8ae776f49b",
+    "schedulerRunId": "6e2fe30d-4d34-8320-8b84-9f1e74cf426a",
+    "scheduledFor": "2026-12-02T08:00:00Z",
+    "startedAt": "2026-12-02T08:04:46.366776Z",
+    "completedAt": null
+  },
+  "source": "prep",
+  "ownerReaderResult": {
+    "origin": "https://www.versioncompass.com",
+    "revision": "content-87aa427c3e07f6e399b88d3b",
+    "digest": "6a956d8919c6582422bbaa7ca80f66274cccdd28a00a53702feb2f2cef27081f",
+    "checkedAt": "2026-12-02T08:09:33.223Z",
+    "checks": [
+      {
+        "routeId": "prep11",
+        "sections": [
+          "prep11.discovery",
+          "prep11.operator",
+          "prep11.architecture",
+          "prep11.app-delivery",
+          "prep11.workload",
+          "prep11.cloud-option",
+          "prep11.context-versioning",
+          "prep11.context-ai"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "prep11.discovery",
+            "question": "Does this guide establish an official Enterprise 11.x release date or upgrade path?",
+            "routeId": "prep11",
+            "region": ".prep11-status",
+            "sourceId": "prep11enterprise",
+            "answer": "Release timing, deployment requirements and migration paths remain unconfirmed here.",
+            "claimIds": [
+              "prep11.release-scope"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6"
+          },
+          {
+            "capabilityId": "prep11.operator",
+            "question": "What exact Enterprise and Kubernetes versions does the 3.2.0 matrix list, and do the sources agree?",
+            "routeId": "prep11",
+            "region": "#prep11-operator-baseline",
+            "sourceId": "prep11operator",
+            "answer": "The 3.2 help matrix lists Kubernetes 1.32–1.37 and Enterprise 10.0.12–10.6.0.",
+            "claimIds": [
+              "prep11-operator-baseline"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/splunk-operator-for-kubernetes-guide/3.2/splunk-operator-for-kubernetes-overview/splunk-operator-compatibility-matrix"
+          },
+          {
+            "capabilityId": "prep11.architecture",
+            "question": "Can I treat a distributed non-clustered layout as resilient in a current Operator deployment?",
+            "routeId": "prep11",
+            "region": "#prep11-architecture-baseline",
+            "sourceId": "prep11architecture",
+            "answer": "It discourages distributed non-clustered deployments",
+            "claimIds": [
+              "prep11-architecture-baseline"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes"
+          },
+          {
+            "capabilityId": "prep11.app-delivery",
+            "question": "Does deploying an app through the Operator establish 11.x premium-app compatibility?",
+            "routeId": "prep11",
+            "region": "#prep11-app-delivery",
+            "sourceId": "prep11architecture",
+            "answer": "separate considerations for premium apps",
+            "claimIds": [
+              "prep11-app-delivery"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes"
+          },
+          {
+            "capabilityId": "prep11.workload",
+            "question": "Can I use workload pools and placement rules in Basic mode on Enterprise 10.6 Kubernetes?",
+            "routeId": "prep11",
+            "region": "#prep11-workload-baseline",
+            "sourceId": "prep11workload",
+            "answer": "Basic mode supports admission rules only.",
+            "claimIds": [
+              "prep11-workload-baseline"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/administer/manage-workloads/10.6/use-workload-management-on-kubernetes"
+          },
+          {
+            "capabilityId": "prep11.cloud-option",
+            "question": "Which operating-model plans should I prepare if I consider a managed Cloud migration?",
+            "routeId": "prep11",
+            "region": "#prep11-cloud-option",
+            "sourceId": "prep11migration",
+            "answer": "Cloud is a separate migration program.",
+            "claimIds": [
+              "prep11-cloud-option"
+            ],
+            "sourceUrl": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Readiness"
+          },
+          {
+            "capabilityId": "prep11.context-versioning",
+            "question": "How should integrations distinguish Enterprise from Cloud starting with 10.6?",
+            "routeId": "prep11",
+            "region": "#prep11-update-list",
+            "sourceId": "prep11platformnews",
+            "answer": "use supported product-identification methods",
+            "claimIds": [
+              "prep11-news-versioning"
+            ],
+            "sourceUrl": "https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html"
+          },
+          {
+            "capabilityId": "prep11.context-ai",
+            "question": "Did the September Cisco AI POD announcement define the Enterprise 11.x architecture?",
+            "routeId": "prep11",
+            "region": "#prep11-update-list",
+            "sourceId": "prep11ainews",
+            "answer": "AI Assistant as available and Agent Launchpad as coming later in 2026.",
+            "claimIds": [
+              "prep11-news-selfmanaged-ai"
+            ],
+            "sourceUrl": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-delivers-trusted-ai-at-scale-through-new-splunk-advancements.html"
+          }
+        ],
+        "checkedAt": "2026-12-02T08:09:23.064Z",
+        "htmlSha256": "fca2ecd0caca18fee5e748484321273ce5f46faa153b04af26f3fe5f94a4811e",
+        "pdfSha256": "5f13f7d3f2bc7824129972e910e31fc6e03d1ecd6cff82481ca342fe222b4062",
+        "status": "passed"
+      },
+      {
+        "routeId": "ai-overview",
+        "sections": [
+          "ai.discovery"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "ai.discovery",
+            "question": "Which official ES 8.8 AI capability is Controlled Availability, and are all operation and availability questions answered?",
+            "routeId": "ai-overview",
+            "region": "#ai-es-soc",
+            "sourceId": "aiEsAgents88",
+            "answer": "Autonomous Response Controlled Availability",
+            "claimIds": [
+              "ai-availability-backlog"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+          }
+        ],
+        "checkedAt": "2026-12-02T08:09:29.172Z",
+        "htmlSha256": "1558546a0d2d0f26130ffcc3fff31e77df51738a796512bbd97d86afe7a4c11d",
+        "pdfSha256": "533050e82197be055c1745c7bd499a2dcdcf938d7197a41b56301e452c68c9f8",
+        "status": "passed"
+      }
+    ]
+  }
+}

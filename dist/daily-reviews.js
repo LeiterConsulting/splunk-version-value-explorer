@@ -1,5 +1,5 @@
 window.VersionCompassDailyReviews = {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "sections": [
     {
       "id": "prep11.discovery",
@@ -7,10 +7,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:03:18.636858Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:07:26.717070Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "prep11.operator",
@@ -18,10 +18,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:03:18.637302Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:07:26.717426Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "prep11.architecture",
@@ -29,10 +29,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:03:18.637607Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:07:26.717732Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "prep11.app-delivery",
@@ -40,10 +40,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:03:18.637824Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:07:26.718131Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "prep11.workload",
@@ -51,10 +51,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:03:18.637932Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:07:26.718314Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "prep11.cloud-option",
@@ -62,10 +62,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:03:18.638200Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:07:26.718482Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "prep11.context-versioning",
@@ -73,10 +73,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:03:18.638431Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:07:26.718718Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "prep11.context-ai",
@@ -84,10 +84,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:03:18.638470Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:07:26.718755Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "advisor.agent-mode",
@@ -95,10 +95,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:02:17.847020Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:11:29.131572Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "advisor.itsi-versions",
@@ -106,10 +106,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:02:17.847295Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:11:29.131847Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "advisor.soc-workflow",
@@ -117,10 +117,10 @@ window.VersionCompassDailyReviews = {
       "owner": "es-editions-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-es-editions-watch-review-147125029456852-coverage.json",
+      "receipt": "docs/audits/2026-12-02-es-editions-watch-review-64883449772167-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T09:00:51.846797Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-es-editions-watch-review-147125029456852-coverage.json"
+      "lastAssessedAt": "2026-12-02T09:35:06.590070Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-es-editions-watch-review-64883449772167-coverage.json"
     },
     {
       "id": "exact.identity",
@@ -128,10 +128,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:02:17.843752Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:11:29.129085Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "exact.capabilities",
@@ -139,10 +139,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:02:17.845255Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:11:29.129974Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "exact.branch-security",
@@ -150,10 +150,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:02:17.845430Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:11:29.130162Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "exact.uf-useack",
@@ -161,10 +161,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:02:17.845492Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:11:29.130227Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "exact.uncertainty-parity",
@@ -172,10 +172,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:02:17.846126Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:11:29.130839Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "ai.discovery",
@@ -183,10 +183,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:03:18.636316Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:07:26.716695Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "ai.saia-itsi",
@@ -194,10 +194,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:02:17.847721Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:11:29.132350Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "ai.es-capabilities",
@@ -205,10 +205,10 @@ window.VersionCompassDailyReviews = {
       "owner": "es-editions-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-es-editions-watch-review-147125029456852-coverage.json",
+      "receipt": "docs/audits/2026-12-02-es-editions-watch-review-64883449772167-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T09:00:51.846793Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-es-editions-watch-review-147125029456852-coverage.json"
+      "lastAssessedAt": "2026-12-02T09:35:06.590059Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-es-editions-watch-review-64883449772167-coverage.json"
     },
     {
       "id": "ai.observability-capabilities",
@@ -216,10 +216,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:02:18.005610Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:11:29.210465Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "ai.regional-platform",
@@ -227,10 +227,10 @@ window.VersionCompassDailyReviews = {
       "owner": "csp-fedramp-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-csp-fedramp-watch-review-34224766417669-coverage.json",
+      "receipt": "docs/audits/2026-12-02-csp-fedramp-watch-review-44159072916154-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T10:06:22.162107Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-csp-fedramp-watch-review-34224766417669-coverage.json"
+      "lastAssessedAt": "2026-12-02T10:03:36.680101Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-csp-fedramp-watch-review-44159072916154-coverage.json"
     },
     {
       "id": "ai.regional-es",
@@ -238,10 +238,10 @@ window.VersionCompassDailyReviews = {
       "owner": "csp-fedramp-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-csp-fedramp-watch-review-34224766417669-coverage.json",
+      "receipt": "docs/audits/2026-12-02-csp-fedramp-watch-review-44159072916154-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T10:05:47.955909Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-csp-fedramp-watch-review-34224766417669-coverage.json"
+      "lastAssessedAt": "2026-12-02T10:03:36.680108Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-csp-fedramp-watch-review-44159072916154-coverage.json"
     },
     {
       "id": "ai.regional-observability",
@@ -249,10 +249,10 @@ window.VersionCompassDailyReviews = {
       "owner": "csp-fedramp-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-csp-fedramp-watch-review-34224766417669-coverage.json",
+      "receipt": "docs/audits/2026-12-02-csp-fedramp-watch-review-44159072916154-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T10:06:50.190460+00:00",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-csp-fedramp-watch-review-34224766417669-coverage.json"
+      "lastAssessedAt": "2026-12-02T10:03:36.680110Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-csp-fedramp-watch-review-44159072916154-coverage.json"
     },
     {
       "id": "release-guide.enterprise",
@@ -260,10 +260,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:02:18.074595Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:11:54.401966Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "release-guide.cloud",
@@ -271,10 +271,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:02:17.952142Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:14:14.085550Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "release-guide.enterprise-to-cloud",
@@ -282,10 +282,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:02:18.005335Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:11:29.210180Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "release-guide.es",
@@ -293,10 +293,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "deferred",
       "reviewedOnDate": false,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": {
         "owner": "version-release-watch",
-        "reviewBy": "2026-12-02"
+        "reviewBy": "2026-12-03"
       },
       "lastAssessedAt": "2026-11-25T08:15:07.717976Z",
       "lastAssessmentReceipt": "docs/audits/2026-11-25-version-release-watch-review-107448648100193-coverage.json"
@@ -307,10 +307,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "deferred",
       "reviewedOnDate": false,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": {
         "owner": "version-release-watch",
-        "reviewBy": "2026-12-02"
+        "reviewBy": "2026-12-03"
       },
       "lastAssessedAt": "2026-11-25T08:15:07.717979Z",
       "lastAssessmentReceipt": "docs/audits/2026-11-25-version-release-watch-review-107448648100193-coverage.json"
@@ -321,10 +321,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:02:18.002160Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:14:14.085550Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "release-guide.soar",
@@ -332,10 +332,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "deferred",
       "reviewedOnDate": false,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": {
         "owner": "version-release-watch",
-        "reviewBy": "2026-12-02"
+        "reviewBy": "2026-12-03"
       },
       "lastAssessedAt": "2026-11-28T08:17:44.407170+00:00",
       "lastAssessmentReceipt": "docs/audits/2026-11-28-version-release-watch-review-3686698324255-coverage.json"
@@ -346,10 +346,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:02:17.842099Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:14:14.085550Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "release-guide.heavy-forwarder",
@@ -357,10 +357,10 @@ window.VersionCompassDailyReviews = {
       "owner": "version-release-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json",
+      "receipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:02:17.843137Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-version-release-watch-review-262071337501240-coverage.json"
+      "lastAssessedAt": "2026-12-02T08:14:14.085550Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-version-release-watch-review-224301672056153-coverage.json"
     },
     {
       "id": "es-editions.licensing",
@@ -368,10 +368,10 @@ window.VersionCompassDailyReviews = {
       "owner": "es-editions-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-es-editions-watch-review-147125029456852-coverage.json",
+      "receipt": "docs/audits/2026-12-02-es-editions-watch-review-64883449772167-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:58:11.229242Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-es-editions-watch-review-147125029456852-coverage.json"
+      "lastAssessedAt": "2026-12-02T09:30:27.014771Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-es-editions-watch-review-64883449772167-coverage.json"
     },
     {
       "id": "es-editions.history",
@@ -379,10 +379,10 @@ window.VersionCompassDailyReviews = {
       "owner": "es-editions-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-es-editions-watch-review-147125029456852-coverage.json",
+      "receipt": "docs/audits/2026-12-02-es-editions-watch-review-64883449772167-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:58:38.616642Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-es-editions-watch-review-147125029456852-coverage.json"
+      "lastAssessedAt": "2026-12-02T09:31:50.728529Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-es-editions-watch-review-64883449772167-coverage.json"
     },
     {
       "id": "es-editions.deployment",
@@ -390,24 +390,21 @@ window.VersionCompassDailyReviews = {
       "owner": "es-editions-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-es-editions-watch-review-147125029456852-coverage.json",
+      "receipt": "docs/audits/2026-12-02-es-editions-watch-review-64883449772167-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T08:58:38.617062Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-es-editions-watch-review-147125029456852-coverage.json"
+      "lastAssessedAt": "2026-12-02T09:32:20.903269Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-es-editions-watch-review-64883449772167-coverage.json"
     },
     {
       "id": "es-editions.workflows",
       "title": "ES feature and workflow dependencies",
       "owner": "es-editions-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
-      "receipt": "docs/audits/2026-12-01-es-editions-watch-review-147125029456852-coverage.json",
-      "followUp": {
-        "owner": "es-editions-watch",
-        "reviewBy": "2026-12-02"
-      },
-      "lastAssessedAt": "2026-11-30T09:04:10.569002Z",
-      "lastAssessmentReceipt": "docs/audits/2026-11-30-es-editions-watch-review-229473354995952-coverage.json"
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
+      "receipt": "docs/audits/2026-12-02-es-editions-watch-review-64883449772167-coverage.json",
+      "followUp": null,
+      "lastAssessedAt": "2026-12-02T09:32:44.750261Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-es-editions-watch-review-64883449772167-coverage.json"
     },
     {
       "id": "cloud-environment.regions",
@@ -415,10 +412,10 @@ window.VersionCompassDailyReviews = {
       "owner": "csp-fedramp-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-csp-fedramp-watch-review-34224766417669-coverage.json",
+      "receipt": "docs/audits/2026-12-02-csp-fedramp-watch-review-44159072916154-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T10:06:22.162107Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-csp-fedramp-watch-review-34224766417669-coverage.json"
+      "lastAssessedAt": "2026-12-02T10:03:36.678481Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-csp-fedramp-watch-review-44159072916154-coverage.json"
     },
     {
       "id": "cloud-environment.experience",
@@ -426,10 +423,10 @@ window.VersionCompassDailyReviews = {
       "owner": "csp-fedramp-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-csp-fedramp-watch-review-34224766417669-coverage.json",
+      "receipt": "docs/audits/2026-12-02-csp-fedramp-watch-review-44159072916154-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T10:06:22.162107Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-csp-fedramp-watch-review-34224766417669-coverage.json"
+      "lastAssessedAt": "2026-12-02T10:03:36.678466Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-csp-fedramp-watch-review-44159072916154-coverage.json"
     },
     {
       "id": "cloud-environment.fedramp",
@@ -437,10 +434,10 @@ window.VersionCompassDailyReviews = {
       "owner": "csp-fedramp-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-csp-fedramp-watch-review-34224766417669-coverage.json",
+      "receipt": "docs/audits/2026-12-02-csp-fedramp-watch-review-44159072916154-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T10:04:32.620189Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-csp-fedramp-watch-review-34224766417669-coverage.json"
+      "lastAssessedAt": "2026-12-02T10:02:12.175727Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-csp-fedramp-watch-review-44159072916154-coverage.json"
     },
     {
       "id": "cloud-environment.product-services",
@@ -448,10 +445,10 @@ window.VersionCompassDailyReviews = {
       "owner": "csp-fedramp-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-01-csp-fedramp-watch-review-34224766417669-coverage.json",
+      "receipt": "docs/audits/2026-12-02-csp-fedramp-watch-review-44159072916154-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-01T10:06:22.162107Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-01-csp-fedramp-watch-review-34224766417669-coverage.json"
+      "lastAssessedAt": "2026-12-02T10:03:36.678483Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-02-csp-fedramp-watch-review-44159072916154-coverage.json"
     }
   ]
 };
