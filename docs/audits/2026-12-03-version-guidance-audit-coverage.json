@@ -1,0 +1,1924 @@
+{
+  "schemaVersion": 1,
+  "registryVersion": "1.5.2",
+  "watchId": "version-guidance-audit",
+  "runId": "2026-12-03-version-guidance-audit-dc2b1fc2",
+  "kind": "saved-task-execution",
+  "outcome": "partial",
+  "claimedComplete": false,
+  "execution": {
+    "taskId": "6aa953b3525c81918e61d1584274573e",
+    "schedulerRunId": "dc2b1fc2-24b4-8332-ba47-d0d78bcb4a32",
+    "scheduledFor": "2026-12-03T11:15:00Z",
+    "startedAt": "2026-12-03T11:33:38.156997Z",
+    "completedAt": null
+  },
+  "coverage": [
+    {
+      "capabilityId": "prep11.discovery",
+      "disposition": "assessed-no-change",
+      "qualification": "Checked the three exact official release/announcement channels and bounded official-domain 11.x searches. No qualifying Enterprise11.x announcement was located. This search result does not establish absence, a future release date or compatibility.",
+      "discoveredAt": "2026-12-03T11:52:08.176Z",
+      "retrievedAt": null,
+      "assessedAt": "2026-12-03T11:57:04.417Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11enterprise",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:32.091359Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6 | Release introduction; upgrade and system-requirement links | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6\",\"checkedAt\":\"2026-12-03T11:44:26.805238Z\",\"retrievedAt\":\"2026-12-03T11:44:32.091359Z\",\"status\":200,\"bytes\":169223,\"sha256\":\"26ce1829b2526720cb8004fcc41e6e4d416b0ef21e032be1ee33bbe4ffa3e8ce\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/bfcc8adc3f5cf62972b70c7472e610b44eec1fb1bab506a95ef582548e896fbd.html\"}"
+        },
+        {
+          "sourceId": "prep11platformnews",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:32.421988Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html | Keep Apps and Integrations Ready for Updated Versioning | {\"url\":\"https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html\",\"checkedAt\":\"2026-12-03T11:44:25.676335Z\",\"retrievedAt\":\"2026-12-03T11:44:32.421988Z\",\"status\":200,\"bytes\":32301,\"sha256\":\"bb1360ea2476c64264752f1d6ccbdfb25498124c590c17043854f82b8a8983da\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/59c62408be87d237cbad69969be1afd8dadcaedb9d65b74a039fd55e42aab13b.html\"}"
+        },
+        {
+          "sourceId": "prep11ainews",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:56:29.794Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-delivers-trusted-ai-at-scale-through-new-splunk-advancements.html | Self-managed Splunk AI, accelerated by NVIDIA | official indexed full named section; original direct403 retained, indexed body digest unavailable."
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11.release-scope",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11enterprise",
+            "prep11platformnews",
+            "prep11ainews"
+          ],
+          "assessedAt": "2026-12-03T11:57:04.417Z",
+          "evidence": "Checked the three exact official release/announcement channels and bounded official-domain 11.x searches. No qualifying Enterprise11.x announcement was located. This search result does not establish absence, a future release date or compatibility.",
+          "qualification": "Release timing, stage, deployment, upgrade/pairing/security and Cloud questions; no universal absence inference."
+        }
+      ]
+    },
+    {
+      "capabilityId": "prep11.operator",
+      "disposition": "assessed-no-change",
+      "qualification": "Help lists SOK3.2.0 September24, Kubernetes1.32–1.37 and Enterprise10.0.12–10.6.0; changelog September8 lists Kubernetes1.32–1.36 and Enterprise10.6.0. Both require Queue secretKeyRef migration. Preserve these two tuples and Operator-first sequencing, with no11.x certification.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": "2026-12-03T11:52:08.176Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11operator",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:45.087692Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/splunk-operator-for-kubernetes-guide/3.2/splunk-operator-for-kubernetes-overview/splunk-operator-compatibility-matrix | SOK to Splunk Enterprise version compatibility; Upgrade path guidance | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/splunk-operator-for-kubernetes-guide/3.2/splunk-operator-for-kubernetes-overview/splunk-operator-compatibility-matrix\",\"checkedAt\":\"2026-12-03T11:44:39.272232Z\",\"retrievedAt\":\"2026-12-03T11:44:45.087692Z\",\"status\":200,\"bytes\":195846,\"sha256\":\"b2c7d8c9bdbee5f706ea4dafc5d4431cf31a71074968d7b40c00ba227f808df0\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/38ea61653efc35624ca75414ca5b3817ddb85a1dc62042b838f2870586050d4c.html\"}"
+        },
+        {
+          "sourceId": "prep11changelog",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:25.934865Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://splunk.github.io/splunk-operator/reference/ChangeLog.html | 3.2.0 (2026-09-08); Breaking Changes; Supported Kubernetes and Splunk versions | {\"url\":\"https://splunk.github.io/splunk-operator/reference/ChangeLog.html\",\"checkedAt\":\"2026-12-03T11:44:19.694763Z\",\"retrievedAt\":\"2026-12-03T11:44:25.934865Z\",\"status\":200,\"bytes\":83468,\"sha256\":\"26ab5b4459deeb2ae2d6fd8ad0f544e8c7ddbda5d85880e2b6805fffb833908e\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/158dd0c40e435bfe9abc9351da5571f41da75bbba08f33e1ef8065d6e6a820e9.html\"}"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-operator-baseline",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11operator",
+            "prep11changelog"
+          ],
+          "assessedAt": "2026-12-03T11:52:08.176Z",
+          "evidence": "Help lists SOK3.2.0 September24, Kubernetes1.32–1.37 and Enterprise10.0.12–10.6.0; changelog September8 lists Kubernetes1.32–1.36 and Enterprise10.6.0. Both require Queue secretKeyRef migration. Preserve these two tuples and Operator-first sequencing, with no11.x certification.",
+          "qualification": "Preserve both published scopes. Confirm the exact Kubernetes, Operator and Enterprise combination before using it; neither source certifies 11.x."
+        }
+      ]
+    },
+    {
+      "capabilityId": "prep11.architecture",
+      "disposition": "assessed-no-change",
+      "qualification": "Read Deployment Options, Storage Considerations and Resilience/Scaling. Production requires SmartStore plus persistent hot-data/configuration storage. Single-site has no cross-location recovery; multisite is within one region. Recovery depends on Kubernetes and storage, and HPA/PDB do not establish an11.x sizing or disaster-recovery guarantee.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": "2026-12-03T11:52:08.176Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11architecture",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:45:10.014080Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes | Deployment Options; Storage Considerations; Application Lifecycle Management / App Framework / Premium Apps; Resilience and Scaling | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes\",\"checkedAt\":\"2026-12-03T11:45:04.303197Z\",\"retrievedAt\":\"2026-12-03T11:45:10.014080Z\",\"status\":200,\"bytes\":188962,\"sha256\":\"ede2ce2494fc2ba8c8fc1c5185b33ceb9d9eaabe0a1517c7735808a2430fc51c\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/1debb0a2703fb7ee519355b3b4875bf00fd4f697bd11f6828a47d06d1524a458.html\"}"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-architecture-baseline",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11architecture"
+          ],
+          "assessedAt": "2026-12-03T11:52:08.176Z",
+          "evidence": "Read Deployment Options, Storage Considerations and Resilience/Scaling. Production requires SmartStore plus persistent hot-data/configuration storage. Single-site has no cross-location recovery; multisite is within one region. Recovery depends on Kubernetes and storage, and HPA/PDB do not establish an11.x sizing or disaster-recovery guarantee.",
+          "qualification": "Current architecture guidance is preparation context. An 11.x topology, sizing or migration requirement is not established."
+        }
+      ]
+    },
+    {
+      "capabilityId": "prep11.app-delivery",
+      "disposition": "assessed-no-change",
+      "qualification": "Separately assessed App Framework and Premium Apps. Object-storage distribution requires secure credentials, read-only access and TLS1.2+; it does not validate app contents or compatibility. ES indexer supplemental app needs manual extraction/deployment; ITSI add-ons need their own support evidence. These deployment mechanisms do not establish11.x pairings.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": "2026-12-03T11:52:08.176Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11architecture",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:45:10.014080Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes | Deployment Options; Storage Considerations; Application Lifecycle Management / App Framework / Premium Apps; Resilience and Scaling | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes\",\"checkedAt\":\"2026-12-03T11:45:04.303197Z\",\"retrievedAt\":\"2026-12-03T11:45:10.014080Z\",\"status\":200,\"bytes\":188962,\"sha256\":\"ede2ce2494fc2ba8c8fc1c5185b33ceb9d9eaabe0a1517c7735808a2430fc51c\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/1debb0a2703fb7ee519355b3b4875bf00fd4f697bd11f6828a47d06d1524a458.html\"}"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-app-delivery",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11architecture"
+          ],
+          "assessedAt": "2026-12-03T11:52:08.176Z",
+          "evidence": "Separately assessed App Framework and Premium Apps. Object-storage distribution requires secure credentials, read-only access and TLS1.2+; it does not validate app contents or compatibility. ES indexer supplemental app needs manual extraction/deployment; ITSI add-ons need their own support evidence. These deployment mechanisms do not establish11.x pairings.",
+          "qualification": "App installation and a container image do not prove ES, ITSI, SOAR or third-party compatibility with 11.x."
+        }
+      ]
+    },
+    {
+      "capabilityId": "prep11.workload",
+      "disposition": "assessed-no-change",
+      "qualification": "Exact10.6 Modes and activation/status sections distinguish Advanced writable CPU/memory cgroups and full pools/rules from Basic admission-only. allow_basic defaults false; Basic omits pools/categories, requires the explicit admission rule type, and expected Advanced preflight warnings do not imply misconfiguration.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": "2026-12-03T11:52:08.176Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11workload",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:45:15.430231Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/administer/manage-workloads/10.6/use-workload-management-on-kubernetes | Workload management modes | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/administer/manage-workloads/10.6/use-workload-management-on-kubernetes\",\"checkedAt\":\"2026-12-03T11:45:10.015000Z\",\"retrievedAt\":\"2026-12-03T11:45:15.430231Z\",\"status\":200,\"bytes\":143923,\"sha256\":\"dd34fd41eb7d3cf6fe21bd9c09e086dc3f2221e43da3db27cf74cd004ec92c0b\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/617c72730ee0b4f2b3800cdd9e73c65b49b20bf8da6cacf815c95c6c1affd861.html\"}"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-workload-baseline",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11workload"
+          ],
+          "assessedAt": "2026-12-03T11:52:08.176Z",
+          "evidence": "Exact10.6 Modes and activation/status sections distinguish Advanced writable CPU/memory cgroups and full pools/rules from Basic admission-only. allow_basic defaults false; Basic omits pools/categories, requires the explicit admission rule type, and expected Advanced preflight warnings do not imply misconfiguration.",
+          "qualification": "Basic mode does not establish full workload-pool or placement-rule parity. This is current-release behavior, not an 11.x promise."
+        }
+      ]
+    },
+    {
+      "capabilityId": "prep11.cloud-option",
+      "disposition": "assessed-no-change",
+      "qualification": "The readiness guide covers staffing, bidirectional communications and post-migration role transition. Value stewardship, optimization and redeployment are choices, not guaranteed headcount reduction or a certified migration/authorization path.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": "2026-12-03T11:52:08.176Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11migration",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:25.675858Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Readiness | Organizational readiness guide: staffing plan, communications plan and post-migration staffing transition plan | {\"url\":\"https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Readiness\",\"checkedAt\":\"2026-12-03T11:44:19.695705Z\",\"retrievedAt\":\"2026-12-03T11:44:25.675858Z\",\"status\":200,\"bytes\":84476,\"sha256\":\"53c493a7bce4694278d406c2604ae92a5829225139bbbe941bd622b0f503f28d\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/0dc4e0db3ee4479ef5667b48a168e686e59920662d1e8ae22c259f9212eb7ebd.html\"}"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-cloud-option",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11migration"
+          ],
+          "assessedAt": "2026-12-03T11:52:08.176Z",
+          "evidence": "The readiness guide covers staffing, bidirectional communications and post-migration role transition. Value stewardship, optimization and redeployment are choices, not guaranteed headcount reduction or a certified migration/authorization path.",
+          "qualification": "Cloud is a separate migration program. Enterprise announcements do not establish Cloud rollout, entitlement or FedRAMP Moderate/High authorization."
+        }
+      ]
+    },
+    {
+      "capabilityId": "prep11.context-versioning",
+      "disposition": "assessed-no-change",
+      "qualification": "The September30 10.6 announcement directs apps and automation to supported product-identification methods instead of relying only on version numbers. This is current-release preparation, not an11.x announcement.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": "2026-12-03T11:52:08.176Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11platformnews",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:32.421988Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html | Keep Apps and Integrations Ready for Updated Versioning | {\"url\":\"https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html\",\"checkedAt\":\"2026-12-03T11:44:25.676335Z\",\"retrievedAt\":\"2026-12-03T11:44:32.421988Z\",\"status\":200,\"bytes\":32301,\"sha256\":\"bb1360ea2476c64264752f1d6ccbdfb25498124c590c17043854f82b8a8983da\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/59c62408be87d237cbad69969be1afd8dadcaedb9d65b74a039fd55e42aab13b.html\"}"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-news-versioning",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11platformnews"
+          ],
+          "assessedAt": "2026-12-03T11:52:08.176Z",
+          "evidence": "The September30 10.6 announcement directs apps and automation to supported product-identification methods instead of relying only on version numbers. This is current-release preparation, not an11.x announcement.",
+          "qualification": "This is published 10.6 guidance and a useful preparation task. It does not announce an 11.x release or a migration path."
+        }
+      ]
+    },
+    {
+      "capabilityId": "prep11.context-ai",
+      "disposition": "assessed-no-change",
+      "qualification": "The September15 announcement scopes AI POD to Kubernetes-based self-managed AI, including on-premises/private-cloud/air-gapped environments. AI POD and Assistant were announced available; Launchpad was planned later in2026. The dated announcement does not prove later delivery or an11.x requirement.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": "2026-12-03T11:57:04.417Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11ainews",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:56:29.794Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-delivers-trusted-ai-at-scale-through-new-splunk-advancements.html | Self-managed Splunk AI, accelerated by NVIDIA | official indexed full named section; original direct403 retained, indexed body digest unavailable."
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-news-selfmanaged-ai",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11ainews"
+          ],
+          "assessedAt": "2026-12-03T11:57:04.417Z",
+          "evidence": "The September15 announcement scopes AI POD to Kubernetes-based self-managed AI, including on-premises/private-cloud/air-gapped environments. AI POD and Assistant were announced available; Launchpad was planned later in2026. The dated announcement does not prove later delivery or an11.x requirement.",
+          "qualification": "The statement is specific to self-managed AI and Cisco AI POD for Splunk. It does not establish an 11.x deployment model or confirm later delivery of the named planned feature."
+        }
+      ]
+    },
+    {
+      "capabilityId": "advisor.agent-mode",
+      "disposition": "assessed-no-change",
+      "qualification": "Read all six registered2.3.6 sources. Feature guide minimum10.1+, ModelRuntime and fifteen AWS service locations conflict with installer/SAIA-9918 exclusion of2.2–2.3.6 CloudConnected. The2.1.1 token-reset workaround excludes AgentMode. Retain this historical feature/installation conflict, external-model boundary and separate current2.4 path without inheriting tenant enablement or authorization.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": "2026-12-03T11:52:08.176Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiSaiaInstall",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:45:10.017410Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers | FedRAMP deployments; supported regions; version compatibility | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers\",\"checkedAt\":\"2026-12-03T11:45:04.087008Z\",\"retrievedAt\":\"2026-12-03T11:45:10.017410Z\",\"status\":200,\"bytes\":183789,\"sha256\":\"a2f22fd08e4e87f108779501f4c042391be84e2e2954c4e84b364359852ccd31\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/933d52078c21646b9f1b3a3e007b1ffdaa915ffa03012efb8e699a01c64c6fb0.html\"}"
+        },
+        {
+          "sourceId": "aiSaiaAbout",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:32.271915Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant | Requirements; features; ITSI subagent; where the assistant runs | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant\",\"checkedAt\":\"2026-12-03T11:44:26.992764Z\",\"retrievedAt\":\"2026-12-03T11:44:32.271915Z\",\"status\":200,\"bytes\":162682,\"sha256\":\"131d59c180507b83b53768d287564b79353e017211a7e428d64338aa4a7208c4\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/a7af3e985cbd086d3974a136b3317d41208cf4eae147d0c162f85c5d72db1d24.html\"}"
+        },
+        {
+          "sourceId": "aiSaiaAgentMode",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:39.271693Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant | Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant\",\"checkedAt\":\"2026-12-03T11:44:32.091755Z\",\"retrievedAt\":\"2026-12-03T11:44:39.271693Z\",\"status\":200,\"bytes\":202546,\"sha256\":\"3841d047ec131acc989af0ea6c630dfcb3c5692a025126389876e9b69ccd1f9d\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/a4b22ed4024fa0c247ca1b972194bc8a12e387ce66ccc878aa0890795edebea3.html\"}"
+        },
+        {
+          "sourceId": "aiSaiaModelRuntime",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:39.203317Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant | Supported regions; Feature availability and region standard; Using Model Runtime; Turn Model Runtime on or off | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant\",\"checkedAt\":\"2026-12-03T11:44:32.272165Z\",\"retrievedAt\":\"2026-12-03T11:44:39.203317Z\",\"status\":200,\"bytes\":175749,\"sha256\":\"2a288b8aebf73d1e33e18dd4c63095b441edf76f45ea24a59c87ed6fc7ee1084\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/b2af8c3f2c5d15149dde4350eb06c8f89e3aff7129fd3125de878dbad5c45ab7.html\"}"
+        },
+        {
+          "sourceId": "aiSaiaCloudConnected",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:45:15.415807Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected | Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data | {\"url\":\"https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected\",\"checkedAt\":\"2026-12-03T11:45:10.017658Z\",\"retrievedAt\":\"2026-12-03T11:45:15.415807Z\",\"status\":200,\"bytes\":178951,\"sha256\":\"f90f62a144bc7de2b42887fd5a85563f362f352c17a1fcdc0ea39824b9566135\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/8f71af7acdb0a6fe115bdf9e7da4fe13858b83c8f8c5c1a83b477bcc8790df49.html\"}"
+        },
+        {
+          "sourceId": "aiSaiaKnownIssues",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:44.745105Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues | SAIA-9918 Cloud Connected access and 2.1.1 workaround | {\"url\":\"https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues\",\"checkedAt\":\"2026-12-03T11:44:39.203972Z\",\"retrievedAt\":\"2026-12-03T11:44:44.745105Z\",\"status\":200,\"bytes\":143761,\"sha256\":\"3274fbe00bc118dc89f04b3ba85ca66a7d7f92834ae5947cd2dd70120ce89b41\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/c8748b9943e651ffba545d7c322858f8dea59818257ad66ca2ffdafa4e525af6.html\"}"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "ai-saia-agent",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaInstall",
+            "aiSaiaAbout",
+            "aiSaiaAgentMode",
+            "aiSaiaModelRuntime",
+            "aiSaiaCloudConnected",
+            "aiSaiaKnownIssues"
+          ],
+          "assessedAt": "2026-12-03T11:52:08.176Z",
+          "evidence": "Read all six registered2.3.6 sources. Feature guide minimum10.1+, ModelRuntime and fifteen AWS service locations conflict with installer/SAIA-9918 exclusion of2.2–2.3.6 CloudConnected. The2.1.1 token-reset workaround excludes AgentMode. Retain this historical feature/installation conflict, external-model boundary and separate current2.4 path without inheriting tenant enablement or authorization.",
+          "qualification": "Feature-specific Platform minimum, Cloud Connected app minimum, AWS AI service locations and Model Runtime requirements, with explicit routing and data-boundary uncertainty. Exclusions: Full app/Platform compatibility, tenant activation, entitlement and regulated authorization are not established. Current Cloud Connected exclusion/feature-guide disagreement and planned future support remain explicit; no positive Enterprise path from a minimum alone."
+        }
+      ]
+    },
+    {
+      "capabilityId": "advisor.itsi-versions",
+      "disposition": "assessed-no-change",
+      "qualification": "The About source names ITSI5.0+, MCP1.2.1+ and Assistant2.2+ for six ITSI tools. These minimums do not certify a complete pairing or ITSI-specific Dublin rollout; the independently read SAIA-10157 excludes2.3.6/MCP2.1.0. Installer base regions and minimums do not resolve feature rollout.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": "2026-12-03T11:52:08.176Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiSaiaAbout",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:32.271915Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant | Requirements; features; ITSI subagent; where the assistant runs | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant\",\"checkedAt\":\"2026-12-03T11:44:26.992764Z\",\"retrievedAt\":\"2026-12-03T11:44:32.271915Z\",\"status\":200,\"bytes\":162682,\"sha256\":\"131d59c180507b83b53768d287564b79353e017211a7e428d64338aa4a7208c4\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/a7af3e985cbd086d3974a136b3317d41208cf4eae147d0c162f85c5d72db1d24.html\"}"
+        },
+        {
+          "sourceId": "aiSaiaInstall",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:45:10.017410Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers | FedRAMP deployments; supported regions; version compatibility | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers\",\"checkedAt\":\"2026-12-03T11:45:04.087008Z\",\"retrievedAt\":\"2026-12-03T11:45:10.017410Z\",\"status\":200,\"bytes\":183789,\"sha256\":\"a2f22fd08e4e87f108779501f4c042391be84e2e2954c4e84b364359852ccd31\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/933d52078c21646b9f1b3a3e007b1ffdaa915ffa03012efb8e699a01c64c6fb0.html\"}"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "ai-itsi-subagent",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaAbout",
+            "aiSaiaInstall"
+          ],
+          "assessedAt": "2026-12-03T11:52:08.176Z",
+          "evidence": "The About source names ITSI5.0+, MCP1.2.1+ and Assistant2.2+ for six ITSI tools. These minimums do not certify a complete pairing or ITSI-specific Dublin rollout; the independently read SAIA-10157 excludes2.3.6/MCP2.1.0. Installer base regions and minimums do not resolve feature rollout.",
+          "qualification": "Three documented version minimums, missing dependencies and the next pairing/enablement questions. Exclusions: Meeting the minimums does not establish a supported complete pairing or subagent-specific regional rollout."
+        }
+      ]
+    },
+    {
+      "capabilityId": "advisor.soc-workflow",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiEsAgents88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:26.992442Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security | Agent and component edition notes; compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, AI SOC Analyst, Malware/Phishing and SOP agents; agentic chat model note | {\"url\":\"https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security\",\"checkedAt\":\"2026-12-03T11:44:19.692762Z\",\"retrievedAt\":\"2026-12-03T11:44:26.992442Z\",\"status\":200,\"bytes\":197012,\"sha256\":\"ec741f65c406b644595d7fb41ad30422dba3a412ecb8600b07acc91fe2c98ba6\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/0b963040d7879579354b687d6fa5e6bb57b0a8790ded306539b2d238780e3f4f.html\"}"
+        },
+        {
+          "sourceId": "aiEsSocTask88",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security | Cloud and CMP prerequisites; existing-finding and per-detection/per-tenant limits; frontier-model, connector, action and asset-role permissions | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiEsSocTask87",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.7/ai-assistant-in-security-and-agentic-capabilities/setting-up-the-ai-soc-analyst-agentic-workflow-in-splunk-enterprise-security | Cloud prerequisites; existing-finding and per-detection/per-tenant limits; model, connector, action and asset-role permissions | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiEsRelease88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:26.804827Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security | ES 8.8 Controlled Availability | {\"url\":\"https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security\",\"checkedAt\":\"2026-12-03T11:44:19.693635Z\",\"retrievedAt\":\"2026-12-03T11:44:26.804827Z\",\"status\":200,\"bytes\":217589,\"sha256\":\"53da3871c5fd449b80146c675dc90dcbb2dd1093887b386b88acf1e49dcb5cf4\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/d10f9ac6604ba17d7875f05337a690c2939366ca3ca70e8a529b69605c0a7e9f.html\"}"
+        },
+        {
+          "sourceId": "aiEsTriageNote88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:26.992442Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security | SOC analyst Triage/Response note; aggregate AI SOC Analyst availability row | {\"url\":\"https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security\",\"checkedAt\":\"2026-12-03T11:44:19.692762Z\",\"retrievedAt\":\"2026-12-03T11:44:26.992442Z\",\"status\":200,\"bytes\":197012,\"sha256\":\"ec741f65c406b644595d7fb41ad30422dba3a412ecb8600b07acc91fe2c98ba6\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/0b963040d7879579354b687d6fa5e6bb57b0a8790ded306539b2d238780e3f4f.html\"}"
+        },
+        {
+          "sourceId": "aiSaiaInstall",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:45:10.017410Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers | FedRAMP deployments; supported regions; version compatibility | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers\",\"checkedAt\":\"2026-12-03T11:45:04.087008Z\",\"retrievedAt\":\"2026-12-03T11:45:10.017410Z\",\"status\":200,\"bytes\":183789,\"sha256\":\"a2f22fd08e4e87f108779501f4c042391be84e2e2954c4e84b364359852ccd31\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/933d52078c21646b9f1b3a3e007b1ffdaa915ffa03012efb8e699a01c64c6fb0.html\"}"
+        },
+        {
+          "sourceId": "aiEsRegions88",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability | Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiEsEditions",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions | Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent advisor.soc-workflow against all exact mapped official sections and selected report answers; coordinate remaining source gaps with es-editions-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "exact.identity",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "exact94",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/whats-new/welcome-to-splunk-enterprise-9.4 | 9.4 release headings; 9.4.3 filterType default and later documentation visibility | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/whats-new/welcome-to-splunk-enterprise-9.4\",\"checkedAt\":\"2026-12-03T11:44:44.745499Z\",\"retrievedAt\":\"2026-12-03T11:44:52.771420Z\",\"status\":0,\"bytes\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"method\":\"plain public curl GET\",\"outcome\":\"blocked\",\"error\":\"curl: (28) Connection timed out after 8003 milliseconds\\n\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/d95d8d162e19767e15fbe5f7a6f4893a43a85f7fc58d8d634085a53dede32bef.html\"}"
+        },
+        {
+          "sourceId": "exact104",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:45:04.302886Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4 | 10.4 TLS 1.3 and legacy TLS availability; 10.4.2/10.4.3 UF warning; maintenance release headings | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4\",\"checkedAt\":\"2026-12-03T11:44:58.708814Z\",\"retrievedAt\":\"2026-12-03T11:45:04.302886Z\",\"status\":200,\"bytes\":193325,\"sha256\":\"da7822e7656b1df654dcf4a080c7e462f953de844662ee8972434a89f0d1e5b0\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/813d73059717d55b846973c4d43f088dd1781fffe167d895d71956de592a4a0f.html\"}"
+        },
+        {
+          "sourceId": "exactUF",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues | Important: UF 10.4.2 warning; fixed in UF 10.4.3; receiver acknowledgements | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues\",\"checkedAt\":\"2026-12-03T11:44:45.088608Z\",\"retrievedAt\":\"2026-12-03T11:44:53.114830Z\",\"status\":0,\"bytes\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"method\":\"plain public curl GET\",\"outcome\":\"blocked\",\"error\":\"curl: (28) Connection timed out after 8003 milliseconds\\n\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/559bb70feefef2142ae7b32b3d969ea3f4f18939a6c7bea47d9944aa1a6d0a9e.html\"}"
+        },
+        {
+          "sourceId": "exactSecurity",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:44.536308Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://advisory.splunk.com/advisories/SVD-2026-1007 | Product Status; CVE-2026-76288 Description and Mitigations. Other CVEs are outside this pilot. | {\"url\":\"https://advisory.splunk.com/advisories/SVD-2026-1007\",\"checkedAt\":\"2026-12-03T11:44:39.272003Z\",\"retrievedAt\":\"2026-12-03T11:44:44.536308Z\",\"status\":200,\"bytes\":46462,\"sha256\":\"c0d93b514cc692d38e90880245d68d352cc312298081ed889feac3e062e2386b\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/c66621e4448f14c6d7915b44af4524ac2d7029d466bc6a37f2b65bdf48af5e43.html\"}"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent exact.identity against all exact mapped official sections and selected report answers; coordinate remaining source gaps with version-release-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "exact.capabilities",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "exact94",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/whats-new/welcome-to-splunk-enterprise-9.4 | 9.4 release headings; 9.4.3 filterType default and later documentation visibility | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/whats-new/welcome-to-splunk-enterprise-9.4\",\"checkedAt\":\"2026-12-03T11:44:44.745499Z\",\"retrievedAt\":\"2026-12-03T11:44:52.771420Z\",\"status\":0,\"bytes\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"method\":\"plain public curl GET\",\"outcome\":\"blocked\",\"error\":\"curl: (28) Connection timed out after 8003 milliseconds\\n\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/d95d8d162e19767e15fbe5f7a6f4893a43a85f7fc58d8d634085a53dede32bef.html\"}"
+        },
+        {
+          "sourceId": "exactDeprecated",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/deprecated-features/deprecated-and-removed-in-version-9.4 | Still deprecated: HTML dashboards | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/deprecated-features/deprecated-and-removed-in-version-9.4\",\"checkedAt\":\"2026-12-03T11:44:52.773022Z\",\"retrievedAt\":\"2026-12-03T11:44:58.708046Z\",\"status\":200,\"bytes\":210356,\"sha256\":\"64b14f09a1700e54b21f414f97f4320da0b14cdac79d45ede9e2ad63514da765\",\"method\":\"plain public curl GET\",\"outcome\":\"blocked\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/f3fa9a2ece2a993fdaf1b140f7d68b9c2e5ff405d96c0c657ecea9a133bbbe09.html\"}"
+        },
+        {
+          "sourceId": "exactRemoved",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/deprecated-features/deprecated-and-removed-in-version-10.4 | Removed features: HTML dashboards | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/deprecated-features/deprecated-and-removed-in-version-10.4\",\"checkedAt\":\"2026-12-03T11:44:53.116024Z\",\"retrievedAt\":\"2026-12-03T11:44:58.527622Z\",\"status\":200,\"bytes\":201400,\"sha256\":\"d3f3b7a528338b5ab36b9a0dcc307d0e3aa0845a9d19919afa81b564d4cfe492\",\"method\":\"plain public curl GET\",\"outcome\":\"blocked\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/bf4d2bba7f64bcba25a78dfd4930b6fc5a1e0f68467d17a51845cf8fe7118e8c.html\"}"
+        },
+        {
+          "sourceId": "exact104",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:45:04.302886Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4 | 10.4 TLS 1.3 and legacy TLS availability; 10.4.2/10.4.3 UF warning; maintenance release headings | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4\",\"checkedAt\":\"2026-12-03T11:44:58.708814Z\",\"retrievedAt\":\"2026-12-03T11:45:04.302886Z\",\"status\":200,\"bytes\":193325,\"sha256\":\"da7822e7656b1df654dcf4a080c7e462f953de844662ee8972434a89f0d1e5b0\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/813d73059717d55b846973c4d43f088dd1781fffe167d895d71956de592a4a0f.html\"}"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent exact.capabilities against all exact mapped official sections and selected report answers; coordinate remaining source gaps with version-release-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "exact.branch-security",
+      "disposition": "assessed-no-change",
+      "qualification": "Compared all four registered9.4/10.4 affected/fixed claims with SVD-2026-1007 Product Status and CVE-2026-76288. Affected9.4.0–9.4.15 and10.4.0–10.4.3 are fixed at9.4.16/10.4.4. SplunkWeb must be enabled; disabling it is the stated workaround. No other CVE, UF or Cloud rollout is certified.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": "2026-12-03T11:52:08.176Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "exactSecurity",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:44.536308Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://advisory.splunk.com/advisories/SVD-2026-1007 | Product Status; CVE-2026-76288 Description and Mitigations. Other CVEs are outside this pilot. | {\"url\":\"https://advisory.splunk.com/advisories/SVD-2026-1007\",\"checkedAt\":\"2026-12-03T11:44:39.272003Z\",\"retrievedAt\":\"2026-12-03T11:44:44.536308Z\",\"status\":200,\"bytes\":46462,\"sha256\":\"c0d93b514cc692d38e90880245d68d352cc312298081ed889feac3e062e2386b\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/c66621e4448f14c6d7915b44af4524ac2d7029d466bc6a37f2b65bdf48af5e43.html\"}"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "web-affected-9.4",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactSecurity"
+          ],
+          "assessedAt": "2026-12-03T11:52:08.176Z",
+          "evidence": "Compared all four registered9.4/10.4 affected/fixed claims with SVD-2026-1007 Product Status and CVE-2026-76288. Affected9.4.0–9.4.15 and10.4.0–10.4.3 are fixed at9.4.16/10.4.4. SplunkWeb must be enabled; disabling it is the stated workaround. No other CVE, UF or Cloud rollout is certified.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "web-fixed-9.4",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactSecurity"
+          ],
+          "assessedAt": "2026-12-03T11:52:08.176Z",
+          "evidence": "Compared all four registered9.4/10.4 affected/fixed claims with SVD-2026-1007 Product Status and CVE-2026-76288. Affected9.4.0–9.4.15 and10.4.0–10.4.3 are fixed at9.4.16/10.4.4. SplunkWeb must be enabled; disabling it is the stated workaround. No other CVE, UF or Cloud rollout is certified.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "web-affected-10.4",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactSecurity"
+          ],
+          "assessedAt": "2026-12-03T11:52:08.176Z",
+          "evidence": "Compared all four registered9.4/10.4 affected/fixed claims with SVD-2026-1007 Product Status and CVE-2026-76288. Affected9.4.0–9.4.15 and10.4.0–10.4.3 are fixed at9.4.16/10.4.4. SplunkWeb must be enabled; disabling it is the stated workaround. No other CVE, UF or Cloud rollout is certified.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "web-fixed-10.4",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactSecurity"
+          ],
+          "assessedAt": "2026-12-03T11:52:08.176Z",
+          "evidence": "Compared all four registered9.4/10.4 affected/fixed claims with SVD-2026-1007 Product Status and CVE-2026-76288. Affected9.4.0–9.4.15 and10.4.0–10.4.3 are fixed at9.4.16/10.4.4. SplunkWeb must be enabled; disabling it is the stated workaround. No other CVE, UF or Cloud rollout is certified.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        }
+      ]
+    },
+    {
+      "capabilityId": "exact.uf-useack",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "exactUF",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues | Important: UF 10.4.2 warning; fixed in UF 10.4.3; receiver acknowledgements | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues\",\"checkedAt\":\"2026-12-03T11:44:45.088608Z\",\"retrievedAt\":\"2026-12-03T11:44:53.114830Z\",\"status\":0,\"bytes\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"method\":\"plain public curl GET\",\"outcome\":\"blocked\",\"error\":\"curl: (28) Connection timed out after 8003 milliseconds\\n\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/559bb70feefef2142ae7b32b3d969ea3f4f18939a6c7bea47d9944aa1a6d0a9e.html\"}"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent exact.uf-useack against all exact mapped official sections and selected report answers; coordinate remaining source gaps with version-release-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "exact.uncertainty-parity",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "exact104",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:45:04.302886Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4 | 10.4 TLS 1.3 and legacy TLS availability; 10.4.2/10.4.3 UF warning; maintenance release headings | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4\",\"checkedAt\":\"2026-12-03T11:44:58.708814Z\",\"retrievedAt\":\"2026-12-03T11:45:04.302886Z\",\"status\":200,\"bytes\":193325,\"sha256\":\"da7822e7656b1df654dcf4a080c7e462f953de844662ee8972434a89f0d1e5b0\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/813d73059717d55b846973c4d43f088dd1781fffe167d895d71956de592a4a0f.html\"}"
+        },
+        {
+          "sourceId": "exactUpgrade",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/administer/install-and-upgrade/10.4/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.4-read-this-first | Splunk has removed support for versions 1.0 and 1.1 of TLS; Enterprise component, all operating systems, introduced 10.4 | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent exact.uncertainty-parity against all exact mapped official sections and selected report answers; coordinate remaining source gaps with version-release-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "ai.discovery",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiSaiaAbout",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:32.271915Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant | Requirements; features; ITSI subagent; where the assistant runs | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant\",\"checkedAt\":\"2026-12-03T11:44:26.992764Z\",\"retrievedAt\":\"2026-12-03T11:44:32.271915Z\",\"status\":200,\"bytes\":162682,\"sha256\":\"131d59c180507b83b53768d287564b79353e017211a7e428d64338aa4a7208c4\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/a7af3e985cbd086d3974a136b3317d41208cf4eae147d0c162f85c5d72db1d24.html\"}"
+        },
+        {
+          "sourceId": "aiEsAgents88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:26.992442Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security | Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage and Response, Malware/Phishing and SOP agents; agentic chat model note | {\"url\":\"https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security\",\"checkedAt\":\"2026-12-03T11:44:19.692762Z\",\"retrievedAt\":\"2026-12-03T11:44:26.992442Z\",\"status\":200,\"bytes\":197012,\"sha256\":\"ec741f65c406b644595d7fb41ad30422dba3a412ecb8600b07acc91fe2c98ba6\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/0b963040d7879579354b687d6fa5e6bb57b0a8790ded306539b2d238780e3f4f.html\"}"
+        },
+        {
+          "sourceId": "aiObsAssistant",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud | Availability; supported realms and product areas; access; context limitations; data sharing and use | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiObsRca",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan | Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent ai.discovery against all exact mapped official sections and selected report answers; coordinate remaining source gaps with version-release-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "ai.saia-itsi",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiSaiaAbout",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:32.271915Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant | Requirements; features; ITSI subagent; where the assistant runs | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant\",\"checkedAt\":\"2026-12-03T11:44:26.992764Z\",\"retrievedAt\":\"2026-12-03T11:44:32.271915Z\",\"status\":200,\"bytes\":162682,\"sha256\":\"131d59c180507b83b53768d287564b79353e017211a7e428d64338aa4a7208c4\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/a7af3e985cbd086d3974a136b3317d41208cf4eae147d0c162f85c5d72db1d24.html\"}"
+        },
+        {
+          "sourceId": "aiSaiaInstall",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:45:10.017410Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers | FedRAMP deployments; supported regions; version compatibility | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers\",\"checkedAt\":\"2026-12-03T11:45:04.087008Z\",\"retrievedAt\":\"2026-12-03T11:45:10.017410Z\",\"status\":200,\"bytes\":183789,\"sha256\":\"a2f22fd08e4e87f108779501f4c042391be84e2e2954c4e84b364359852ccd31\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/933d52078c21646b9f1b3a3e007b1ffdaa915ffa03012efb8e699a01c64c6fb0.html\"}"
+        },
+        {
+          "sourceId": "aiSaiaAgentMode",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:39.271693Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant | Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant\",\"checkedAt\":\"2026-12-03T11:44:32.091755Z\",\"retrievedAt\":\"2026-12-03T11:44:39.271693Z\",\"status\":200,\"bytes\":202546,\"sha256\":\"3841d047ec131acc989af0ea6c630dfcb3c5692a025126389876e9b69ccd1f9d\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/a4b22ed4024fa0c247ca1b972194bc8a12e387ce66ccc878aa0890795edebea3.html\"}"
+        },
+        {
+          "sourceId": "aiSaiaModelRuntime",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:39.203317Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant | Supported regions; Feature availability and region standard; Using Model Runtime; Turn Model Runtime on or off | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant\",\"checkedAt\":\"2026-12-03T11:44:32.272165Z\",\"retrievedAt\":\"2026-12-03T11:44:39.203317Z\",\"status\":200,\"bytes\":175749,\"sha256\":\"2a288b8aebf73d1e33e18dd4c63095b441edf76f45ea24a59c87ed6fc7ee1084\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/b2af8c3f2c5d15149dde4350eb06c8f89e3aff7129fd3125de878dbad5c45ab7.html\"}"
+        },
+        {
+          "sourceId": "aiSaiaCloudConnected",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:45:15.415807Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected | Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data | {\"url\":\"https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected\",\"checkedAt\":\"2026-12-03T11:45:10.017658Z\",\"retrievedAt\":\"2026-12-03T11:45:15.415807Z\",\"status\":200,\"bytes\":178951,\"sha256\":\"f90f62a144bc7de2b42887fd5a85563f362f352c17a1fcdc0ea39824b9566135\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/8f71af7acdb0a6fe115bdf9e7da4fe13858b83c8f8c5c1a83b477bcc8790df49.html\"}"
+        },
+        {
+          "sourceId": "aiSaiaKnownIssues",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:44.745105Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues | SAIA-9918 Cloud Connected access and 2.1.1 workaround | {\"url\":\"https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues\",\"checkedAt\":\"2026-12-03T11:44:39.203972Z\",\"retrievedAt\":\"2026-12-03T11:44:44.745105Z\",\"status\":200,\"bytes\":143761,\"sha256\":\"3274fbe00bc118dc89f04b3ba85ca66a7d7f92834ae5947cd2dd70120ce89b41\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/c8748b9943e651ffba545d7c322858f8dea59818257ad66ca2ffdafa4e525af6.html\"}"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent ai.saia-itsi against all exact mapped official sections and selected report answers; coordinate remaining source gaps with version-release-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "ai.es-capabilities",
+      "disposition": "deferred",
+      "qualification": "Independently confirmed the Threat Graph correction against the current8.8 task, aggregate Premier/Cloud alpha row and8.8 release table. Other four AI capability families require their own complete independent task/source review. The published prior wording remains visible and new delivery remains pending.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": "2026-12-03T11:52:08.176Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiEsRegions88",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability | Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiEsEditions",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions | Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiEsRelease88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:26.804827Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security | What's new in 8.8.0 / November 4 General Availability and edition table | {\"url\":\"https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security\",\"checkedAt\":\"2026-12-03T11:44:19.693635Z\",\"retrievedAt\":\"2026-12-03T11:44:26.804827Z\",\"status\":200,\"bytes\":217589,\"sha256\":\"53da3871c5fd449b80146c675dc90dcbb2dd1093887b386b88acf1e49dcb5cf4\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/d10f9ac6604ba17d7875f05337a690c2939366ca3ca70e8a529b69605c0a7e9f.html\"}"
+        },
+        {
+          "sourceId": "aiEsAgents88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:26.992442Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security | Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage and Response, Malware/Phishing and SOP agents; agentic chat model note | {\"url\":\"https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security\",\"checkedAt\":\"2026-12-03T11:44:19.692762Z\",\"retrievedAt\":\"2026-12-03T11:44:26.992442Z\",\"status\":200,\"bytes\":197012,\"sha256\":\"ec741f65c406b644595d7fb41ad30422dba3a412ecb8600b07acc91fe2c98ba6\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/0b963040d7879579354b687d6fa5e6bb57b0a8790ded306539b2d238780e3f4f.html\"}"
+        },
+        {
+          "sourceId": "aiEsCloudConnectAgentic88",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/set-up-splunk-cloud-connect-to-use-the-agentic-soc | Platform, ES, Cloud Connect and Splunk AI Assistant floors; installation, service activation and token certificate setup | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiEsThreatGraph88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:42:00.496Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/surface-findings-based-on-risk-using-the-ai-threat-graph-detection-agent | Alpha stage; risk-based detection and event-volume prerequisites; enablement and test mode | {\"url\":\"https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/surface-findings-based-on-risk-using-the-ai-threat-graph-detection-agent\",\"outcome\":\"retrieved\",\"retrievedAt\":\"2026-12-03T11:42:00.496Z\",\"method\":\"plain public curl GET; completion from retained download filesystem timestamp\",\"status\":200,\"bytes\":182642,\"sha256\":\"0050ea51d7e4dc8db61582dffc051a5d2f20e16716af2f0c8053d07185a94b32\"}"
+        },
+        {
+          "sourceId": "aiEsSocTask88",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security | Cloud and CMP prerequisites; existing-finding and per-detection/per-tenant limits; frontier-model, connector, action and asset-role permissions | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiEsSocTask87",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.7/ai-assistant-in-security-and-agentic-capabilities/setting-up-the-ai-soc-analyst-agentic-workflow-in-splunk-enterprise-security | Cloud prerequisites; existing-finding and per-detection/per-tenant limits; model, connector, action and asset-role permissions | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiEsTriageNote88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:26.992442Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security | Triage and Response agent aggregate availability and compatibility row | {\"url\":\"https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security\",\"checkedAt\":\"2026-12-03T11:44:19.692762Z\",\"retrievedAt\":\"2026-12-03T11:44:26.992442Z\",\"status\":200,\"bytes\":197012,\"sha256\":\"ec741f65c406b644595d7fb41ad30422dba3a412ecb8600b07acc91fe2c98ba6\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/0b963040d7879579354b687d6fa5e6bb57b0a8790ded306539b2d238780e3f4f.html\"}"
+        },
+        {
+          "sourceId": "aiSaiaInstall",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:45:10.017410Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers | FedRAMP deployments; supported regions; version compatibility | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers\",\"checkedAt\":\"2026-12-03T11:45:04.087008Z\",\"retrievedAt\":\"2026-12-03T11:45:10.017410Z\",\"status\":200,\"bytes\":183789,\"sha256\":\"a2f22fd08e4e87f108779501f4c042391be84e2e2954c4e84b364359852ccd31\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/933d52078c21646b9f1b3a3e007b1ffdaa915ffa03012efb8e699a01c64c6fb0.html\"}"
+        },
+        {
+          "sourceId": "aiSaiaCloudConnected",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:45:15.415807Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected | Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data | {\"url\":\"https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected\",\"checkedAt\":\"2026-12-03T11:45:10.017658Z\",\"retrievedAt\":\"2026-12-03T11:45:15.415807Z\",\"status\":200,\"bytes\":178951,\"sha256\":\"f90f62a144bc7de2b42887fd5a85563f362f352c17a1fcdc0ea39824b9566135\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/8f71af7acdb0a6fe115bdf9e7da4fe13858b83c8f8c5c1a83b477bcc8790df49.html\"}"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "ai-es-threat-graph",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiEsAgents88",
+            "aiEsThreatGraph88",
+            "aiEsRelease88"
+          ],
+          "assessedAt": "2026-12-03T11:52:08.176Z",
+          "evidence": "Premier Cloud ES8.8+ alpha remains representative-enabled. Current task requires at least one intermediate finding and one finding, each with risk_object, and one million baseline events. At least1000 intermediate findings/day is recommended, lower volume can proceed. Onboarding up to7days can produce findings with no minimum waiting period. The corrected canonical cards match; the prior public answer does not.",
+          "qualification": "Threat Graph documented stage, prerequisites, eligibility and enablement."
+        }
+      ],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent ai.es-capabilities against all exact mapped official sections and selected report answers; coordinate remaining source gaps with es-editions-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      },
+      "readerReview": {
+        "capabilityId": "ai.es-capabilities",
+        "question": "What prerequisites does the current Alpha Threat Graph Detection guide document?",
+        "routeId": "ai-overview",
+        "region": "#ai-es-threat-graph",
+        "answer": "at least one intermediate finding and at least one finding",
+        "reportAnswer": "at least one intermediate finding and at least one finding",
+        "claimIds": [
+          "ai-es-threat-graph"
+        ],
+        "sourceId": "aiEsThreatGraph88",
+        "sourceSection": "Alpha stage; risk-based detection and event-volume prerequisites; enablement and test mode",
+        "checkedAt": "2026-12-03T11:56:16.856Z"
+      }
+    },
+    {
+      "capabilityId": "ai.observability-capabilities",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiObsAssistant",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud | Availability; supported realms and product areas; access; context limitations; data sharing and use | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiObsServiceDetails",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description | Available regions or realms; realm-to-region equivalence; available components per realm | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiObsRca",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan | Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiObsJulyRelease",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/july-2026 | July 8 AI troubleshooting agent and remediation plan milestone | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent ai.observability-capabilities against all exact mapped official sections and selected report answers; coordinate remaining source gaps with version-release-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "ai.regional-platform",
+      "disposition": "deferred",
+      "qualification": "Read both complete2.3.6 tables: About22 vs installer21 rows, all common labels/dates match, Dublin is About-only June28,2024. AgentMode and Runtime separately list Dublin; Dublin Runtime Global(v2.3.0) has no country/zone guarantee. Sydney DataZone(v2.0.0) APAC inference can leave Australia; Azure at-rest geography is distinct. ITSI minimums do not prove Dublin rollout. Remaining registered regulated cross-product sources were not independently assessed, so the complete row stays deferred.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": "2026-12-03T11:52:08.176Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiSaiaInstall",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:45:10.017410Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers | FedRAMP deployments; supported regions; version compatibility | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers\",\"checkedAt\":\"2026-12-03T11:45:04.087008Z\",\"retrievedAt\":\"2026-12-03T11:45:10.017410Z\",\"status\":200,\"bytes\":183789,\"sha256\":\"a2f22fd08e4e87f108779501f4c042391be84e2e2954c4e84b364359852ccd31\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/933d52078c21646b9f1b3a3e007b1ffdaa915ffa03012efb8e699a01c64c6fb0.html\"}"
+        },
+        {
+          "sourceId": "aiSaiaAbout",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:32.271915Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant | Requirements; features; ITSI subagent; where the assistant runs | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant\",\"checkedAt\":\"2026-12-03T11:44:26.992764Z\",\"retrievedAt\":\"2026-12-03T11:44:32.271915Z\",\"status\":200,\"bytes\":162682,\"sha256\":\"131d59c180507b83b53768d287564b79353e017211a7e428d64338aa4a7208c4\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/a7af3e985cbd086d3974a136b3317d41208cf4eae147d0c162f85c5d72db1d24.html\"}"
+        },
+        {
+          "sourceId": "aiHighAnnouncement20261019",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://www.splunk.com/en_us/blog/industries/edge-and-ingest-processors-with-spl2-and-splunk-ai-assistant-achieve-fedramp-high.html | Expanding Capabilities in AWS GovCloud with FedRAMP High; SPL authoring and explanation | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiEsRegions88",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability | Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiObsAssistant",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud | Availability; supported realms and product areas; access; context limitations; data sharing and use | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiSaiaAgentMode",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:39.271693Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant | Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant\",\"checkedAt\":\"2026-12-03T11:44:32.091755Z\",\"retrievedAt\":\"2026-12-03T11:44:39.271693Z\",\"status\":200,\"bytes\":202546,\"sha256\":\"3841d047ec131acc989af0ea6c630dfcb3c5692a025126389876e9b69ccd1f9d\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/a4b22ed4024fa0c247ca1b972194bc8a12e387ce66ccc878aa0890795edebea3.html\"}"
+        },
+        {
+          "sourceId": "aiSaiaModelRuntime",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:39.203317Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant | Supported regions; Feature availability and region standard; Using Model Runtime; Turn Model Runtime on or off | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant\",\"checkedAt\":\"2026-12-03T11:44:32.272165Z\",\"retrievedAt\":\"2026-12-03T11:44:39.203317Z\",\"status\":200,\"bytes\":175749,\"sha256\":\"2a288b8aebf73d1e33e18dd4c63095b441edf76f45ea24a59c87ed6fc7ee1084\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/b2af8c3f2c5d15149dde4350eb06c8f89e3aff7129fd3125de878dbad5c45ab7.html\"}"
+        },
+        {
+          "sourceId": "aiSaiaCloudConnected",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:45:15.415807Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected | Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data | {\"url\":\"https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected\",\"checkedAt\":\"2026-12-03T11:45:10.017658Z\",\"retrievedAt\":\"2026-12-03T11:45:15.415807Z\",\"status\":200,\"bytes\":178951,\"sha256\":\"f90f62a144bc7de2b42887fd5a85563f362f352c17a1fcdc0ea39824b9566135\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/8f71af7acdb0a6fe115bdf9e7da4fe13858b83c8f8c5c1a83b477bcc8790df49.html\"}"
+        },
+        {
+          "sourceId": "aiSaiaKnownIssues",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:44.745105Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues | SAIA-9918 Cloud Connected access and 2.1.1 workaround | {\"url\":\"https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues\",\"checkedAt\":\"2026-12-03T11:44:39.203972Z\",\"retrievedAt\":\"2026-12-03T11:44:44.745105Z\",\"status\":200,\"bytes\":143761,\"sha256\":\"3274fbe00bc118dc89f04b3ba85ca66a7d7f92834ae5947cd2dd70120ce89b41\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/c8748b9943e651ffba545d7c322858f8dea59818257ad66ca2ffdafa4e525af6.html\"}"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "ai-service-region-mappings",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaInstall",
+            "aiSaiaAbout"
+          ],
+          "assessedAt": "2026-12-03T11:52:08.176Z",
+          "evidence": "Read both complete2.3.6 tables: About22 vs installer21 rows, all common labels/dates match, Dublin is About-only June28,2024. AgentMode and Runtime separately list Dublin; Dublin Runtime Global(v2.3.0) has no country/zone guarantee. Sydney DataZone(v2.0.0) APAC inference can leave Australia; Azure at-rest geography is distinct. ITSI minimums do not prove Dublin rollout. Remaining registered regulated cross-product sources were not independently assessed, so the complete row stays deferred.",
+          "qualification": "Preserve AI service-location mappings and distinguish them from the tenant host or implied processing residency."
+        },
+        {
+          "claimId": "saia-agent-service-regions",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaAgentMode",
+            "aiSaiaModelRuntime"
+          ],
+          "assessedAt": "2026-12-03T11:52:08.176Z",
+          "evidence": "Read both complete2.3.6 tables: About22 vs installer21 rows, all common labels/dates match, Dublin is About-only June28,2024. AgentMode and Runtime separately list Dublin; Dublin Runtime Global(v2.3.0) has no country/zone guarantee. Sydney DataZone(v2.0.0) APAC inference can leave Australia; Azure at-rest geography is distinct. ITSI minimums do not prove Dublin rollout. Remaining registered regulated cross-product sources were not independently assessed, so the complete row stays deferred.",
+          "qualification": "Agent Mode and Model Runtime have their own region evidence; derive no feature inheritance from the base assistant."
+        },
+        {
+          "claimId": "saia-agent-cloud-connected",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaAgentMode",
+            "aiSaiaModelRuntime",
+            "aiSaiaCloudConnected",
+            "aiSaiaKnownIssues"
+          ],
+          "assessedAt": "2026-12-03T11:52:08.176Z",
+          "evidence": "Read all six registered2.3.6 sources. Feature guide minimum10.1+, ModelRuntime and fifteen AWS service locations conflict with installer/SAIA-9918 exclusion of2.2–2.3.6 CloudConnected. The2.1.1 token-reset workaround excludes AgentMode. Retain this historical feature/installation conflict, external-model boundary and separate current2.4 path without inheriting tenant enablement or authorization.",
+          "qualification": "Cloud Connected Agent Mode regional/runtime availability and compatibility stay independently scoped."
+        },
+        {
+          "claimId": "itsi-subagent-regional-qualification",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaAbout",
+            "aiSaiaInstall"
+          ],
+          "assessedAt": "2026-12-03T11:52:08.176Z",
+          "evidence": "The About source names ITSI5.0+, MCP1.2.1+ and Assistant2.2+ for six ITSI tools. These minimums do not certify a complete pairing or ITSI-specific Dublin rollout; the independently read SAIA-10157 excludes2.3.6/MCP2.1.0. Installer base regions and minimums do not resolve feature rollout.",
+          "qualification": "Keep ITSI-specific regional enablement unresolved where a public scoped source does not establish it."
+        }
+      ],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent ai.regional-platform against all exact mapped official sections and selected report answers; coordinate remaining source gaps with csp-fedramp-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "ai.regional-es",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiEsRegions88",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability | Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiEsEditions",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions | Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiEsCloudConnectAgentic88",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/set-up-splunk-cloud-connect-to-use-the-agentic-soc | Platform, ES, Cloud Connect and Splunk AI Assistant floors; installation, service activation and token certificate setup | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiSaiaCloudConnected",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:45:15.415807Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected | Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data | {\"url\":\"https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected\",\"checkedAt\":\"2026-12-03T11:45:10.017658Z\",\"retrievedAt\":\"2026-12-03T11:45:15.415807Z\",\"status\":200,\"bytes\":178951,\"sha256\":\"f90f62a144bc7de2b42887fd5a85563f362f352c17a1fcdc0ea39824b9566135\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/8f71af7acdb0a6fe115bdf9e7da4fe13858b83c8f8c5c1a83b477bcc8790df49.html\"}"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent ai.regional-es against all exact mapped official sections and selected report answers; coordinate remaining source gaps with csp-fedramp-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "ai.regional-observability",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiObsAssistant",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud | Availability; supported realms and product areas; access; context limitations; data sharing and use | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiObsRca",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan | Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "aiObsServiceDetails",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description | Available regions or realms; realm-to-region equivalence; available components per realm | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent ai.regional-observability against all exact mapped official sections and selected report answers; coordinate remaining source gaps with csp-fedramp-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "release-guide.enterprise",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "enterprise106Notes",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:32.091359Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6 | What’s New headings and maintenance-release markers | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6\",\"checkedAt\":\"2026-12-03T11:44:26.805238Z\",\"retrievedAt\":\"2026-12-03T11:44:32.091359Z\",\"status\":200,\"bytes\":169223,\"sha256\":\"26ce1829b2526720cb8004fcc41e6e4d416b0ef21e032be1ee33bbe4ffa3e8ce\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/bfcc8adc3f5cf62972b70c7472e610b44eec1fb1bab506a95ef582548e896fbd.html\"}"
+        },
+        {
+          "sourceId": "enterprise106Upgrade",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/how-to-upgrade-splunk-enterprise | Supported upgrade paths and upgrade planning | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent release-guide.enterprise against all exact mapped official sections and selected report answers; coordinate remaining source gaps with version-release-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "release-guide.cloud",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "cloud107Notes",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.7/splunk-cloud-platform-release-notes/whats-new | What’s New and release headings | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "service107",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Splunk Cloud Platform versions and feature availability | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent release-guide.cloud against all exact mapped official sections and selected report answers; coordinate remaining source gaps with version-release-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "release-guide.enterprise-to-cloud",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "migrationOverview",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Overview | Migration phases and transition | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "migrationPrepare",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Prepare | Preparation, app and data readiness | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "migrationValidate",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Validate | Validation and transition criteria | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "scma",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://splunkbase.splunk.com/app/4974 | Release history and Splunk Enterprise compatibility | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent release-guide.enterprise-to-cloud against all exact mapped official sections and selected report answers; coordinate remaining source gaps with version-release-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "release-guide.es",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "rn88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:26.804827Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security | What’s New, upgrade caveats and release stage | {\"url\":\"https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security\",\"checkedAt\":\"2026-12-03T11:44:19.693635Z\",\"retrievedAt\":\"2026-12-03T11:44:26.804827Z\",\"status\":200,\"bytes\":217589,\"sha256\":\"53da3871c5fd449b80146c675dc90dcbb2dd1093887b386b88acf1e49dcb5cf4\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/d10f9ac6604ba17d7875f05337a690c2939366ca3ca70e8a529b69605c0a7e9f.html\"}"
+        },
+        {
+          "sourceId": "esCompatibility",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix | Enterprise Security compatibility rows | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "service107",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Premium solutions and Splunk-managed service compatibility | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent release-guide.es against all exact mapped official sections and selected report answers; coordinate remaining source gaps with version-release-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "release-guide.itsi",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "itsiPackage",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://splunkbase.splunk.com/app/1841 | Release history and Enterprise compatibility | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "itsiCompatibility",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix | ITSI compatibility rows | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "itsiRelatedApps",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-it-service-intelligence/splunk-it-service-intelligence/install-and-upgrade/5.0/planning/itsi-compatibility-with-related-apps-and-add-ons | Related apps and add-ons compatibility | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "service107",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Premium solutions and Splunk-managed service compatibility | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent release-guide.itsi against all exact mapped official sections and selected report answers; coordinate remaining source gaps with version-release-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "release-guide.observability",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "observabilityNotes",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/release-notes-overview | Latest monthly release-note headings and component changes | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "collectorDocs",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/manage-data/splunk-distribution-of-the-opentelemetry-collector/get-started-with-the-splunk-distribution-of-the-opentelemetry-collector | Collector installation, deployment and linked component releases | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "o11y",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description | Available components, regions and realms | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent release-guide.observability against all exact mapped official sections and selected report answers; coordinate remaining source gaps with version-release-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "release-guide.soar",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "cloud88Ga",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-soar/soar-cloud/release-notes/splunk-soar-cloud-release-notes/welcome-to-splunk-soar-cloud | Current release and Cloud release history | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "on87",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.7.0/splunk-soar-on-premises-release-notes/welcome-to-splunk-soar-on-premises | On-premises release version, changes and prerequisites | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "path87",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-soar/soar-on-premises/install-and-upgrade-soar-on-premises/8.7.0/upgrade-splunk-soar-on-premises/upgrade-path-for-splunk-soar-on-premises-unprivileged-installations | Supported paths for unprivileged on-premises installations | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "cloud88Service",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-soar/soar-cloud/soar-cloud-service-description/the-splunk-soar-service/splunk-soar-cloud-introduction | SOAR Cloud service availability and supported versions | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent release-guide.soar against all exact mapped official sections and selected report answers; coordinate remaining source gaps with version-release-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "release-guide.universal-forwarder",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "upgrade106",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.6-read-this-first | Universal Forwarder release upgrade paths | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "receiver",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/compatibility-between-forwarders-and-splunk-enterprise-indexers#ariaid-title2 | Forwarder-to-indexer compatibility | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "os106",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/plan-your-splunk-enterprise-installation/system-requirements-for-use-of-splunk-enterprise-on-premises | Supported operating systems for Universal Forwarder | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "cloud107",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details#supported-forwarder-versions-0 | Supported forwarder versions and Cloud credentials | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "ack",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues | Universal Forwarder receiver acknowledgment warning and resolution | {\"url\":\"https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues\",\"checkedAt\":\"2026-12-03T11:44:45.088608Z\",\"retrievedAt\":\"2026-12-03T11:44:53.114830Z\",\"status\":0,\"bytes\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"method\":\"plain public curl GET\",\"outcome\":\"blocked\",\"error\":\"curl: (28) Connection timed out after 8003 milliseconds\\n\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/559bb70feefef2142ae7b32b3d969ea3f4f18939a6c7bea47d9944aa1a6d0a9e.html\"}"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent release-guide.universal-forwarder against all exact mapped official sections and selected report answers; coordinate remaining source gaps with version-release-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "release-guide.heavy-forwarder",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "enterprise106",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/how-to-upgrade-splunk-enterprise | Enterprise upgrade path and Heavy Forwarder applicability | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "os106",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/plan-your-splunk-enterprise-installation/system-requirements-for-use-of-splunk-enterprise-on-premises | Splunk Enterprise system requirements | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "receiver",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/compatibility-between-forwarders-and-splunk-enterprise-indexers#ariaid-title2 | Forwarding and receiver compatibility | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "cloud107",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details#supported-forwarder-versions-0 | Supported forwarder versions for Cloud destinations | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "kv106",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/data-management/splunk-enterprise-admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store | Co-hosted KV store migration requirements and scope | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent release-guide.heavy-forwarder against all exact mapped official sections and selected report answers; coordinate remaining source gaps with version-release-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "es-editions.licensing",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "editions",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions | Edition definitions and capability table | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "licensing88",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/licensing-for-splunk-enterprise-security | Licenses, editions and trial prerequisites | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "pricing",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://www.splunk.com/en_us/products/pricing.html | Enterprise Security and SOAR pricing models | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent es-editions.licensing against all exact mapped official sections and selected report answers; coordinate remaining source gaps with es-editions-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "es-editions.history",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "rn87",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.7/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security | 8.7 release milestones and edition table | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "rn88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:26.804827Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security | 8.8 release milestones and edition table | {\"url\":\"https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security\",\"checkedAt\":\"2026-12-03T11:44:19.693635Z\",\"retrievedAt\":\"2026-12-03T11:44:26.804827Z\",\"status\":200,\"bytes\":217589,\"sha256\":\"53da3871c5fd449b80146c675dc90dcbb2dd1093887b386b88acf1e49dcb5cf4\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/d10f9ac6604ba17d7875f05337a690c2939366ca3ca70e8a529b69605c0a7e9f.html\"}"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent es-editions.history against all exact mapped official sections and selected report answers; coordinate remaining source gaps with es-editions-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "es-editions.deployment",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "matrix88",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/splunk-enterprise-security-editions-cloud-capability-matrix | Edition and Cloud capability rows | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "regions88",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability | Compatibility and Regional Availability tables | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "cloudcx88",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/access-splunk-cloud-connect-in-splunk-enterprise-security-to-access-cloud-extensions | Cloud Connect scope and access prerequisites | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent es-editions.deployment against all exact mapped official sections and selected report answers; coordinate remaining source gaps with es-editions-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "es-editions.workflows",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "matrix88",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/splunk-enterprise-security-editions-cloud-capability-matrix | Workflow and feature availability by edition | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "ueba",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://www.splunk.com/en_us/products/user-and-entity-behavior-analytics.html | UEBA capabilities and prerequisites | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "agentic88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-03T11:44:26.992442Z",
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security | Agentic offerings and their feature-specific scopes | {\"url\":\"https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security\",\"checkedAt\":\"2026-12-03T11:44:19.692762Z\",\"retrievedAt\":\"2026-12-03T11:44:26.992442Z\",\"status\":200,\"bytes\":197012,\"sha256\":\"ec741f65c406b644595d7fb41ad30422dba3a412ecb8600b07acc91fe2c98ba6\",\"method\":\"plain public curl GET\",\"outcome\":\"retrieved\",\"error\":\"\",\"path\":\"/workspace/scratch/a949ffd503ec/guidance03-data/fresh/0b963040d7879579354b687d6fa5e6bb57b0a8790ded306539b2d238780e3f4f.html\"}"
+        },
+        {
+          "sourceId": "appForSoar88",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar/install-and-configure/8.8.0/install-splunk-app-for-soar/check-prerequisites-for-splunk-app-for-soar | App for SOAR prerequisites, compatibility and required ports | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "soarExportCloud88",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar-export/8.8.0/install-or-upgrade-the-splunk-app-for-soar-export-on-splunk-cloud-platform/check-prerequisites-for-splunk-app-for-soar-export-on-splunk-cloud-platform | Cloud Platform prerequisites and functionality-tested pairings | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "soarExportEnterprise88",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar-export/8.8.0/install-or-upgrade-the-splunk-app-for-soar-export-on-splunk-enterprise/check-prerequisites-for-splunk-app-for-soar-export-on-splunk-enterprise | Enterprise prerequisites and functionality-tested pairings | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent es-editions.workflows against all exact mapped official sections and selected report answers; coordinate remaining source gaps with es-editions-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "cloud-environment.regions",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "service107",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Available regions and region differences | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "changes107",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-service-description-change-log | Dated provider and region changes | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent cloud-environment.regions against all exact mapped official sections and selected report answers; coordinate remaining source gaps with csp-fedramp-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "cloud-environment.experience",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "service107",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Classic and Victoria experience, availability and service controls | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "acs",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/administer/admin-config-service-manual/10.6/using-the-admin-config-service-acs--api/admin-config-service-acs-requirements-and-compatibility-matrix | Requirements and compatibility matrix | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "acsMaintenance",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/administer/admin-config-service-manual/10.6/administer-splunk-cloud-platform-using-the-admin-config-service-acs-api/manage-maintenance-windows-for-splunk-cloud-platform | Maintenance window requirements and limitations | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "ingest",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/process-data-at-ingest-time/use-ingest-processors/introduction/about-ingest-processor | Ingest Processor availability and deployment prerequisites | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent cloud-environment.experience against all exact mapped official sections and selected report answers; coordinate remaining source gaps with csp-fedramp-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "cloud-environment.fedramp",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "moderate",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://www.fedramp.gov/marketplace/products/F1607197917/ | Cloud Platform Moderate product and authorization attributes | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "high",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://www.fedramp.gov/marketplace/products/FR2314156865/ | Cloud Platform High product and authorization attributes | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "compliance",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://www.splunk.com/en_us/about-splunk/splunk-data-security-and-privacy/compliance-at-splunk.html | FedRAMP scope by product and level | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "highAnnouncement20261019",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://www.splunk.com/en_us/blog/industries/edge-and-ingest-processors-with-spl2-and-splunk-ai-assistant-achieve-fedramp-high.html | Specifically named features and High scope | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent cloud-environment.fedramp against all exact mapped official sections and selected report answers; coordinate remaining source gaps with csp-fedramp-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    },
+    {
+      "capabilityId": "cloud-environment.product-services",
+      "disposition": "deferred",
+      "qualification": "Independent source comparison and reader verification remain incomplete for the registered claim families. Owner review and CI are integration evidence only; no Guidance source-review credit is borrowed.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "service107",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Premium solutions and availability by service and region | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "regions88",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability | Regional version and product compatibility | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "cloud88Service",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-soar/soar-cloud/soar-cloud-service-description/the-splunk-soar-service/splunk-soar-cloud-introduction | SOAR Cloud service scope | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "o11yRealmUs2",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description#realm-to-region-equivalence-0 | Realm-to-region equivalence | Direct initial inventory CONNECT403; no independent section assessment"
+        },
+        {
+          "sourceId": "o11yDatabaseRegions",
+          "outcome": "blocked",
+          "retrievedAt": null,
+          "observedOn": "2026-12-03",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description#available-components-per-region-or-realm-0 | Available components per region or realm | Direct initial inventory CONNECT403; no independent section assessment"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent cloud-environment.product-services against all exact mapped official sections and selected report answers; coordinate remaining source gaps with csp-fedramp-watch and preserve prior assessment dates.",
+        "reviewBy": "2026-12-07"
+      }
+    }
+  ],
+  "resources": {
+    "elapsedSeconds": null,
+    "toolCalls": null,
+    "tokens": null,
+    "cost": null
+  },
+  "validation": [],
+  "publication": {
+    "claimedDelivered": false,
+    "publishedAt": null,
+    "liveVerifiedAt": null
+  },
+  "recordedAt": "2026-12-03T11:57:04.546Z",
+  "auditBindings": [
+    {
+      "file": "docs/audits/2026-12-03-version-guidance-audit-sources.json",
+      "reviewDigest": "440301503cdb758be60ad471966797ba79653052a458f3d05e9785a80eea4fcd"
+    }
+  ],
+  "reviewDigest": "73d89468db70595968a8ed367f084133902c4b65b5cf6bcc7fe33002644ba183"
+}

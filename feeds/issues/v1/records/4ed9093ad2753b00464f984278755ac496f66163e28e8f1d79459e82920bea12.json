@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "findingId": "vci-cloud-107-aws-israel-filter",
+  "revision": 1,
+  "recordedAt": "2026-12-03T10:10:15.525Z",
+  "assessmentId": "vcia-csp-20261203-bdbe21d4-15",
+  "assessedAt": "2026-12-03T10:06:54.550Z",
+  "originalAssessedAt": "2026-12-03T10:06:54.550101Z",
+  "outcome": "addressed-in-reviewed-scope",
+  "rationale": "Current AWS Victoria availability for new stacks includes Israel, and the independently indexed November 6 log scopes the change to relevant 10.7 versions. Both original public reader checks passed; the AWS endpoints list is separate evidence.",
+  "reviewedScope": {
+    "products": [
+      "cloud-environment.regions"
+    ],
+    "versions": null,
+    "editions": null,
+    "deployments": null,
+    "regions": null,
+    "audiences": null,
+    "exclusions": [
+      "Scope stays with the named release and deployment. No tenant eligibility, unstated region, undocumented pairing or offering authorization is established."
+    ]
+  },
+  "comparedAssessmentIds": [
+    "vcia-csp-20261202-fccacafa-15"
+  ],
+  "remainingConcerns": [
+    "Recheck the applicable report and primary source when the underlying guidance or release changes."
+  ],
+  "evidence": [
+    {
+      "evidenceId": "vcia-csp-20261203-bdbe21d4-15-0",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details",
+      "section": "Available regions and region differences",
+      "statement": "Current AWS Victoria availability for new stacks includes Israel, and the independently indexed November 6 log scopes the change to relevant 10.7 versions. Both original public reader checks passed; the AWS endpoints list is separate evidence.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-12-03T10:03:11.554Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "a09ec0f2bf1db13d5d6144006322ef72ffcb9316e8690077ee7c1c8a00996e38",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    },
+    {
+      "evidenceId": "vcia-csp-20261203-bdbe21d4-15-1",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-service-description-change-log",
+      "section": "Dated provider and region changes",
+      "statement": "Exact supporting or contrasting vendor section examined during this review; see the source audit for release and deployment scope.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-12-03T10:06:54.550Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "unavailable",
+        "value": null,
+        "qualification": "Exact publisher-indexed document assessed after direct transport failure; raw indexed bytes are unavailable."
+      },
+      "qualification": "Exact publisher-indexed document assessed after direct transport failure; raw indexed bytes are unavailable."
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/d1e5aebd896bb1c0a2aab4a6c5c6aa80d810c759/docs/audits/2026-12-03-csp-fedramp-watch-review-2210139477858-sources.json",
+      "pointer": "/issueObservations/14",
+      "originalLabel": "addressed-in-reviewed-scope"
+    }
+  ]
+}

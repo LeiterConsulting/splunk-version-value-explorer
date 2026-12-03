@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "assessmentId": "vcia-guidance-20261203-saia-agent-runtime-processing-scope",
+  "findingId": "vci-saia-agent-runtime-processing-scope",
+  "revision": 1,
+  "recordedAt": "2026-12-03T12:02:03.849Z",
+  "assessedAt": "2026-12-03T11:52:08.176Z",
+  "reviewedScope": {
+    "products": [
+      "Splunk AI Assistant"
+    ],
+    "versions": [
+      "SAIA 2.3.6 documentation"
+    ],
+    "editions": null,
+    "deployments": [
+      "Splunk Enterprise with Cloud Connected"
+    ],
+    "regions": null,
+    "audiences": [
+      "Readers assessing Agent Mode model-processing boundaries"
+    ],
+    "exclusions": [
+      "No customer authorization, actual tenant routing, residency guarantee, regulated approval or exact app/Platform pairing is established."
+    ]
+  },
+  "outcome": "still-present",
+  "rationale": "Read both complete2.3.6 tables: About22 vs installer21 rows, all common labels/dates match, Dublin is About-only June28,2024. AgentMode and Runtime separately list Dublin; Dublin Runtime Global(v2.3.0) has no country/zone guarantee. Sydney DataZone(v2.0.0) APAC inference can leave Australia; Azure at-rest geography is distinct. ITSI minimums do not prove Dublin rollout. Remaining registered regulated cross-product sources were not independently assessed, so the complete row stays deferred.",
+  "remainingConcerns": [
+    "The documented conflict or feature-specific uncertainty remains; no tenant rollout, entitlement or authorization is inferred."
+  ],
+  "comparedAssessmentIds": [
+    "vcia-csp-20261203-bdbe21d4-8"
+  ],
+  "evidence": [
+    {
+      "evidenceId": "guidance-aisaiamodelruntime-0",
+      "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant",
+      "section": "Supported regions; Feature availability and region standard; Using Model Runtime; Turn Model Runtime on or off",
+      "statement": "Read both complete2.3.6 tables: About22 vs installer21 rows, all common labels/dates match, Dublin is About-only June28,2024. AgentMode and Runtime separately list Dublin; Dublin Runtime Global(v2.3.0) has no country/zone guarantee. Sydney DataZone(v2.0.0) APAC inference can leave Australia; Azure at-rest geography is distinct. ITSI minimums do not prove Dublin rollout. Remaining registered regulated cross-product sources were not independently assessed, so the complete row stays deferred.",
+      "role": "observed",
+      "excerpt": null,
+      "sourceCheckedAt": "2026-12-03T11:44:39.203Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "2a288b8aebf73d1e33e18dd4c63095b441edf76f45ea24a59c87ed6fc7ee1084",
+        "qualification": "Exact public retrieval bytes from this occurrence."
+      }
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "originalLabel": "deferred",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/8bfd327dd945af12710fa16e555f8ab1fb193659/docs/audits/2026-12-03-version-guidance-audit-sources.json",
+      "pointer": "/claimChecks/20"
+    }
+  ]
+}

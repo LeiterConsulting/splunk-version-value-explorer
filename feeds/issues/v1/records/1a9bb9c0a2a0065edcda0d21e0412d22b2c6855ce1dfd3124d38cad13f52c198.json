@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "assessmentId": "vcia-guidance-20261203-saia-cloud-connected-agent-mode-scope",
+  "findingId": "vci-saia-cloud-connected-agent-mode-scope",
+  "revision": 1,
+  "recordedAt": "2026-12-03T12:02:03.849Z",
+  "assessedAt": "2026-12-03T11:52:08.176Z",
+  "reviewedScope": {
+    "products": [
+      "Splunk AI Assistant"
+    ],
+    "versions": [
+      "SAIA 2.3.6 documentation",
+      "2.1.1 fallback",
+      "planned 2.4.0 is not established as released"
+    ],
+    "editions": null,
+    "deployments": [
+      "Splunk Enterprise with Cloud Connected"
+    ],
+    "regions": null,
+    "audiences": [
+      "Readers evaluating a current Enterprise Agent Mode path"
+    ],
+    "exclusions": [
+      "No native Cloud restriction, actual tenant availability, supported future release, entitlement or customer authorization is inferred."
+    ]
+  },
+  "outcome": "still-present",
+  "rationale": "Read all six registered2.3.6 sources. Feature guide minimum10.1+, ModelRuntime and fifteen AWS service locations conflict with installer/SAIA-9918 exclusion of2.2–2.3.6 CloudConnected. The2.1.1 token-reset workaround excludes AgentMode. Retain this historical feature/installation conflict, external-model boundary and separate current2.4 path without inheriting tenant enablement or authorization.",
+  "remainingConcerns": [
+    "The documented conflict or feature-specific uncertainty remains; no tenant rollout, entitlement or authorization is inferred."
+  ],
+  "comparedAssessmentIds": [
+    "vcia-csp-20261203-bdbe21d4-9"
+  ],
+  "evidence": [
+    {
+      "evidenceId": "guidance-aisaiacloudconnected-0",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected",
+      "section": "Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data",
+      "statement": "Read all six registered2.3.6 sources. Feature guide minimum10.1+, ModelRuntime and fifteen AWS service locations conflict with installer/SAIA-9918 exclusion of2.2–2.3.6 CloudConnected. The2.1.1 token-reset workaround excludes AgentMode. Retain this historical feature/installation conflict, external-model boundary and separate current2.4 path without inheriting tenant enablement or authorization.",
+      "role": "observed",
+      "excerpt": null,
+      "sourceCheckedAt": "2026-12-03T11:45:15.415Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "f90f62a144bc7de2b42887fd5a85563f362f352c17a1fcdc0ea39824b9566135",
+        "qualification": "Exact public retrieval bytes from this occurrence."
+      }
+    },
+    {
+      "evidenceId": "guidance-aisaiaknownissues-1",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues",
+      "section": "SAIA-9918 Cloud Connected access and 2.1.1 workaround",
+      "statement": "Read all six registered2.3.6 sources. Feature guide minimum10.1+, ModelRuntime and fifteen AWS service locations conflict with installer/SAIA-9918 exclusion of2.2–2.3.6 CloudConnected. The2.1.1 token-reset workaround excludes AgentMode. Retain this historical feature/installation conflict, external-model boundary and separate current2.4 path without inheriting tenant enablement or authorization.",
+      "role": "challenging",
+      "excerpt": null,
+      "sourceCheckedAt": "2026-12-03T11:44:44.745Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "3274fbe00bc118dc89f04b3ba85ca66a7d7f92834ae5947cd2dd70120ce89b41",
+        "qualification": "Exact public retrieval bytes from this occurrence."
+      }
+    },
+    {
+      "evidenceId": "guidance-aisaiaagentmode-2",
+      "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant",
+      "section": "Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites",
+      "statement": "Read all six registered2.3.6 sources. Feature guide minimum10.1+, ModelRuntime and fifteen AWS service locations conflict with installer/SAIA-9918 exclusion of2.2–2.3.6 CloudConnected. The2.1.1 token-reset workaround excludes AgentMode. Retain this historical feature/installation conflict, external-model boundary and separate current2.4 path without inheriting tenant enablement or authorization.",
+      "role": "challenging",
+      "excerpt": null,
+      "sourceCheckedAt": "2026-12-03T11:44:39.271Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "3841d047ec131acc989af0ea6c630dfcb3c5692a025126389876e9b69ccd1f9d",
+        "qualification": "Exact public retrieval bytes from this occurrence."
+      }
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "originalLabel": "assessed-no-change",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/8bfd327dd945af12710fa16e555f8ab1fb193659/docs/audits/2026-12-03-version-guidance-audit-sources.json",
+      "pointer": "/claimChecks/8"
+    }
+  ]
+}
