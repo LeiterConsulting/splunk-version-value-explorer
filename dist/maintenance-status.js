@@ -1862,10 +1862,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
-      "lastAttempt": "2026-12-02T09:28:19.456202Z",
+      "lastAttempt": "2026-12-03T09:10:32.615769Z",
       "lastSuccess": "2026-12-02T09:39:31.204792Z",
-      "outcome": "no-change",
-      "summary": "Six ES sections reassessed against official passages. SOP source recovered after bounded retries; existing edition, deployment and protocol conflicts remain explicit. Public report and selected export checks passed.",
+      "outcome": "blocked",
+      "summary": "Five ES review sections verified; exact Threat Graph prerequisites require a qualified correction.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2747,9 +2747,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Six ES sections reassessed against official passages. SOP source recovered after bounded retries; existing edition, deployment and protocol conflicts remain explicit. Public report and selected export checks passed.",
           "scope": "Licensing, history, deployment, workflows, ES AI capabilities and SOC Advisor dependency."
+        },
+        {
+          "at": "2026-12-03T09:10:32.615769Z",
+          "outcome": "running",
+          "summary": "Reviewing edition, licensing, deployment, workflow, AI and SOC prerequisites.",
+          "scope": "Registered public sources and both public ES reports, saved HTML and native PDF. The candidate Threat Graph correction awaits validation and selected delivery."
+        },
+        {
+          "at": "2026-12-03T09:10:32.691573Z",
+          "outcome": "blocked",
+          "summary": "Five ES review sections verified; exact Threat Graph prerequisites require a qualified correction.",
+          "scope": "Registered public sources and both public ES reports, saved HTML and native PDF. The candidate Threat Graph correction awaits validation and selected delivery."
         }
       ],
-      "scope": "Licensing, history, deployment, workflows, ES AI capabilities and SOC Advisor dependency."
+      "scope": "Registered public sources and both public ES reports, saved HTML and native PDF. The candidate Threat Graph correction awaits validation and selected delivery."
     },
     {
       "id": "version-guidance-audit",
