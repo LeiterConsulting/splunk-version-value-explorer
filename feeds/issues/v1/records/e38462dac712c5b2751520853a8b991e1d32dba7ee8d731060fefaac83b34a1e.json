@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "findingId": "vci-saia-cloud-connected-agent-mode-scope",
+  "revision": 1,
+  "recordedAt": "2026-12-03T10:10:15.525Z",
+  "assessmentId": "vcia-csp-20261203-bdbe21d4-9",
+  "assessedAt": "2026-12-03T10:06:54.550Z",
+  "originalAssessedAt": "2026-12-03T10:06:54.550296Z",
+  "outcome": "partially-addressed",
+  "rationale": "SAIA-9918 excludes the 2.2.0–2.3.6 Enterprise Cloud Connected path despite conditional feature guidance. The 2.1.1 fallback lacks Agent Mode; the released 2.4.0 installer supplies a separately qualified path and does not imply rollout or tenant access.",
+  "reviewedScope": {
+    "products": [
+      "ai.regional-platform"
+    ],
+    "versions": null,
+    "editions": null,
+    "deployments": null,
+    "regions": null,
+    "audiences": null,
+    "exclusions": [
+      "Scope stays with the named release and deployment. No tenant eligibility, unstated region, undocumented pairing or offering authorization is established."
+    ]
+  },
+  "comparedAssessmentIds": [
+    "vcia-csp-20261202-fccacafa-9"
+  ],
+  "remainingConcerns": [
+    "Review the exact documentation and unresolved applicability with CSP FedRAMP Watch on December 4. Prior issue evidence retains its original scope and time."
+  ],
+  "evidence": [
+    {
+      "evidenceId": "vcia-csp-20261203-bdbe21d4-9-0",
+      "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant",
+      "section": "Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites",
+      "statement": "SAIA-9918 excludes the 2.2.0–2.3.6 Enterprise Cloud Connected path despite conditional feature guidance. The 2.1.1 fallback lacks Agent Mode; the released 2.4.0 installer supplies a separately qualified path and does not imply rollout or tenant access.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-12-03T10:04:05.439Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "ce9bd0627ddcf0b2ee4ba93d38f1b5ed65a1a44a3108670a6bfe91a1dda0a648",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    },
+    {
+      "evidenceId": "vcia-csp-20261203-bdbe21d4-9-1",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected",
+      "section": "Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data",
+      "statement": "Exact supporting or contrasting vendor section examined during this review; see the source audit for release and deployment scope.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-12-03T10:04:09.555Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "6806713e1486d53d00708ab6859ccf46daf2756c79ef0ea3604a6f818480464c",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    },
+    {
+      "evidenceId": "vcia-csp-20261203-bdbe21d4-9-2",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues",
+      "section": "SAIA-9918 Cloud Connected access and 2.1.1 workaround",
+      "statement": "Exact supporting or contrasting vendor section examined during this review; see the source audit for release and deployment scope.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-12-03T10:04:13.916Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "d29507f50510350b0e00f5b10d2f165d0172202c4a37bdc0e7a7e376a17a4a76",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/d1e5aebd896bb1c0a2aab4a6c5c6aa80d810c759/docs/audits/2026-12-03-csp-fedramp-watch-review-2210139477858-sources.json",
+      "pointer": "/issueObservations/8",
+      "originalLabel": "partially-addressed"
+    }
+  ]
+}

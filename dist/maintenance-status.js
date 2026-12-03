@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-12-02T09:58:02.626990Z",
-      "lastSuccess": "2026-12-02T10:07:37.333639Z",
+      "lastAttempt": "2026-12-03T10:11:10.457417Z",
+      "lastSuccess": "2026-12-03T10:11:10.560881Z",
       "outcome": "no-change",
-      "summary": "Seven sections assessed against official sources. Public reports retain Dublin base assistant uncertainty and separate feature eligibility. Current vendor matrix and Marketplace scope were checked. Selected answers and exports passed.",
+      "summary": "Seven primary Cloud and AI sections reviewed with no guidance change; documented conflicts remain visible.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -831,9 +831,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Seven sections assessed against official sources. Public reports retain Dublin base assistant uncertainty and separate feature eligibility. Current vendor matrix and Marketplace scope were checked. Selected answers and exports passed.",
           "scope": "Provider and region, experience, FedRAMP, premium services, and Platform, ES and Observability AI regions."
+        },
+        {
+          "at": "2026-12-03T10:11:10.457417Z",
+          "outcome": "running",
+          "summary": "Reviewing Cloud Environment, FedRAMP offering scope and AI availability.",
+          "scope": "Exact official source sections and both public reader answers, citations, reopened HTML and native PDFs. Supporting SOC reviewed independently."
+        },
+        {
+          "at": "2026-12-03T10:11:10.560881Z",
+          "outcome": "no-change",
+          "summary": "Seven primary Cloud and AI sections reviewed with no guidance change; documented conflicts remain visible.",
+          "scope": "Exact official source sections and both public reader answers, citations, reopened HTML and native PDFs. Supporting SOC reviewed independently."
         }
       ],
-      "scope": "Provider and region, experience, FedRAMP, premium services, and Platform, ES and Observability AI regions."
+      "scope": "Exact official source sections and both public reader answers, citations, reopened HTML and native PDFs. Supporting SOC reviewed independently."
     },
     {
       "id": "version-release-watch",
