@@ -4672,11 +4672,13 @@ window.VersionCompassSources = {
       "title": "ES 8.8 AI Threat Graph Detection agent",
       "areas": [
         "Release guide",
-        "ES editions"
+        "ES editions",
+        "Shared guidance"
       ],
       "references": [
         "release.guidance.sources.aiEsThreatGraph88.url",
         "editions.sources.threatGraph88.u",
+        "content-updates.js",
         "guidance: guidance.aiAvailability",
         "guidance: guidance.aiAvailability.capabilities.6",
         "editions: editions.capabilities.10"

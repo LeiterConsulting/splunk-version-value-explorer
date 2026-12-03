@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "assessmentId": "vcia-guidance-20261203-sok-32-compatibility-scope",
+  "findingId": "vci-sok-32-compatibility-scope",
+  "revision": 1,
+  "recordedAt": "2026-12-03T12:02:03.849Z",
+  "assessedAt": "2026-12-03T11:52:08.176Z",
+  "reviewedScope": {
+    "products": [
+      "Splunk Operator for Kubernetes",
+      "Splunk Enterprise"
+    ],
+    "versions": [
+      "SOK 3.2.0"
+    ],
+    "editions": null,
+    "deployments": [
+      "Customer-managed Kubernetes"
+    ],
+    "regions": null,
+    "audiences": [
+      "Readers evaluating exact supported tuples"
+    ],
+    "exclusions": [
+      "No universal Kubernetes maximum, Enterprise 11.x compatibility, app pairing, Cloud availability or authorization is established."
+    ]
+  },
+  "outcome": "still-present",
+  "rationale": "Help lists SOK3.2.0 September24, Kubernetes1.32–1.37 and Enterprise10.0.12–10.6.0; changelog September8 lists Kubernetes1.32–1.36 and Enterprise10.6.0. Both require Queue secretKeyRef migration. Preserve these two tuples and Operator-first sequencing, with no11.x certification.",
+  "remainingConcerns": [
+    "The documented conflict or feature-specific uncertainty remains; no tenant rollout, entitlement or authorization is inferred."
+  ],
+  "comparedAssessmentIds": [
+    "vcia-release-20261203-0cfa1328-1"
+  ],
+  "evidence": [
+    {
+      "evidenceId": "guidance-prep11operator-0",
+      "url": "https://help.splunk.com/en/splunk-enterprise/splunk-operator-for-kubernetes-guide/3.2/splunk-operator-for-kubernetes-overview/splunk-operator-compatibility-matrix",
+      "section": "SOK to Splunk Enterprise version compatibility; Upgrade path guidance",
+      "statement": "Help lists SOK3.2.0 September24, Kubernetes1.32–1.37 and Enterprise10.0.12–10.6.0; changelog September8 lists Kubernetes1.32–1.36 and Enterprise10.6.0. Both require Queue secretKeyRef migration. Preserve these two tuples and Operator-first sequencing, with no11.x certification.",
+      "role": "observed",
+      "excerpt": null,
+      "sourceCheckedAt": "2026-12-03T11:44:45.087Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "b2c7d8c9bdbee5f706ea4dafc5d4431cf31a71074968d7b40c00ba227f808df0",
+        "qualification": "Exact public retrieval bytes from this occurrence."
+      }
+    },
+    {
+      "evidenceId": "guidance-prep11changelog-1",
+      "url": "https://splunk.github.io/splunk-operator/reference/ChangeLog.html",
+      "section": "3.2.0 (2026-09-08); Breaking Changes; Supported Kubernetes and Splunk versions",
+      "statement": "Help lists SOK3.2.0 September24, Kubernetes1.32–1.37 and Enterprise10.0.12–10.6.0; changelog September8 lists Kubernetes1.32–1.36 and Enterprise10.6.0. Both require Queue secretKeyRef migration. Preserve these two tuples and Operator-first sequencing, with no11.x certification.",
+      "role": "challenging",
+      "excerpt": null,
+      "sourceCheckedAt": "2026-12-03T11:44:25.934Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "26ab5b4459deeb2ae2d6fd8ad0f544e8c7ddbda5d85880e2b6805fffb833908e",
+        "qualification": "Exact public retrieval bytes from this occurrence."
+      }
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "originalLabel": "assessed-no-change",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/8bfd327dd945af12710fa16e555f8ab1fb193659/docs/audits/2026-12-03-version-guidance-audit-sources.json",
+      "pointer": "/claimChecks/1"
+    }
+  ]
+}
