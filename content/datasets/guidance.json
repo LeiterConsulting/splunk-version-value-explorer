@@ -1034,7 +1034,7 @@
       },
       {
         "kind": "ai-capability",
-        "verified": "2026-11-20",
+        "verified": "2026-12-03",
         "id": "ai-es-threat-graph",
         "title": "ES · AI Threat Graph Detection agent",
         "product": "es",
@@ -1054,11 +1054,13 @@
         ],
         "requirements": [
           "ES 8.8+ on Cloud; contact a Splunk representative to enable the alpha agent.",
-          "Turn on at least one risk-based detection. The ES 8.8 guide says approximately one million events must be processed before any findings are created."
+          "The ES 8.8 task requires at least one intermediate finding and at least one finding, each with a populated risk_object field. One million events must baseline normal behavior before recommending findings.",
+          "At least 1,000 intermediate findings per day is recommended for optimal evaluation; evaluation can proceed at lower volumes.",
+          "Onboarding can take up to seven days, can generate findings during onboarding, and has no minimum waiting period."
         ],
         "runtime": "ES Cloud agentic service; test mode routes generated findings to a detection test queue.",
         "qualification": "Alpha status, ES 8.8 General Availability, Premier entitlement, regional availability and offering/customer authorization are separate facts.",
-        "condition": "Confirm Premier entitlement, representative enablement, exact service region, risk-based detection coverage and adequate event volume.",
+        "condition": "Confirm Premier entitlement, representative enablement, exact service region, findings with populated risk_object fields and adequate baseline event volume.",
         "src": [
           "aiEsAgents88",
           "aiEsThreatGraph88",
