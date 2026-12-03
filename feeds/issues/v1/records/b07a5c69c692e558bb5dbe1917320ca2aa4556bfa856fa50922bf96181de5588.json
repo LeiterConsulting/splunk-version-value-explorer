@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "findingId": "vci-es-88-threat-graph-minimum-event-copy",
+  "revision": 1,
+  "recordedAt": "2026-12-03T09:09:37.143Z",
+  "assessmentId": "vcia-es-20261203-5fa13d79-12",
+  "assessedAt": "2026-12-03T09:07:46.982Z",
+  "originalAssessedAt": "2026-12-03T09:07:46.982824Z",
+  "outcome": "partially-addressed",
+  "rationale": "Premier Cloud ES8.8+ remains alpha. Current guide requires at least one intermediate finding and at least one finding, each with populated risk_object, and one million events to baseline normal behavior. At least1,000 intermediate findings/day is recommended for optimal evaluation; lower volume can proceed. Onboarding can take up to7days, may generate findings during onboarding, and has no minimum wait. Test routes findings to the test queue; configured maximum is1–1,000/day. The original public answer still says turn on at least one risk-based detection and omits these exact current floors. Preserve that live discrepancy; correct both canonical cards and test the candidate.",
+  "reviewedScope": {
+    "products": [
+      "ai.es-capabilities"
+    ],
+    "versions": [
+      "Exact ES 8.8 and named historical versions in the source audit"
+    ],
+    "editions": null,
+    "deployments": [
+      "Exact Cloud or Cloud Connected CMP scope in the source audit"
+    ],
+    "regions": null,
+    "audiences": null,
+    "exclusions": [
+      "Scope stays with the named release and deployment. No tenant eligibility, unstated region, undocumented pairing or offering authorization is established."
+    ]
+  },
+  "comparedAssessmentIds": [
+    "vcia-es-20261202-bd7e6442-092819-12"
+  ],
+  "remainingConcerns": [
+    "Review the exact documentation and unresolved applicability with ES Editions Watch on December 4. Prior issue evidence retains its original scope and time."
+  ],
+  "evidence": [
+    {
+      "evidenceId": "vcia-es-20261203-5fa13d79-12-0",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/surface-findings-based-on-risk-using-the-ai-threat-graph-detection-agent",
+      "section": "Alpha stage; risk-based detection and event-volume prerequisites; enablement and test mode",
+      "statement": "Premier Cloud ES8.8+ remains alpha. Current guide requires at least one intermediate finding and at least one finding, each with populated risk_object, and one million events to baseline normal behavior. At least1,000 intermediate findings/day is recommended for optimal evaluation; lower volume can proceed. Onboarding can take up to7days, may generate findings during onboarding, and has no minimum wait. Test routes findings to the test queue; configured maximum is1–1,000/day. The original public answer still says turn on at least one risk-based detection and omits these exact current floors. Preserve that live discrepancy; correct both canonical cards and test the candidate.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-12-03T09:02:10.635Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "a74df8a8b35bb7d4e2610747ac341c6cd10b4735f192d72bfc3a964175a6957b",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    },
+    {
+      "evidenceId": "vcia-es-20261203-5fa13d79-12-1",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+      "section": "Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage and Response, Malware/Phishing and SOP agents; agentic chat model note",
+      "statement": "Exact supporting or contrasting vendor section examined during this review; see the source audit for release and deployment scope.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-12-03T09:01:47.288Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "ad907730a427d7d02dc0386e4d9b84679ec130357858f81accdba60f931f5d2a",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/f9a369f3b6e90c1ccff003315d48916833bfd409/docs/audits/2026-12-03-es-editions-watch-review-108669981094777-sources.json",
+      "pointer": "/issueObservations/11",
+      "originalLabel": "partially-addressed"
+    }
+  ]
+}

@@ -70,10 +70,11 @@ function inventory(root = process.cwd()) {
   const dir = 'docs/audits';
   const attempts = fs.readdirSync(path.join(root, dir)).filter(file => file.endsWith('-coverage.json'))
     .map(name => ({file: dir + '/' + name, run: read(dir + '/' + name)}))
-    .filter(({run}) => run.kind === 'saved-task-execution' && run.execution?.startedAt && dailyOwners.has(run.watchId))
+    .filter(({run}) => run.kind === 'saved-task-execution' && run.execution?.startedAt && (dailyOwners.has(run.watchId) || run.watchId === 'version-guidance-audit'))
     .sort((a, b) => Date.parse(b.run.execution.startedAt) - Date.parse(a.run.execution.startedAt) ||
       Date.parse(b.run.recordedAt) - Date.parse(a.run.recordedAt) || a.file.localeCompare(b.file));
-  const date = attempts.length ? dayOf(attempts[0].run.execution.startedAt) : null;
+  const latestOwner = attempts.find(({run}) => dailyOwners.has(run.watchId));
+  const date = latestOwner ? dayOf(latestOwner.run.execution.startedAt) : null;
   const proofs = [];
   const sections = registry.capabilities.filter(cap => cap.mandatory && dailyOwners.has(cap.primaryOwner)).map(cap => {
     const records = attempts.filter(({run}) => run.watchId === cap.primaryOwner)
@@ -83,9 +84,16 @@ function inventory(root = process.cwd()) {
     const assessed = records.filter(({row}) => row.assessedAt && reviewedOn(row, dayOf(row.assessedAt)))
       .sort((a, b) => Date.parse(b.row.assessedAt) - Date.parse(a.row.assessedAt))[0];
     const byRoute = new Map();
-    for (const {row, file} of records) {
-      if (!completed(row.disposition) || !row.readerReview) continue;
+    // Independent and partial reviews can update a scoped assertion without granting primary-owner completion.
+    const assertionRecords = attempts.filter(({run}) => run.watchId === cap.primaryOwner || run.watchId === 'version-guidance-audit')
+      .map(({file, run}) => ({file, run, row:run.coverage.find(r => r.capabilityId === cap.id)})).filter(r => r.row);
+    for (const {row, file, run} of assertionRecords) {
+      if (!row.readerReview) continue;
       for (const proof of readerChecks(row)) {
+        if (!Array.isArray(proof.claimIds) || !proof.claimIds.length || !proof.claimIds.every(id => row.assessments.some(a => a.claimId === id && completed(a.outcome) && a.sourceIds.includes(proof.sourceId)))) continue;
+        if (run.watchId === 'version-guidance-audit' || !completed(row.disposition)) {
+          validateProof(proof, row, cap, run, read('tools/export-verification/routes.json'), Date.parse(run.recordedAt));
+        }
         const source = cap.sources.find(s => s.id === proof.sourceId);
         if (!source) throw Error('Missing registered reader source for ' + cap.id);
         const assertion = {...proof, proofId:proofId(proof), capabilityId:cap.id, sourceUrl:source.url, receipt:file};

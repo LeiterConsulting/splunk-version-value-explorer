@@ -1,0 +1,809 @@
+{
+  "watchId": "es-editions-watch",
+  "date": "2026-12-03",
+  "recordedAt": "2026-12-03T09:22:26.042728Z",
+  "registryVersion": "1.5.2",
+  "candidate": {
+    "commit": "bcff7466f258ef938f180f4fc4a897ee4cb9284f",
+    "tree": "62ae7b922a0c23da0253ba6c03bd8712746342ac",
+    "contentRevision": "content-20b0a3a26d818c5579bae11c",
+    "engineRevision": "engine-363d626b640589202692",
+    "reportInputFingerprint": "08200b0601d236bdf78cab18790e681e1ddba61f98396b59d2847f5969cd5fa9"
+  },
+  "source": "docs/audits/2026-12-03-es-editions-watch-review-108669981094777-sources.json",
+  "coverage": "docs/audits/2026-12-03-es-editions-watch-review-108669981094777-coverage.json",
+  "scope": {
+    "assessedNoChange": [
+      "es-editions.licensing",
+      "es-editions.history",
+      "es-editions.deployment",
+      "es-editions.workflows",
+      "advisor.soc-workflow"
+    ],
+    "deferred": [
+      "ai.es-capabilities"
+    ],
+    "qualification": "All five ES AI claim families were assessed. The corrected Threat Graph answer is staged but still missing on both admitted live origins. Product/feature availability, pairing, entitlement and authorization unknowns remain scoped."
+  },
+  "identity": {
+    "taskId": "6ab2aa014df881918687cc1e30393ea9",
+    "observedRun": {
+      "id": "5fa13d79-5bbc-832c-97c9-53fb3126162b",
+      "recorded_status": "in_progress",
+      "scheduled_for": "2026-12-03T09:00:00Z",
+      "started_at": "2026-12-03T08:59:53.687842Z",
+      "completed_at": null,
+      "chat_ref": null
+    },
+    "isSelfOwned": false,
+    "latestResultRunId": "bd7e6442-7698-8326-8c47-263274adaad4",
+    "status": "unverified",
+    "qualification": "Current observed task/start did not change, but caller self-ownership is false, saved configuration is not matched, the observed run remains in progress and the visible latest result belongs to the earlier occurrence. No completed native result or first-execution credit claimed."
+  },
+  "validation": {
+    "orderedGeneration": "passed",
+    "fullNodeTestsAndBuild": "passed",
+    "localValidationLogSha256": "cc504c62f49bc8ed738fb18d925399f02319feb69c1f54ee475cba87315630b8",
+    "candidateReader": {
+      "origin": "http://127.0.0.1:4179",
+      "revision": "content-20b0a3a26d818c5579bae11c",
+      "digest": "46b8b8accc0de3cf6eb34c271b5ab6a57a9afa3f3604673f16d4e782a3e82b82",
+      "checkedAt": "2026-12-03T09:14:29.853Z",
+      "checks": [
+        {
+          "routeId": "advisor-conflict",
+          "sections": [
+            "advisor.soc-workflow"
+          ],
+          "expectations": [
+            {
+              "capabilityId": "advisor.soc-workflow",
+              "question": "Can I select the lower Cloud ES minimum when the aggregate and detailed workflow guides disagree?",
+              "routeId": "advisor-conflict",
+              "region": "#advisor-result",
+              "answer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+              "reportAnswer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+              "claimIds": [
+                "ai-es-soc"
+              ],
+              "sourceId": "aiEsAgents88",
+              "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+            }
+          ],
+          "checkedAt": "2026-12-03T09:14:27.764Z",
+          "htmlSha256": "ec83f69e5b84f5ccaa47750681db9091ec7ffac2830536234150d8c5d78dab9e",
+          "pdfSha256": "b0945316e47cd75d31f2ea338c468ca174480afa4f22f87543eb1e1b7cf29356",
+          "status": "passed"
+        },
+        {
+          "routeId": "ai-overview",
+          "sections": [
+            "ai.es-capabilities",
+            "ai.es-capabilities",
+            "ai.es-capabilities",
+            "ai.es-capabilities",
+            "ai.es-capabilities",
+            "ai.es-capabilities"
+          ],
+          "expectations": [
+            {
+              "capabilityId": "ai.es-capabilities",
+              "question": "Does ES 8.8 GA make Threat Graph generally available for every edition and deployment?",
+              "routeId": "ai-overview",
+              "region": "#ai-es-threat-graph",
+              "answer": "Alpha feature · ES 8.8 release General Availability",
+              "reportAnswer": "Alpha feature · ES 8.8 release General Availability",
+              "claimIds": [
+                "ai-es-threat-graph"
+              ],
+              "sourceId": "aiEsAgents88",
+              "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+            },
+            {
+              "capabilityId": "ai.es-capabilities",
+              "question": "What prerequisites does the current Alpha Threat Graph Detection guide document?",
+              "routeId": "ai-overview",
+              "region": "#ai-es-threat-graph",
+              "answer": "at least one intermediate finding and at least one finding",
+              "reportAnswer": "at least one intermediate finding and at least one finding",
+              "claimIds": [
+                "ai-es-threat-graph"
+              ],
+              "sourceId": "aiEsThreatGraph88",
+              "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/surface-findings-based-on-risk-using-the-ai-threat-graph-detection-agent"
+            },
+            {
+              "capabilityId": "ai.es-capabilities",
+              "question": "Which edition and deployment paths apply to the ES Security AI Assistant?",
+              "routeId": "ai-overview",
+              "region": "#ai-es-assistant",
+              "sourceId": "aiEsEditions",
+              "answer": "Essentials: Cloud only where available; Premier: Cloud or Cloud Connected CMP through Cloud Connect.",
+              "claimIds": [
+                "ai-es-assistant"
+              ],
+              "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions"
+            },
+            {
+              "capabilityId": "ai.es-capabilities",
+              "question": "What does the current Detection Builder task require for Cloud?",
+              "routeId": "ai-overview",
+              "region": "#ai-es-detection",
+              "sourceId": "aiEsAgents88",
+              "answer": "Cloud: Platform 10.1.x+ and ES 8.6+",
+              "claimIds": [
+                "ai-es-detection"
+              ],
+              "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+            },
+            {
+              "capabilityId": "ai.es-capabilities",
+              "question": "What access is required for the SOP agent?",
+              "routeId": "ai-overview",
+              "region": "#ai-es-sop",
+              "sourceId": "aiEsAgents88",
+              "answer": "Response-template view and edit permissions.",
+              "claimIds": [
+                "ai-es-sop"
+              ],
+              "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+            },
+            {
+              "capabilityId": "ai.es-capabilities",
+              "question": "Can Autonomous Response rerun or process later findings?",
+              "routeId": "ai-overview",
+              "region": "#ai-es-soc",
+              "sourceId": "aiEsSocTask88",
+              "answer": "In ES 8.8, the Response agent cannot rerun or process findings added after it has already processed the investigation.",
+              "claimIds": [
+                "ai-es-soc"
+              ],
+              "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security"
+            }
+          ],
+          "checkedAt": "2026-12-03T09:14:28.349Z",
+          "htmlSha256": "522f57ac06fd9cc3fa6da79b848f5995df2fc2ac8eb219b45e6a6e7d3bc4b713",
+          "pdfSha256": "b9cb0ec4f0c9f543b4c8fb767687c4d51de1d5d719ccec672e3b05bbd301ff9a",
+          "status": "passed"
+        },
+        {
+          "routeId": "editions",
+          "sections": [
+            "es-editions.licensing",
+            "es-editions.history",
+            "es-editions.deployment",
+            "es-editions.workflows"
+          ],
+          "expectations": [
+            {
+              "capabilityId": "es-editions.licensing",
+              "question": "Does buying ES increase ingest capacity, and how long are the edition trials?",
+              "routeId": "editions",
+              "region": "#note-licensing",
+              "answer": "ES is used with Splunk Enterprise or Cloud Platform and does not add ingestion capacity.",
+              "reportAnswer": "ES is used with Splunk Enterprise or Cloud Platform and does not add ingestion capacity.",
+              "claimIds": [
+                "es-editions.licensing"
+              ],
+              "sourceId": "licensing88",
+              "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/licensing-for-splunk-enterprise-security"
+            },
+            {
+              "capabilityId": "es-editions.history",
+              "question": "What can an ES 8.8 operator automate with entity actions?",
+              "routeId": "editions",
+              "region": ".edition-highlights",
+              "answer": "Entity actions automate configured follow-up.",
+              "reportAnswer": "Entity actions automate configured follow-up.",
+              "claimIds": [
+                "es-editions.history"
+              ],
+              "sourceId": "rn88",
+              "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security"
+            },
+            {
+              "capabilityId": "es-editions.deployment",
+              "question": "Does edition inclusion establish availability on every regional or regulated stack?",
+              "routeId": "editions",
+              "region": "#note-availability",
+              "answer": "A Cloud listing does not establish availability on every stack, cloud provider or regulated deployment.",
+              "reportAnswer": "A Cloud listing does not establish availability on every stack, cloud provider or regulated deployment.",
+              "claimIds": [
+                "es-editions.deployment"
+              ],
+              "sourceId": "regions88",
+              "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability"
+            },
+            {
+              "capabilityId": "es-editions.workflows",
+              "question": "Does the current ES 8.8 Guided Response table include Cloud Connected CMP?",
+              "routeId": "editions",
+              "region": ".edition-row",
+              "answer": "The current 8.8 aggregate table lists both editions on Cloud and Cloud Connected CMP",
+              "reportAnswer": "The current 8.8 aggregate table lists both editions on Cloud and Cloud Connected CMP",
+              "claimIds": [
+                "es-editions.workflows"
+              ],
+              "sourceId": "agentic88",
+              "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+            }
+          ],
+          "checkedAt": "2026-12-03T09:14:29.837Z",
+          "htmlSha256": "4e148e1c3c63682855c2cecbf8a3567ce437fccb6f86d97b94de85c56806806e",
+          "pdfSha256": "ab4601f594b7ef045b8f123f1628f85b1fc54b99ec50717fe7c1c989dc594f78",
+          "status": "passed"
+        }
+      ]
+    },
+    "candidateDetail": [
+      {
+        "routeId": "ai-overview",
+        "theme": "default",
+        "report": {
+          "checkedAt": "2026-12-03T09:21:00.118Z",
+          "htmlSha256": "b963c0d6df8bd7d39e5d9049c30681e3280fe0468a736ef34db271c268eb555a",
+          "pdfSha256": "8cd6bbec9d0e590ef1ea7d3377501ca1c90eca7da3f71dfe22a85aaf2088ad53"
+        },
+        "narrow": {
+          "width": 390,
+          "scroll": 390,
+          "focused": "BUTTON"
+        },
+        "screen": "../es03-data/ai-overview-default-phone.png",
+        "qualification": "Actual candidate reader/citation, reopened offline HTML and native PDF. Narrow keyboard and geometry observed; no human visual review claimed."
+      },
+      {
+        "routeId": "editions",
+        "theme": "default",
+        "report": {
+          "checkedAt": "2026-12-03T09:21:02.082Z",
+          "htmlSha256": "3b53551d4888087027f91491d38804cb9f509e8a3e6d1ca9d68da8613207c366",
+          "pdfSha256": "fe4180dad4fe92e913cb635132c87079dfe473a5b351ba78faa3bd7d9fe233f9"
+        },
+        "narrow": {
+          "width": 390,
+          "scroll": 390,
+          "focused": "BUTTON"
+        },
+        "screen": "../es03-data/editions-default-phone.png",
+        "qualification": "Actual candidate reader/citation, reopened offline HTML and native PDF. Narrow keyboard and geometry observed; no human visual review claimed."
+      },
+      {
+        "routeId": "ai-overview",
+        "theme": "cisco",
+        "report": {
+          "checkedAt": "2026-12-03T09:21:03.943Z",
+          "htmlSha256": "cf3920d060a715a2049e8975f898e2fa7d0754f6e1b1635b36ffc562eb2ea357",
+          "pdfSha256": "78adc7757b5b92d98b1cbfc21a763d3b87a40d89d0efc615aeee1aac5438bfc7"
+        },
+        "narrow": {
+          "width": 390,
+          "scroll": 390,
+          "focused": "BUTTON"
+        },
+        "screen": "../es03-data/ai-overview-cisco-phone.png",
+        "qualification": "Actual candidate reader/citation, reopened offline HTML and native PDF. Narrow keyboard and geometry observed; no human visual review claimed."
+      },
+      {
+        "routeId": "editions",
+        "theme": "cisco",
+        "report": {
+          "checkedAt": "2026-12-03T09:21:05.809Z",
+          "htmlSha256": "f610dd4bed51117945773c3e07e103f3b51518679b36bb89e9cc63e747e1d577",
+          "pdfSha256": "766d11b47d8298e5422143ff41905dffa58baf9c7cffd456622810d7bb381159"
+        },
+        "narrow": {
+          "width": 390,
+          "scroll": 390,
+          "focused": "BUTTON"
+        },
+        "screen": "../es03-data/editions-cisco-phone.png",
+        "qualification": "Actual candidate reader/citation, reopened offline HTML and native PDF. Narrow keyboard and geometry observed; no human visual review claimed."
+      }
+    ],
+    "publicFailure": {
+      "watchId": "es-editions-watch",
+      "registered": 6,
+      "expectedRevision": "content-57418a2d911c81a785d494ba",
+      "samePublication": true,
+      "hosts": [
+        {
+          "origin": "https://versioncompass.com",
+          "revision": "content-57418a2d911c81a785d494ba",
+          "digest": "a8c3df1dd67fe41f3bd2d767c2ffedd05e292859446ea9709c655d05e0b28e41",
+          "checkedAt": "2026-12-03T09:10:23.202Z",
+          "checks": [
+            {
+              "routeId": "advisor-conflict",
+              "sections": [
+                "advisor.soc-workflow"
+              ],
+              "expectations": [
+                {
+                  "capabilityId": "advisor.soc-workflow",
+                  "question": "Can I select the lower Cloud ES minimum when the aggregate and detailed workflow guides disagree?",
+                  "routeId": "advisor-conflict",
+                  "region": "#advisor-result",
+                  "answer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+                  "reportAnswer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+                  "claimIds": [
+                    "ai-es-soc"
+                  ],
+                  "sourceId": "aiEsAgents88",
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+                }
+              ],
+              "checkedAt": "2026-12-03T09:09:54.034Z",
+              "htmlSha256": "485ef1eba52ec4c851cde22815e576dcdc42f67b492386e746d685b6ee6aabc2",
+              "pdfSha256": "1a999c0019140667e8a6bb20621bc1e8fedff01962edf058120c65da8090f8db",
+              "status": "passed"
+            },
+            {
+              "routeId": "ai-overview",
+              "sections": [
+                "ai.es-capabilities",
+                "ai.es-capabilities",
+                "ai.es-capabilities",
+                "ai.es-capabilities",
+                "ai.es-capabilities",
+                "ai.es-capabilities"
+              ],
+              "expectations": [
+                {
+                  "capabilityId": "ai.es-capabilities",
+                  "question": "Does ES 8.8 GA make Threat Graph generally available for every edition and deployment?",
+                  "routeId": "ai-overview",
+                  "region": "#ai-es-threat-graph",
+                  "answer": "Alpha feature · ES 8.8 release General Availability",
+                  "reportAnswer": "Alpha feature · ES 8.8 release General Availability",
+                  "claimIds": [
+                    "ai-es-threat-graph"
+                  ],
+                  "sourceId": "aiEsAgents88",
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+                },
+                {
+                  "capabilityId": "ai.es-capabilities",
+                  "question": "What prerequisites does the current Alpha Threat Graph Detection guide document?",
+                  "routeId": "ai-overview",
+                  "region": "#ai-es-threat-graph",
+                  "answer": "at least one intermediate finding and at least one finding",
+                  "reportAnswer": "at least one intermediate finding and at least one finding",
+                  "claimIds": [
+                    "ai-es-threat-graph"
+                  ],
+                  "sourceId": "aiEsThreatGraph88",
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/surface-findings-based-on-risk-using-the-ai-threat-graph-detection-agent"
+                },
+                {
+                  "capabilityId": "ai.es-capabilities",
+                  "question": "Which edition and deployment paths apply to the ES Security AI Assistant?",
+                  "routeId": "ai-overview",
+                  "region": "#ai-es-assistant",
+                  "sourceId": "aiEsEditions",
+                  "answer": "Essentials: Cloud only where available; Premier: Cloud or Cloud Connected CMP through Cloud Connect.",
+                  "claimIds": [
+                    "ai-es-assistant"
+                  ],
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions"
+                },
+                {
+                  "capabilityId": "ai.es-capabilities",
+                  "question": "What does the current Detection Builder task require for Cloud?",
+                  "routeId": "ai-overview",
+                  "region": "#ai-es-detection",
+                  "sourceId": "aiEsAgents88",
+                  "answer": "Cloud: Platform 10.1.x+ and ES 8.6+",
+                  "claimIds": [
+                    "ai-es-detection"
+                  ],
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+                },
+                {
+                  "capabilityId": "ai.es-capabilities",
+                  "question": "What access is required for the SOP agent?",
+                  "routeId": "ai-overview",
+                  "region": "#ai-es-sop",
+                  "sourceId": "aiEsAgents88",
+                  "answer": "Response-template view and edit permissions.",
+                  "claimIds": [
+                    "ai-es-sop"
+                  ],
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+                },
+                {
+                  "capabilityId": "ai.es-capabilities",
+                  "question": "Can Autonomous Response rerun or process later findings?",
+                  "routeId": "ai-overview",
+                  "region": "#ai-es-soc",
+                  "sourceId": "aiEsSocTask88",
+                  "answer": "In ES 8.8, the Response agent cannot rerun or process findings added after it has already processed the investigation.",
+                  "claimIds": [
+                    "ai-es-soc"
+                  ],
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security"
+                }
+              ],
+              "status": "failed",
+              "error": "ai.es-capabilities on ai-overview screen missing visible answer: at least one intermediate finding and at least one finding"
+            },
+            {
+              "routeId": "editions",
+              "sections": [
+                "es-editions.licensing",
+                "es-editions.history",
+                "es-editions.deployment",
+                "es-editions.workflows"
+              ],
+              "expectations": [
+                {
+                  "capabilityId": "es-editions.licensing",
+                  "question": "Does buying ES increase ingest capacity, and how long are the edition trials?",
+                  "routeId": "editions",
+                  "region": "#note-licensing",
+                  "answer": "ES is used with Splunk Enterprise or Cloud Platform and does not add ingestion capacity.",
+                  "reportAnswer": "ES is used with Splunk Enterprise or Cloud Platform and does not add ingestion capacity.",
+                  "claimIds": [
+                    "es-editions.licensing"
+                  ],
+                  "sourceId": "licensing88",
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/licensing-for-splunk-enterprise-security"
+                },
+                {
+                  "capabilityId": "es-editions.history",
+                  "question": "What can an ES 8.8 operator automate with entity actions?",
+                  "routeId": "editions",
+                  "region": ".edition-highlights",
+                  "answer": "Entity actions automate configured follow-up.",
+                  "reportAnswer": "Entity actions automate configured follow-up.",
+                  "claimIds": [
+                    "es-editions.history"
+                  ],
+                  "sourceId": "rn88",
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security"
+                },
+                {
+                  "capabilityId": "es-editions.deployment",
+                  "question": "Does edition inclusion establish availability on every regional or regulated stack?",
+                  "routeId": "editions",
+                  "region": "#note-availability",
+                  "answer": "A Cloud listing does not establish availability on every stack, cloud provider or regulated deployment.",
+                  "reportAnswer": "A Cloud listing does not establish availability on every stack, cloud provider or regulated deployment.",
+                  "claimIds": [
+                    "es-editions.deployment"
+                  ],
+                  "sourceId": "regions88",
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability"
+                },
+                {
+                  "capabilityId": "es-editions.workflows",
+                  "question": "Does the current ES 8.8 Guided Response table include Cloud Connected CMP?",
+                  "routeId": "editions",
+                  "region": ".edition-row",
+                  "answer": "The current 8.8 aggregate table lists both editions on Cloud and Cloud Connected CMP",
+                  "reportAnswer": "The current 8.8 aggregate table lists both editions on Cloud and Cloud Connected CMP",
+                  "claimIds": [
+                    "es-editions.workflows"
+                  ],
+                  "sourceId": "agentic88",
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+                }
+              ],
+              "checkedAt": "2026-12-03T09:10:19.164Z",
+              "htmlSha256": "265b81cd0a737338249a08752a8528958fc46843319738bc37b83da8a4010ca9",
+              "pdfSha256": "e75be0e6694b04fa22930fe3e0ab46097de4ae6170d46ed6dcc286803f65314a",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "revision": "content-57418a2d911c81a785d494ba",
+          "digest": "a8c3df1dd67fe41f3bd2d767c2ffedd05e292859446ea9709c655d05e0b28e41",
+          "checkedAt": "2026-12-03T09:11:00.804Z",
+          "checks": [
+            {
+              "routeId": "advisor-conflict",
+              "sections": [
+                "advisor.soc-workflow"
+              ],
+              "expectations": [
+                {
+                  "capabilityId": "advisor.soc-workflow",
+                  "question": "Can I select the lower Cloud ES minimum when the aggregate and detailed workflow guides disagree?",
+                  "routeId": "advisor-conflict",
+                  "region": "#advisor-result",
+                  "answer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+                  "reportAnswer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+                  "claimIds": [
+                    "ai-es-soc"
+                  ],
+                  "sourceId": "aiEsAgents88",
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+                }
+              ],
+              "checkedAt": "2026-12-03T09:10:39.424Z",
+              "htmlSha256": "e0efcb0b60b8c26c61e2b940e85a10c652f9851728719edfd46769992a7dec13",
+              "pdfSha256": "c502b705fb9852535a504eb7611e86f2b65e3361338cda78971f07f613ec0eb3",
+              "status": "passed"
+            },
+            {
+              "routeId": "ai-overview",
+              "sections": [
+                "ai.es-capabilities",
+                "ai.es-capabilities",
+                "ai.es-capabilities",
+                "ai.es-capabilities",
+                "ai.es-capabilities",
+                "ai.es-capabilities"
+              ],
+              "expectations": [
+                {
+                  "capabilityId": "ai.es-capabilities",
+                  "question": "Does ES 8.8 GA make Threat Graph generally available for every edition and deployment?",
+                  "routeId": "ai-overview",
+                  "region": "#ai-es-threat-graph",
+                  "answer": "Alpha feature · ES 8.8 release General Availability",
+                  "reportAnswer": "Alpha feature · ES 8.8 release General Availability",
+                  "claimIds": [
+                    "ai-es-threat-graph"
+                  ],
+                  "sourceId": "aiEsAgents88",
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+                },
+                {
+                  "capabilityId": "ai.es-capabilities",
+                  "question": "What prerequisites does the current Alpha Threat Graph Detection guide document?",
+                  "routeId": "ai-overview",
+                  "region": "#ai-es-threat-graph",
+                  "answer": "at least one intermediate finding and at least one finding",
+                  "reportAnswer": "at least one intermediate finding and at least one finding",
+                  "claimIds": [
+                    "ai-es-threat-graph"
+                  ],
+                  "sourceId": "aiEsThreatGraph88",
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/surface-findings-based-on-risk-using-the-ai-threat-graph-detection-agent"
+                },
+                {
+                  "capabilityId": "ai.es-capabilities",
+                  "question": "Which edition and deployment paths apply to the ES Security AI Assistant?",
+                  "routeId": "ai-overview",
+                  "region": "#ai-es-assistant",
+                  "sourceId": "aiEsEditions",
+                  "answer": "Essentials: Cloud only where available; Premier: Cloud or Cloud Connected CMP through Cloud Connect.",
+                  "claimIds": [
+                    "ai-es-assistant"
+                  ],
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions"
+                },
+                {
+                  "capabilityId": "ai.es-capabilities",
+                  "question": "What does the current Detection Builder task require for Cloud?",
+                  "routeId": "ai-overview",
+                  "region": "#ai-es-detection",
+                  "sourceId": "aiEsAgents88",
+                  "answer": "Cloud: Platform 10.1.x+ and ES 8.6+",
+                  "claimIds": [
+                    "ai-es-detection"
+                  ],
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+                },
+                {
+                  "capabilityId": "ai.es-capabilities",
+                  "question": "What access is required for the SOP agent?",
+                  "routeId": "ai-overview",
+                  "region": "#ai-es-sop",
+                  "sourceId": "aiEsAgents88",
+                  "answer": "Response-template view and edit permissions.",
+                  "claimIds": [
+                    "ai-es-sop"
+                  ],
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+                },
+                {
+                  "capabilityId": "ai.es-capabilities",
+                  "question": "Can Autonomous Response rerun or process later findings?",
+                  "routeId": "ai-overview",
+                  "region": "#ai-es-soc",
+                  "sourceId": "aiEsSocTask88",
+                  "answer": "In ES 8.8, the Response agent cannot rerun or process findings added after it has already processed the investigation.",
+                  "claimIds": [
+                    "ai-es-soc"
+                  ],
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security"
+                }
+              ],
+              "status": "failed",
+              "error": "ai.es-capabilities on ai-overview screen missing visible answer: at least one intermediate finding and at least one finding"
+            },
+            {
+              "routeId": "editions",
+              "sections": [
+                "es-editions.licensing",
+                "es-editions.history",
+                "es-editions.deployment",
+                "es-editions.workflows"
+              ],
+              "expectations": [
+                {
+                  "capabilityId": "es-editions.licensing",
+                  "question": "Does buying ES increase ingest capacity, and how long are the edition trials?",
+                  "routeId": "editions",
+                  "region": "#note-licensing",
+                  "answer": "ES is used with Splunk Enterprise or Cloud Platform and does not add ingestion capacity.",
+                  "reportAnswer": "ES is used with Splunk Enterprise or Cloud Platform and does not add ingestion capacity.",
+                  "claimIds": [
+                    "es-editions.licensing"
+                  ],
+                  "sourceId": "licensing88",
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/licensing-for-splunk-enterprise-security"
+                },
+                {
+                  "capabilityId": "es-editions.history",
+                  "question": "What can an ES 8.8 operator automate with entity actions?",
+                  "routeId": "editions",
+                  "region": ".edition-highlights",
+                  "answer": "Entity actions automate configured follow-up.",
+                  "reportAnswer": "Entity actions automate configured follow-up.",
+                  "claimIds": [
+                    "es-editions.history"
+                  ],
+                  "sourceId": "rn88",
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security"
+                },
+                {
+                  "capabilityId": "es-editions.deployment",
+                  "question": "Does edition inclusion establish availability on every regional or regulated stack?",
+                  "routeId": "editions",
+                  "region": "#note-availability",
+                  "answer": "A Cloud listing does not establish availability on every stack, cloud provider or regulated deployment.",
+                  "reportAnswer": "A Cloud listing does not establish availability on every stack, cloud provider or regulated deployment.",
+                  "claimIds": [
+                    "es-editions.deployment"
+                  ],
+                  "sourceId": "regions88",
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability"
+                },
+                {
+                  "capabilityId": "es-editions.workflows",
+                  "question": "Does the current ES 8.8 Guided Response table include Cloud Connected CMP?",
+                  "routeId": "editions",
+                  "region": ".edition-row",
+                  "answer": "The current 8.8 aggregate table lists both editions on Cloud and Cloud Connected CMP",
+                  "reportAnswer": "The current 8.8 aggregate table lists both editions on Cloud and Cloud Connected CMP",
+                  "claimIds": [
+                    "es-editions.workflows"
+                  ],
+                  "sourceId": "agentic88",
+                  "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+                }
+              ],
+              "checkedAt": "2026-12-03T09:10:57.093Z",
+              "htmlSha256": "d4f1ab4dfcabc973d324b8ddcfc442158e4a67f7c345da747c3536be2c44546b",
+              "pdfSha256": "d7b10e2af85f77585815a30c90d4c25838263c84c4231987f7d7dc98828aaaf5",
+              "status": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "ci": {
+      "pushRun": 47074548944,
+      "prRun": 47074560507,
+      "status": "application-export-step-running",
+      "exactCandidateArtifact": "pending",
+      "artifactDigest": null,
+      "pdfEveryPageQualification": "pending",
+      "exportEvidenceBinding": "pending",
+      "checkSoakExports": "pending"
+    },
+    "ownerCheck": {
+      "run": 47074560487,
+      "job": 144142295764,
+      "head": "bcff7466f258ef938f180f4fc4a897ee4cb9284f",
+      "outcome": "failed",
+      "failedStep": "Verify both hosts and exports",
+      "artifact": 15703276644,
+      "digest": "af26f10b4eb3d26e86c0d092b267d84619336afa7d4f7e8551805a111a015beb",
+      "downloadedDigest": "af26f10b4eb3d26e86c0d092b267d84619336afa7d4f7e8551805a111a015beb",
+      "qualification": "The exact corrected answer is missing on both live origins; source retrieval and other original public reports passed. Keep the old public receipts separately."
+    }
+  },
+  "feed": {
+    "checkpoint": {
+      "latest": {
+        "publicationId": "vci-ab75c6ddcc30ff6e0bdbfae2ed08cc9541713f56e60dd9f6cd8042d190f23962",
+        "sequence": 153,
+        "publishedAt": "2026-12-03T09:09:37.143Z",
+        "path": "snapshots/ab75c6ddcc30ff6e0bdbfae2ed08cc9541713f56e60dd9f6cd8042d190f23962.json",
+        "sha256": "ab75c6ddcc30ff6e0bdbfae2ed08cc9541713f56e60dd9f6cd8042d190f23962",
+        "byteLength": 483462
+      },
+      "keys": [
+        "assessment:vcia-es-20261203-5fa13d79-1@1",
+        "assessment:vcia-es-20261203-5fa13d79-2@1",
+        "assessment:vcia-es-20261203-5fa13d79-3@1",
+        "assessment:vcia-es-20261203-5fa13d79-4@1",
+        "assessment:vcia-es-20261203-5fa13d79-5@1",
+        "assessment:vcia-es-20261203-5fa13d79-6@1",
+        "assessment:vcia-es-20261203-5fa13d79-7@1",
+        "assessment:vcia-es-20261203-5fa13d79-8@1",
+        "assessment:vcia-es-20261203-5fa13d79-9@1",
+        "assessment:vcia-es-20261203-5fa13d79-10@1",
+        "assessment:vcia-es-20261203-5fa13d79-11@1",
+        "assessment:vcia-es-20261203-5fa13d79-12@1",
+        "assessment:vcia-es-20261203-5fa13d79-13@1",
+        "assessment:vcia-es-20261203-5fa13d79-14@1"
+      ],
+      "prior": {
+        "publicationId": "vci-018de7763c32f117279bff26edb2a222cd774bb81f2ff899b2d23e2018ed1dd7",
+        "sequence": 152,
+        "publishedAt": "2026-12-02T12:16:38.294Z",
+        "path": "snapshots/018de7763c32f117279bff26edb2a222cd774bb81f2ff899b2d23e2018ed1dd7.json",
+        "sha256": "018de7763c32f117279bff26edb2a222cd774bb81f2ff899b2d23e2018ed1dd7",
+        "byteLength": 479091
+      }
+    },
+    "status": "branch-readback-matched",
+    "sourceProvenanceCommit": "f9a369f3b6e90c1ccff003315d48916833bfd409",
+    "qualification": "Exact remote tree and snapshot digest read back. Main integration is pending; retain concurrent owner checkpoint histories and both append-only release-note entries."
+  },
+  "publicBaseline": {
+    "sitesVersion": 326,
+    "source": "8818605caf88805f599f48dadf5b2f6d46fead6b",
+    "manifest": {
+      "schemaVersion": 1,
+      "revision": "content-57418a2d911c81a785d494ba",
+      "digest": "a8c3df1dd67fe41f3bd2d767c2ffedd05e292859446ea9709c655d05e0b28e41",
+      "engineRevision": "engine-a321533899453a5f496c",
+      "datasetHashes": {
+        "platform": "27499f8a5a3ca756abf447c12e876341a20a0ccc3cacf4852353dddbcd50b60b",
+        "products": "d1809aacf7c081e2a3569c98e8573e98d8b9327a87f210a704e206c27ec94d69",
+        "guidance": "b4bbe03a9db475eb88fa3ec1749f83515dfc3e3252432c98bf17cf98af4d3890",
+        "environment": "eaa93e0752311530f72e5974c435d0be2aebeb29815b6a4dbd2f59ae17029da5",
+        "editions": "bb12a1b0b6545ea59f0f3c370da2174dc16e8eb58c658cff19c37a37cc005bcc",
+        "forwarders": "ce7572f1f419a259a470fbe4bc3ff044de730c8282537f999bbf8436e57ac4f1",
+        "soar": "3d671ff5a70ab903d8aac1a9dd8d1f268b4ce2e1418627f09a69bb0d6d8b49c0"
+      },
+      "recordCount": 1044,
+      "provenance": "Canonical content/datasets JSON in the public VersionCompass repository",
+      "verificationPolicy": "Migration and delivery do not create verification dates",
+      "phase": "content-model-and-database-delivery"
+    },
+    "hosts": [
+      {
+        "origin": "https://versioncompass.com",
+        "health": {
+          "status": "ready",
+          "storage": "bundled",
+          "revision": "content-57418a2d911c81a785d494ba",
+          "engineRevision": "engine-a321533899453a5f496c",
+          "recordCount": 1044
+        },
+        "bundleSha256": "9a75f127b2837d0848b733f83c3a408568741465275b1615b39287ad21f0a5ba"
+      },
+      {
+        "origin": "https://www.versioncompass.com",
+        "health": {
+          "status": "ready",
+          "storage": "bundled",
+          "revision": "content-57418a2d911c81a785d494ba",
+          "engineRevision": "engine-a321533899453a5f496c",
+          "recordCount": 1044
+        },
+        "bundleSha256": "9a75f127b2837d0848b733f83c3a408568741465275b1615b39287ad21f0a5ba"
+      }
+    ],
+    "candidateDelivered": false,
+    "d1": "unverified; bundled health is not D1 proof"
+  },
+  "delivery": {
+    "status": "held",
+    "githubIntegrated": false,
+    "sitesWrites": false,
+    "d1Writes": false,
+    "owner": "ES Editions Watch",
+    "nextAction": "Inspect exact-candidate application artifact and current source/report assertions; hand qualified content to Guidance for reconciliation, then the09:00steward for selected publication and both-origin readback.",
+    "reviewBy": "2026-12-04"
+  }
+}

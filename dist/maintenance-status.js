@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-12-02T09:58:02.626990Z",
-      "lastSuccess": "2026-12-02T10:07:37.333639Z",
+      "lastAttempt": "2026-12-03T10:11:10.457417Z",
+      "lastSuccess": "2026-12-03T10:11:10.560881Z",
       "outcome": "no-change",
-      "summary": "Seven sections assessed against official sources. Public reports retain Dublin base assistant uncertainty and separate feature eligibility. Current vendor matrix and Marketplace scope were checked. Selected answers and exports passed.",
+      "summary": "Seven primary Cloud and AI sections reviewed with no guidance change; documented conflicts remain visible.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -831,17 +831,29 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Seven sections assessed against official sources. Public reports retain Dublin base assistant uncertainty and separate feature eligibility. Current vendor matrix and Marketplace scope were checked. Selected answers and exports passed.",
           "scope": "Provider and region, experience, FedRAMP, premium services, and Platform, ES and Observability AI regions."
+        },
+        {
+          "at": "2026-12-03T10:11:10.457417Z",
+          "outcome": "running",
+          "summary": "Reviewing Cloud Environment, FedRAMP offering scope and AI availability.",
+          "scope": "Exact official source sections and both public reader answers, citations, reopened HTML and native PDFs. Supporting SOC reviewed independently."
+        },
+        {
+          "at": "2026-12-03T10:11:10.560881Z",
+          "outcome": "no-change",
+          "summary": "Seven primary Cloud and AI sections reviewed with no guidance change; documented conflicts remain visible.",
+          "scope": "Exact official source sections and both public reader answers, citations, reopened HTML and native PDFs. Supporting SOC reviewed independently."
         }
       ],
-      "scope": "Provider and region, experience, FedRAMP, premium services, and Platform, ES and Observability AI regions."
+      "scope": "Exact official source sections and both public reader answers, citations, reopened HTML and native PDFs. Supporting SOC reviewed independently."
     },
     {
       "id": "version-release-watch",
       "name": "Version Release Watch",
-      "lastAttempt": "2026-12-02T08:04:46.366776Z",
-      "lastSuccess": "2026-11-21T19:40:05.303Z",
-      "outcome": "blocked",
-      "summary": "Reviewed 24 of 27 primary sections. Three guides retain incomplete source scope.",
+      "lastAttempt": "2026-12-03T07:56:37.440Z",
+      "lastSuccess": "2026-12-03T08:08:26.251Z",
+      "outcome": "no-change",
+      "summary": "Assessed 24 of 27 sections with no factual changes.",
       "history": [
         {
           "at": "2026-09-25T09:49:25.513366+00:00",
@@ -1855,17 +1867,29 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Reviewed 24 of 27 primary sections. Three guides retain incomplete source scope.",
           "scope": "ES 8.8 known-issue rows and deployment scope, exact ITSI 5.0.3 and Enterprise 10.2.x patch pairing, and SOAR 8.8 tested pairing and fixed-issue version disagreement."
+        },
+        {
+          "at": "2026-12-03T07:56:37.440Z",
+          "outcome": "running",
+          "summary": "Release evidence review in progress.",
+          "scope": "Prep for 11.x, exact releases, AI and Release Guide paths."
+        },
+        {
+          "at": "2026-12-03T08:08:26.251Z",
+          "outcome": "no-change",
+          "summary": "Assessed 24 of 27 sections with no factual changes.",
+          "scope": "ES issue deployment, ITSI exact pairing and SOAR version and pairing remain open."
         }
       ],
-      "scope": "ES 8.8 known-issue rows and deployment scope, exact ITSI 5.0.3 and Enterprise 10.2.x patch pairing, and SOAR 8.8 tested pairing and fixed-issue version disagreement."
+      "scope": "ES issue deployment, ITSI exact pairing and SOAR version and pairing remain open."
     },
     {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
-      "lastAttempt": "2026-12-02T09:28:19.456202Z",
+      "lastAttempt": "2026-12-03T09:10:32.615769Z",
       "lastSuccess": "2026-12-02T09:39:31.204792Z",
-      "outcome": "no-change",
-      "summary": "Six ES sections reassessed against official passages. SOP source recovered after bounded retries; existing edition, deployment and protocol conflicts remain explicit. Public report and selected export checks passed.",
+      "outcome": "blocked",
+      "summary": "Five ES review sections verified; exact Threat Graph prerequisites require a qualified correction.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2747,17 +2771,29 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Six ES sections reassessed against official passages. SOP source recovered after bounded retries; existing edition, deployment and protocol conflicts remain explicit. Public report and selected export checks passed.",
           "scope": "Licensing, history, deployment, workflows, ES AI capabilities and SOC Advisor dependency."
+        },
+        {
+          "at": "2026-12-03T09:10:32.615769Z",
+          "outcome": "running",
+          "summary": "Reviewing edition, licensing, deployment, workflow, AI and SOC prerequisites.",
+          "scope": "Registered public sources and both public ES reports, saved HTML and native PDF. The candidate Threat Graph correction awaits validation and selected delivery."
+        },
+        {
+          "at": "2026-12-03T09:10:32.691573Z",
+          "outcome": "blocked",
+          "summary": "Five ES review sections verified; exact Threat Graph prerequisites require a qualified correction.",
+          "scope": "Registered public sources and both public ES reports, saved HTML and native PDF. The candidate Threat Graph correction awaits validation and selected delivery."
         }
       ],
-      "scope": "Licensing, history, deployment, workflows, ES AI capabilities and SOC Advisor dependency."
+      "scope": "Registered public sources and both public ES reports, saved HTML and native PDF. The candidate Threat Graph correction awaits validation and selected delivery."
     },
     {
       "id": "version-guidance-audit",
       "name": "Version Guidance Audit",
-      "lastAttempt": "2026-11-30T12:12:23.074344Z",
-      "lastSuccess": "2026-11-29T11:51:17.578Z",
-      "outcome": "blocked",
-      "summary": "November 30 daily handoff integrates three owner branches. Three Release sections remain open and independent Guidance assessment is deferred.",
+      "lastAttempt": "2026-12-03T11:33:38.156997Z",
+      "lastSuccess": "2026-12-03T11:57:48.943Z",
+      "outcome": "no-change",
+      "summary": "Independent source review completed eleven sections and retained twenty-nine incomplete outcomes. Three owner reviews and a Threat Graph correction are queued for integration checks.",
       "history": [
         {
           "at": "2026-09-24T12:45:24.855849+00:00",
@@ -3051,9 +3087,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "November 30 daily handoff integrates three owner branches. Three Release sections remain open and independent Guidance assessment is deferred.",
           "scope": "24/27 Release, 6/6 ES, 7/7 CSP primary owner sections. Independent Guidance review incomplete."
+        },
+        {
+          "at": "2026-12-03T11:33:38.156997Z",
+          "outcome": "running",
+          "summary": "Independent source review completed eleven sections and retained twenty-nine incomplete outcomes. Three owner reviews and a Threat Graph correction are queued for integration checks.",
+          "scope": "Eight preparation sections, Agent Mode and ITSI decision prerequisites, and bounded branch security. Partial regional and Threat Graph reviews remain separate; candidate exports and public delivery are pending."
+        },
+        {
+          "at": "2026-12-03T11:57:48.943Z",
+          "outcome": "no-change",
+          "summary": "Independent source review completed eleven sections and retained twenty-nine incomplete outcomes. Three owner reviews and a Threat Graph correction are queued for integration checks.",
+          "scope": "Eight preparation sections, Agent Mode and ITSI decision prerequisites, and bounded branch security. Partial regional and Threat Graph reviews remain separate; candidate exports and public delivery are pending."
         }
       ],
-      "scope": "24/27 Release, 6/6 ES, 7/7 CSP primary owner sections. Independent Guidance review incomplete."
+      "scope": "Eight preparation sections, Agent Mode and ITSI decision prerequisites, and bounded branch security. Partial regional and Threat Graph reviews remain separate; candidate exports and public delivery are pending."
     }
   ]
 };

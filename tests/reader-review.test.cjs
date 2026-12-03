@@ -134,3 +134,22 @@ test('scheduled owner evidence binds the actual host receipts, attempt, selected
   const later = save(b.origin,'later',{ownerReaderResult:{origin:b.origin,revision:'content-def',digest,checks:[check]}});
   assert.deepEqual(accepted([a,{...later,revision:'content-def'}]),{});
 });
+
+test('an independently assessed correction replaces stale assertions without completing the owner section', t => {
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'vc-independent-reader-'));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  fs.mkdirSync(path.join(root,'content')); fs.mkdirSync(path.join(root,'docs/audits'),{recursive:true});
+  const write=(name,data)=>fs.writeFileSync(path.join(root,name),JSON.stringify(data));
+  write('content/automation-coverage.json',{capabilities:[cap]});
+  fs.mkdirSync(path.join(root,'tools/export-verification'),{recursive:true});
+  write('tools/export-verification/routes.json',routes);
+  write('docs/audits/owner-coverage.json',{...run,coverage:[{...row,disposition:'deferred',readerReview:null,assessedAt:null,assessments:[]}]});
+  const correction={...row,disposition:'deferred',assessedAt:'2026-11-25T10:12:00Z',readerReview:{...proof,answer:'A freshly supported corrected reader answer',checkedAt:'2026-11-25T10:12:00Z'}};
+  write('docs/audits/independent-coverage.json',{...run,watchId:'version-guidance-audit',recordedAt:'2026-11-25T10:15:00Z',execution:{startedAt:'2026-11-25T10:00:00Z'},coverage:[correction]});
+  let result=inventory(root);
+  assert.equal(result.sections[0].disposition,'deferred'); assert.equal(result.sections[0].reviewedOnDate,false);
+  assert.equal(result.proofs[0].answer,correction.readerReview.answer);
+  correction.assessments=[{...row.assessments[0],outcome:'unable-to-verify'}];
+  write('docs/audits/independent-coverage.json',{...run,watchId:'version-guidance-audit',recordedAt:'2026-11-25T10:15:00Z',execution:{startedAt:'2026-11-25T10:00:00Z'},coverage:[correction]});
+  assert.equal(inventory(root).proofs.length,0);
+});
