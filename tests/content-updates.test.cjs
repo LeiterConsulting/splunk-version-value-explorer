@@ -17,13 +17,14 @@ test('badges are explicit, qualified and printable with evidence',()=>{
 });
 
 test('material cycle preserves scoped release evidence and prior cycle provenance',()=>{
- assert.equal(b.policy.currentCycle,85);
+ assert.equal(b.policy.currentCycle,86);
+ for(const key of ['edition:threat-graph-detection','ai:catalog']){const e=b.entries[key];assert.equal(e.cycle,86);assert.equal(e.kind,'corrected');assert.equal(e.date,'2026-12-03');assert.equal(e.sourceDate,null);assert.match(e.detail,/risk_object/);assert.match(e.detail,/without a minimum waiting period/);assert.match(e.source,/8\.8\/agentic-capabilities/);assert(b.active(e,86));assert(b.active(e,87));assert(!b.active(e,88));}
  const spl=b.entries['environment:platform-ai-high-unknown'];
  assert.equal(spl.cycle,84);assert.equal(spl.kind,'corrected');assert.match(spl.detail,/explicit Agent Mode exclusion/);
  assert(b.active(spl,84));assert(b.active(spl,85));assert(!b.active(spl,86));
  assert.equal(b.entries['environment-history:platform-ai-high-unknown:cycle38'].recordKey,'environment:platform-ai-high-unknown');
  const high=b.entries['environment:platform-fr-h'];assert.equal(high.cycle,82);assert.match(high.detail,/current empty named-services field.*historical October 9 list/);assert(b.active(high,83));assert(!b.active(high,84));
- const regions=b.entries['ai:catalog'];assert.equal(regions.cycle,77);assert.match(regions.detail,/Milan and Sao Paulo/);assert(!b.active(regions));assert(b.active(regions,78));
+ const regions=b.entries['ai:catalog:history:before-cycle86'];assert.equal(regions.recordKey,'ai:catalog');assert.equal(regions.cycle,77);assert.match(regions.detail,/Milan and Sao Paulo/);assert(!b.active(regions));assert(b.active(regions,78));
  const exportPatch=b.entries['edition:soar'];assert.equal(exportPatch.cycle,79);assert.equal(exportPatch.sourceDate,'2026-11-19');assert.match(exportPatch.detail,/large-ES.*native pairing/);assert(b.active(exportPatch,80));assert(!b.active(exportPatch));assert(b.entries['edition-history:soar:cycle58']);
  assert(b.entries['ai:catalog:history:before-cycle77']);
  for(const key of ['environment:acs-fr-h','environment:acs-fr-h-victoria']){
@@ -84,7 +85,7 @@ test('material cycle preserves scoped release evidence and prior cycle provenanc
  const aiPrior=b.entries['ai-history:catalog:cycle32'];assert.equal(aiPrior.recordKey,'ai:catalog');assert(!b.active(aiPrior));assert.match(aiPrior.detail,/not an upstream launch/);
  for(const key of ['product:soar:cloud-8.8-history-33','feature:observability:Log-based alerting phased rollout']){const e=b.entries[key];assert.equal(e.cycle,33);assert(!b.active(e));assert.match(e.note,/2026\/10\/2026-10-24\.md/);}
  const edition=b.entries['edition:ai'];assert.equal(edition.cycle,34);assert(!b.active(edition));assert.equal(edition.kind,'corrected');assert.match(edition.detail,/Triage edition conflict/);
-  const threatGraph=b.entries['edition:threat-graph-detection'];assert.equal(threatGraph.cycle,37);assert(!b.active(threatGraph));assert.match(threatGraph.note,/2026\/10\/2026-10-26\.md/);
+  const threatGraph=b.entries['edition:threat-graph-detection:history:before-cycle86'];assert.equal(threatGraph.recordKey,'edition:threat-graph-detection');assert.equal(threatGraph.cycle,37);assert(!b.active(threatGraph));assert.match(threatGraph.note,/2026\/10\/2026-10-26\.md/);
   const detectionBuilder=b.entries['edition:detection-builder'];assert.equal(detectionBuilder.cycle,50);assert(b.active(detectionBuilder,51));assert.match(detectionBuilder.detail,/only plans 2\.4 Cloud Connected support/);
   const detectionBuilderPrior=b.entries['edition-history:detection-builder:cycle37'];assert.equal(detectionBuilderPrior.recordKey,'edition:detection-builder');assert(!b.active(detectionBuilderPrior));assert.match(detectionBuilderPrior.note,/2026\/10\/2026-10-26\.md/);
  for(const key of ['feature:observability:Java instrumentation 2.33','technical:observability:Java instrumentation baseline']){const e=b.entries[key];assert.equal(e.cycle,43);assert(!b.active(e));assert.match(e.note,/2026\/10\/2026-10-29\.md/);assert.match(e.version,/2\.33\.1/);}
