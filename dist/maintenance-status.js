@@ -838,10 +838,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "version-release-watch",
       "name": "Version Release Watch",
-      "lastAttempt": "2026-12-02T08:04:46.366776Z",
-      "lastSuccess": "2026-11-21T19:40:05.303Z",
-      "outcome": "blocked",
-      "summary": "Reviewed 24 of 27 primary sections. Three guides retain incomplete source scope.",
+      "lastAttempt": "2026-12-03T07:56:37.440Z",
+      "lastSuccess": "2026-12-03T08:08:26.251Z",
+      "outcome": "no-change",
+      "summary": "Assessed 24 of 27 sections with no factual changes.",
       "history": [
         {
           "at": "2026-09-25T09:49:25.513366+00:00",
@@ -1855,9 +1855,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Reviewed 24 of 27 primary sections. Three guides retain incomplete source scope.",
           "scope": "ES 8.8 known-issue rows and deployment scope, exact ITSI 5.0.3 and Enterprise 10.2.x patch pairing, and SOAR 8.8 tested pairing and fixed-issue version disagreement."
+        },
+        {
+          "at": "2026-12-03T07:56:37.440Z",
+          "outcome": "running",
+          "summary": "Release evidence review in progress.",
+          "scope": "Prep for 11.x, exact releases, AI and Release Guide paths."
+        },
+        {
+          "at": "2026-12-03T08:08:26.251Z",
+          "outcome": "no-change",
+          "summary": "Assessed 24 of 27 sections with no factual changes.",
+          "scope": "ES issue deployment, ITSI exact pairing and SOAR version and pairing remain open."
         }
       ],
-      "scope": "ES 8.8 known-issue rows and deployment scope, exact ITSI 5.0.3 and Enterprise 10.2.x patch pairing, and SOAR 8.8 tested pairing and fixed-issue version disagreement."
+      "scope": "ES issue deployment, ITSI exact pairing and SOAR version and pairing remain open."
     },
     {
       "id": "es-editions-watch",
