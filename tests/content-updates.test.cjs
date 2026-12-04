@@ -17,7 +17,9 @@ test('badges are explicit, qualified and printable with evidence',()=>{
 });
 
 test('material cycle preserves scoped release evidence and prior cycle provenance',()=>{
- assert.equal(b.policy.currentCycle,86);
+ assert.equal(b.policy.currentCycle,87);
+ for(const key of ['edition:ai-assistant','ai:es-assistant']){const e=b.entries[key];assert.equal(e.cycle,87);assert.equal(e.kind,'corrected');assert.equal(e.date,'2026-12-04');assert.equal(e.source,'https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions');assert(b.active(e,87));assert(b.active(e,88));assert(!b.active(e,89));}
+ assert.equal(b.entries['edition-history:ai-assistant:cycle50'].recordKey,'edition:ai-assistant');
  for(const key of ['edition:threat-graph-detection','ai:catalog']){const e=b.entries[key];assert.equal(e.cycle,86);assert.equal(e.kind,'corrected');assert.equal(e.date,'2026-12-03');assert.equal(e.sourceDate,null);assert.match(e.detail,/risk_object/);assert.match(e.detail,/without a minimum waiting period/);assert.match(e.source,/8\.8\/agentic-capabilities/);assert(b.active(e,86));assert(b.active(e,87));assert(!b.active(e,88));}
  const spl=b.entries['environment:platform-ai-high-unknown'];
  assert.equal(spl.cycle,84);assert.equal(spl.kind,'corrected');assert.match(spl.detail,/explicit Agent Mode exclusion/);
@@ -80,7 +82,7 @@ test('material cycle preserves scoped release evidence and prior cycle provenanc
  for(const key of ['edition:connector-builder','edition:malware-reversing','edition:licensing']){const e=b.entries[key];assert.equal(e.cycle,45);assert(!b.active(e));assert.match(e.note,/2026\/10\/2026-10-31\.md/);}
  {const e=b.entries['edition:cloud-connect'];assert.equal(e.cycle,50);assert(b.active(e,51));assert.match(e.detail,/planned/);assert.match(e.note,/2026\/11\/2026-11-04\.md/);}
  const socPrior=b.entries['edition-history:ai-soc-analyst:cycle40'];assert.equal(socPrior.recordKey,'edition:ai-soc-analyst');assert(!b.active(socPrior));assert.match(socPrior.detail,/throughput.*model.*permission/);
- const aiAssistant=b.entries['edition:ai-assistant'];assert.equal(aiAssistant.cycle,50);assert(b.active(aiAssistant,51));assert.match(aiAssistant.detail,/2\.4 Cloud Connected support as planned/);
+ const aiAssistant=b.entries['edition-history:ai-assistant:cycle50'];assert.equal(aiAssistant.cycle,50);assert(b.active(aiAssistant,51));assert.match(aiAssistant.detail,/2\.4 Cloud Connected support as planned/);
  const aiCycle33=b.entries['ai-history:catalog:cycle33'];assert.equal(aiCycle33.recordKey,'ai:catalog');assert(!b.active(aiCycle33));assert.match(aiCycle33.detail,/us3/);
  const aiPrior=b.entries['ai-history:catalog:cycle32'];assert.equal(aiPrior.recordKey,'ai:catalog');assert(!b.active(aiPrior));assert.match(aiPrior.detail,/not an upstream launch/);
  for(const key of ['product:soar:cloud-8.8-history-33','feature:observability:Log-based alerting phased rollout']){const e=b.entries[key];assert.equal(e.cycle,33);assert(!b.active(e));assert.match(e.note,/2026\/10\/2026-10-24\.md/);}
