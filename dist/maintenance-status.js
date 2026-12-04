@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-12-03T10:11:10.457417Z",
+      "lastAttempt": "2026-12-04T10:00:35.438654Z",
       "lastSuccess": "2026-12-03T10:11:10.560881Z",
-      "outcome": "no-change",
-      "summary": "Seven primary Cloud and AI sections reviewed with no guidance change; documented conflicts remain visible.",
+      "outcome": "blocked",
+      "summary": "Six sections match the reviewed sources and public reports. The Essentials Cloud Connect explanation requires the staged correction and further public verification.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -843,17 +843,29 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Seven primary Cloud and AI sections reviewed with no guidance change; documented conflicts remain visible.",
           "scope": "Exact official source sections and both public reader answers, citations, reopened HTML and native PDFs. Supporting SOC reviewed independently."
+        },
+        {
+          "at": "2026-12-04T10:00:35.438654Z",
+          "outcome": "running",
+          "summary": "Checking Cloud environments and AI region evidence against current official public sources.",
+          "scope": "Seven primary Cloud and AI sections, with separate SOC prerequisite support."
+        },
+        {
+          "at": "2026-12-04T10:11:35.062310Z",
+          "outcome": "blocked",
+          "summary": "Six sections match the reviewed sources and public reports. The Essentials Cloud Connect explanation requires the staged correction and further public verification.",
+          "scope": "Seven primary Cloud and AI sections, with separate SOC prerequisite support."
         }
       ],
-      "scope": "Exact official source sections and both public reader answers, citations, reopened HTML and native PDFs. Supporting SOC reviewed independently."
+      "scope": "Seven primary Cloud and AI sections, with separate SOC prerequisite support."
     },
     {
       "id": "version-release-watch",
       "name": "Version Release Watch",
-      "lastAttempt": "2026-12-03T07:56:37.440Z",
-      "lastSuccess": "2026-12-03T08:08:26.251Z",
+      "lastAttempt": "2026-12-04T08:13:23.662662Z",
+      "lastSuccess": "2026-12-04T08:23:17.265Z",
       "outcome": "no-change",
-      "summary": "Assessed 24 of 27 sections with no factual changes.",
+      "summary": "Bounded source and reader review found no factual change in 23 completed sections. Four Cloud, ES, ITSI and SOAR scopes retain explicit follow-up.",
       "history": [
         {
           "at": "2026-09-25T09:49:25.513366+00:00",
@@ -1879,17 +1891,29 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Assessed 24 of 27 sections with no factual changes.",
           "scope": "ES issue deployment, ITSI exact pairing and SOAR version and pairing remain open."
+        },
+        {
+          "at": "2026-12-04T08:13:23.662662Z",
+          "outcome": "running",
+          "summary": "Current release source and reader review in progress.",
+          "scope": "Assigned release, AI discovery and preparation sections"
+        },
+        {
+          "at": "2026-12-04T08:23:17.265Z",
+          "outcome": "no-change",
+          "summary": "Bounded source and reader review found no factual change in 23 completed sections. Four Cloud, ES, ITSI and SOAR scopes retain explicit follow-up.",
+          "scope": "23 of 27 primary sections and the supporting SOC prerequisites"
         }
       ],
-      "scope": "ES issue deployment, ITSI exact pairing and SOAR version and pairing remain open."
+      "scope": "23 of 27 primary sections and the supporting SOC prerequisites"
     },
     {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
-      "lastAttempt": "2026-12-03T09:10:32.615769Z",
+      "lastAttempt": "2026-12-04T08:58:51.262153Z",
       "lastSuccess": "2026-12-02T09:39:31.204792Z",
       "outcome": "blocked",
-      "summary": "Five ES review sections verified; exact Threat Graph prerequisites require a qualified correction.",
+      "summary": "Four ES sections match the reviewed official evidence and public reports. The Assistant edition summary needs a correction and further report verification.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2783,17 +2807,29 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Five ES review sections verified; exact Threat Graph prerequisites require a qualified correction.",
           "scope": "Registered public sources and both public ES reports, saved HTML and native PDF. The candidate Threat Graph correction awaits validation and selected delivery."
+        },
+        {
+          "at": "2026-12-04T08:58:51.262153Z",
+          "outcome": "running",
+          "summary": "Reviewing edition tiers,licensing,history,deployment,feature dependencies and AI capabilities against official public documentation.",
+          "scope": "Six ES Editions sections with source and reader verification."
+        },
+        {
+          "at": "2026-12-04T09:13:37.435158Z",
+          "outcome": "blocked",
+          "summary": "Four ES sections match the reviewed official evidence and public reports. The Assistant edition summary needs a correction and further report verification.",
+          "scope": "Six ES Editions sections with source and reader verification."
         }
       ],
-      "scope": "Registered public sources and both public ES reports, saved HTML and native PDF. The candidate Threat Graph correction awaits validation and selected delivery."
+      "scope": "Six ES Editions sections with source and reader verification."
     },
     {
       "id": "version-guidance-audit",
       "name": "Version Guidance Audit",
-      "lastAttempt": "2026-12-03T11:33:38.156997Z",
+      "lastAttempt": "2026-12-04T11:35:24.793448Z",
       "lastSuccess": "2026-12-03T11:57:48.943Z",
-      "outcome": "no-change",
-      "summary": "Independent source review completed eleven sections and retained twenty-nine incomplete outcomes. Three owner reviews and a Threat Graph correction are queued for integration checks.",
+      "outcome": "blocked",
+      "summary": "Owner changes are combined for review; seven primary sections and candidate export qualification remain open.",
       "history": [
         {
           "at": "2026-09-24T12:45:24.855849+00:00",
@@ -3099,9 +3135,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Independent source review completed eleven sections and retained twenty-nine incomplete outcomes. Three owner reviews and a Threat Graph correction are queued for integration checks.",
           "scope": "Eight preparation sections, Agent Mode and ITSI decision prerequisites, and bounded branch security. Partial regional and Threat Graph reviews remain separate; candidate exports and public delivery are pending."
+        },
+        {
+          "at": "2026-12-04T11:35:24.793448Z",
+          "outcome": "running",
+          "summary": "Reconciling today’s owner reviews and report evidence.",
+          "scope": "Daily GitHub handoff only. Original owner authorship and issue histories retained; no independent Guidance source-review credit."
+        },
+        {
+          "at": "2026-12-04T11:44:21.570533+00:00",
+          "outcome": "blocked",
+          "summary": "Owner changes are combined for review; seven primary sections and candidate export qualification remain open.",
+          "scope": "Daily GitHub handoff only. Original owner authorship and issue histories retained; no independent Guidance source-review credit."
         }
       ],
-      "scope": "Eight preparation sections, Agent Mode and ITSI decision prerequisites, and bounded branch security. Partial regional and Threat Graph reviews remain separate; candidate exports and public delivery are pending."
+      "scope": "Daily GitHub handoff only. Original owner authorship and issue histories retained; no independent Guidance source-review credit."
     }
   ]
 };

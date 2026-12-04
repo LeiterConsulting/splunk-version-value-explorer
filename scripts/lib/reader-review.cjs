@@ -24,7 +24,7 @@ function proofId(proof) {
   const fields = ['routeId','region','answer','reportAnswer','sourceId','sourceSection','question','checkedAt'];
   return createHash('sha256').update(JSON.stringify([fields.map(key => proof[key]), [...proof.claimIds].sort()])).digest('hex');
 }
-function validateProof(proof, row, cap, run, routes, cutoff) {
+function validateProofScope(proof, row, cap, routes) {
   if (!coversRoute(cap, routes.find(route => route.id === proof?.routeId))) {
     throw Error('Missing or wrong reader report route: ' + cap.id);
   }
@@ -35,6 +35,9 @@ function validateProof(proof, row, cap, run, routes, cutoff) {
       !proof.claimIds.every(id => row.assessments.some(a => a.claimId === id && a.outcome !== 'unable-to-verify' && a.sourceIds.includes(proof.sourceId)))) {
     throw Error('Reader check needs a question, scoped visible answer, region and assessed source: ' + cap.id);
   }
+}
+function validateProof(proof, row, cap, run, routes, cutoff) {
+  validateProofScope(proof, row, cap, routes);
   const start = Date.parse(run.execution?.startedAt), checked = Date.parse(proof.checkedAt);
   if (!Number.isFinite(start) || !Number.isFinite(checked) || checked < start || checked > cutoff ||
       !/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(proof.checkedAt) ||
@@ -64,11 +67,75 @@ function reviewedOn(row, date) {
     row.assessments.every(a => onDay(a.assessedAt));
 }
 
-function inventory(root = process.cwd()) {
-  const read = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+// Candidate-only proof is a later render of an already assessed claim, not an
+// owner execution, a new source observation, or an independent live receipt.
+function supplementalProofs(readBytes, files, attempts, registry, routes) {
+  const hex = value => typeof value === 'string' && /^[0-9a-f]{64}$/.test(value);
+  const iso = value => typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(value) && Number.isFinite(Date.parse(value));
+  const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+  const inputFiles = ['content/publication.json','dist/guidance-data.js','tools/export-verification/owner-questions.json','tools/export-verification/routes.json','tools/export-verification/reader-report.mjs'];
+  const seen = new Set();
+  return files.filter(file => file.endsWith('-reader-supplement.json')).map(file => {
+    const receipt = 'docs/audits/' + file;
+    const s = JSON.parse(readBytes(receipt));
+    const fail = message => { throw Error('Invalid candidate reader supplement ' + file + ': ' + message); };
+    const cap = registry.capabilities.find(c => c.id === s.capabilityId && c.mandatory);
+    const base = attempts.find(r => r.file === s.ownerReceipt);
+    const row = base?.run.coverage.find(r => r.capabilityId === cap?.id);
+    if (s.schemaVersion !== 1 || s.kind !== 'candidate-reader-supplement' || !cap || !base ||
+      cap.id !== 'ai.es-capabilities' || cap.primaryOwner !== 'es-editions-watch' ||
+      base.run.watchId !== cap.primaryOwner || base.run.kind !== 'saved-task-execution' ||
+      row?.disposition !== 'deferred' || !hex(s.ownerReceiptSha256) ||
+      sha256(readBytes(base.file)) !== s.ownerReceiptSha256) {
+      fail('must bind the immutable deferred primary-owner receipt');
+    }
+    const proof = s.proof;
+    if (!Array.isArray(proof?.claimIds) || proof.claimIds.length !== 1 ||
+      proof.claimIds[0] !== 'ai-es-assistant' || proof.routeId !== 'ai-overview' ||
+      proof.region !== '#ai-es-assistant' || proof.sourceId !== 'aiEsEditions' ||
+      !row.assessments.some(a => a.claimId === proof.claimIds[0] && a.outcome === 'changed' && a.sourceIds.includes(proof.sourceId)) ||
+      !row.retrievals?.some(r => r.sourceId === proof.sourceId && r.outcome === 'retrieved')) fail('must bind one assessed changed claim and retrieved source');
+    validateProofScope(proof, row, cap, routes);
+    const evidence = s.candidateCheck;
+    if (!/^docs\/audits\/\d{4}-\d{2}-\d{2}-es-assistant-candidate-preview\.json$/.test(evidence?.receipt || '') || !hex(evidence.receiptSha256)) {
+      fail('must reference a bounded ES preview receipt and digest');
+    }
+    const raw = readBytes(evidence.receipt);
+    if (sha256(raw) !== evidence.receiptSha256) fail('candidate preview receipt digest mismatch');
+    const check = JSON.parse(raw), themes = check.themes;
+    const {sourceSection, checkedAt, ...question} = proof;
+    const expectedQuestion = {capabilityId:cap.id,...question};
+    if (check.schemaVersion !== 1 || check.kind !== 'linux-candidate-preview' ||
+      !require('node:util').isDeepStrictEqual(check.question,expectedQuestion) ||
+      check.sourceUrl !== cap.sources.find(source => source.id === proof.sourceId)?.url ||
+      !Array.isArray(check.inputs) || check.inputs.length !== inputFiles.length ||
+      !inputFiles.every(file => check.inputs.some(i => i.file === file && hex(i.sha256)))) fail('candidate preview must bind the exact source, assertion and report input inventory');
+    const current = JSON.parse(readBytes('content/publication.json'));
+    if (current.revision === check.publication?.revision &&
+      (current.digest !== check.publication.digest || current.engineRevision !== check.publication.engineRevision ||
+      check.inputs.some(i => sha256(readBytes(i.file)) !== i.sha256))) fail('preview inputs do not match this named candidate revision');
+    if (check.platform !== 'linux' || !/^[a-f0-9]{40}$/.test(check.commit || '') ||
+      !/^[a-f0-9]{40}$/.test(check.tree || '') || !/^content-[a-f0-9]{24}$/.test(check.publication?.revision || '') ||
+      !hex(check.publication?.digest) || !/^engine-[a-f0-9]{20}$/.test(check.publication?.engineRevision || '') || !iso(check.startedAt) || !iso(check.completedAt) ||
+      !iso(proof.checkedAt) || !iso(row.assessedAt) || !iso(base.run.recordedAt) || Date.parse(row.assessedAt) > Date.parse(base.run.recordedAt) ||
+      Date.parse(check.startedAt) < Date.parse(base.run.recordedAt) || Date.parse(check.completedAt) > Date.now() ||
+      !Array.isArray(themes) || themes.length !== 2 || !['default','cisco'].every(theme => themes.some(t => t.theme === theme)) ||
+      themes.some(t => !['screen','citation','offlineHtml','pdf'].every(surface => t[surface] === 'passed') || !iso(t.checkedAt) || Date.parse(t.checkedAt) < Date.parse(check.startedAt) ||
+        Date.parse(t.checkedAt) > Date.parse(check.completedAt) || !hex(t.htmlSha256) || !hex(t.pdfSha256)) ||
+      Date.parse(proof.checkedAt) !== Math.max(...themes.map(t => Date.parse(t.checkedAt)))) fail('must retain both timestamped Linux candidate renders');
+    const key = JSON.stringify([base.file, cap.id, proof.routeId, proof.claimIds[0]]);
+    if (seen.has(key)) fail('duplicate scoped candidate supplement');
+    seen.add(key);
+    return {cap, row, proof, receipt, inputReceipts:[base.file,evidence.receipt]};
+  });
+}
+
+function inventory(root = process.cwd(), {readBytes = file => fs.readFileSync(path.join(root,file)), list = dir => fs.readdirSync(path.join(root,dir))} = {}) {
+  const read = file => JSON.parse(readBytes(file));
   const registry = read('content/automation-coverage.json');
   const dir = 'docs/audits';
-  const attempts = fs.readdirSync(path.join(root, dir)).filter(file => file.endsWith('-coverage.json'))
+  const files = list(dir).sort();
+  const attempts = files.filter(file => file.endsWith('-coverage.json'))
     .map(name => ({file: dir + '/' + name, run: read(dir + '/' + name)}))
     .filter(({run}) => run.kind === 'saved-task-execution' && run.execution?.startedAt && (dailyOwners.has(run.watchId) || run.watchId === 'version-guidance-audit'))
     .sort((a, b) => Date.parse(b.run.execution.startedAt) - Date.parse(a.run.execution.startedAt) ||
@@ -76,6 +143,8 @@ function inventory(root = process.cwd()) {
   const latestOwner = attempts.find(({run}) => dailyOwners.has(run.watchId));
   const date = latestOwner ? dayOf(latestOwner.run.execution.startedAt) : null;
   const proofs = [];
+  const supplements = supplementalProofs(readBytes, files, attempts, registry,
+    files.some(file => file.endsWith('-reader-supplement.json')) ? read('tools/export-verification/routes.json') : []);
   const sections = registry.capabilities.filter(cap => cap.mandatory && dailyOwners.has(cap.primaryOwner)).map(cap => {
     const records = attempts.filter(({run}) => run.watchId === cap.primaryOwner)
       .map(({file, run}) => ({file, run, row: run.coverage.find(r => r.capabilityId === cap.id)})).filter(r => r.row);
@@ -104,6 +173,16 @@ function inventory(root = process.cwd()) {
           if (!current || current.time < time) byRoute.set(key,{time, file, assertions:[assertion]});
           else if (current.file === file) current.assertions.push(assertion);
         }
+      }
+    }
+    for (const {row, proof, receipt, inputReceipts} of supplements.filter(s => s.cap.id === cap.id)) {
+      const key = JSON.stringify([proof.routeId, proof.claimIds[0]]);
+      const time = Date.parse(row.assessedAt), current = byRoute.get(key);
+      if (!current || current.time < time) {
+        const sourceUrl = cap.sources.find(s => s.id === proof.sourceId)?.url;
+        if (!sourceUrl) throw Error('Missing registered reader source for ' + cap.id);
+        const assertion = {...proof, proofId:proofId(proof), capabilityId:cap.id, sourceUrl, receipt, inputReceipts, candidateOnly:true};
+        byRoute.set(key,{time,file:receipt,assertions:[assertion]});
       }
     }
     proofs.push(...new Set([...byRoute.values()].flatMap(group => group.assertions)));

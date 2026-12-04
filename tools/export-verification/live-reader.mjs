@@ -49,7 +49,7 @@ try {
         Object.assign(check,await checkReaderReport(browser,host,route,selected,directory));
         check.screen = check.offlineHtml = check.pdf = 'passed';
         check.status = 'passed';
-        for (const proof of selected) if (dayOf(proof.checkedAt) === date) current.add(proof.capabilityId);
+        for (const proof of selected) if (!proof.candidateOnly && dayOf(proof.checkedAt) === date) current.add(proof.capabilityId);
       } catch (error) {check.error = error.message;}
     }
     result.currentSections = current.size;

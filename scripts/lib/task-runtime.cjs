@@ -58,7 +58,7 @@ function configuration(task, baseline, observedAt) {
   else {
     if (actual === baseline.afterDigest) comparison = { method: 'legacy-exact-v1', digest: actual };
     else if (Object.hasOwn(native, 'is_self_owned_automation') && typeof native.is_self_owned_automation === 'boolean' &&
-        Number.isFinite(time(baseline.readbackAt)) && time(baseline.readbackAt) <= time(observedAt)) {
+        Number.isFinite(time(baseline.readbackAt)) && compareInstants(baseline.readbackAt, observedAt) <= 0) {
       // Caller-relative transport metadata only. Never change the historical hash,
       // supplied-digest check, retained baseline or any other saved native field.
       const { is_self_owned_automation, ...withoutOwnership } = native;
@@ -74,7 +74,7 @@ function configuration(task, baseline, observedAt) {
     if (!comparison) issues.push('saved-configuration-not-matched');
   }
   if (!Number.isFinite(time(baseline?.readbackAt))) issues.push('saved-configuration-readback-unavailable');
-  else if (time(baseline.readbackAt) > time(observedAt)) issues.push('saved-configuration-readback-after-observation');
+  else if (compareInstants(baseline.readbackAt, observedAt) > 0) issues.push('saved-configuration-readback-after-observation');
   return { status: issues.length ? 'unverified' : 'matched', digest: actual, comparison, issues };
 }
 function claimIdentity(content, identities) {
@@ -89,11 +89,11 @@ function attemptResult(task, observedAt, readbackAt, identity, identities, dupli
   const last = task.run_details?.last_run, result = task.run_details?.latest_result;
   const running = ['running','in_progress'].includes(last?.recorded_status);
   const attemptIssues = [], resultIssues = [];
-  const observed = time(observedAt), readback = time(readbackAt);
+  const readback = time(readbackAt);
   const checkTime = (value, key, issues, actualEvent = true) => {
     const parsed = time(value);
     if (!Number.isFinite(parsed)) issues.push(key + '-time-unavailable');
-    else if (actualEvent && parsed > observed) issues.push(key + '-clock-after-observation');
+    else if (actualEvent && compareInstants(value, observedAt) > 0) issues.push(key + '-clock-after-observation');
     return parsed;
   };
   let started, completed, scheduled;
@@ -104,20 +104,20 @@ function attemptResult(task, observedAt, readbackAt, identity, identities, dupli
     started = checkTime(last.started_at, 'run-start', attemptIssues);
     if (!running || last.completed_at != null) completed = checkTime(last.completed_at, 'run-completion', attemptIssues);
     scheduled = checkTime(last.scheduled_for, 'run-scheduled', attemptIssues, false);
-    if (completed < started) attemptIssues.push('run-time-order-invalid');
+    if (compareInstants(last.completed_at, last.started_at) < 0) attemptIssues.push('run-time-order-invalid');
     if (!Number.isFinite(readback)) attemptIssues.push('run-configuration-readback-unavailable');
-    else if (started < readback) attemptIssues.push('run-predates-saved-amendment');
+    else if (compareInstants(last.started_at, readbackAt) < 0) attemptIssues.push('run-predates-saved-amendment');
   }
   if (running && safeId(last?.id) && safeId(result?.run_id) && result.run_id !== last.id &&
       compareInstants(result.completed_at,last.started_at) <= 0) resultIssues.push('prior-result-displayed-during-current-run');
   else if (!object(result) || !safeId(last?.id) || result.run_id !== last.id) resultIssues.push('current-run-result-unavailable');
   else {
-    const created = checkTime(result.created_at, 'result-created', resultIssues);
-    const ended = checkTime(result.completed_at, 'result-completion', resultIssues);
+    checkTime(result.created_at, 'result-created', resultIssues);
+    checkTime(result.completed_at, 'result-completion', resultIssues);
     const due = checkTime(result.scheduled_for, 'result-scheduled', resultIssues, false);
-    if (created < started || ended < started) resultIssues.push('result-predates-current-attempt');
-    if (ended < completed) resultIssues.push('result-predates-current-attempt-completion');
-    if (Number.isFinite(due) && Number.isFinite(scheduled) && due !== scheduled) resultIssues.push('result-schedule-does-not-match-attempt');
+    if (compareInstants(result.created_at, last.started_at) < 0 || compareInstants(result.completed_at, last.started_at) < 0) resultIssues.push('result-predates-current-attempt');
+    if (compareInstants(result.completed_at, last.completed_at) < 0) resultIssues.push('result-predates-current-attempt-completion');
+    if (Number.isFinite(due) && Number.isFinite(scheduled) && !sameAttemptStart(result.scheduled_for, last.scheduled_for)) resultIssues.push('result-schedule-does-not-match-attempt');
     const content = typeof result.content_text === 'string' ? result.content_text : '';
     const claimed = claimIdentity(content, identities);
     if (claimed !== identity.id) resultIssues.push('result-lacks-own-' + identity.kind + '-identity');
@@ -151,7 +151,7 @@ function validateOperationalContract(contract) {
 // Keep earlier observations on the baseline in effect when they were captured.
 function watchBaseline(saved, observedAt) {
   let previous = saved.currentConfiguration || saved;
-  let lastRead = -Infinity;
+  let lastRead;
   // A same-day retry can use a new saved clock. Choose its baseline by observation
   // time before comparing any hashes. Preserve every earlier independent read.
   if (saved.configurationHistory !== undefined && !Array.isArray(saved.configurationHistory)) throw Error('Invalid dated owner configuration');
@@ -159,23 +159,23 @@ function watchBaseline(saved, observedAt) {
     if (!object(entry)) throw Error('Invalid dated owner configuration');
     const at = time(entry.readbackAt);
     if (entry.watchId !== saved.id || entry.taskId !== saved.taskId || !validDigest(entry.afterDigest) ||
-        !Number.isFinite(at) || at <= lastRead) throw Error('Invalid dated owner configuration');
-    if (at <= time(observedAt) && !(time(previous.readbackAt) > at)) previous = entry;
-    lastRead = at;
+        !Number.isFinite(at) || compareInstants(entry.readbackAt, lastRead) <= 0) throw Error('Invalid dated owner configuration');
+    if (compareInstants(entry.readbackAt, observedAt) <= 0 && !(compareInstants(previous.readbackAt, entry.readbackAt) > 0)) previous = entry;
+    lastRead = entry.readbackAt;
   }
   const next = saved.scheduledConfiguration;
   if (next === undefined) return previous;
   const effective = time(next?.effectiveFrom), captured = time(next?.readbackAt);
-  if (!Number.isFinite(effective) || !Number.isFinite(captured) || captured > effective || !validDigest(next?.afterDigest)) {
+  if (!Number.isFinite(effective) || !Number.isFinite(captured) || compareInstants(next.readbackAt, next.effectiveFrom) > 0 || !validDigest(next?.afterDigest)) {
     throw Error('Invalid prospective watch configuration');
   }
-  const observed = time(observedAt), replacement = time(previous.readbackAt);
-  if (observed < effective || (replacement > captured && replacement <= observed)) return previous;
+  if (compareInstants(observedAt, next.effectiveFrom) < 0 || (compareInstants(previous.readbackAt, next.readbackAt) > 0 &&
+      compareInstants(previous.readbackAt, observedAt) <= 0)) return previous;
   return next;
 }
 function inspect(snapshot, { registry, ledger, runs, operational = operationalContract }) {
   validateOperationalContract(operational);
-  if (!snapshot || !Number.isFinite(time(snapshot.observedAt)) || time(snapshot.observedAt) > Date.now() || !Array.isArray(snapshot.tasks)) throw Error('Actual observed task snapshot required');
+  if (!snapshot || !Number.isFinite(time(snapshot.observedAt)) || compareInstants(snapshot.observedAt, new Date().toISOString()) > 0 || !Array.isArray(snapshot.tasks)) throw Error('Actual observed task snapshot required');
   const tasks = snapshot.tasks.flatMap(task => nativeTasks(task));
   const amendment = ledger.amendments.find(a => a.registryVersion === registry.registryVersion);
   if (!amendment) throw Error('Matching amendment required');
@@ -213,7 +213,7 @@ function inspect(snapshot, { registry, ledger, runs, operational = operationalCo
             r.execution.schedulerRunId !== evidence.attempt.schedulerRunId || !sameAttemptStart(r.execution.startedAt,lastStart)) return false;
         const version = ledger.amendments.find(a => a.registryVersion === r.registryVersion);
         return version?.savedTasks.some(t => t.id === identity.id && t.taskId === task.id) &&
-          time(version.recordedAt) <= time(lastStart);
+          compareInstants(version.recordedAt, lastStart) <= 0;
       });
       // Attribute an original that another watch echoed only with an independent owner receipt.
       // A foreign heading, shared attempt ID, missing receipt or other result error stays unverified.

@@ -5045,11 +5045,13 @@ window.VersionCompassSources = {
       "title": "ES editions overview",
       "areas": [
         "Release guide",
-        "ES editions"
+        "ES editions",
+        "Shared guidance"
       ],
       "references": [
         "release.guidance.sources.aiEsEditions.url",
         "editions.sources.editions.u",
+        "content-updates.js",
         "guidance: guidance.aiAvailability",
         "guidance: guidance.aiAvailability.capabilities.3",
         "editions: editions.capabilities.0",

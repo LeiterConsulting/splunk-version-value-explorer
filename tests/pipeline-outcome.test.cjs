@@ -47,6 +47,11 @@ test('a verified Sites deployment survives a later no-change check and a held le
     assert.equal(summarizeSiteDelivery(bad, runs, options).status, 'unverified');
   }
   assert.equal(summarizeSiteDelivery(site, [run(), { ...selected, run_attempt: 2 }], options).status, 'unverified');
+  const projected = {id:validationRunId,status:'completed',conclusion:'success'};
+  assert.deepEqual(summarizeSiteDelivery(site,[run(),projected],options),
+    {status:'unverified',reason:'workflow-metadata-incomplete'});
+  assert.equal(summarizeSiteDelivery(site,[run(),{...selected,head_sha:'b'.repeat(40)}],options).reason,
+    'exact-main-validation-unverified');
   assert.equal(summarizeSiteDelivery(site, runs, { ...options, now: Date.parse('2026-11-21T18:00:00Z') }).status, 'unverified');
 });
 test('a matching runtime hold remains a failed job with an explicit no-write recovery path', async () => {
@@ -223,10 +228,13 @@ test('scheduled source credit ends at the native completion even if an owner rec
   const fresh = () => dailyReview(registry,[{run,result:{boundAttempt:true,file:'csp.json'}}],day,{watches:[watch]}).sections[0].history[0].freshSources;
   assert.equal(fresh(),true);
   row.readerReview = {claimIds:['scope'],checkedAt:completedAt};
-  const checkedInRun = () => dailyReview(registry,[{run,result:{boundAttempt:true,file:'csp.json',ownerReaderTimes:{csp:[startedAt,completedAt]}}}],day,{watches:[watch]}).sections[0].history[0].readerCheckedDuringAttempt;
-  assert.equal(checkedInRun(),true);
+  const summarize = (boundAttempt = true) => dailyReview(registry,
+    [{run,result:{boundAttempt,file:'csp.json',ownerReaderTimes:{csp:[startedAt,completedAt]}}}],day,{watches:[watch]});
+  const counts = s => [s.reviewed,s.nativeReviewMatched,s.nativeFreshSourceMatched,s.nativeOwnerProofMatched];
+  assert.deepEqual(counts(summarize()),[1,1,1,1]);
+  assert.deepEqual(counts(summarize(false)),[1,1,0,0]);
   row.readerReview.checkedAt = day + 'T21:18:00.511388Z';
-  assert.equal(checkedInRun(),false);
+  assert.deepEqual(counts(summarize()),[1,1,1,0]);
   row.assessedAt = day + 'T21:18:00.511388Z';
   assert.equal(fresh(),false);
   row.assessedAt = completedAt;
@@ -261,4 +269,15 @@ test('same-day owner recovery accepts the new registry alongside valid earlier r
     replay.run.execution = {startedAt:null, workStartedAt:replay.run.recordedAt};
     assert.equal(dailyReview(registry, [replay], day).reviewed, 0);
   }
+});
+
+test('latest saved receipt prefers exact attempt start within the same millisecond', async () => {
+  const {latestWatchReceipts} = await import('../scripts/pipeline-status.mjs');
+  const row = (runId, startedAt, recordedAt) => ({
+    result:{watchId:'es-editions-watch',runId},
+    run:{kind:'saved-task-execution',registryVersion:'1.5.2',execution:{startedAt},recordedAt,coverage:[]}
+  });
+  const early = row('older','2026-12-04T09:00:00.001001Z','2026-12-04T10:00:00Z');
+  const later = row('later','2026-12-04T09:00:00.001002Z','2026-12-04T09:50:00Z');
+  assert.equal(latestWatchReceipts('1.5.2',[later,early],'2026-12-04')[0].runId,'later');
 });
