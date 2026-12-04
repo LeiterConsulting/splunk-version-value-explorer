@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-12-03T10:11:10.457417Z",
+      "lastAttempt": "2026-12-04T10:00:35.438654Z",
       "lastSuccess": "2026-12-03T10:11:10.560881Z",
-      "outcome": "no-change",
-      "summary": "Seven primary Cloud and AI sections reviewed with no guidance change; documented conflicts remain visible.",
+      "outcome": "blocked",
+      "summary": "Six sections match the reviewed sources and public reports. The Essentials Cloud Connect explanation requires the staged correction and further public verification.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -843,9 +843,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Seven primary Cloud and AI sections reviewed with no guidance change; documented conflicts remain visible.",
           "scope": "Exact official source sections and both public reader answers, citations, reopened HTML and native PDFs. Supporting SOC reviewed independently."
+        },
+        {
+          "at": "2026-12-04T10:00:35.438654Z",
+          "outcome": "running",
+          "summary": "Checking Cloud environments and AI region evidence against current official public sources.",
+          "scope": "Seven primary Cloud and AI sections, with separate SOC prerequisite support."
+        },
+        {
+          "at": "2026-12-04T10:11:35.062310Z",
+          "outcome": "blocked",
+          "summary": "Six sections match the reviewed sources and public reports. The Essentials Cloud Connect explanation requires the staged correction and further public verification.",
+          "scope": "Seven primary Cloud and AI sections, with separate SOC prerequisite support."
         }
       ],
-      "scope": "Exact official source sections and both public reader answers, citations, reopened HTML and native PDFs. Supporting SOC reviewed independently."
+      "scope": "Seven primary Cloud and AI sections, with separate SOC prerequisite support."
     },
     {
       "id": "version-release-watch",

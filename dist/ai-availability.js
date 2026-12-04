@@ -61,6 +61,7 @@
       if(state.edition!=='all'&&!record.editions.includes(state.edition))return result('unavailable','The cited agent table lists this capability for '+record.editions.map(k=>editions[k]).join(' / ')+'.',['aiEsAgents88']);
       if(state.deployment==='enterprise'&&!record.deployments.includes('enterprise'))return result('unavailable','The cited capability row is Cloud only. This restriction is specific to this capability.',['aiEsAgents88']);
       if(state.deployment==='cloud'&&['gcp','azure'].includes(provider))return result('unavailable','The ES 8.8 GCP/Azure section lists ES and SOAR only; other components are unavailable.',['aiEsRegions88']);
+      if(record.id==='ai-es-assistant'&&state.deployment==='enterprise'&&state.edition==='essentials')return result('not_established','The editions overview lists Security AI Assistant with Cloud Connect for Essentials, but the regional table does not establish this edition and region combination.',['aiEsEditions','aiEsRegions88']);
       if(record.id==='ai-es-assistant'&&state.deployment==='enterprise'&&state.edition!=='premier')return result('not_established','Confirm edition-specific Cloud Connect entitlement. Generic compatibility does not establish Essentials access.',['aiEsEditions']);
       if(record.id==='ai-es-sop'){
         const prerequisite=assess(d.capabilities.find(r=>r.id==='ai-es-assistant'),state);
