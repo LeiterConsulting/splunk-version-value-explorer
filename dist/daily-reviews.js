@@ -5,113 +5,89 @@ window.VersionCompassDailyReviews = {
       "id": "prep11.discovery",
       "title": "Public 11.x announcement discovery",
       "owner": "version-release-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
-      "followUp": {
-        "owner": "version-release-watch",
-        "reviewBy": "2026-12-05"
-      },
-      "lastAssessedAt": "2026-12-03T08:00:29.693335Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-04T08:15:19.983053Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json"
     },
     {
       "id": "prep11.operator",
       "title": "Start with an exact Operator compatibility tuple",
       "owner": "version-release-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
-      "followUp": {
-        "owner": "version-release-watch",
-        "reviewBy": "2026-12-05"
-      },
-      "lastAssessedAt": "2026-12-03T08:00:29.693727Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-04T08:15:19.983053Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json"
     },
     {
       "id": "prep11.architecture",
       "title": "Design storage and failure recovery before moving workloads",
       "owner": "version-release-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
-      "followUp": {
-        "owner": "version-release-watch",
-        "reviewBy": "2026-12-05"
-      },
-      "lastAssessedAt": "2026-12-03T08:00:29.694185Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-04T08:15:19.983053Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json"
     },
     {
       "id": "prep11.app-delivery",
       "title": "Inventory apps and configuration delivery",
       "owner": "version-release-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
-      "followUp": {
-        "owner": "version-release-watch",
-        "reviewBy": "2026-12-05"
-      },
-      "lastAssessedAt": "2026-12-03T08:00:29.694532Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-04T08:15:19.983053Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json"
     },
     {
       "id": "prep11.workload",
       "title": "Recheck search resource controls",
       "owner": "version-release-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
-      "followUp": {
-        "owner": "version-release-watch",
-        "reviewBy": "2026-12-05"
-      },
-      "lastAssessedAt": "2026-12-03T08:00:29.696901Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-04T08:15:19.983053Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json"
     },
     {
       "id": "prep11.cloud-option",
       "title": "Compare the future operating model with a Cloud migration",
       "owner": "version-release-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
-      "followUp": {
-        "owner": "version-release-watch",
-        "reviewBy": "2026-12-05"
-      },
-      "lastAssessedAt": "2026-12-03T08:00:29.697293Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-04T08:15:19.983053Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json"
     },
     {
       "id": "prep11.context-versioning",
       "title": "Review custom version-detection logic",
       "owner": "version-release-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
-      "followUp": {
-        "owner": "version-release-watch",
-        "reviewBy": "2026-12-05"
-      },
-      "lastAssessedAt": "2026-12-03T08:00:29.697720Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-04T08:15:19.983053Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json"
     },
     {
       "id": "prep11.context-ai",
       "title": "Kubernetes-based architecture announced for Cisco AI POD for Splunk",
       "owner": "version-release-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
-      "followUp": {
-        "owner": "version-release-watch",
-        "reviewBy": "2026-12-05"
-      },
-      "lastAssessedAt": "2026-12-03T08:00:29.697809Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-04T08:15:19.983053Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json"
     },
     {
       "id": "advisor.agent-mode",
@@ -226,15 +202,12 @@ window.VersionCompassDailyReviews = {
       "id": "ai.discovery",
       "title": "Public discovery and unresolved AI matrix scope",
       "owner": "version-release-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
-      "followUp": {
-        "owner": "version-release-watch",
-        "reviewBy": "2026-12-05"
-      },
-      "lastAssessedAt": "2026-12-03T08:00:29.690616Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-04T08:15:19.983053Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json"
     },
     {
       "id": "ai.saia-itsi",
