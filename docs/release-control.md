@@ -81,6 +81,18 @@ matching coverage receipt IDs even for a partial assessment. A failed retry,
 different result ID or mismatched native start stays separate from the earlier
 receipt.
 
+Optionally pass `--reviewed-task-baselines FILE` with `--tasks FILE`. Use only a
+separately retained and reviewed private evidence file, not a value derived from
+the snapshot being judged. Schema 1 identifies the registry and each task by
+its declared role and task IDs. For each task, retain two distinct supported
+native readback times, the matching complete saved-object digests and saved
+update times, and the caller-ownership flag at readback. Digest using
+`savedConfigurationDigest` on the original native save, not a projection.
+Keep the evidence outside Git and record the authorized change that it proves.
+The diagnostic appends applicable histories in memory and never credits an
+earlier run under a newer readback. Configuration agreement does not supply a
+missing native attempt, owner heading, source review, or publication receipt.
+
 Pass `--sites-evidence FILE` from an exact Git checkout to compare retained
 delivery evidence. The JSON contains a `steward` object with `taskId`,
 `sourceCommit`, `validationRunId`, `versionId`, `deploymentId` and the observed
