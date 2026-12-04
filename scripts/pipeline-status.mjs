@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const {readerChecks, proofId} = require('./lib/reader-review.cjs');
+const {readerChecks, proofId, inventory} = require('./lib/reader-review.cjs');
 const {compareInstants} = require('./lib/task-runtime.cjs');
 const repository = 'LeiterConsulting/splunk-version-value-explorer';
 const steward = require('./lib/operational-roles.cjs').roles.find(role => role.roleId === 'github-steward');
@@ -12,7 +12,19 @@ const easternDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_Yo
 const publicHosts = ['https://versioncompass.com', 'https://www.versioncompass.com'];
 const deliveryChecks = ['database-health', 'live-manifest', 'bundle-integrity', 'bounded-record-query', 'read-only-api', 'bundled-fallback-assets'];
 const commitId = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
+const validInstant = value => compareInstants(value,value) === 0;
+const latestInstant = (...values) => values.filter(validInstant).reduce((a,b) =>
+  compareInstants(b,a) > 0 || a === undefined ? b : a,undefined);
 const mainValidation = (commit, run) => run.path === '.github/workflows/validate.yml' && run.head_sha === commit && run.event === 'push' && run.head_branch === 'main';
+const compatibleValidationIdentity = (commit, run) => run &&
+  Object.entries({ path:'.github/workflows/validate.yml', head_sha:commit, event:'push', head_branch:'main' })
+    .every(([key,expected]) => run[key] == null || run[key] === expected);
+const completeValidationMetadata = run => Number.isSafeInteger(run.id) && run.id > 0 &&
+  Number.isSafeInteger(run.run_attempt) && run.run_attempt > 0 && typeof run.status === 'string' && !!run.status &&
+  (run.status !== 'completed' || (typeof run.conclusion === 'string' && !!run.conclusion));
+const incompleteValidationMetadata = (commit, run) => compatibleValidationIdentity(commit, run) &&
+  (!mainValidation(commit,run) || !completeValidationMetadata(run));
+
 
 export function summarizeSiteDelivery(evidence, runs, { projectId, publication, now = Date.now() }) {
   const unverified = reason => ({ status: 'unverified', reason });
@@ -23,18 +35,20 @@ export function summarizeSiteDelivery(evidence, runs, { projectId, publication, 
       !receipt.deploymentId || receipt.deploymentId !== deployment.id || !receipt.versionId || receipt.versionId !== deployment.version_id) {
     return unverified('sites-deployment-binding-mismatch');
   }
-  if (!Number.isSafeInteger(receipt.validationRunId) || !runs.some(run => run.id === receipt.validationRunId &&
+  const selectedRuns = runs.filter(run => run?.id === receipt.validationRunId);
+  if (Number.isSafeInteger(receipt.validationRunId) && selectedRuns.length === 1 && incompleteValidationMetadata(receipt.sourceCommit, selectedRuns[0])) {
+    return unverified('workflow-metadata-incomplete');
+  }
+  if (!Number.isSafeInteger(receipt.validationRunId) || selectedRuns.length !== 1 || !selectedRuns.every(run =>
       mainValidation(receipt.sourceCommit, run) && run.status === 'completed' && run.conclusion === 'success' && run.run_attempt === 1)) {
     return unverified('exact-main-validation-unverified');
   }
-  const deployedAt = Date.parse(deployment.updated_at);
-  const publishedAt = Date.parse(receipt.publishedAt);
-  const reconciledAt = Date.parse(receipt.reconciledAt);
-  const latest = Math.max(publishedAt || 0, reconciledAt || 0);
-  if (!Number.isFinite(deployedAt) || latest < deployedAt || latest > now ||
-      (receipt.publishedAt != null && publishedAt !== deployedAt) ||
-      (receipt.reconciledAt != null && !(reconciledAt >= deployedAt)) ||
-      easternDate.format(latest) !== easternDate.format(now)) {
+  const deployedAt = deployment.updated_at;
+  const latest = latestInstant(receipt.publishedAt,receipt.reconciledAt), observedAt = new Date(now).toISOString();
+  if (!(compareInstants(latest,deployedAt) >= 0) || !(compareInstants(latest,observedAt) <= 0) ||
+      (receipt.publishedAt != null && compareInstants(receipt.publishedAt,deployedAt) !== 0) ||
+      (receipt.reconciledAt != null && !(compareInstants(receipt.reconciledAt,deployedAt) >= 0)) ||
+      easternDate.format(Date.parse(latest)) !== easternDate.format(now)) {
     return unverified('sites-outcome-clock-mismatch');
   }
   const matchesPublication = observed => observed?.revision === publication.revision &&
@@ -43,7 +57,7 @@ export function summarizeSiteDelivery(evidence, runs, { projectId, publication, 
     const reports = publicChecks.filter(report => report?.target === host);
     const [report] = reports;
     return reports.length === 1 && report.status === 'delivery-checks-passed' && report.expectedRevision === publication.revision &&
-      Date.parse(report.evaluatedAt) >= latest && Date.parse(report.evaluatedAt) <= now &&
+      compareInstants(report.evaluatedAt,latest) >= 0 && compareInstants(report.evaluatedAt,observedAt) <= 0 &&
       deliveryChecks.every(key => report.checks?.[key]?.outcome === 'passed') &&
       report.checks['database-health'].evidence?.storage === 'bundled' &&
       matchesPublication(report.checks['database-health'].evidence) &&
@@ -88,11 +102,14 @@ export function publisherOutcome(main, run, evidence) {
 }
 export function summarize(main, runs, publisherEvidence = null) {
   if (!/^[a-f0-9]{40}$/.test(main || '') || !Array.isArray(runs)) throw Error('Exact main commit and workflow runs are required');
-  const latest = predicate => runs.filter(predicate).sort((a, b) => b.id - a.id)[0];
+  const latest = predicate => runs.filter(r => r && predicate(r)).sort((a, b) => b.id - a.id)[0];
   const validation = latest(r => mainValidation(main, r));
+  const metadataIncomplete = validation ? incompleteValidationMetadata(main, validation)
+    : runs.some(r => incompleteValidationMetadata(main, r));
   const publisher = latest(r => r.path === '.github/workflows/publish-content.yml' && r.head_sha === main);
   const state = r => !r ? 'missing' : r.status !== 'completed' ? 'pending' : r.conclusion;
-  return { main, validation: { status: state(validation), runId: validation?.id || null, url: validation?.html_url || null },
+  return { main, validation: { status: metadataIncomplete ? 'unverified' : state(validation), runId: validation?.id || null, url: validation?.html_url || null,
+      ...(metadataIncomplete ? { reason:'workflow-metadata-incomplete' } : {}) },
     publisher: { status: state(publisher), runId: publisher?.id || null, url: publisher?.html_url || null,
       interpretation: publisher?.conclusion === 'success' ? 'Latest legacy workflow job passed; inspect its mode and matching receipt. An observe-only run performs no publication; staging/already-current can also succeed with active delivery off. Earlier publication failures remain unresolved by an observation.' : 'Legacy GitHub workflow telemetry. The scheduled Site-linked steward provides production release evidence.',
       outcome: publisherOutcome(main, publisher, publisherEvidence) },
@@ -112,13 +129,14 @@ export function latestWatchReceipts(registryVersion, receipts, today) {
   const latestByWatch = new Map();
   for (const { result, run } of receipts) {
     if (run.kind !== 'saved-task-execution') continue;
-    const cutoff = Math.max(Date.parse(run.recordedAt), ...(run.execution?.observations || []).map(o => Date.parse(o.observedAt)));
-    const attemptStarted = Date.parse(run.execution?.startedAt);
-    const order = Number.isFinite(attemptStarted) ? attemptStarted : cutoff;
+    const cutoffAt = latestInstant(run.recordedAt,...(run.execution?.observations || []).map(o => o.observedAt));
+    const startedAt = run.execution?.startedAt;
+    const order = validInstant(startedAt) ? startedAt : cutoffAt;
     const previous = latestByWatch.get(result.watchId);
-    if (previous && (previous.order > order || previous.order === order && previous.receipt.cutoff >= cutoff)) continue;
-    latestByWatch.set(result.watchId, { order, receipt: {
-      ...result, cutoff, registryVersion: run.registryVersion, currentRegistry: run.registryVersion === registryVersion,
+    const orderComparison = compareInstants(previous?.order,order);
+    if (orderComparison > 0 || orderComparison === 0 && compareInstants(previous.cutoffAt,cutoffAt) >= 0) continue;
+    latestByWatch.set(result.watchId, { order, cutoffAt, receipt: {
+      ...result, cutoff:Date.parse(cutoffAt), registryVersion: run.registryVersion, currentRegistry: run.registryVersion === registryVersion,
       overdue: run.coverage.filter(o => o.followUp?.reviewBy < today).map(o => ({ capabilityId: o.capabilityId, ...o.followUp })),
     } });
   }
@@ -191,23 +209,77 @@ export function dailyReview(registry, receipts, day, runtime, previous = []) {
       for (const older of history.slice(reopened + 1)) older.supersededBy = history[reopened].receipt;
     }
     const reviewedToday = history.some(entry => entry.reviewedToday);
-    const matched = history.some(entry => !entry.supersededBy && entry.reviewedToday && entry.matchesNativeAttempt === true);
-    return { capabilityId: cap.id, section: cap.title, owner, reviewedToday, nativeReviewMatched: watches.length ? matched : null,
+    const eligible = entry => !entry.supersededBy && entry.reviewedToday && entry.matchesNativeAttempt === true;
+    return { capabilityId: cap.id, section: cap.title, owner, reviewedToday,
+      nativeReviewMatched: watches.length ? history.some(eligible) : null,
+      nativeFreshSourceMatched: watches.length ? history.some(entry => eligible(entry) && entry.freshSources) : null,
+      nativeOwnerProofMatched: watches.length ? history.some(entry => eligible(entry) && entry.freshSources && entry.readerCheckedDuringAttempt) : null,
       latestDisposition: history[0]?.disposition || 'missing-receipt', history };
   });
   return { date: day, timeZone: 'America/New_York', registryVersion: version, sections,
     readerChecksRecorded: sections.filter(section => section.history.some(entry => entry.reviewedToday && entry.readerChecks?.length)).length,
     registered: sections.length, reviewed: sections.filter(row => row.reviewedToday).length,
     nativeReviewMatched: runtime ? sections.filter(row => row.nativeReviewMatched).length : null,
+    nativeFreshSourceMatched: runtime ? sections.filter(row => row.nativeFreshSourceMatched).length : null,
+    nativeOwnerProofMatched: runtime ? sections.filter(row => row.nativeOwnerProofMatched).length : null,
     qualification: 'Primary daily owners only. Retained assessments use their original claim dates. Later gaps remain visible. Guidance and Ripple have separate schedules. Live delivery is verified independently.' };
+}
+// Independent selected-package observation. This never grants formal Site binding
+// or today's delivered review credit; see summarizeReaderDelivery for those gates.
+export function summarizeSelectedPackageReaderHealth(report, { sourceCommit, deployedAt, selectedInventory, today, now = Date.now() }) {
+  const unknown = reason => ({status:'unverified', reason});
+  if (!report || !commitId(sourceCommit) || !selectedInventory?.date || !validInstant(deployedAt)) return unknown('selected-package-reader-evidence-unavailable');
+  const checked = Date.parse(report.checkedAt);
+  if (report.sha !== sourceCommit || report.receiptDate !== selectedInventory.date ||
+      ![today,selectedInventory.date].includes(report.date) || report.registered !== selectedInventory.sections.length ||
+      !Number.isFinite(checked) || !(compareInstants(report.checkedAt,deployedAt) >= 0) || compareInstants(report.checkedAt,new Date(now).toISOString()) > 0 ||
+      easternDate.format(checked) !== today) return unknown('selected-package-reader-binding-mismatch');
+  const proofKey = ({capabilityId, proofId, receipt, checkedAt}) => JSON.stringify([capabilityId,proofId,receipt,checkedAt]);
+  const expected = new Map();
+  for (const proof of selectedInventory.proofs) {
+    const list = expected.get(proof.routeId) || [];
+    list.push(proofKey(proof));
+    expected.set(proof.routeId,list);
+  }
+  if (!expected.size || !Array.isArray(report.hosts) || report.hosts.length !== publicHosts.length ||
+      publicHosts.some(host => report.hosts.filter(row => row?.host === host).length !== 1)) {
+    return unknown('selected-package-reader-inventory-unavailable');
+  }
+  const coverageNotes = new Set(['Incomplete daily coverage','Selected package has no matching review date']);
+  const sha256 = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+  const hosts = publicHosts.map(host => {
+    const row = report.hosts.find(value => value.host === host);
+    const issues = Array.isArray(row.issues) ? row.issues : null;
+    const checks = Array.isArray(row.checks) ? row.checks : [];
+    let passed = 0;
+    for (const [route, keys] of expected) {
+      const rows = checks.filter(check => check?.routeId === route);
+      const [check] = rows;
+      if (rows.length !== 1 || !Array.isArray(check.sections) || check.sections.some(s => !s || typeof s !== 'object') ||
+          JSON.stringify(check.sections.map(proofKey).sort()) !== JSON.stringify(keys.slice().sort()) ||
+          ![check.status,check.screen,check.offlineHtml,check.pdf].every(status => status === 'passed') ||
+          ![check.htmlSha256,check.pdfSha256].every(sha256) ||
+          !(compareInstants(check.checkedAt,report.checkedAt) >= 0) ||
+          !(compareInstants(check.checkedAt,new Date(now).toISOString()) <= 0)) continue;
+      passed++;
+    }
+    return {host, expectedRoutes:expected.size, observedRoutes:checks.length, passedRoutes:passed,
+      status:issues && issues.every(issue => coverageNotes.has(issue)) && checks.length === expected.size &&
+        passed === expected.size ? 'passed' : 'incomplete'};
+  });
+  return {status:hosts.every(host => host.status === 'passed') ? 'passed' : 'incomplete',
+    sourceCommit, checkedAt:report.checkedAt, packageReviewDate:selectedInventory.date, reportDate:report.date,
+    sameReviewDay:selectedInventory.date === today, hosts,
+    qualification:'Selected-package visitor observation only; not formal Site binding, current review delivery, or notification evidence.'};
 }
 export function summarizeReaderDelivery(report, site, daily, now = Date.now()) {
   const unknown = reason => ({status:'unverified', verifiedSections:null, reason});
   if (!report || site.status !== 'readback-matched') return unknown('Reader evidence or verified steward delivery unavailable');
   const checked = Date.parse(report.checkedAt);
-  const releaseTime = Math.max(Date.parse(site.publishedAt) || 0, Date.parse(site.reconciledAt) || 0);
+  const releaseTime = latestInstant(site.publishedAt,site.reconciledAt);
   if (report.sha !== site.sourceCommit || report.date !== daily.date || report.receiptDate !== daily.date ||
-      !Number.isFinite(checked) || checked < releaseTime || checked > now || easternDate.format(checked) !== daily.date ||
+      !Number.isFinite(checked) || !(compareInstants(report.checkedAt,releaseTime) >= 0) ||
+      !(compareInstants(report.checkedAt,new Date(now).toISOString()) <= 0) || easternDate.format(checked) !== daily.date ||
       report.registered !== daily.registered || !Array.isArray(report.hosts)) return unknown('Reader evidence differs from the selected release or review date');
   const hosts = publicHosts.map(host => report.hosts.filter(row => row.host === host));
   if (hosts.some(matches => matches.length !== 1 || !Array.isArray(matches[0].checks) || !Array.isArray(matches[0].issues))) return unknown('Missing or duplicate public host');
@@ -276,14 +348,25 @@ async function main(args) {
   const result = summarize(head, runs, publisherEvidence), coverage = require('./lib/automation-coverage.cjs').check();
   const now = Date.now(), today = easternDate.format(now);
   const sourceCommit = sitesEvidence?.steward?.sourceCommit;
-  let publication, projectId;
+  let publication, projectId, selectedInventory;
   if (commitId(sourceCommit)) {
     try {
-      const readBlob = path => JSON.parse(execFileSync('git', ['show', sourceCommit + ':' + path], {
-        encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, GIT_NO_REPLACE_OBJECTS: '1' },
-      }));
+      const git = (...args) => execFileSync('git', args, {
+        maxBuffer:16 * 1024 * 1024, stdio:['ignore','pipe','ignore'],
+        env:{...process.env, GIT_NO_REPLACE_OBJECTS:'1'},
+      });
+      const blobs = new Map();
+      const readBytes = file => {
+        if (!blobs.has(file)) blobs.set(file,git('show',sourceCommit + ':' + file));
+        return blobs.get(file);
+      };
+      const readBlob = file => JSON.parse(readBytes(file).toString('utf8'));
       publication = readBlob('content/publication.json');
       projectId = readBlob('.openai/hosting.json').project_id;
+      if (readerEvidence && readerEvidence.sha === sourceCommit) {
+        selectedInventory = inventory(undefined,{readBytes,
+          list:dir => git('ls-tree','--name-only','-z',sourceCommit + ':' + dir).toString('utf8').split('\0').filter(Boolean)});
+      }
     } catch {
       // The retained source commit must be available locally to bind its manifest.
     }
@@ -301,9 +384,16 @@ async function main(args) {
   const runtime = tasks ? inspect(tasks,context) : null;
   const daily = dailyReview(registry, receipts, today, runtime, previousTasks.map(prior => inspect(prior,context)));
   const readerDelivery = summarizeReaderDelivery(readerEvidence, siteDelivery, daily, now);
+  const selection = sitesEvidence?.steward, deployment = sitesEvidence?.deployment;
+  const nativeSelectionMatches = selection?.taskId === steward.taskId && projectId &&
+    deployment?.project_id === projectId && deployment.type === 'publish' && deployment.status === 'succeeded' &&
+    selection.deploymentId && selection.deploymentId === deployment.id && selection.versionId && selection.versionId === deployment.version_id;
+  const selectedPackageReaderHealth = summarizeSelectedPackageReaderHealth(readerEvidence,{
+    sourceCommit, deployedAt:nativeSelectionMatches ? deployment.updated_at : null, selectedInventory, today, now,
+  });
   const advisor = require('./advisor-maintenance.cjs').reviewDecisions(new Date(now).toISOString());
   const readiness = watchReadiness(coverage.registryVersion, executions, runtime), operations = operationalReadiness(runtime);
-  console.log(JSON.stringify({ evaluatedAt: new Date(now).toISOString(), repository, ...result, siteDelivery, readerDelivery, readiness, operations, coverage: { activation: coverage.activation, daily, advisor,
+  console.log(JSON.stringify({ evaluatedAt: new Date(now).toISOString(), repository, ...result, siteDelivery, selectedPackageReaderHealth, readerDelivery, readiness, operations, coverage: { activation: coverage.activation, daily, advisor,
     currentSavedExecutions: executions, retainedHistory: coverage.runs.map(({ file, runId, watchId }) => ({ file, runId, watchId })),
     qualification: 'Latest retained saved execution per watch uses the recorded attempt start when present. Native attempts and result identities require separate reconciliation.' } }, null, 2));
   if ((registry.readerReview && today >= registry.readerReview.effectiveOn && (readerDelivery.status !== 'verified' || readerDelivery.scheduledVerifiedSections !== daily.registered)) || !advisor.total || advisor.current !== advisor.total || !daily.registered || daily.nativeReviewMatched !== daily.registered || result.validation.status !== 'success' || siteDelivery.status !== 'readback-matched' || readiness.status !== 'evidence-matched' || operations.status !== 'evidence-matched') process.exitCode = 1;

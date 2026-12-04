@@ -1,10 +1,15 @@
 name: Validate release metadata and reports
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 concurrency:
-  group: versioncompass-validation-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: true
+  # A shared group can replace a pending run even with cancellation disabled.
+  # Isolate main run IDs to keep original exact attempts; only supersede PR renders.
+  group: versioncompass-validation-${{ github.event_name }}-${{ github.event_name == 'push' && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   validate:
     outputs:

@@ -153,3 +153,32 @@ test('an independently assessed correction replaces stale assertions without com
   write('docs/audits/independent-coverage.json',{...run,watchId:'version-guidance-audit',recordedAt:'2026-11-25T10:15:00Z',execution:{startedAt:'2026-11-25T10:00:00Z'},coverage:[correction]});
   assert.equal(inventory(root).proofs.length,0);
 });
+
+test('an unchanged older selected package can pass visitor checks without formal Site or current-day credit', async () => {
+  const {summarizeReaderDelivery,summarizeSelectedPackageReaderHealth} = await import('../scripts/pipeline-status.mjs');
+  const today = '2026-11-26', date = '2026-11-25', sourceCommit = 'a'.repeat(40),
+    now = Date.parse('2026-11-26T15:00:00Z'), receipt = 'docs/audits/example.json';
+  const routeId = proof.routeId, item = {capabilityId:cap.id,proofId:proofId(proof),receipt,checkedAt};
+  const check = {routeId,status:'passed',screen:'passed',offlineHtml:'passed',pdf:'passed',
+    htmlSha256:'a'.repeat(64),pdfSha256:'b'.repeat(64),checkedAt:'2026-11-26T14:46:02Z',sections:[item]};
+  const report = {sha:sourceCommit,date,receiptDate:date,checkedAt:'2026-11-26T14:46:01Z',registered:1,
+    hosts:['https://versioncompass.com','https://www.versioncompass.com'].map(host => ({
+      host,checks:[structuredClone(check)],issues:['Incomplete daily coverage'],
+    }))};
+  const inventory = {date,sections:[{id:cap.id}],proofs:[{routeId,...item}]};
+  const reportHealth = data => summarizeSelectedPackageReaderHealth(data,{sourceCommit,deployedAt:'2026-11-25T14:00:00Z',selectedInventory:inventory,today,now});
+  assert.equal(reportHealth(report).status,'passed');
+  assert.equal(reportHealth(report).sameReviewDay,false);
+  assert.equal(reportHealth({...report,sha:'b'.repeat(40)}).status,'unverified');
+  assert.equal(reportHealth({...report,checkedAt:'2026-11-25T14:45:00Z'}).status,'unverified');
+  assert.equal(reportHealth({...report,hosts:[report.hosts[0],report.hosts[0]]}).status,'unverified');
+  const partial = structuredClone(report);
+  partial.hosts[1].checks[0].sections[0].proofId = 'other-proof';
+  assert.equal(reportHealth(partial).status,'incomplete');
+  const failed = structuredClone(report);
+  failed.hosts[1].issues = ['Published manifest differs from the selected commit'];
+  assert.equal(reportHealth(failed).status,'incomplete');
+  const daily = {date:today,registered:1,sections:[]};
+  assert.equal(summarizeReaderDelivery(report,{status:'unverified',sourceCommit},daily,now).status,'unverified');
+  assert.equal(summarizeReaderDelivery(report,{status:'readback-matched',sourceCommit,publishedAt:'2026-11-25T14:00:00Z'},daily,now).status,'unverified');
+});

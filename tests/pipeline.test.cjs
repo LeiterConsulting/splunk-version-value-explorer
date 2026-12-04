@@ -111,12 +111,18 @@ test('publication requires the full native-feed, coverage, Advisor and retained-
 });
 test('monitoring cannot use a stale or PR success as main validation or turn a green publisher into delivery proof', async () => {
   const { summarize } = await import('../scripts/pipeline-status.mjs');
-  const run = { id: 2, path: '.github/workflows/validate.yml', head_sha: a, event: 'push', head_branch: 'main', status: 'completed', conclusion: 'success' };
+  const run = { id: 2, path: '.github/workflows/validate.yml', head_sha: a, event: 'push', head_branch: 'main', run_attempt: 1, status: 'completed', conclusion: 'success' };
   assert.equal(summarize(b, [run]).validation.status, 'missing');
   assert.equal(summarize(a, [{ ...run, event: 'pull_request' }]).validation.status, 'missing');
   const value = summarize(a, [run, { ...run, id: 3, path: '.github/workflows/publish-content.yml' }]);
   assert.equal(value.validation.status, 'success'); assert.equal(value.publisher.status, 'success'); assert.equal(value.claimedDelivered, false); assert.equal(value.delivery, 'unverified');
   assert.equal(summarize(a, [run, { ...run, id: 4, conclusion: 'cancelled' }]).validation.status, 'cancelled');
+  for (const projected of [ {id:2,status:'completed',conclusion:'success'}, {...run,run_attempt:null}, {...run,conclusion:null} ]) {
+    const result = summarize(a,[projected]);
+    assert.equal(result.validation.status, 'unverified');
+    assert.equal(result.validation.reason, 'workflow-metadata-incomplete');
+    assert.equal(result.claimedDelivered,false);
+  }
 });
 test('operational role evidence is additive and cannot activate content coverage or change publisher semantics', async () => {
   const { operationalReadiness, watchReadiness, summarize } = await import('../scripts/pipeline-status.mjs');

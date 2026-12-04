@@ -77,8 +77,33 @@ jobs:
           path: release-issue-tables.jsonl
           if-no-files-found: error
           retention-days: 30
-      - name: Verify both hosts and exports
-        if: "!cancelled() && steps.install.outcome == 'success'"
+      - name: Verify scoped exports on the exact PR preview
+        if: "!cancelled() && github.event_name == 'pull_request' && steps.install.outcome == 'success'"
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          question_count=$(node -e 'const rows = require("./owner-review/questions.json"); if (!Array.isArray(rows)) throw Error("Expected owner questions array"); console.log(rows.length)')
+          if [[ "$question_count" == 0 ]]; then
+            echo "::notice::No eligible scoped candidate assertions; no render was performed."
+            node -e 'console.log(JSON.stringify({status:"not-applicable",reason:"no-eligible-scoped-assertions",commit:process.env.CANDIDATE_SHA}))' > owner-review/candidate-readers.json
+            exit 0
+          fi
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/build-worker.cjs
+          node scripts/preview.cjs --host 127.0.0.1 --port 4173 > owner-review/preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do
+            kill -0 "$preview_pid"
+            if curl -fsS --max-time 2 http://127.0.0.1:4173/api/content/manifest >/dev/null; then break; fi
+            sleep 1
+          done
+          node tools/export-verification/owner-reader.mjs http://127.0.0.1:4173 owner-review/questions.json > owner-review/candidate-readers.json
+      - name: Observe both public hosts and exports
+        if: "!cancelled() && github.event_name == 'workflow_dispatch' && steps.install.outcome == 'success'"
+        continue-on-error: true
         env:
           OWNER: ${{ matrix.owner }}
           VC_OWNER_FAILURE_DIR: owner-review/failed-reports
