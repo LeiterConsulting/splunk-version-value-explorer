@@ -307,7 +307,15 @@ async function read(url) {
   return response.json();
 }
 async function main(args) {
-  let tasks, publisherEvidence, sitesEvidence, readerEvidence;
+  let tasks, publisherEvidence, sitesEvidence, readerEvidence, reviewedBaselines;
+  const baselineIndex = args.indexOf('--reviewed-task-baselines');
+  if (baselineIndex >= 0) {
+    const file = args[baselineIndex + 1];
+    if (!file || !fs.statSync(file).isFile() || fs.statSync(file).size > 65536) throw Error('--reviewed-task-baselines requires one bounded private JSON file');
+    reviewedBaselines = JSON.parse(fs.readFileSync(file));
+    if (!reviewedBaselines || typeof reviewedBaselines !== 'object' || Array.isArray(reviewedBaselines)) throw Error('Invalid reviewed configuration evidence envelope');
+    args.splice(baselineIndex, 2);
+  }
   const readerIndex = args.indexOf('--reader-evidence');
   if (readerIndex >= 0) {
     if (!args[readerIndex + 1]) throw Error('--reader-evidence requires the retained two-host live-reader result');
@@ -329,6 +337,7 @@ async function main(args) {
     if (!args[taskIndex + 1]) throw Error('--tasks requires a retained supported native snapshot');
     tasks = JSON.parse(fs.readFileSync(args[taskIndex + 1])); args.splice(taskIndex, 2);
   }
+  if (reviewedBaselines && !tasks) throw Error('--reviewed-task-baselines requires a supported native --tasks snapshot');
   const previousTasks = [];
   let priorIndex;
   while ((priorIndex = args.indexOf('--prior-owner-tasks')) >= 0) {
@@ -344,7 +353,7 @@ async function main(args) {
     const api = 'https://api.github.com/repos/' + repository;
     const [branch, recent] = await Promise.all([read(api + '/git/ref/heads/main'), read(api + '/actions/runs?per_page=100')]);
     head = branch.object.sha; runs = recent.workflow_runs;
-  } else throw Error('Usage: node scripts/pipeline-status.mjs [--snapshot FILE] [--tasks FILE] [--prior-owner-tasks FILE] [--sites-evidence FILE] [--reader-evidence FILE] [--publisher-outcome FILE]');
+  } else throw Error('Usage: node scripts/pipeline-status.mjs [--snapshot FILE] [--tasks FILE] [--prior-owner-tasks FILE] [--reviewed-task-baselines FILE] [--sites-evidence FILE] [--reader-evidence FILE] [--publisher-outcome FILE]');
   const result = summarize(head, runs, publisherEvidence), coverage = require('./lib/automation-coverage.cjs').check();
   const now = Date.now(), today = easternDate.format(now);
   const sourceCommit = sitesEvidence?.steward?.sourceCommit;
@@ -381,8 +390,12 @@ async function main(args) {
     runs: receipts.map(({ result: { coverageComplete, deliveryComplete, boundAttempt }, run }) => ({ ...run, coverageComplete, deliveryComplete, boundAttempt }))
   };
   const {inspect} = require('./lib/task-runtime.cjs');
-  const runtime = tasks ? inspect(tasks,context) : null;
-  const daily = dailyReview(registry, receipts, today, runtime, previousTasks.map(prior => inspect(prior,context)));
+  const inspectAt = snapshot => inspect(snapshot, reviewedBaselines ? { ...context,
+    ...require('./lib/reviewed-task-baselines.cjs').withReviewedBaselines(reviewedBaselines, { ...context,
+      observedAt: snapshot.observedAt, operational: require('./lib/operational-roles.cjs') }),
+  } : context);
+  const runtime = tasks ? inspectAt(tasks) : null;
+  const daily = dailyReview(registry, receipts, today, runtime, previousTasks.map(inspectAt));
   const readerDelivery = summarizeReaderDelivery(readerEvidence, siteDelivery, daily, now);
   const selection = sitesEvidence?.steward, deployment = sitesEvidence?.deployment;
   const nativeSelectionMatches = selection?.taskId === steward.taskId && projectId &&
