@@ -1886,10 +1886,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
-      "lastAttempt": "2026-12-03T09:10:32.615769Z",
+      "lastAttempt": "2026-12-04T08:58:51.262153Z",
       "lastSuccess": "2026-12-02T09:39:31.204792Z",
       "outcome": "blocked",
-      "summary": "Five ES review sections verified; exact Threat Graph prerequisites require a qualified correction.",
+      "summary": "Four ES sections match the reviewed official evidence and public reports. The Assistant edition summary needs a correction and further report verification.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2783,9 +2783,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Five ES review sections verified; exact Threat Graph prerequisites require a qualified correction.",
           "scope": "Registered public sources and both public ES reports, saved HTML and native PDF. The candidate Threat Graph correction awaits validation and selected delivery."
+        },
+        {
+          "at": "2026-12-04T08:58:51.262153Z",
+          "outcome": "running",
+          "summary": "Reviewing edition tiers,licensing,history,deployment,feature dependencies and AI capabilities against official public documentation.",
+          "scope": "Six ES Editions sections with source and reader verification."
+        },
+        {
+          "at": "2026-12-04T09:13:37.435158Z",
+          "outcome": "blocked",
+          "summary": "Four ES sections match the reviewed official evidence and public reports. The Assistant edition summary needs a correction and further report verification.",
+          "scope": "Six ES Editions sections with source and reader verification."
         }
       ],
-      "scope": "Registered public sources and both public ES reports, saved HTML and native PDF. The candidate Threat Graph correction awaits validation and selected delivery."
+      "scope": "Six ES Editions sections with source and reader verification."
     },
     {
       "id": "version-guidance-audit",

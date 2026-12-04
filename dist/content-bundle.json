@@ -1,15 +1,15 @@
 {
   "manifest": {
     "schemaVersion": 1,
-    "revision": "content-c6e6a67418e9cd7d9d402626",
-    "digest": "46b8b8accc0de3cf6eb34c271b5ab6a57a9afa3f3604673f16d4e782a3e82b82",
-    "engineRevision": "engine-7341432cfbed200f8104",
+    "revision": "content-88468a293065fc70f4d4489b",
+    "digest": "652654602702341c29f7dffbd33a6f9eb6d8adeda7ccc24ed85323303f0b6d51",
+    "engineRevision": "engine-ba6c5fbb7ba18fe41281",
     "datasetHashes": {
       "platform": "27499f8a5a3ca756abf447c12e876341a20a0ccc3cacf4852353dddbcd50b60b",
       "products": "d1809aacf7c081e2a3569c98e8573e98d8b9327a87f210a704e206c27ec94d69",
-      "guidance": "eb410ece4ae489c6500001ab84d49dfa9ce752c5608dc1a4b203b5b09dfd9cae",
+      "guidance": "44dc22a9fe9e1f09dc0b168426a352ec7cb603537ddd3b3d4c433e48681378aa",
       "environment": "eaa93e0752311530f72e5974c435d0be2aebeb29815b6a4dbd2f59ae17029da5",
-      "editions": "80e958d0ae4840cab9229da0f26f9a4238d2d00d1cbc1a1ef3526d0bbe6dc795",
+      "editions": "747b4f1267913faec114400b3c6a53cfa16dd3dd9ec0a86a4d9c877419de19f3",
       "forwarders": "ce7572f1f419a259a470fbe4bc3ff044de730c8282537f999bbf8436e57ac4f1",
       "soar": "3d671ff5a70ab903d8aac1a9dd8d1f268b4ce2e1418627f09a69bb0d6d8b49c0"
     },
@@ -5580,7 +5580,7 @@
         }
       },
       "guidance": {
-        "reviewed": "2026-12-03",
+        "reviewed": "2026-12-04",
         "lifecycle": {
           "source": "https://www.splunk.com/en_us/legal/splunk-software-support-policy.html",
           "reviewed": "2026-10-01",
@@ -6506,7 +6506,7 @@
             },
             {
               "kind": "ai-capability",
-              "verified": "2026-11-20",
+              "verified": "2026-12-04",
               "id": "ai-es-assistant",
               "title": "ES · Security AI Assistant",
               "product": "es",
@@ -6527,13 +6527,13 @@
                 "enterprise"
               ],
               "requirements": [
-                "Essentials: Cloud only where available; Premier: Cloud or Cloud Connected CMP through Cloud Connect.",
+                "Both editions list the Security AI Assistant on Cloud and on-premises with Cloud Connect; exact regional eligibility remains separately qualified.",
                 "For the ES 8.8 agentic SOC path on CMP, the setup guide requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+.",
                 "The current SAIA 2.4.0 installer documents the Cloud Connect path and additionally requires a qualifying paid Enterprise license, fresh setup, outbound HTTPS to Splunk Cloud Services, STC/OAuth certificate configuration, named administrator capabilities, license-contact-domain email verification and a supported AWS commercial region.",
                 "Compatible licensed ES, supported feature region and account-team enablement remain separate."
               ],
               "runtime": "Security AI service; review configured model and data policies.",
-              "qualification": "The ES assistant is separate from the SAIA platform app. The current Cloud Connected agentic SOC setup and SAIA 2.4.0 installer now establish the versioned installation chain, but installation evidence does not broaden the edition-specific CMP qualification or establish regional rollout, feature entitlement, tenant enablement, SOAR pairing or customer authorization. The still-published 2.3.6 planned-release statement remains historical version scope.",
+              "qualification": "The current editions overview lists the Security AI Assistant for both Essentials and Premier on Cloud and on-premises with Cloud Connect. This corrects the earlier Essentials Cloud-only summary. The versioned ES setup and SAIA 2.4.0 installer establish the installation chain separately from feature region, license eligibility, enablement, model runtime, SOAR pairing and customer authorization. Exact Essentials CMP regional mappings remain unestablished in the retained regional policy pending CSP review. The 2.3.6 planned-release wording retains its historical version scope.",
               "condition": "Confirm exact edition, deployment path, supported region and account-team enablement.",
               "src": [
                 "aiEsRegions88",
@@ -10291,13 +10291,13 @@
           "lane": "AI",
           "ess": {
             "v": "part",
-            "n": "Cloud only, where available"
+            "n": "Cloud; on-prem via Cloud Connect, where available"
           },
           "prem": {
             "v": "yes",
             "n": "Cloud; on-prem via Cloud Connect"
           },
-          "flag": "The editions overview limits Essentials to Cloud, where available, and lists Premier access through Cloud Connect. The ES 8.8 setup and current SAIA 2.4.0 installation guides now document the Cloud Connected path: Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. SAIA 2.4.0 additionally requires a qualifying paid license, fresh setup, supported AWS commercial region, outbound HTTPS, STC/OAuth certificate setup, named administrator capabilities and license-contact-domain email verification. This establishes a documented installation path, not an Essentials on-premises entitlement, universal region, customer enablement or authorization. The still-published SAIA 2.3.6 page retains its earlier planned-release wording as historical version-specific guidance.",
+          "flag": "The current editions overview lists the Security AI Assistant for both editions on Cloud and on-premises with Cloud Connect. The ES 8.8 setup requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. SAIA 2.4.0 separately requires a qualifying paid license, fresh setup, supported AWS commercial region, outbound HTTPS, STC/OAuth certificate setup, named administrator capabilities and license-contact-domain email verification. Exact feature regions, customer entitlement, enablement and authorization still require their own evidence; the retained regional policy does not establish every Essentials CMP intersection. The earlier Cloud-only Essentials summary is superseded by the current overview; SAIA 2.3.6 retains its historical version scope.",
           "desc": "The assistant embedded in ES, distinct from the separately versioned Splunk AI Assistant platform app.",
           "src": [
             "editions",
@@ -10309,7 +10309,7 @@
             "cloudcx88",
             "saiaCloudConnect240"
           ],
-          "reviewed": "2026-11-20"
+          "reviewed": "2026-12-04"
         },
         {
           "id": "mcp",
@@ -16990,13 +16990,13 @@
           "lane": "AI",
           "ess": {
             "v": "part",
-            "n": "Cloud only, where available"
+            "n": "Cloud; on-prem via Cloud Connect, where available"
           },
           "prem": {
             "v": "yes",
             "n": "Cloud; on-prem via Cloud Connect"
           },
-          "flag": "The editions overview limits Essentials to Cloud, where available, and lists Premier access through Cloud Connect. The ES 8.8 setup and current SAIA 2.4.0 installation guides now document the Cloud Connected path: Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. SAIA 2.4.0 additionally requires a qualifying paid license, fresh setup, supported AWS commercial region, outbound HTTPS, STC/OAuth certificate setup, named administrator capabilities and license-contact-domain email verification. This establishes a documented installation path, not an Essentials on-premises entitlement, universal region, customer enablement or authorization. The still-published SAIA 2.3.6 page retains its earlier planned-release wording as historical version-specific guidance.",
+          "flag": "The current editions overview lists the Security AI Assistant for both editions on Cloud and on-premises with Cloud Connect. The ES 8.8 setup requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. SAIA 2.4.0 separately requires a qualifying paid license, fresh setup, supported AWS commercial region, outbound HTTPS, STC/OAuth certificate setup, named administrator capabilities and license-contact-domain email verification. Exact feature regions, customer entitlement, enablement and authorization still require their own evidence; the retained regional policy does not establish every Essentials CMP intersection. The earlier Cloud-only Essentials summary is superseded by the current overview; SAIA 2.3.6 retains its historical version scope.",
           "desc": "The assistant embedded in ES, distinct from the separately versioned Splunk AI Assistant platform app.",
           "src": [
             "editions",
@@ -17008,7 +17008,7 @@
             "cloudcx88",
             "saiaCloudConnect240"
           ],
-          "reviewed": "2026-11-20"
+          "reviewed": "2026-12-04"
         }
       },
       {
@@ -18682,12 +18682,12 @@
         },
         "evidence": [],
         "verification": {
-          "date": "2026-11-20",
+          "date": "2026-12-04",
           "outcome": "Recorded in original claim"
         },
         "payload": {
           "kind": "ai-capability",
-          "verified": "2026-11-20",
+          "verified": "2026-12-04",
           "id": "ai-es-assistant",
           "title": "ES · Security AI Assistant",
           "product": "es",
@@ -18708,13 +18708,13 @@
             "enterprise"
           ],
           "requirements": [
-            "Essentials: Cloud only where available; Premier: Cloud or Cloud Connected CMP through Cloud Connect.",
+            "Both editions list the Security AI Assistant on Cloud and on-premises with Cloud Connect; exact regional eligibility remains separately qualified.",
             "For the ES 8.8 agentic SOC path on CMP, the setup guide requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+.",
             "The current SAIA 2.4.0 installer documents the Cloud Connect path and additionally requires a qualifying paid Enterprise license, fresh setup, outbound HTTPS to Splunk Cloud Services, STC/OAuth certificate configuration, named administrator capabilities, license-contact-domain email verification and a supported AWS commercial region.",
             "Compatible licensed ES, supported feature region and account-team enablement remain separate."
           ],
           "runtime": "Security AI service; review configured model and data policies.",
-          "qualification": "The ES assistant is separate from the SAIA platform app. The current Cloud Connected agentic SOC setup and SAIA 2.4.0 installer now establish the versioned installation chain, but installation evidence does not broaden the edition-specific CMP qualification or establish regional rollout, feature entitlement, tenant enablement, SOAR pairing or customer authorization. The still-published 2.3.6 planned-release statement remains historical version scope.",
+          "qualification": "The current editions overview lists the Security AI Assistant for both Essentials and Premier on Cloud and on-premises with Cloud Connect. This corrects the earlier Essentials Cloud-only summary. The versioned ES setup and SAIA 2.4.0 installer establish the installation chain separately from feature region, license eligibility, enablement, model runtime, SOAR pairing and customer authorization. Exact Essentials CMP regional mappings remain unestablished in the retained regional policy pending CSP review. The 2.3.6 planned-release wording retains its historical version scope.",
           "condition": "Confirm exact edition, deployment path, supported region and account-team enablement.",
           "src": [
             "aiEsRegions88",
@@ -21930,7 +21930,7 @@
             },
             {
               "kind": "ai-capability",
-              "verified": "2026-11-20",
+              "verified": "2026-12-04",
               "id": "ai-es-assistant",
               "title": "ES · Security AI Assistant",
               "product": "es",
@@ -21951,13 +21951,13 @@
                 "enterprise"
               ],
               "requirements": [
-                "Essentials: Cloud only where available; Premier: Cloud or Cloud Connected CMP through Cloud Connect.",
+                "Both editions list the Security AI Assistant on Cloud and on-premises with Cloud Connect; exact regional eligibility remains separately qualified.",
                 "For the ES 8.8 agentic SOC path on CMP, the setup guide requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+.",
                 "The current SAIA 2.4.0 installer documents the Cloud Connect path and additionally requires a qualifying paid Enterprise license, fresh setup, outbound HTTPS to Splunk Cloud Services, STC/OAuth certificate configuration, named administrator capabilities, license-contact-domain email verification and a supported AWS commercial region.",
                 "Compatible licensed ES, supported feature region and account-team enablement remain separate."
               ],
               "runtime": "Security AI service; review configured model and data policies.",
-              "qualification": "The ES assistant is separate from the SAIA platform app. The current Cloud Connected agentic SOC setup and SAIA 2.4.0 installer now establish the versioned installation chain, but installation evidence does not broaden the edition-specific CMP qualification or establish regional rollout, feature entitlement, tenant enablement, SOAR pairing or customer authorization. The still-published 2.3.6 planned-release statement remains historical version scope.",
+              "qualification": "The current editions overview lists the Security AI Assistant for both Essentials and Premier on Cloud and on-premises with Cloud Connect. This corrects the earlier Essentials Cloud-only summary. The versioned ES setup and SAIA 2.4.0 installer establish the installation chain separately from feature region, license eligibility, enablement, model runtime, SOAR pairing and customer authorization. Exact Essentials CMP regional mappings remain unestablished in the retained regional policy pending CSP review. The 2.3.6 planned-release wording retains its historical version scope.",
               "condition": "Confirm exact edition, deployment path, supported region and account-team enablement.",
               "src": [
                 "aiEsRegions88",
@@ -37276,7 +37276,7 @@
             },
             {
               "kind": "ai-capability",
-              "verified": "2026-11-20",
+              "verified": "2026-12-04",
               "id": "ai-es-assistant",
               "title": "ES · Security AI Assistant",
               "product": "es",
@@ -37297,13 +37297,13 @@
                 "enterprise"
               ],
               "requirements": [
-                "Essentials: Cloud only where available; Premier: Cloud or Cloud Connected CMP through Cloud Connect.",
+                "Both editions list the Security AI Assistant on Cloud and on-premises with Cloud Connect; exact regional eligibility remains separately qualified.",
                 "For the ES 8.8 agentic SOC path on CMP, the setup guide requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+.",
                 "The current SAIA 2.4.0 installer documents the Cloud Connect path and additionally requires a qualifying paid Enterprise license, fresh setup, outbound HTTPS to Splunk Cloud Services, STC/OAuth certificate configuration, named administrator capabilities, license-contact-domain email verification and a supported AWS commercial region.",
                 "Compatible licensed ES, supported feature region and account-team enablement remain separate."
               ],
               "runtime": "Security AI service; review configured model and data policies.",
-              "qualification": "The ES assistant is separate from the SAIA platform app. The current Cloud Connected agentic SOC setup and SAIA 2.4.0 installer now establish the versioned installation chain, but installation evidence does not broaden the edition-specific CMP qualification or establish regional rollout, feature entitlement, tenant enablement, SOAR pairing or customer authorization. The still-published 2.3.6 planned-release statement remains historical version scope.",
+              "qualification": "The current editions overview lists the Security AI Assistant for both Essentials and Premier on Cloud and on-premises with Cloud Connect. This corrects the earlier Essentials Cloud-only summary. The versioned ES setup and SAIA 2.4.0 installer establish the installation chain separately from feature region, license eligibility, enablement, model runtime, SOAR pairing and customer authorization. Exact Essentials CMP regional mappings remain unestablished in the retained regional policy pending CSP review. The 2.3.6 planned-release wording retains its historical version scope.",
               "condition": "Confirm exact edition, deployment path, supported region and account-team enablement.",
               "src": [
                 "aiEsRegions88",
@@ -40346,12 +40346,12 @@
           }
         ],
         "verification": {
-          "date": "2026-11-20",
+          "date": "2026-12-04",
           "outcome": "Recorded in original claim"
         },
         "payload": {
           "kind": "ai-capability",
-          "verified": "2026-11-20",
+          "verified": "2026-12-04",
           "id": "ai-es-assistant",
           "title": "ES · Security AI Assistant",
           "product": "es",
@@ -40372,13 +40372,13 @@
             "enterprise"
           ],
           "requirements": [
-            "Essentials: Cloud only where available; Premier: Cloud or Cloud Connected CMP through Cloud Connect.",
+            "Both editions list the Security AI Assistant on Cloud and on-premises with Cloud Connect; exact regional eligibility remains separately qualified.",
             "For the ES 8.8 agentic SOC path on CMP, the setup guide requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+.",
             "The current SAIA 2.4.0 installer documents the Cloud Connect path and additionally requires a qualifying paid Enterprise license, fresh setup, outbound HTTPS to Splunk Cloud Services, STC/OAuth certificate configuration, named administrator capabilities, license-contact-domain email verification and a supported AWS commercial region.",
             "Compatible licensed ES, supported feature region and account-team enablement remain separate."
           ],
           "runtime": "Security AI service; review configured model and data policies.",
-          "qualification": "The ES assistant is separate from the SAIA platform app. The current Cloud Connected agentic SOC setup and SAIA 2.4.0 installer now establish the versioned installation chain, but installation evidence does not broaden the edition-specific CMP qualification or establish regional rollout, feature entitlement, tenant enablement, SOAR pairing or customer authorization. The still-published 2.3.6 planned-release statement remains historical version scope.",
+          "qualification": "The current editions overview lists the Security AI Assistant for both Essentials and Premier on Cloud and on-premises with Cloud Connect. This corrects the earlier Essentials Cloud-only summary. The versioned ES setup and SAIA 2.4.0 installer establish the installation chain separately from feature region, license eligibility, enablement, model runtime, SOAR pairing and customer authorization. Exact Essentials CMP regional mappings remain unestablished in the retained regional policy pending CSP review. The 2.3.6 planned-release wording retains its historical version scope.",
           "condition": "Confirm exact edition, deployment path, supported region and account-team enablement.",
           "src": [
             "aiEsRegions88",
