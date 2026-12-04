@@ -581,11 +581,11 @@
     },
     {
       "capabilityId": "advisor.agent-mode",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "disposition": "assessed-no-change",
+      "qualification": "Versioned pre-2.4 prerequisites name Platform 10.1.x+, supported AWS region and enabled Model Runtime. Model routing rules distinguish zone/global and selected inference connection. SAIA-9918 restricts Enterprise Cloud Connected 2.2.0–2.3.6; 2.1.1 is base-assistant only. A separate 2.4 installer specifies a fresh Cloud Connect path with Enterprise 10.4+, 2.0+, qualifying paid license, STC OAuth2 signing and admin permissions. No data residency or entitlement follows from the runtime region alone.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:17:01.551278Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:17:58.091302Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-04T08:19:12.560Z",
       "retrievals": [
@@ -626,7 +626,23 @@
           "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues | SAIA-9918 Cloud Connected access and 2.1.1 workaround | HTTP 200 | 143761 bytes | SHA-256 ac6494e23434f042c6151ee52689baaea6bc2f507c6465b05a7ba8bc523c9c04"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "ai-saia-agent",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaInstall",
+            "aiSaiaAbout",
+            "aiSaiaAgentMode",
+            "aiSaiaModelRuntime",
+            "aiSaiaCloudConnected",
+            "aiSaiaKnownIssues"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.091302Z",
+          "evidence": "Versioned pre-2.4 prerequisites name Platform 10.1.x+, supported AWS region and enabled Model Runtime. Model routing rules distinguish zone/global and selected inference connection. SAIA-9918 restricts Enterprise Cloud Connected 2.2.0–2.3.6; 2.1.1 is base-assistant only. A separate 2.4 installer specifies a fresh Cloud Connect path with Enterprise 10.4+, 2.0+, qualifying paid license, STC OAuth2 signing and admin permissions. No data residency or entitlement follows from the runtime region alone.",
+          "qualification": "Feature-specific Platform minimum, Cloud Connected app minimum, AWS AI service locations and Model Runtime requirements, with explicit routing and data-boundary uncertainty. Exclusions: Full app/Platform compatibility, tenant activation, entitlement and regulated authorization are not established. Current Cloud Connected exclusion/feature-guide disagreement and planned future support remain explicit; no positive Enterprise path from a minimum alone."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -653,24 +669,26 @@
           "pdfSha256": "cea04a37659d3f3823fb0b02995d90b0fdd730b05a461b38495fc720670ae1eb"
         }
       ],
-      "followUp": {
-        "owner": "version-release-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Plan for SAIA Agent Mode.",
-        "reviewBy": "2026-12-05"
-      },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json",
-        "assessmentAt": "2026-12-03T08:03:25.056000Z",
-        "disposition": "assessed-no-change"
+      "readerReview": {
+        "question": "What must the administrator confirm before enabling Agent Mode?",
+        "routeId": "advisor-agent-gap",
+        "region": ".advisor-brief-section",
+        "sourceId": "aiSaiaModelRuntime",
+        "answer": "Model Runtime and administrator enablement still need confirmation.",
+        "claimIds": [
+          "ai-saia-agent"
+        ],
+        "sourceSection": "Supported regions; Feature availability and region standard; Using Model Runtime; Turn Model Runtime on or off",
+        "checkedAt": "2026-12-04T08:19:12.560Z"
       }
     },
     {
       "capabilityId": "advisor.itsi-versions",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "disposition": "assessed-no-change",
+      "qualification": "The About topic gives SAIA 2.2.0+, ITSI 5.0.0+, MCP 1.2.1+ and admin enablement, user permissions and specific read tools. These are floors; the installer base-assistant table has no feature-specific provision. SAIA-10157 separately excludes the published SAIA 2.3.6/MCP 2.1.0 combination.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:16:53.336847Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:17:58.091681Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-04T08:19:15.669Z",
       "retrievals": [
@@ -687,7 +705,19 @@
           "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers | FedRAMP deployments; supported regions; version compatibility | HTTP 200 | 183789 bytes | SHA-256 7b440523fe8ff9d8455846b40c76ac0647dbfaf091e207a594238c78fc129db7"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "ai-itsi-subagent",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaAbout",
+            "aiSaiaInstall"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.091681Z",
+          "evidence": "The About topic gives SAIA 2.2.0+, ITSI 5.0.0+, MCP 1.2.1+ and admin enablement, user permissions and specific read tools. These are floors; the installer base-assistant table has no feature-specific provision. SAIA-10157 separately excludes the published SAIA 2.3.6/MCP 2.1.0 combination.",
+          "qualification": "Three documented version minimums, missing dependencies and the next pairing/enablement questions. Exclusions: Meeting the minimums does not establish a supported complete pairing or subagent-specific regional rollout."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -714,24 +744,26 @@
           "pdfSha256": "e75b58719af7d676badbc84d8c6441431a6beef316226de88920308e72d8b048"
         }
       ],
-      "followUp": {
-        "owner": "version-release-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Check ITSI assistant dependencies.",
-        "reviewBy": "2026-12-05"
-      },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json",
-        "assessmentAt": "2026-12-03T08:03:25.056586Z",
-        "disposition": "assessed-no-change"
+      "readerReview": {
+        "question": "Does the base assistant service region establish ITSI subagent availability?",
+        "routeId": "advisor-prerequisites",
+        "region": ".advisor-brief-section",
+        "sourceId": "aiSaiaInstall",
+        "answer": "A listed base-assistant service region cannot establish ITSI subagent availability.",
+        "claimIds": [
+          "ai-itsi-subagent"
+        ],
+        "sourceSection": "FedRAMP deployments; supported regions; version compatibility",
+        "checkedAt": "2026-12-04T08:19:15.669Z"
       }
     },
     {
       "capabilityId": "advisor.soc-workflow",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "disposition": "assessed-no-change",
+      "qualification": "The renamed 8.8 Agentic AI offerings and current setup topics preserve the ES 8.6 versus 8.7 wording for paired SOAR, with separate Platform 10.2+ Cloud and CMP paths. Current Triage specifies 200 analyses per tenant and 20 revisions per aggregated investigation per day. The historical 8.7 topic scopes the first ten findings per detection and about 200 per tenant, with no rerun of the same finding. Pairing, rollout, entitlement and authorization remain excluded.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:17:09.766125Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:17:58.094666Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -784,26 +816,34 @@
           "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions | Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings | HTTP 200 | 137968 bytes | SHA-256 3b4dd5653a846e821f9be932aa79423d2f4ad7e928b220402f10e3c7fdc94120"
         }
       ],
-      "assessments": [],
-      "publicOriginEvidence": [],
-      "followUp": {
-        "owner": "es-editions-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Untangle ES AI SOC requirements.",
-        "reviewBy": "2026-12-05"
-      },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json",
-        "assessmentAt": "2026-12-03T08:04:56.102217Z",
-        "disposition": "assessed-no-change"
-      }
+      "assessments": [
+        {
+          "claimId": "ai-es-soc",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiEsAgents88",
+            "aiEsSocTask88",
+            "aiEsSocTask87",
+            "aiEsRelease88",
+            "aiEsTriageNote88",
+            "aiSaiaInstall",
+            "aiEsRegions88",
+            "aiEsEditions"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.094666Z",
+          "evidence": "The renamed 8.8 Agentic AI offerings and current setup topics preserve the ES 8.6 versus 8.7 wording for paired SOAR, with separate Platform 10.2+ Cloud and CMP paths. Current Triage specifies 200 analyses per tenant and 20 revisions per aggregated investigation per day. The historical 8.7 topic scopes the first ten findings per detection and about 200 per tenant, with no rerun of the same finding. Pairing, rollout, entitlement and authorization remain excluded.",
+          "qualification": "Assessed deployment-specific prerequisites, the current Cloud version discrepancy and the corrected historical Triage wording. Exclusions: Exact SOAR pairing, agent-specific regional rollout, component entitlement and customer authorization remain separate."
+        }
+      ],
+      "publicOriginEvidence": []
     },
     {
       "capabilityId": "exact.identity",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "disposition": "assessed-no-change",
+      "qualification": "The 9.4 and 10.4 Enterprise release catalog paths and separately named UF 10.4.3 maintenance notification identify their own products. The advisory versions are branch-specific fixes. A higher package string does not establish another branch’s backport or install order.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:17:17.581465Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:17:58.086958Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-04T08:19:16.677Z",
       "retrievals": [
@@ -832,7 +872,33 @@
           "evidence": "https://advisory.splunk.com/advisories/SVD-2026-1007 | Product Status; CVE-2026-76288 Description and Mitigations. Other CVEs are outside this pilot. | HTTP 200 | 46462 bytes | SHA-256 c0d93b514cc692d38e90880245d68d352cc312298081ed889feac3e062e2386b"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "exact-release-catalog",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exact94",
+            "exact104",
+            "exactUF"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.086958Z",
+          "evidence": "Each consulted release identifies its own product and branch.",
+          "qualification": "Enterprise 9.4/10.4 and UF 10.4 named releases and distinct package identities."
+        },
+        {
+          "claimId": "exact-ordering-and-backport",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exact94",
+            "exact104",
+            "exactUF",
+            "exactSecurity"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.086958Z",
+          "evidence": "Exact branch packages stay in their stated applicability; no cross-branch transfer.",
+          "qualification": "Branch-local ordering and the named parallel remediation. Preserve unknown paths and separate release order from applicability and upgrade support."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -859,24 +925,27 @@
           "pdfSha256": "6b0268f5ccfd9996d21034d0aad53e810c4ab30a32b326fb9211ce2e6f6180f2"
         }
       ],
-      "followUp": {
-        "owner": "version-release-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Exact package identity, branch and ordering.",
-        "reviewBy": "2026-12-05"
-      },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json",
-        "assessmentAt": "2026-12-03T08:03:25.052541Z",
-        "disposition": "assessed-no-change"
+      "readerReview": {
+        "question": "Does ordering Enterprise 9.4.16 before 10.4.3 establish applicability or a supported upgrade?",
+        "routeId": "exact-cross-line",
+        "region": "#exact-results",
+        "sourceId": "exact94",
+        "answer": "No applicability was inferred from release ordering.",
+        "claimIds": [
+          "exact-release-catalog",
+          "exact-ordering-and-backport"
+        ],
+        "sourceSection": "9.4 release headings; 9.4.3 filterType default and later documentation visibility",
+        "checkedAt": "2026-12-04T08:19:16.677Z"
       }
     },
     {
       "capabilityId": "exact.capabilities",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "disposition": "assessed-no-change",
+      "qualification": "The 9.4.8 document clarifies a runtime default introduced in 9.4.3. The deprecation and removed-feature pages scope HTML dashboard behavior separately. The 10.4 release table gives TLS 1.3 alongside TLS 1.2 for public-facing connections.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:17:21.616712Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:17:58.088712Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-04T08:19:17.703Z",
       "retrievals": [
@@ -905,7 +974,68 @@
           "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4 | 10.4 TLS 1.3 and legacy TLS availability; 10.4.2/10.4.3 UF warning; maintenance release headings | HTTP 200 | 193325 bytes | SHA-256 569915487cc0f5de7c9ad1e6112eaf63541e6ef9882ab4dec4a8bd3595e26819"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "filter-before",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exact94"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.088712Z",
+          "evidence": "Pre-9.4.3 omission used blacklist.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "filter-after",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exact94"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.088712Z",
+          "evidence": "From 9.4.3 the app-level implied value changed to whitelist.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "html-deprecated",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactDeprecated"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.088712Z",
+          "evidence": "The 9.4 listing treats HTML dashboards as deprecated.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "html-removed",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactRemoved"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.088712Z",
+          "evidence": "The 10.4 removal table directs readers to Dashboard Studio.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "tls13-introduced",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exact104"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.088712Z",
+          "evidence": "10.4 names TLS 1.3 alongside 1.2 for public-facing connections.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "filter-documentation-correction",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exact94"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.088712Z",
+          "evidence": "9.4.8 documentation attributes the runtime change to 9.4.3.",
+          "qualification": "Distinguish the 9.4.3 behavior change from the 9.4.8 documentation correction."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -932,24 +1062,28 @@
           "pdfSha256": "95e72333992bb552e16a9a8057b86a5acc1dae5639843baa6b1bad16e1a42c62"
         }
       ],
-      "followUp": {
-        "owner": "version-release-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Exact feature status and documentation corrections.",
-        "reviewBy": "2026-12-05"
-      },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json",
-        "assessmentAt": "2026-12-03T08:03:25.054166Z",
-        "disposition": "assessed-no-change"
+      "readerReview": {
+        "question": "When does an unset deployment-app filter default change, and does the later documentation correction change that date?",
+        "routeId": "exact-docs",
+        "region": "#exact-results",
+        "sourceId": "exact94",
+        "answer": "The implicit app-level filterType default changes to whitelist in 9.4.3 when it is not set.",
+        "claimIds": [
+          "filter-before",
+          "filter-after",
+          "filter-documentation-correction"
+        ],
+        "sourceSection": "9.4 release headings; 9.4.3 filterType default and later documentation visibility",
+        "checkedAt": "2026-12-04T08:19:17.703Z"
       }
     },
     {
       "capabilityId": "exact.branch-security",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "disposition": "assessed-no-change",
+      "qualification": "SVD-2026-1007 and its CVE-2026-76288 row scope the issue to Splunk Web on the listed Enterprise branches. Relevant exact fixes for this comparison are 9.4.16 and 10.4.4.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:17:17.581465Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:17:58.088936Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-04T08:19:18.672Z",
       "retrievals": [
@@ -960,7 +1094,48 @@
           "evidence": "https://advisory.splunk.com/advisories/SVD-2026-1007 | Product Status; CVE-2026-76288 Description and Mitigations. Other CVEs are outside this pilot. | HTTP 200 | 46462 bytes | SHA-256 c0d93b514cc692d38e90880245d68d352cc312298081ed889feac3e062e2386b"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "web-affected-9.4",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactSecurity"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.088936Z",
+          "evidence": "9.4.0–9.4.15 within the named Splunk Web scope.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "web-fixed-9.4",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactSecurity"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.088936Z",
+          "evidence": "9.4.16 fixes the scoped branch issue.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "web-affected-10.4",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactSecurity"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.088936Z",
+          "evidence": "10.4.0–10.4.3 within the named Splunk Web scope.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "web-fixed-10.4",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactSecurity"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.088936Z",
+          "evidence": "10.4.4 fixes the scoped branch issue.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -987,24 +1162,29 @@
           "pdfSha256": "ec2d355cc2c942fe234904130326380f5be473643a1f70a4c76b6d6cc638b310"
         }
       ],
-      "followUp": {
-        "owner": "version-release-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Exact branch remediation for the pilot advisory scope.",
-        "reviewBy": "2026-12-05"
-      },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json",
-        "assessmentAt": "2026-12-03T08:03:25.054382Z",
-        "disposition": "assessed-no-change"
+      "readerReview": {
+        "question": "Which patch remediates the named Splunk Web advisory on each Enterprise branch?",
+        "routeId": "exact-backport",
+        "region": "#exact-results",
+        "sourceId": "exactSecurity",
+        "answer": "The advisory lists this exact branch release as fixed for the assessed CVE.",
+        "claimIds": [
+          "web-affected-9.4",
+          "web-fixed-9.4",
+          "web-affected-10.4",
+          "web-fixed-10.4"
+        ],
+        "sourceSection": "Product Status; CVE-2026-76288 Description and Mitigations. Other CVEs are outside this pilot.",
+        "checkedAt": "2026-12-04T08:19:18.672Z"
       }
     },
     {
       "capabilityId": "exact.uf-useack",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "disposition": "assessed-no-change",
+      "qualification": "Check exact receiving-side acknowledgments and package boundaries in the 10.4.3 fixed note.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:16:44.148963Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:17:58.089021Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-04T08:19:19.891Z",
       "retrievals": [
@@ -1015,7 +1195,28 @@
           "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues | Important: UF 10.4.2 warning; fixed in UF 10.4.3; receiver acknowledgements | HTTP 200 | 144817 bytes | SHA-256 0ec4f256e4c0d4c79d1e525cd859098342ba7412f76c0d96dc0b79f42be1657d"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "uf-regressed",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactUF"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.089021Z",
+          "evidence": "UF 10.4.2 TCP output may stall with acknowledgment enabled on a receiving heavy forwarder or indexer.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "uf-fixed",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactUF"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.089021Z",
+          "evidence": "UF 10.4.3 names the correction.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1042,24 +1243,27 @@
           "pdfSha256": "26066773fef52660bc94b11b0f25e38dc40d4068e6478b481ed663a97a39bc1a"
         }
       ],
-      "followUp": {
-        "owner": "version-release-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Exact UF regression, receiver condition and fix.",
-        "reviewBy": "2026-12-05"
-      },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json",
-        "assessmentAt": "2026-12-03T08:03:25.054473Z",
-        "disposition": "assessed-no-change"
+      "readerReview": {
+        "question": "When does UF 10.4.2 forwarding stall, and which patch fixes it?",
+        "routeId": "exact-uf",
+        "region": "#exact-results",
+        "sourceId": "exactUF",
+        "answer": "UF 10.4.2 forwarding can stall with useACK enabled on a receiving heavy forwarder or indexer.",
+        "claimIds": [
+          "uf-regressed",
+          "uf-fixed"
+        ],
+        "sourceSection": "Important: UF 10.4.2 warning; fixed in UF 10.4.3; receiver acknowledgements",
+        "checkedAt": "2026-12-04T08:19:19.891Z"
       }
     },
     {
       "capabilityId": "exact.uncertainty-parity",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "disposition": "assessed-no-change",
+      "qualification": "The 10.4 release table describes TLS 1.0/1.1 default-off, still available for migrations until a later removal. The upgrade heading introduced in 10.4 instead says removal for Enterprise inter-component traffic on all operating systems. Retain both and prefer the documented sustained TLS path without asserting what a specific topology supports.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:17:29.154430Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:17:58.090371Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-04T08:19:20.966Z",
       "retrievals": [
@@ -1076,7 +1280,39 @@
           "evidence": "https://help.splunk.com/en/splunk-enterprise/administer/install-and-upgrade/10.4/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.4-read-this-first | Splunk has removed support for versions 1.0 and 1.1 of TLS; Enterprise component, all operating systems, introduced 10.4 | HTTP 200 | 219561 bytes | SHA-256 bba284b8a0e2b10759baefbc8508abae77b1797ec79daedecb15da8a2cdc2eb7"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "tls-retained",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exact104"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.090371Z",
+          "evidence": "10.4 release table gives an interim migration allowance.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "tls-removed",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactUpgrade"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.090371Z",
+          "evidence": "10.4 upgrade heading says complete removal for named Enterprise inter-component use.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "exact-evidence-boundary",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exact104",
+            "exactUpgrade"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.090371Z",
+          "evidence": "Scope and timing differ between the public evidence; preserve historical first statements and actual report parity.",
+          "qualification": "Retain the release/upgrade guide disagreement, unknown and historical evidence, and the evidence review window in screen, agent and export paths."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1103,15 +1339,18 @@
           "pdfSha256": "016a8da9279df8f430c10484cc34683afa7f7e8d01c4fe5baf772227c96b4ecf"
         }
       ],
-      "followUp": {
-        "owner": "version-release-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Legacy TLS conflict and exact comparison qualifications.",
-        "reviewBy": "2026-12-05"
-      },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json",
-        "assessmentAt": "2026-12-03T08:03:25.055333Z",
-        "disposition": "assessed-no-change"
+      "readerReview": {
+        "question": "Can I rely on TLS 1.0 or 1.1 after upgrading Enterprise to 10.4?",
+        "routeId": "exact-conflict",
+        "region": "#exact-results",
+        "sourceId": "exactUpgrade",
+        "answer": "The upgrade guide says TLS 1.0/1.1 support is completely removed in 10.4.",
+        "claimIds": [
+          "tls-removed",
+          "exact-evidence-boundary"
+        ],
+        "sourceSection": "Splunk has removed support for versions 1.0 and 1.1 of TLS; Enterprise component, all operating systems, introduced 10.4",
+        "checkedAt": "2026-12-04T08:19:20.966Z"
       }
     },
     {
@@ -1205,11 +1444,11 @@
     },
     {
       "capabilityId": "ai.saia-itsi",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "disposition": "assessed-no-change",
+      "qualification": "Base SPL help, installation and release status are separate from Agent Mode; Enterprise 2.4 Cloud Connect has version, license, certificate and fresh installation prerequisites. Pre-2.4 SAIA-9918 and the 2.1.1 workaround preserve the denial and base-only limitations. Exact runtime/region and the ITSI permission chain use feature-specific evidence. SAIA-10157 excludes MCP 2.1.0 on SAIA 2.3.6 despite a general MCP minimum. ITSI-specific rollout stays unknown.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:17:01.551278Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:17:58.092492Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-04T08:19:22.917Z",
       "retrievals": [
@@ -1250,7 +1489,45 @@
           "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues | SAIA-9918 Cloud Connected access and 2.1.1 workaround | HTTP 200 | 143761 bytes | SHA-256 ac6494e23434f042c6151ee52689baaea6bc2f507c6465b05a7ba8bc523c9c04"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "ai-saia-spl",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaAbout",
+            "aiSaiaInstall"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.092492Z",
+          "evidence": "Base SPL generate/explain and GA/use conditions are qualified by the separate 2.3.6/2.4 install topics.",
+          "qualification": "SPL assistance identity, stage, exact requirements and runtime."
+        },
+        {
+          "claimId": "ai-saia-agent",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaInstall",
+            "aiSaiaAbout",
+            "aiSaiaAgentMode",
+            "aiSaiaModelRuntime",
+            "aiSaiaCloudConnected",
+            "aiSaiaKnownIssues"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.092492Z",
+          "evidence": "The feature requires Platform minimum, supported AWS region and Model Runtime. Versioned Cloud Connected known-issue and newer setup apply independently.",
+          "qualification": "Agent Mode and Model Runtime compatibility, enablement and version-bound issues; keep Cloud Connected compatibility and feature scope distinct."
+        },
+        {
+          "claimId": "ai-itsi-subagent",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaAbout",
+            "aiSaiaInstall"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.092492Z",
+          "evidence": "Explicit minima, permission and read actions are documented. No broader region or exact pairing follows; retain the named MCP exception.",
+          "qualification": "ITSI integration version floors, supported tooling and permission requirements. Subagent rollout requires its own evidence."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1277,24 +1554,28 @@
           "pdfSha256": "fd5b5159a18718da813c688fb933fc2cd2a50718f261392bddd778ae4438e047"
         }
       ],
-      "followUp": {
-        "owner": "version-release-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for SAIA and ITSI capabilities and prerequisites.",
-        "reviewBy": "2026-12-05"
-      },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json",
-        "assessmentAt": "2026-12-03T08:03:25.057283Z",
-        "disposition": "assessed-no-change"
+      "readerReview": {
+        "question": "What exact versions do I need for the ITSI subagent, and does the SAIA Cloud Connected installer establish Agent Mode readiness?",
+        "routeId": "ai-itsi",
+        "region": "#ai-itsi-subagent",
+        "sourceId": "aiSaiaAbout",
+        "answer": "ITSI 5.0.0+, SAIA 2.2.0+, Splunk MCP Server 1.2.1+.",
+        "claimIds": [
+          "ai-saia-spl",
+          "ai-saia-agent",
+          "ai-itsi-subagent"
+        ],
+        "sourceSection": "Requirements; features; ITSI subagent; where the assistant runs",
+        "checkedAt": "2026-12-04T08:19:22.917Z"
       }
     },
     {
       "capabilityId": "ai.observability-capabilities",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "disposition": "assessed-no-change",
+      "qualification": "The Assistant page qualifies English, supported product areas, us3, selected chat history and the recent-interaction 30-day context. The service description does not map that realm to a geographic region. The separate RCA page covers supported built-in alerts and metrics, organization opt-in/manual use, excluded custom metrics for automatic analysis and Kubernetes-specific remediation. New recommendations and editions do not establish all detectors or tenant availability. The realm-equivalence table maps us2 to GCP Oregon and contains no us3 row, even though the Assistant availability list includes us3. This is an unresolved geographic mapping, not an exclusion.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:17:47.773480Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:19:30.457344Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-04T08:19:24.552Z",
       "retrievals": [
@@ -1323,7 +1604,31 @@
           "evidence": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/july-2026 | July 8 AI troubleshooting agent and remediation plan milestone | HTTP 200 | 169015 bytes | SHA-256 6eae15cc7658b4e90364d284011ce465ba957fc129d58703e4952bc1b995212c"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "ai-observability-assistant",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiObsAssistant",
+            "aiObsServiceDetails"
+          ],
+          "assessedAt": "2026-12-04T08:19:30.457344Z",
+          "evidence": "Documented Assistant areas and context lineage, us3 listed by product guide only, and current access conditions.",
+          "qualification": "Assistant identity, service coverage, access and runtime/data handling limits."
+        },
+        {
+          "claimId": "ai-observability-rca",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiObsRca",
+            "aiObsJulyRelease",
+            "aiObsServiceDetails"
+          ],
+          "assessedAt": "2026-12-04T08:19:30.457344Z",
+          "evidence": "Known built-in detector/default metric coverage, opt-in and manual start; remediation plans scoped to Kubernetes.",
+          "qualification": "AI troubleshooting agent and remediation plans, release evidence, opt-in and supported investigation scope."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1374,24 +1679,40 @@
           "pdfSha256": "d135961100743faf3e51113943f95533de0d2925b3576922e9493cac560d6d78"
         }
       ],
-      "followUp": {
-        "owner": "version-release-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Observability AI capability and access scope.",
-        "reviewBy": "2026-12-05"
+      "readerReview": {
+        "question": "Can I assume every AI Assistant thread can be resumed, or that any custom metric can trigger troubleshooting?",
+        "routeId": "ai-observability-assistant",
+        "region": "#ai-observability-assistant",
+        "sourceId": "aiObsAssistant",
+        "answer": "resumable threads and PDF download",
+        "claimIds": [
+          "ai-observability-assistant"
+        ],
+        "sourceSection": "Availability; supported realms and product areas; access; context limitations; data sharing and use",
+        "checkedAt": "2026-12-04T08:19:23.769Z"
       },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json",
-        "assessmentAt": "2026-12-03T08:03:25.058397Z",
-        "disposition": "assessed-no-change"
-      }
+      "additionalReaderReviews": [
+        {
+          "question": "Can I assume every AI Assistant thread can be resumed, or that any custom metric can trigger troubleshooting?",
+          "routeId": "ai-observability-rca",
+          "region": "#ai-observability-rca",
+          "answer": "custom metrics can contribute useful evidence",
+          "sourceId": "aiObsRca",
+          "claimIds": [
+            "ai-observability-rca"
+          ],
+          "sourceSection": "Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans",
+          "checkedAt": "2026-12-04T08:19:24.552Z"
+        }
+      ]
     },
     {
       "capabilityId": "release-guide.enterprise",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "disposition": "assessed-no-change",
+      "qualification": "What’s New describes 10.6.2 within the 10.6 line; the separate download selector names 10.6.2.5 build b07ce3b48d58 and Windows x64 MSI, Linux amd64 TGZ, and macOS arm64 DMG. The upgrade article provides predecessor paths, OS/arch and conditional KV work. Known and fixed issue headings scope the 10.6.2 branch. No exact-package issue mapping follows from that heading or from package availability. Fresh WebKit readback of the exact 10.6.2 headings recovered the acknowledged-forwarding fixed group SPL-312665/312663/312664, and Windows bundled Python 3.9 SSL SPL-313522. Known SPL-322695–322703 and fixed SPL-322704 share SPL-318243; the release headings do not establish exact 10.6.2.5 applicability. Chromium issue-data denials and their WebKit recovery are retained separately.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:14:56.768454Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:19:30.457321Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-04T08:19:26.569Z",
       "retrievals": [
@@ -1408,7 +1729,19 @@
           "evidence": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/how-to-upgrade-splunk-enterprise | Supported upgrade paths and upgrade planning | HTTP 200 | 178425 bytes | SHA-256 c8f5594b595861804f35f6ee3eed06db7f8326f9d145c1ce55c736f23ab3ce37"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "release-guide.enterprise",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "enterprise106Notes",
+            "enterprise106Upgrade"
+          ],
+          "assessedAt": "2026-12-04T08:19:30.457321Z",
+          "evidence": "What’s New describes 10.6.2 within the 10.6 line; the separate download selector names 10.6.2.5 build b07ce3b48d58 and Windows x64 MSI, Linux amd64 TGZ, and macOS arm64 DMG. The upgrade article provides predecessor paths, OS/arch and conditional KV work. Known and fixed issue headings scope the 10.6.2 branch. No exact-package issue mapping follows from that heading or from package availability. Fresh WebKit readback of the exact 10.6.2 headings recovered the acknowledged-forwarding fixed group SPL-312665/312663/312664, and Windows bundled Python 3.9 SSL SPL-313522. Known SPL-322695–322703 and fixed SPL-322704 share SPL-318243; the release headings do not establish exact 10.6.2.5 applicability. Chromium issue-data denials and their WebKit recovery are retained separately.",
+          "qualification": "Current release and lifecycle signals, supported upgrade steps, patch floors and changed technical requirements. Check applicability by branch and package."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1507,24 +1840,74 @@
           "pdfSha256": "30114f0d0ca2ec3262a908b7534ae4c668fb857eda10c5d314ee2296a901a55e"
         }
       ],
-      "followUp": {
-        "owner": "version-release-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Splunk Enterprise upgrade paths.",
-        "reviewBy": "2026-12-05"
+      "readerReview": {
+        "question": "What changes for inventory tools that parse Enterprise version identifiers?",
+        "routeId": "enterprise",
+        "region": ".benefit-card",
+        "sourceId": "enterprise106Notes",
+        "answer": "Accommodate the new four-segment version format in inventory, automation, and policy logic.",
+        "claimIds": [
+          "release-guide.enterprise"
+        ],
+        "sourceSection": "What’s New headings and maintenance-release markers",
+        "checkedAt": "2026-12-04T08:19:26.569Z"
       },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json",
-        "assessmentAt": "2026-12-03T08:04:56.102192Z",
-        "disposition": "assessed-no-change"
-      }
+      "additionalReaderReviews": [
+        {
+          "question": "What exact Enterprise maintenance package and build are listed in the public download selector?",
+          "routeId": "enterprise",
+          "region": "#readiness-list",
+          "sourceId": "enterprise106Notes",
+          "answer": "the Enterprise download page lists 10.6.2.5 build b07ce3b48d58",
+          "claimIds": [
+            "release-guide.enterprise"
+          ],
+          "sourceSection": "What’s New headings and maintenance-release markers",
+          "checkedAt": "2026-12-04T08:19:26.569Z"
+        },
+        {
+          "question": "Which documented Enterprise 10.6.2 forwarding issue is in the last-confirmed evidence?",
+          "routeId": "enterprise",
+          "region": "#technical-content",
+          "sourceId": "enterprise106Notes",
+          "answer": "Splunk lists SPL-312665, SPL-312663 and SPL-312664 together in the 10.6.2 fixed-issues table.",
+          "claimIds": [
+            "release-guide.enterprise"
+          ],
+          "issueTable": {
+            "id": "enterprise-fixed",
+            "release": "10.6.2",
+            "widget": "JIRA:SPL-10.6.2.x-changelog"
+          },
+          "sourceSection": "What’s New headings and maintenance-release markers",
+          "checkedAt": "2026-12-04T08:19:26.569Z"
+        },
+        {
+          "question": "Which Windows Python issue is listed in the guide’s last-confirmed release evidence?",
+          "routeId": "enterprise",
+          "region": "#technical-content",
+          "sourceId": "enterprise106Notes",
+          "answer": "Splunk lists SPL-313522 for an ASN.1 decoding error with OpenSSL 3 on Windows.",
+          "claimIds": [
+            "release-guide.enterprise"
+          ],
+          "issueTable": {
+            "id": "enterprise-known",
+            "release": "10.6.2",
+            "widget": "JIRA:SPL-10.6.2.x-knownissues"
+          },
+          "sourceSection": "What’s New headings and maintenance-release markers",
+          "checkedAt": "2026-12-04T08:19:26.569Z"
+        }
+      ]
     },
     {
       "capabilityId": "release-guide.cloud",
       "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "qualification": "Cloud 10.7/10.8 What’s New and the exact service tables describe managed release lines and premium service listings, not tenant rollout. The Version 10.8 quarterly issue row SPL-313801 covers incomplete knowledge bundle distribution for affected federated searches using search-time field extraction after infrequent configuration changes. Support may advise a conditional workaround. The Nov 25 maintenance section for 10.8.0.2 provides separate fixes and does not list SPL-313801. The current maintenance article also itemizes published 10.6.3.0 and 10.7.0.7; these remain separate from the quarterly issue. Three exact maintenance publication entries are missing from the canonical technical guide and need a bounded follow-up candidate. Selected-stack, Enterprise and UF package applicability remain unasserted.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:15:04.672782Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:17:14.305614Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-04T08:19:27.994Z",
       "retrievals": [
@@ -1541,7 +1924,19 @@
           "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Splunk Cloud Platform versions and feature availability | HTTP 200 | 509410 bytes | SHA-256 be6960ab2fef032cd57e6a2949104df34ec05247de8b8e3d053b8f2e462a50b0"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "release-guide.cloud",
+          "outcome": "unable-to-verify",
+          "sourceIds": [
+            "cloud107Notes",
+            "service107"
+          ],
+          "assessedAt": "2026-12-04T08:17:14.305614Z",
+          "evidence": "Cloud 10.7/10.8 What’s New and the exact service tables describe managed release lines and premium service listings, not tenant rollout. The Version 10.8 quarterly issue row SPL-313801 covers incomplete knowledge bundle distribution for affected federated searches using search-time field extraction after infrequent configuration changes. Support may advise a conditional workaround. The Nov 25 maintenance section for 10.8.0.2 provides separate fixes and does not list SPL-313801. The current maintenance article also itemizes published 10.6.3.0 and 10.7.0.7; these remain separate from the quarterly issue.",
+          "qualification": "Cloud-managed release milestones, rollout qualifications, and changed capabilities or technical requirements in the guide."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1618,7 +2013,7 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Splunk Cloud Platform milestones.",
+        "action": "Add source-scoped Cloud 10.6.3.0, 10.7.0.7 and 10.8.0.2 entries against the exact headings and qualify their visible answer, offline HTML and PDF. Preserve quarterly SPL-313801 separately.",
         "reviewBy": "2026-12-05"
       },
       "lastVerifiedEvidence": {
@@ -1629,11 +2024,11 @@
     },
     {
       "capabilityId": "release-guide.enterprise-to-cloud",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "disposition": "assessed-no-change",
+      "qualification": "Lantern migration planning, preparation and validation cover inventory, workload/app eligibility, forwarding and certificates, and validating selected data and cutover. The exact SCMA 5.4.11 release in Splunkbase lists 9.1–9.4 and 10.0–10.6, and cloudCompatible=false. This is source-side assessment context, with no destination app entitlement or service authorization. Phase 1 specifies Cloud administration and Support responsibilities; Phase 4 separately details app/data inventory and RBAC readiness, and Phase 6 names system and user acceptance, feature and performance validation. These do not supply a universal migration.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:16:32.418193Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:19:30.457346Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-04T08:19:29.664Z",
       "retrievals": [
@@ -1662,7 +2057,21 @@
           "evidence": "https://splunkbase.splunk.com/app/4974 | Release history and Splunk Enterprise compatibility | HTTP 200 | 236793 bytes | SHA-256 0f5fc80af98165bf5cd51289d1a75bf1bcb018c10e00e10da52f276e0168cd51 | Public Splunkbase HTML embedded __NEXT_DATA__ release entry {\"id\": 42703, \"name\": \"5.4.11\", \"filename\": \"cloud-migration-assessment-app-for-splunk-scma_5411.tar.gz\", \"sha256\": \"50e8750ae4d5223577b86958f92f020f343bd3edab1b9fcd1d4b69e9ebdbc960\", \"cloudCompatible\": false, \"installMethodDistributed\": \"rejected\", \"installMethodSingle\": \"rejected\", \"publishedDatetime\": \"2026-05-01T16:47:53.192406Z\", \"versionCompatibility\": [\"10.6\", \"10.5\", \"10.4\", \"10.3\", \"10.2\", \"10.1\", \"10.0\", \"9.4\", \"9.3\", \"9.2\", \"9.1\"]}"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "release-guide.enterprise-to-cloud",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "migrationOverview",
+            "migrationPrepare",
+            "migrationValidate",
+            "scma"
+          ],
+          "assessedAt": "2026-12-04T08:19:30.457346Z",
+          "evidence": "Lantern migration planning, preparation and validation cover inventory, workload/app eligibility, forwarding and certificates, and validating selected data and cutover. The exact SCMA 5.4.11 release in Splunkbase lists 9.1–9.4 and 10.0–10.6, and cloudCompatible=false. This is source-side assessment context, with no destination app entitlement or service authorization. Phase 1 specifies Cloud administration and Support responsibilities; Phase 4 separately details app/data inventory and RBAC readiness, and Phase 6 names system and user acceptance, feature and performance validation. These do not supply a universal migration.",
+          "qualification": "Assessment readiness and SCMA prerequisites, preparation, validation, and cutover/operating-model implications. Review destination milestones independently."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1689,24 +2098,26 @@
           "pdfSha256": "629be1d0aae559670ac14eeb8138c171933de034493a7888b0919f10bfd1c5bf"
         }
       ],
-      "followUp": {
-        "owner": "version-release-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Enterprise-to-Cloud migration.",
-        "reviewBy": "2026-12-05"
-      },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json",
-        "assessmentAt": "2026-12-03T08:03:25.050446Z",
-        "disposition": "assessed-no-change"
+      "readerReview": {
+        "question": "What does the guide ask me to do with SCMA when planning a migration?",
+        "routeId": "migration",
+        "region": "#readiness-list",
+        "sourceId": "scma",
+        "answer": "Run the Cloud Migration Assessment App",
+        "claimIds": [
+          "release-guide.enterprise-to-cloud"
+        ],
+        "sourceSection": "Release history and Splunk Enterprise compatibility",
+        "checkedAt": "2026-12-04T08:19:29.664Z"
       }
     },
     {
       "capabilityId": "release-guide.es",
       "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "qualification": "The 8.8 release notes announce November 4 GA separate from earlier CA and feature stages. The customer-managed compatibility table allows ES 8.8.x at Enterprise 10.6.1.1, whereas the 10.6.1.0 row stops at ES 8.7.x under its KV qualification. The upgrade and pairing topics cover Mission Control and retention independently of Cloud service lines. ES 8.8.0 fixed row IDs include BLUERIDGE-26142 and ARI-619; the table headers are date resolved, issue number and description, with no deployment column. Fresh direct tests of all six publisher widget data endpoints returned 403; the public HTML topics remain reachable. This is inaccessible issue data, not evidence that there are no known issues. Exact ES 8.8 Known Issues article reached its heading, but native issue numbers are absent from the direct representation. The fixed list also cannot establish per-row deployment. Preserve the prior observed known-issue widget failure separately.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:15:16.573772Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:19:30.457341Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-04T08:19:31.463Z",
       "retrievals": [
@@ -1729,7 +2140,20 @@
           "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Premium solutions and Splunk-managed service compatibility | HTTP 200 | 509410 bytes | SHA-256 be6960ab2fef032cd57e6a2949104df34ec05247de8b8e3d053b8f2e462a50b0"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "release-guide.es",
+          "outcome": "unable-to-verify",
+          "sourceIds": [
+            "rn88",
+            "esCompatibility",
+            "service107"
+          ],
+          "assessedAt": "2026-12-04T08:19:30.457341Z",
+          "evidence": "The 8.8 release notes announce November 4 GA separate from earlier CA and feature stages. The customer-managed compatibility table allows ES 8.8.x at Enterprise 10.6.1.1, whereas the 10.6.1.0 row stops at ES 8.7.x under its KV qualification. The upgrade and pairing topics cover Mission Control and retention independently of Cloud service lines. ES 8.8.0 fixed row IDs include BLUERIDGE-26142 and ARI-619; the table headers are date resolved, issue number and description, with no deployment column. Fresh direct tests of all six publisher widget data endpoints returned 403; the public HTML topics remain reachable. This is inaccessible issue data, not evidence that there are no known issues.",
+          "qualification": "ES release stage, upgrade and host pairing, changed requirements, and Platform-managed Cloud scope. Keep edition entitlement in ES Editions."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1806,7 +2230,7 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Enterprise Security release path.",
+        "action": "Recover rendered issue-number rows under ES 8.8.0 and an explicit deployment label, or retain the original evidence date and gap.",
         "reviewBy": "2026-12-05"
       },
       "lastVerifiedEvidence": {
@@ -1818,10 +2242,10 @@
     {
       "capabilityId": "release-guide.itsi",
       "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "qualification": "Exact public Splunkbase release 125032 for 5.0.3 has package splunk-it-service-intelligence_503.spl and Enterprise 10.4–10.8 compatibility tags. The Help matrix’s Enterprise 10.2.x row refers to the ITSI 5.0 family. The related-app table and managed Cloud Service Details cover their separate pairings. The Service Discovery notes name ITSI-46607 and ITSI-46608; issue itemization and compatibility tags do not guarantee pairing or rollout. The exact ITSI 5.0.3 with customer-managed Enterprise 10.2.x pairing remains undocumented by these sources.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:16:02.010835Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:17:14.312444Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-04T08:19:32.637Z",
       "retrievals": [
@@ -1850,7 +2274,21 @@
           "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Premium solutions and Splunk-managed service compatibility | HTTP 200 | 509410 bytes | SHA-256 be6960ab2fef032cd57e6a2949104df34ec05247de8b8e3d053b8f2e462a50b0"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "release-guide.itsi",
+          "outcome": "unable-to-verify",
+          "sourceIds": [
+            "itsiPackage",
+            "itsiCompatibility",
+            "itsiRelatedApps",
+            "service107"
+          ],
+          "assessedAt": "2026-12-04T08:17:14.312444Z",
+          "evidence": "Exact public Splunkbase release 125032 for 5.0.3 has package splunk-it-service-intelligence_503.spl and Enterprise 10.4–10.8 compatibility tags. The Help matrix’s Enterprise 10.2.x row refers to the ITSI 5.0 family. The related-app table and managed Cloud Service Details cover their separate pairings. The Service Discovery notes name ITSI-46607 and ITSI-46608; issue itemization and compatibility tags do not guarantee pairing or rollout.",
+          "qualification": "Current ITSI release, exact host and related-app pairing, changed technical requirements and managed Cloud scope."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1903,7 +2341,7 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for ITSI release path.",
+        "action": "Recheck public release 125032 versionCompatibility and look for itemized publisher confirmation of the exact 10.2.x patch pairing.",
         "reviewBy": "2026-12-05"
       },
       "lastVerifiedEvidence": {
@@ -1914,11 +2352,11 @@
     },
     {
       "capabilityId": "release-guide.observability",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "disposition": "assessed-no-change",
+      "qualification": "The November 20 SaaS notes describe host-based Essentials and Premier, sharing Logs, AI-assisted troubleshooting and Agent Observability. Splunk’s Entitlements by edition table adds Premier Database Monitoring, Secure Application, Synthetic Monitoring, RUM, Digital Experience Analytics, Business Journeys, Remediation Agent and AI Agent Evaluation; included monthly Agent Observability spans are 5K vs 20K. Procurement, tenant enablement, realm and instrumentation remain separate. November A2A is select-customer; Db2 and mobile RUM stay scoped to their documented service updates. Collector 0.165.1, .NET distribution 1.18 and the separate AppDynamics .NET Agent 26.9 dual-mode requirement are not SaaS rollout identifiers.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:16:11.942422Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:17:14.312827Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-04T08:19:33.950Z",
       "retrievals": [
@@ -1941,7 +2379,20 @@
           "evidence": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description | Available components, regions and realms | HTTP 200 | 237834 bytes | SHA-256 8d88fc55ebf3852bce5c120a1eee7d703ee7a142485aea2ae83e71cb1f44a757"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "release-guide.observability",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "observabilityNotes",
+            "collectorDocs",
+            "o11y"
+          ],
+          "assessedAt": "2026-12-04T08:17:14.312827Z",
+          "evidence": "The November 20 SaaS notes describe host-based Essentials and Premier, sharing Logs, AI-assisted troubleshooting and Agent Observability. Splunk’s Entitlements by edition table adds Premier Database Monitoring, Secure Application, Synthetic Monitoring, RUM, Digital Experience Analytics, Business Journeys, Remediation Agent and AI Agent Evaluation; included monthly Agent Observability spans are 5K vs 20K. Procurement, tenant enablement, realm and instrumentation remain separate. November A2A is select-customer; Db2 and mobile RUM stay scoped to their documented service updates. Collector 0.165.1, .NET distribution 1.18 and the separate AppDynamics .NET Agent 26.9 dual-mode requirement are not SaaS rollout identifiers.",
+          "qualification": "Current rolling service changes and separately versioned Collector, instrumentation and deployment prerequisites. Keep realm and entitlement qualifications."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -2016,24 +2467,53 @@
           "pdfSha256": "0e32ac8f6a9779a74abd0cb55d19db7cde7442ae3778dc035f42b516f6a84b85"
         }
       ],
-      "followUp": {
-        "owner": "version-release-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Observability Cloud milestones and components.",
-        "reviewBy": "2026-12-05"
+      "readerReview": {
+        "question": "Should a November SaaS feature be treated as a Collector or language-agent upgrade?",
+        "routeId": "observability-november",
+        "region": "#readiness-list",
+        "sourceId": "collectorDocs",
+        "answer": "Inventory collectors and instrumentation",
+        "claimIds": [
+          "release-guide.observability"
+        ],
+        "sourceSection": "Collector installation, deployment and linked component releases",
+        "checkedAt": "2026-12-04T08:19:33.950Z"
       },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json",
-        "assessmentAt": "2026-12-03T08:03:25.011886Z",
-        "disposition": "assessed-no-change"
-      }
+      "additionalReaderReviews": [
+        {
+          "question": "Which capabilities do both host-based editions include, and what does the announcement establish about tenant enablement?",
+          "routeId": "observability-november",
+          "region": "#benefit-grid",
+          "sourceId": "observabilityNotes",
+          "answer": "Both host-based editions include Observability Logs, AI-assisted troubleshooting, and Agent Observability. Premier adds Database Monitoring, Secure Application, Synthetic Monitoring, RUM, Digital Experience Analytics, Business Journeys, and AI Agent Evaluation, with a higher monthly Agent Observability span allowance. Check the edition and contract for your organization. The edition announcement does not establish tenant enablement, realm availability, or an instrumentation upgrade. Splunk’s edition comparison also lists Remediation Agent for Premier.",
+          "reportAnswer": "The edition announcement does not establish tenant enablement, realm availability, or an instrumentation upgrade.",
+          "claimIds": [
+            "release-guide.observability"
+          ],
+          "sourceSection": "Latest monthly release-note headings and component changes",
+          "checkedAt": "2026-12-04T08:19:33.950Z"
+        },
+        {
+          "question": "What does the host-based edition comparison include, and which tenant, realm and instrumentation limits remain?",
+          "routeId": "observability-november",
+          "region": "#benefit-grid",
+          "sourceId": "observabilityNotes",
+          "answer": "Both host-based editions include Observability Logs, AI-assisted troubleshooting, and Agent Observability. Premier adds Database Monitoring, Secure Application, Synthetic Monitoring, RUM, Digital Experience Analytics, Business Journeys, and AI Agent Evaluation, with a higher monthly Agent Observability span allowance. Check the edition and contract for your organization. The edition announcement does not establish tenant enablement, realm availability, or an instrumentation upgrade. Splunk’s edition comparison also lists Remediation Agent for Premier.",
+          "claimIds": [
+            "release-guide.observability"
+          ],
+          "sourceSection": "Latest monthly release-note headings and component changes",
+          "checkedAt": "2026-12-04T08:19:33.950Z"
+        }
+      ]
     },
     {
       "capabilityId": "release-guide.soar",
       "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "qualification": "Cloud 8.8 GA on November 4 is separate from the on-premises 8.8.0 unprivileged path. The path and requirements retain privileged conversion, the pre-7.0/Python 3.13 bridge, conditional OS/PostgreSQL transitions and historical 8.7 build distinctions. The App for SOAR tested cell still reads 8..0 and exact on-prem pairing remains unknown. Export prerequisites for Enterprise and Cloud and Export 8.8.1 PAPP-38632 do not establish App for SOAR pairing; Broker 8.7.0.245 is separately distributed via Docker Hub. Fresh rendered known PSAAS-37235 names on-prem clusters, verified on starting version 6.4.1; older paths first reach 6.4.1. The fixed table is under Release 8.8.0 and the introduction says 8.7.0. PSAAS-36070/36084 names both Cloud and on-premises. These are distinct from the malformed App for SOAR cell. The current fixed article has contradictory introductory version wording and the App for SOAR 8.8 tested on-premises cell is malformed. Do not infer an exact supported pairing or broaden timing.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:15:34.768309Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:19:30.457338Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-04T08:19:38.972Z",
       "retrievals": [
@@ -2062,7 +2542,21 @@
           "evidence": "https://help.splunk.com/en/splunk-soar/soar-cloud/soar-cloud-service-description/the-splunk-soar-service/splunk-soar-cloud-introduction | SOAR Cloud service availability and supported versions | HTTP 200 | 239506 bytes | SHA-256 b3183864ef4fc5d6939035981cb8e422ce681fd6bcec7bc2b4690681694ae4e2"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "release-guide.soar",
+          "outcome": "unable-to-verify",
+          "sourceIds": [
+            "cloud88Ga",
+            "on87",
+            "path87",
+            "cloud88Service"
+          ],
+          "assessedAt": "2026-12-04T08:19:30.457338Z",
+          "evidence": "Cloud 8.8 GA on November 4 is separate from the on-premises 8.8.0 unprivileged path. The path and requirements retain privileged conversion, the pre-7.0/Python 3.13 bridge, conditional OS/PostgreSQL transitions and historical 8.7 build distinctions. The App for SOAR tested cell still reads 8..0 and exact on-prem pairing remains unknown. Export prerequisites for Enterprise and Cloud and Export 8.8.1 PAPP-38632 do not establish App for SOAR pairing; Broker 8.7.0.245 is separately distributed via Docker Hub. Fresh rendered known PSAAS-37235 names on-prem clusters, verified on starting version 6.4.1; older paths first reach 6.4.1. The fixed table is under Release 8.8.0 and the introduction says 8.7.0. PSAAS-36070/36084 names both Cloud and on-premises. These are distinct from the malformed App for SOAR cell.",
+          "qualification": "Cloud milestones and managed availability, separate on-premises upgrade path and requirements, package prerequisites and supported pairing."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -2139,7 +2633,7 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for SOAR Cloud and on-premises release paths.",
+        "action": "Verify the actual known/fixed rows and the introductory release wording; recheck the exact App for SOAR 8.8 tested pairing cell.",
         "reviewBy": "2026-12-05"
       },
       "lastVerifiedEvidence": {
@@ -2150,11 +2644,11 @@
     },
     {
       "capabilityId": "release-guide.universal-forwarder",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "disposition": "assessed-no-change",
+      "qualification": "The official path names UF independently from Enterprise clusters. The compatibility matrix places 9.3.x inputs under ≥9.4 receiver headings in the current table and separates older paths. Confirm exact OS, architecture and Cloud credentials. The 10.4.2 TCP output acknowledgment stall names a receiving HF or indexer with acknowledgments and a UF 10.4.3 fix.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:16:44.148963Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:17:58.085555Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-04T08:19:35.986Z",
       "retrievals": [
@@ -2189,7 +2683,22 @@
           "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues | Universal Forwarder receiver acknowledgment warning and resolution | HTTP 200 | 144817 bytes | SHA-256 0ec4f256e4c0d4c79d1e525cd859098342ba7412f76c0d96dc0b79f42be1657d"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "release-guide.universal-forwarder",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "upgrade106",
+            "receiver",
+            "os106",
+            "cloud107",
+            "ack"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.085555Z",
+          "evidence": "The official path names UF independently from Enterprise clusters. The compatibility matrix places 9.3.x inputs under ≥9.4 receiver headings in the current table and separates older paths. Confirm exact OS, architecture and Cloud credentials. The 10.4.2 TCP output acknowledgment stall names a receiving HF or indexer with acknowledgments and a UF 10.4.3 fix.",
+          "qualification": "Exact forwarder release paths, receiver support, operating systems, Cloud renewal differences and acknowledgment applicability."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -2216,24 +2725,26 @@
           "pdfSha256": "98eae3e9689964629bba213aa3facd880f9c0d2b8819242a2f9824e93215da68"
         }
       ],
-      "followUp": {
-        "owner": "version-release-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Universal Forwarder upgrade paths.",
-        "reviewBy": "2026-12-05"
-      },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json",
-        "assessmentAt": "2026-12-03T08:03:25.051402Z",
-        "disposition": "assessed-no-change"
+      "readerReview": {
+        "question": "Does the ordinary forwarder matrix establish an Enterprise 9.3 receiver for UF 10.6?",
+        "routeId": "uf-receiver-93",
+        "region": ".forwarder-compatibility",
+        "sourceId": "receiver",
+        "answer": "Its five receiver columns begin at 9.4.x.",
+        "claimIds": [
+          "release-guide.universal-forwarder"
+        ],
+        "sourceSection": "Forwarder-to-indexer compatibility",
+        "checkedAt": "2026-12-04T08:19:35.986Z"
       }
     },
     {
       "capabilityId": "release-guide.heavy-forwarder",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "disposition": "assessed-no-change",
+      "qualification": "The HF is a customer-managed Enterprise install. Check exact host OS and architecture, whether KV is used, and the 10.6 PostgreSQL sidecar path only where applicable. Receiver compatibility and Cloud-direct connectivity establish only their named route, not a requirement for a hosted receiver package or a retroactive historical mapping.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-04T08:16:47.741118Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-04T08:17:58.086355Z",
       "publishedAt": null,
       "liveVerifiedAt": "2026-12-04T08:19:36.912Z",
       "retrievals": [
@@ -2268,7 +2779,22 @@
           "evidence": "https://help.splunk.com/en/data-management/splunk-enterprise-admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store | Co-hosted KV store migration requirements and scope | HTTP 200 | 174953 bytes | SHA-256 bf19af853d2e8c3b2e0d4d25b50f142c48c99413f8bddb5015eb9830d0859e4a"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "release-guide.heavy-forwarder",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "enterprise106",
+            "os106",
+            "receiver",
+            "cloud107",
+            "kv106"
+          ],
+          "assessedAt": "2026-12-04T08:17:58.086355Z",
+          "evidence": "The HF is a customer-managed Enterprise install. Check exact host OS and architecture, whether KV is used, and the 10.6 PostgreSQL sidecar path only where applicable. Receiver compatibility and Cloud-direct connectivity establish only their named route, not a requirement for a hosted receiver package or a retroactive historical mapping.",
+          "qualification": "Enterprise-based Heavy Forwarder platform upgrades and supported OS/receivers, hybrid topology and changed runtime components."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -2295,15 +2821,17 @@
           "pdfSha256": "58b88b8aa0c00fdef40b14b33cd049f0b9f814998103a39682c8e0cc5f78f175"
         }
       ],
-      "followUp": {
-        "owner": "version-release-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Heavy Forwarder upgrade paths.",
-        "reviewBy": "2026-12-05"
-      },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-03-version-release-watch-review-163864075450529-coverage.json",
-        "assessmentAt": "2026-12-03T08:03:25.052202Z",
-        "disposition": "assessed-no-change"
+      "readerReview": {
+        "question": "Does a 10.6 hybrid heavy-forwarder route treat its Enterprise receiver and outbound Cloud service as the same compatibility decision?",
+        "routeId": "hf-hybrid",
+        "region": ".forwarder-compatibility",
+        "sourceId": "receiver",
+        "answer": "including intermediate forwarding tiers.",
+        "claimIds": [
+          "release-guide.heavy-forwarder"
+        ],
+        "sourceSection": "Forwarding and receiver compatibility",
+        "checkedAt": "2026-12-04T08:19:36.912Z"
       }
     }
   ],
@@ -2314,12 +2842,12 @@
     "claimedDelivered": false,
     "status": "held"
   },
-  "recordedAt": "2026-12-04T08:20:30.439Z",
+  "recordedAt": "2026-12-04T08:22:54.326Z",
   "auditBindings": [
     {
       "file": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-sources.json",
-      "reviewDigest": "3264ae25f3d1e35a65ba1b06efb25c3ba0c769cffbaf01dfb84c8e7d443cee60"
+      "reviewDigest": "a0dc9beae43c7bf1094b36f7c0b4da76015ba988cb50c74d53c9f35fbbbca185"
     }
   ],
-  "reviewDigest": "a29b8df8145053d82e2b1e228d933a73aa4b2a80757177b66f22748988abf89f"
+  "reviewDigest": "45a5c1c838fb3caf88bc963a82b7b7f4afb7aedf1b4a2c530f16bad8931330e2"
 }

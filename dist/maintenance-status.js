@@ -850,10 +850,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "version-release-watch",
       "name": "Version Release Watch",
-      "lastAttempt": "2026-12-03T07:56:37.440Z",
-      "lastSuccess": "2026-12-03T08:08:26.251Z",
+      "lastAttempt": "2026-12-04T08:13:23.662662Z",
+      "lastSuccess": "2026-12-04T08:23:17.265Z",
       "outcome": "no-change",
-      "summary": "Assessed 24 of 27 sections with no factual changes.",
+      "summary": "Bounded source and reader review found no factual change in 23 completed sections. Four Cloud, ES, ITSI and SOAR scopes retain explicit follow-up.",
       "history": [
         {
           "at": "2026-09-25T09:49:25.513366+00:00",
@@ -1879,9 +1879,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Assessed 24 of 27 sections with no factual changes.",
           "scope": "ES issue deployment, ITSI exact pairing and SOAR version and pairing remain open."
+        },
+        {
+          "at": "2026-12-04T08:13:23.662662Z",
+          "outcome": "running",
+          "summary": "Current release source and reader review in progress.",
+          "scope": "Assigned release, AI discovery and preparation sections"
+        },
+        {
+          "at": "2026-12-04T08:23:17.265Z",
+          "outcome": "no-change",
+          "summary": "Bounded source and reader review found no factual change in 23 completed sections. Four Cloud, ES, ITSI and SOAR scopes retain explicit follow-up.",
+          "scope": "23 of 27 primary sections and the supporting SOC prerequisites"
         }
       ],
-      "scope": "ES issue deployment, ITSI exact pairing and SOAR version and pairing remain open."
+      "scope": "23 of 27 primary sections and the supporting SOC prerequisites"
     },
     {
       "id": "es-editions-watch",
