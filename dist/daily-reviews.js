@@ -438,15 +438,12 @@ window.VersionCompassDailyReviews = {
       "id": "cloud-environment.fedramp",
       "title": "FedRAMP Moderate and High boundaries",
       "owner": "csp-fedramp-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-04-csp-fedramp-watch-review-11439891050797-coverage.json",
-      "followUp": {
-        "owner": "csp-fedramp-watch",
-        "reviewBy": "2026-12-05"
-      },
-      "lastAssessedAt": "2026-12-03T10:04:42.663287Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-03-csp-fedramp-watch-review-2210139477858-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-04T10:04:05.155243Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-04-csp-fedramp-watch-review-11439891050797-coverage.json"
     },
     {
       "id": "cloud-environment.product-services",
