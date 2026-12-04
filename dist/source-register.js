@@ -2320,7 +2320,7 @@ window.VersionCompassSources = {
         "Shared guidance"
       ],
       "references": [
-        "release.cloud.releasesData.10.6.technicalChanges.2.source",
+        "release.cloud.releasesData.10.6.technicalChanges.3.source",
         "release.cloud.releasesData.10.6.requirements.3.3",
         "environment.sources.service.url",
         "content-updates.js",
@@ -2730,7 +2730,7 @@ window.VersionCompassSources = {
         "Release guide"
       ],
       "references": [
-        "release.cloud.releasesData.10.8.technicalChanges.0.source",
+        "release.cloud.releasesData.10.8.technicalChanges.1.source",
         "release.cloud.releasesData.10.8.requirements.0.3"
       ],
       "reviews": [],
@@ -3020,7 +3020,7 @@ window.VersionCompassSources = {
         "release.cloud.releasesData.10.4.2604.requirements.4.3",
         "release.cloud.releasesData.10.5.2605.technicalChanges.5.source",
         "release.cloud.releasesData.10.5.2605.requirements.3.3",
-        "release.cloud.releasesData.10.6.technicalChanges.4.source",
+        "release.cloud.releasesData.10.6.technicalChanges.5.source",
         "release.cloud.releasesData.10.6.requirements.6.3",
         "content-updates.js"
       ],
@@ -3149,7 +3149,7 @@ window.VersionCompassSources = {
         "Shared guidance"
       ],
       "references": [
-        "release.cloud.releasesData.10.6.technicalChanges.7.source",
+        "release.cloud.releasesData.10.6.technicalChanges.9.source",
         "content-updates.js"
       ],
       "reviews": [],
@@ -3177,7 +3177,7 @@ window.VersionCompassSources = {
         "Shared guidance"
       ],
       "references": [
-        "release.cloud.releasesData.10.6.technicalChanges.6.source",
+        "release.cloud.releasesData.10.6.technicalChanges.8.source",
         "content-updates.js"
       ],
       "reviews": [],
@@ -3198,6 +3198,58 @@ window.VersionCompassSources = {
       ]
     },
     {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.6.2.5-0",
+      "title": "splunk cloud platform maintenance patch release information",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.cloud.releasesData.10.6.technicalChanges.7.source"
+      ],
+      "reviews": [],
+      "usage": "In use",
+      "reviewed": null,
+      "status": "Review date unknown",
+      "firstRecorded": "2026-12-04",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.6.3.0-0",
+      "title": "splunk cloud platform maintenance patch release information",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.cloud.releasesData.10.6.technicalChanges.0.source"
+      ],
+      "reviews": [],
+      "usage": "In use",
+      "reviewed": null,
+      "status": "Review date unknown",
+      "firstRecorded": "2026-12-04",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
       "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.7.0.5-0",
       "title": "splunk cloud platform maintenance patch release information",
       "areas": [
@@ -3205,7 +3257,7 @@ window.VersionCompassSources = {
         "Shared guidance"
       ],
       "references": [
-        "release.cloud.releasesData.10.7.technicalChanges.6.source",
+        "release.cloud.releasesData.10.7.technicalChanges.7.source",
         "content-updates.js"
       ],
       "reviews": [],
@@ -3233,7 +3285,7 @@ window.VersionCompassSources = {
         "Shared guidance"
       ],
       "references": [
-        "release.cloud.releasesData.10.7.technicalChanges.5.source",
+        "release.cloud.releasesData.10.7.technicalChanges.6.source",
         "content-updates.js"
       ],
       "reviews": [],
@@ -3254,6 +3306,58 @@ window.VersionCompassSources = {
       ]
     },
     {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.7.0.7-0",
+      "title": "splunk cloud platform maintenance patch release information",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.cloud.releasesData.10.7.technicalChanges.5.source"
+      ],
+      "reviews": [],
+      "usage": "In use",
+      "reviewed": null,
+      "status": "Review date unknown",
+      "firstRecorded": "2026-12-04",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.8.0.2-0",
+      "title": "splunk cloud platform maintenance patch release information",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.cloud.releasesData.10.8.technicalChanges.0.source"
+      ],
+      "reviews": [],
+      "usage": "In use",
+      "reviewed": null,
+      "status": "Review date unknown",
+      "firstRecorded": "2026-12-04",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
       "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/whats-new",
       "title": "whats new",
       "areas": [
@@ -3262,10 +3366,10 @@ window.VersionCompassSources = {
       ],
       "references": [
         "release.cloud.releasesData.10.6.source",
-        "release.cloud.releasesData.10.6.technicalChanges.0.source",
         "release.cloud.releasesData.10.6.technicalChanges.1.source",
-        "release.cloud.releasesData.10.6.technicalChanges.3.source",
-        "release.cloud.releasesData.10.6.technicalChanges.5.source",
+        "release.cloud.releasesData.10.6.technicalChanges.2.source",
+        "release.cloud.releasesData.10.6.technicalChanges.4.source",
+        "release.cloud.releasesData.10.6.technicalChanges.6.source",
         "release.cloud.releasesData.10.6.requirements.0.3",
         "release.cloud.releasesData.10.6.requirements.2.3",
         "release.cloud.releasesData.10.6.requirements.4.3",
@@ -3365,7 +3469,7 @@ window.VersionCompassSources = {
         "Shared guidance"
       ],
       "references": [
-        "release.cloud.releasesData.10.8.technicalChanges.2.source",
+        "release.cloud.releasesData.10.8.technicalChanges.3.source",
         "content-updates.js"
       ],
       "reviews": [],
@@ -11341,7 +11445,7 @@ window.VersionCompassSources = {
         "Release guide"
       ],
       "references": [
-        "release.cloud.releasesData.10.8.technicalChanges.1.source"
+        "release.cloud.releasesData.10.8.technicalChanges.2.source"
       ],
       "reviews": [],
       "usage": "In use",

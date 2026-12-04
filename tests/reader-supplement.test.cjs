@@ -49,6 +49,23 @@ test('invalid source binding, claim scope, and incomplete candidate evidence fai
     write(supplementFile,s);
     assert.throws(()=>inventory(root),/candidate reader supplement|assessed source/);
   }
+  // The byte-binding checks apply to the exact revision named in an evidence
+  // receipt. Bind this synthetic negative fixture to the current checkout so
+  // a later publication does not accidentally test the historical path.
+  const sameRevisionEvidence=structuredClone(evidence);
+  sameRevisionEvidence.publication=JSON.parse(fs.readFileSync(path.join(root,'content/publication.json'),'utf8'));
+  for (const input of sameRevisionEvidence.inputs) {
+    input.sha256=createHash('sha256').update(fs.readFileSync(path.join(root,input.file))).digest('hex');
+  }
+  const writePreview = e => {
+    const s=structuredClone(supplement);
+    write(evidenceFile,e);
+    s.candidateCheck.receiptSha256=createHash('sha256').update(fs.readFileSync(path.join(root,evidenceFile))).digest('hex');
+    write(supplementFile,s);
+  };
+  writePreview(sameRevisionEvidence);
+  assert.equal(assistant(inventory(root)).candidateOnly,true);
+
   for (const mutate of [
     e => e.themes.pop(),
     e => delete e.themes[0].pdfSha256,
@@ -59,10 +76,8 @@ test('invalid source binding, claim scope, and incomplete candidate evidence fai
     e => e.question.answer='unbound expectation',
     e => delete e.publication,
   ]) {
-    const e=structuredClone(evidence), s=structuredClone(supplement); mutate(e);
-    write(evidenceFile,e);
-    s.candidateCheck.receiptSha256=createHash('sha256').update(fs.readFileSync(path.join(root,evidenceFile))).digest('hex');
-    write(supplementFile,s);
+    const e=structuredClone(sameRevisionEvidence); mutate(e);
+    writePreview(e);
     assert.throws(()=>inventory(root),/candidate reader supplement/);
   }
 });
