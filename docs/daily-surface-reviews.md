@@ -160,8 +160,13 @@ normal Git ancestry. Preserve distinct append-only audits and feed checkpoints,
 resolve substantive overlaps against their cited sources, and regenerate derived
 outputs with `npm run maintenance:sync`. Run the handoff check again with the
 candidate as base, then `npm run maintenance:verify`. Compare the change set and
-every included receipt against the pinned inputs. Qualify the exact pull request
-and push runs and the actual downloaded export package. Refetch main and the PR
+every included receipt against the pinned inputs. Commit the complete generated
+set and run `node scripts/maintenance.cjs --prepush` before pushing. The command checks the
+committed SHA/tree in an isolated checkout and cannot regenerate or push.
+Repeat this sequence after late receipts, source changes, and integration
+conflicts; never overwrite an old receipt to make generation pass. Qualify
+the exact pull request and its downloaded export package before merge, then
+qualify the separate exact-main push artifact after merge. Refetch main and the PR
 heads before the merge. If they moved, reassess the delta and requalify the
 resulting candidate. Report the merged main SHA, its successful validation and
 package identity to the steward. If the cutoff arrives first, name the prior

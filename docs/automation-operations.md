@@ -143,7 +143,8 @@ here. Exact-candidate CI must rerun the current complete matrix.
    git diff --check
    ```
 
-   Generation order is Advisor adapters, release metadata, canonical content,
+   Generation starts with the public daily-review inventory, then Advisor adapters,
+   release metadata, canonical content,
    source register, final content manifest and bundle, content revision, then issue feed.
    The second content pass binds the generated source register into the engine hash. All individual check gates
    run after generation. `maintenance:verify` also runs the full Node suite and
@@ -171,9 +172,17 @@ here. Exact-candidate CI must rerun the current complete matrix.
    Existing content, revision, feed, coverage and export gates still apply.
    Stage all generated changes together. Review file paths, hashes,
    qualifications, tests and diff before the commit.
-9. Push the dedicated branch and update the draft PR. Wait for the exact final
-   push-head validation and PR integration validation. Any subsequent input edit
-   invalidates that candidate's check status. Record run/attempt/head identities,
+9. From the exact committed candidate, run `node scripts/maintenance.cjs --prepush`.
+   It runs structural gates in an isolated checkout and logs the SHA and tree;
+   it does not stage, commit, fetch, repair generated files, or push. Add the exact
+   cited Git objects to the local checkout separately if history is missing. If it reports a
+   stale asset, regenerate with `npm run maintenance:sync`, review and commit the
+   complete generated diff, and rerun. Do this once after every completed export
+   input or receipt change, before any push. An unclean worktree is not a candidate.
+   Push the dedicated branch only after it passes and update the draft PR. Wait
+   for the exact PR validation; the separate canonical main-push render remains
+   required after integration. Any subsequent input edit invalidates the
+   candidate's pre-push and CI evidence. Record run/attempt/head identities,
    first failed step and actual skipped steps. Do not call skipped checks passed.
 10. Download the exact successful export artifact and compare GitHub's ZIP digest.
     Extract it and run `node scripts/export-evidence.cjs EXTRACTED_DIRECTORY` in
