@@ -1,0 +1,1045 @@
+{
+  "watchId": "version-release-watch",
+  "kind": "saved-task-execution",
+  "execution": {
+    "taskId": "6aa950be0884819196ca3f8ae776f49b",
+    "schedulerRunId": "58018f55-fee8-8332-a77b-307d24677ee5",
+    "scheduledFor": "2026-12-05T08:00:00Z",
+    "startedAt": "2026-12-05T07:56:15.398193Z",
+    "completedAt": null
+  },
+  "runId": "2026-12-05-version-release-watch-58018f55",
+  "registryVersion": "1.5.2",
+  "schemaVersion": 1,
+  "outcome": "partial",
+  "claimedComplete": false,
+  "coverage": [
+    {
+      "capabilityId": "prep11.discovery",
+      "disposition": "deferred",
+      "qualification": "Enterprise release index and linked requirements, September 30 Platform 10.6 announcement, September 15 Cisco AI POD statement and official-domain 11.x discovery showed current context rather than a version-specific 11.x release, supported pairing, date, or Cloud rollout. The result is bounded by these channels. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": "2026-12-05T07:59:57.052Z",
+      "retrievedAt": "2026-12-05T07:59:57.052Z",
+      "assessedAt": "2026-12-05T08:01:20.331206Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11enterprise",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:58:22.050045Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6 | Release introduction; upgrade and system-requirement links | HTTP 200 | 170081 bytes | SHA-256 5a4de1877cf390c4ffe2376e785ba7942545e587f612d68b4f381c04a218b52f"
+        },
+        {
+          "sourceId": "prep11platformnews",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:59:57.052Z",
+          "evidence": "https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html | Keep Apps and Integrations Ready for Updated Versioning | HTTP None | 0 bytes | SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 | Official indexed Keep Apps and Integrations Ready for Updated Versioning section."
+        },
+        {
+          "sourceId": "prep11ainews",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:59:57.052Z",
+          "evidence": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-delivers-trusted-ai-at-scale-through-new-splunk-advancements.html | Self-managed Splunk AI, accelerated by NVIDIA | HTTP 403 | 195 bytes | SHA-256 5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7 | Official Cisco newsroom Self-managed Splunk AI, accelerated by NVIDIA section."
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11.release-scope",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11enterprise",
+            "prep11platformnews",
+            "prep11ainews"
+          ],
+          "assessedAt": "2026-12-05T08:01:20.331206Z",
+          "evidence": "Enterprise release index and linked requirements, September 30 Platform 10.6 announcement, September 15 Cisco AI POD statement and official-domain 11.x discovery showed current context rather than a version-specific 11.x release, supported pairing, date, or Cloud rollout. The result is bounded by these channels.",
+          "qualification": "Release timing, stage, deployment, upgrade/pairing/security and Cloud questions; no universal absence inference."
+        }
+      ],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Public 11.x announcement discovery.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:15:19.983053Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "prep11.operator",
+      "disposition": "deferred",
+      "qualification": "Help 3.2.0 row gives Sep 24, Kubernetes 1.32–1.37 and Enterprise 10.0.12–10.6.0. The project change log gives Sep 8, Kubernetes 1.32–1.36 and lists Enterprise 10.6.0. Both describe the new queue secretKeyRef. Help also directs upgrading SOK before Enterprise. Keep both tuples and dates, with no 11.x compatibility conclusion. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-05T07:59:57.052Z",
+      "assessedAt": "2026-12-05T08:01:20.331518Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11operator",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:59:57.052Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/splunk-operator-for-kubernetes-guide/3.2/splunk-operator-for-kubernetes-overview/splunk-operator-compatibility-matrix | SOK to Splunk Enterprise version compatibility; Upgrade path guidance | HTTP None | 0 bytes | SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 | Official indexed SOK compatibility table, exact 3.2.0 row and upgrade path."
+        },
+        {
+          "sourceId": "prep11changelog",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:58:34.755778Z",
+          "evidence": "https://splunk.github.io/splunk-operator/reference/ChangeLog.html | 3.2.0 (2026-09-08); Breaking Changes; Supported Kubernetes and Splunk versions | HTTP 200 | 83468 bytes | SHA-256 26ab5b4459deeb2ae2d6fd8ad0f544e8c7ddbda5d85880e2b6805fffb833908e"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-operator-baseline",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11operator",
+            "prep11changelog"
+          ],
+          "assessedAt": "2026-12-05T08:01:20.331518Z",
+          "evidence": "Help 3.2.0 row gives Sep 24, Kubernetes 1.32–1.37 and Enterprise 10.0.12–10.6.0. The project change log gives Sep 8, Kubernetes 1.32–1.36 and lists Enterprise 10.6.0. Both describe the new queue secretKeyRef. Help also directs upgrading SOK before Enterprise. Keep both tuples and dates, with no 11.x compatibility conclusion.",
+          "qualification": "Preserve both published scopes. Confirm the exact Kubernetes, Operator and Enterprise combination before using it; neither source certifies 11.x."
+        }
+      ],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Start with an exact Operator compatibility tuple.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:15:19.983053Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "prep11.architecture",
+      "disposition": "deferred",
+      "qualification": "The Applied SVA storage and recovery guidance applies to the current Operator: object storage via SmartStore for production, persistent disks for local hot/cache needs, and Kubernetes cluster manager recovery rather than a pair of active/standby managers. Multi-zone durability and management recovery are design concerns; no 11.x topology, sizing or migration requirement. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-05T07:58:38.978005Z",
+      "assessedAt": "2026-12-05T08:01:20.332287Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11architecture",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:58:38.978005Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes | Deployment Options; Storage Considerations; Application Lifecycle Management / App Framework / Premium Apps; Resilience and Scaling | HTTP 200 | 189054 bytes | SHA-256 b530106c2c4f3a55e5fd853ee611d012c33c22f7d338d879ca25f69c9c885523"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-architecture-baseline",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11architecture"
+          ],
+          "assessedAt": "2026-12-05T08:01:20.332287Z",
+          "evidence": "The Applied SVA storage and recovery guidance applies to the current Operator: object storage via SmartStore for production, persistent disks for local hot/cache needs, and Kubernetes cluster manager recovery rather than a pair of active/standby managers. Multi-zone durability and management recovery are design concerns; no 11.x topology, sizing or migration requirement.",
+          "qualification": "Current architecture guidance is preparation context. An 11.x topology, sizing or migration requirement is not established."
+        }
+      ],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Design storage and failure recovery before moving workloads.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:15:19.983053Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "prep11.app-delivery",
+      "disposition": "deferred",
+      "qualification": "Application Lifecycle Management separates the App Framework fetching and staging apps from remote object storage and deployment by configured scope from the Premium Apps instructions for ES. This provides current deployment behavior; no 11.x compatibility evidence for ES, ITSI, SOAR or other apps. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-05T07:58:38.978005Z",
+      "assessedAt": "2026-12-05T08:01:20.332836Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11architecture",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:58:38.978005Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes | Deployment Options; Storage Considerations; Application Lifecycle Management / App Framework / Premium Apps; Resilience and Scaling | HTTP 200 | 189054 bytes | SHA-256 b530106c2c4f3a55e5fd853ee611d012c33c22f7d338d879ca25f69c9c885523"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-app-delivery",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11architecture"
+          ],
+          "assessedAt": "2026-12-05T08:01:20.332836Z",
+          "evidence": "Application Lifecycle Management separates the App Framework fetching and staging apps from remote object storage and deployment by configured scope from the Premium Apps instructions for ES. This provides current deployment behavior; no 11.x compatibility evidence for ES, ITSI, SOAR or other apps.",
+          "qualification": "App installation and a container image do not prove ES, ITSI, SOAR or third-party compatibility with 11.x."
+        }
+      ],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Inventory apps and configuration delivery.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:15:19.983053Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "prep11.workload",
+      "disposition": "deferred",
+      "qualification": "The versioned 10.6 Workload management modes table requires writable cgroup CPU and memory controllers for Advanced pools and rules; Basic provides admission rules only. Kubernetes fallback requires allow_basic, off by default. No 11.x workload behavior inferred. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-05T07:58:44.813044Z",
+      "assessedAt": "2026-12-05T08:01:20.333086Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11workload",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:58:44.813044Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/administer/manage-workloads/10.6/use-workload-management-on-kubernetes | Workload management modes | HTTP 200 | 143952 bytes | SHA-256 03525de4eb8ae8c976403e149cb324b182e3eb3201faff817405ba7c2a1a4a20"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-workload-baseline",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11workload"
+          ],
+          "assessedAt": "2026-12-05T08:01:20.333086Z",
+          "evidence": "The versioned 10.6 Workload management modes table requires writable cgroup CPU and memory controllers for Advanced pools and rules; Basic provides admission rules only. Kubernetes fallback requires allow_basic, off by default. No 11.x workload behavior inferred.",
+          "qualification": "Basic mode does not establish full workload-pool or placement-rule parity. This is current-release behavior, not an 11.x promise."
+        }
+      ],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Recheck search resource controls.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:15:19.983053Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "prep11.cloud-option",
+      "disposition": "deferred",
+      "qualification": "Lantern Readiness describes a staffed migration team, communication plan and post-migration staffing transition. Reduced customer infrastructure effort is context, with Cloud rollout, authorization, entitlement and future version scope separate. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-05T07:58:52.554543Z",
+      "assessedAt": "2026-12-05T08:01:20.333296Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11migration",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:58:52.554543Z",
+          "evidence": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Readiness | Organizational readiness guide: staffing plan, communications plan and post-migration staffing transition plan | HTTP 200 | 84476 bytes | SHA-256 941fbd15a154a474d6780414b7b609ba6c947c2dc0e1f6691bb2d18bd545ce18"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-cloud-option",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11migration"
+          ],
+          "assessedAt": "2026-12-05T08:01:20.333296Z",
+          "evidence": "Lantern Readiness describes a staffed migration team, communication plan and post-migration staffing transition. Reduced customer infrastructure effort is context, with Cloud rollout, authorization, entitlement and future version scope separate.",
+          "qualification": "Cloud is a separate migration program. Enterprise announcements do not establish Cloud rollout, entitlement or FedRAMP Moderate/High authorization."
+        }
+      ],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Compare the future operating model with a Cloud migration.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:15:19.983053Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "prep11.context-versioning",
+      "disposition": "deferred",
+      "qualification": "The current 10.6 announcement directs apps and automation to use supported product identification rather than relying on the version number alone to distinguish Enterprise from Cloud. That is preparation guidance, not an 11.x version or migration announcement. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-05T07:59:57.052Z",
+      "assessedAt": "2026-12-05T08:01:20.333447Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11platformnews",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:59:57.052Z",
+          "evidence": "https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html | Keep Apps and Integrations Ready for Updated Versioning | HTTP None | 0 bytes | SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 | Official indexed Keep Apps and Integrations Ready for Updated Versioning section."
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-news-versioning",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11platformnews"
+          ],
+          "assessedAt": "2026-12-05T08:01:20.333447Z",
+          "evidence": "The current 10.6 announcement directs apps and automation to use supported product identification rather than relying on the version number alone to distinguish Enterprise from Cloud. That is preparation guidance, not an 11.x version or migration announcement.",
+          "qualification": "This is published 10.6 guidance and a useful preparation task. It does not announce an 11.x release or a migration path."
+        }
+      ],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Review custom version-detection logic.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:15:19.983053Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "prep11.context-ai",
+      "disposition": "deferred",
+      "qualification": "The September Cisco statement specifies the NVIDIA-accelerated Cisco AI POD and customer infrastructure for self-managed AI, and described POD/Assistant as available in that context while Agent Launchpad was planned later. No 11.x packaging or delivery claim follows. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-05T07:59:57.052Z",
+      "assessedAt": "2026-12-05T08:01:20.333556Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11ainews",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:59:57.052Z",
+          "evidence": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-delivers-trusted-ai-at-scale-through-new-splunk-advancements.html | Self-managed Splunk AI, accelerated by NVIDIA | HTTP 403 | 195 bytes | SHA-256 5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7 | Official Cisco newsroom Self-managed Splunk AI, accelerated by NVIDIA section."
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-news-selfmanaged-ai",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11ainews"
+          ],
+          "assessedAt": "2026-12-05T08:01:20.333556Z",
+          "evidence": "The September Cisco statement specifies the NVIDIA-accelerated Cisco AI POD and customer infrastructure for self-managed AI, and described POD/Assistant as available in that context while Agent Launchpad was planned later. No 11.x packaging or delivery claim follows.",
+          "qualification": "The statement is specific to self-managed AI and Cisco AI POD for Splunk. It does not establish an 11.x deployment model or confirm later delivery of the named planned feature."
+        }
+      ],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Kubernetes-based architecture announced for Cisco AI POD for Splunk.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:15:19.983053Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "advisor.agent-mode",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-05T08:01:09.861611Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiSaiaInstall",
+          "outcome": "blocked",
+          "retrievedAt": "2026-12-05T08:01:03.225741Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers | FedRAMP deployments; supported regions; version compatibility | HTTP None | 0 bytes | SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "sourceId": "aiSaiaAbout",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:58:06.945214Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant | Requirements; features; ITSI subagent; where the assistant runs | HTTP 200 | 162738 bytes | SHA-256 964fb2ea4b313eec86db65d73be438cdfda817954f75780e76b9763c690b78cf"
+        },
+        {
+          "sourceId": "aiSaiaAgentMode",
+          "outcome": "blocked",
+          "retrievedAt": "2026-12-05T08:01:03.233722Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant | Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites | HTTP None | 0 bytes | SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "sourceId": "aiSaiaModelRuntime",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T08:01:04.118193Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant | Supported regions; Feature availability and region standard; Using Model Runtime; Turn Model Runtime on or off | HTTP 200 | 175749 bytes | SHA-256 6e6842c67f5a82032327b97ca610b4dd9ecd4520ea8ca22c83671118d2bdedbe"
+        },
+        {
+          "sourceId": "aiSaiaCloudConnected",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T08:01:04.063831Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected | Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data | HTTP 200 | 178951 bytes | SHA-256 8a4a16e0d2dbbc45e4985296901a6e7945ec649bcd328494656c35dfb9b31ada"
+        },
+        {
+          "sourceId": "aiSaiaKnownIssues",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T08:01:09.861611Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues | SAIA-9918 Cloud Connected access and 2.1.1 workaround | HTTP 200 | 143787 bytes | SHA-256 0eafc13391ddd45e0a01755271f1266e2bf6fc825c26e4b351ecf2f9b2a08dd7"
+        }
+      ],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Plan for SAIA Agent Mode.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:17:58.091302Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "advisor.itsi-versions",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-05T08:01:03.225741Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiSaiaAbout",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:58:06.945214Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant | Requirements; features; ITSI subagent; where the assistant runs | HTTP 200 | 162738 bytes | SHA-256 964fb2ea4b313eec86db65d73be438cdfda817954f75780e76b9763c690b78cf"
+        },
+        {
+          "sourceId": "aiSaiaInstall",
+          "outcome": "blocked",
+          "retrievedAt": "2026-12-05T08:01:03.225741Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers | FedRAMP deployments; supported regions; version compatibility | HTTP None | 0 bytes | SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Check ITSI assistant dependencies.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:17:58.091681Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "advisor.soc-workflow",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "es-editions-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Untangle ES AI SOC requirements.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:17:58.094666Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "exact.identity",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Exact package identity, branch and ordering.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:17:58.086958Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "exact.capabilities",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Exact feature status and documentation corrections.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:17:58.088712Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "exact.branch-security",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Exact branch remediation for the pilot advisory scope.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:17:58.088936Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "exact.uf-useack",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Exact UF regression, receiver condition and fix.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:17:58.089021Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "exact.uncertainty-parity",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Legacy TLS conflict and exact comparison qualifications.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:17:58.090371Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "ai.discovery",
+      "disposition": "deferred",
+      "qualification": "Fresh vendor Help check covered the versioned SPL and ITSI assistant, ES 8.8 agent table, Observability Assistant and distinct troubleshooting agent. SAIA 2.4.0 release headings establish Cloud Connected Enterprise 10.4+ and Cloud Connect 2.0+, and core SPL in supported High environments with no Agent Mode. Current ES 8.8 agent topic is substantive; two older ES routes still return 404. Official domain search revealed no new row in this bounded pass; distinct Agent Observability is not the RCA agent, and A2A remains an Assistant access path. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": "2026-12-05T07:59:57.052Z",
+      "retrievedAt": "2026-12-05T07:59:57.052Z",
+      "assessedAt": "2026-12-05T08:01:20.330760Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiSaiaAbout",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:58:06.945214Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant | Requirements; features; ITSI subagent; where the assistant runs | HTTP 200 | 162738 bytes | SHA-256 964fb2ea4b313eec86db65d73be438cdfda817954f75780e76b9763c690b78cf"
+        },
+        {
+          "sourceId": "aiEsAgents88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:58:07.091655Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security | Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage and Response, Malware/Phishing and SOP agents; agentic chat model note | HTTP 200 | 197110 bytes | SHA-256 4d7294a50e447f8da0bfd209fd7b7602ae210be83dfb5382c9db047b93eb183d"
+        },
+        {
+          "sourceId": "aiObsAssistant",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:58:12.778953Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud | Availability; supported realms and product areas; access; context limitations; data sharing and use | HTTP 200 | 162578 bytes | SHA-256 0aa474ccf77b377c5986dc57e304c4289553b7126f71c37c9ad28361d40a858f"
+        },
+        {
+          "sourceId": "aiObsRca",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:59:57.052Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan | Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans | HTTP None | 0 bytes | SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 | Official indexed Availability and RCA sections: non-government realms; default metrics; manual start / organization opt-in; remediation plans only for Kubernetes alerts."
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "ai-availability-backlog",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaAbout",
+            "aiEsAgents88",
+            "aiObsAssistant",
+            "aiObsRca"
+          ],
+          "assessedAt": "2026-12-05T08:01:20.330760Z",
+          "evidence": "Fresh vendor Help check covered the versioned SPL and ITSI assistant, ES 8.8 agent table, Observability Assistant and distinct troubleshooting agent. SAIA 2.4.0 release headings establish Cloud Connected Enterprise 10.4+ and Cloud Connect 2.0+, and core SPL in supported High environments with no Agent Mode. Current ES 8.8 agent topic is substantive; two older ES routes still return 404. Official domain search revealed no new row in this bounded pass; distinct Agent Observability is not the RCA agent, and A2A remains an Assistant access path.",
+          "qualification": "Search for new official release or capability documentation within the curated matrix and check discovery/rollout gaps. Record what was searched, even when no further evidence is found; coordinate ES and regional follow-up."
+        }
+      ],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Public discovery and unresolved AI matrix scope.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:15:19.983053Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "ai.saia-itsi",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for SAIA and ITSI capabilities and prerequisites.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:17:58.092492Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "ai.observability-capabilities",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Observability AI capability and access scope.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:19:30.457344Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "release-guide.enterprise",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-05T07:58:56.065137Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "enterprise106Notes",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:58:22.050045Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6 | What’s New headings and maintenance-release markers | HTTP 200 | 170081 bytes | SHA-256 5a4de1877cf390c4ffe2376e785ba7942545e587f612d68b4f381c04a218b52f"
+        },
+        {
+          "sourceId": "enterprise106Upgrade",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:58:56.065137Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/how-to-upgrade-splunk-enterprise | Supported upgrade paths and upgrade planning | HTTP 200 | 178385 bytes | SHA-256 0e21ad7cc6dd5ceda271ac67c1a2dae5d179255552b9950ff27105e903ec86a9"
+        }
+      ],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Splunk Enterprise upgrade paths.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:19:30.457321Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "release-guide.cloud",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-05T07:59:05.234172Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "cloud107Notes",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:59:05.140755Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.7/splunk-cloud-platform-release-notes/whats-new | What’s New and release headings | HTTP 200 | 157878 bytes | SHA-256 a25e5421910812dc39a196649ec6d69e235e220d58f8a2d848470aeeb83e28d9"
+        },
+        {
+          "sourceId": "service107",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:59:05.234172Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Splunk Cloud Platform versions and feature availability | HTTP 200 | 509468 bytes | SHA-256 364ae35c814fa7bb4c587e113997e174dad3f649b48b71824757abf4c6e9b218"
+        }
+      ],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Splunk Cloud Platform milestones.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:17:14.305614Z",
+        "disposition": "deferred"
+      }
+    },
+    {
+      "capabilityId": "release-guide.enterprise-to-cloud",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Enterprise-to-Cloud migration.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:19:30.457346Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "release-guide.es",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-05T07:59:26.021104Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "rn88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:59:26.021104Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security | What’s New, upgrade caveats and release stage | HTTP 200 | 217526 bytes | SHA-256 70780eb0abde51cd120b203851a4ec79ddbff48990c130dcce36656366a1a5c6"
+        },
+        {
+          "sourceId": "esCompatibility",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:59:25.926988Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix | Enterprise Security compatibility rows | HTTP 200 | 155883 bytes | SHA-256 3f75826431fe1b100fe5f089749fae72ab61c4fb77a40e88b7c074d1b7073d32"
+        },
+        {
+          "sourceId": "service107",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:59:05.234172Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Premium solutions and Splunk-managed service compatibility | HTTP 200 | 509468 bytes | SHA-256 364ae35c814fa7bb4c587e113997e174dad3f649b48b71824757abf4c6e9b218"
+        }
+      ],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Enterprise Security release path.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:19:30.457341Z",
+        "disposition": "deferred"
+      }
+    },
+    {
+      "capabilityId": "release-guide.itsi",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-05T07:59:47.536184Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "itsiPackage",
+          "outcome": "blocked",
+          "retrievedAt": "2026-12-05T07:59:47.536184Z",
+          "evidence": "https://splunkbase.splunk.com/app/1841 | Release history and Enterprise compatibility | HTTP 200 | 260205 bytes | SHA-256 b4aa2ad4988d8163e3b36fb2119ec55740f3a2a02073ad89c2fc90e5c311da0f"
+        },
+        {
+          "sourceId": "itsiCompatibility",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:59:25.926988Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix | ITSI compatibility rows | HTTP 200 | 155883 bytes | SHA-256 3f75826431fe1b100fe5f089749fae72ab61c4fb77a40e88b7c074d1b7073d32"
+        },
+        {
+          "sourceId": "itsiRelatedApps",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:59:45.796831Z",
+          "evidence": "https://help.splunk.com/en/splunk-it-service-intelligence/splunk-it-service-intelligence/install-and-upgrade/5.0/planning/itsi-compatibility-with-related-apps-and-add-ons | Related apps and add-ons compatibility | HTTP 200 | 159508 bytes | SHA-256 4be3b0189c75ff80b220edb7e05d3d1bfbacb8f31ae5bef62f975ebd328ac2d3"
+        },
+        {
+          "sourceId": "service107",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:59:05.234172Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Premium solutions and Splunk-managed service compatibility | HTTP 200 | 509468 bytes | SHA-256 364ae35c814fa7bb4c587e113997e174dad3f649b48b71824757abf4c6e9b218"
+        }
+      ],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for ITSI release path.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:17:14.312444Z",
+        "disposition": "deferred"
+      }
+    },
+    {
+      "capabilityId": "release-guide.observability",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-05T08:00:41.450217Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "observabilityNotes",
+          "outcome": "blocked",
+          "retrievedAt": "2026-12-05T08:00:40.585057Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/release-notes-overview | Latest monthly release-note headings and component changes | HTTP None | 0 bytes | SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "sourceId": "collectorDocs",
+          "outcome": "blocked",
+          "retrievedAt": "2026-12-05T08:00:40.584334Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/manage-data/splunk-distribution-of-the-opentelemetry-collector/get-started-with-the-splunk-distribution-of-the-opentelemetry-collector | Collector installation, deployment and linked component releases | HTTP None | 0 bytes | SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "sourceId": "o11y",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T08:00:41.450217Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description | Available components, regions and realms | HTTP 200 | 237834 bytes | SHA-256 ff19756e9bd3b7ce73022c0b72776bfcf8dab17603794a23941efaeb10c20aa7"
+        }
+      ],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Observability Cloud milestones and components.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:17:14.312827Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "release-guide.soar",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-05T07:59:58.367842Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "cloud88Ga",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:59:54.376359Z",
+          "evidence": "https://help.splunk.com/en/splunk-soar/soar-cloud/release-notes/splunk-soar-cloud-release-notes/welcome-to-splunk-soar-cloud | Current release and Cloud release history | HTTP 200 | 417437 bytes | SHA-256 d4ae77b6e0a337ea773921a70318b1627f9bbe883314a85e63b7a98920a569b3"
+        },
+        {
+          "sourceId": "on87",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:59:54.152750Z",
+          "evidence": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.7.0/splunk-soar-on-premises-release-notes/welcome-to-splunk-soar-on-premises | On-premises release version, changes and prerequisites | HTTP 200 | 145569 bytes | SHA-256 c574567d29464ff3e40bc90568e1ef18a7ce11910d011cbe581744605171b180"
+        },
+        {
+          "sourceId": "path87",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:59:58.334338Z",
+          "evidence": "https://help.splunk.com/en/splunk-soar/soar-on-premises/install-and-upgrade-soar-on-premises/8.7.0/upgrade-splunk-soar-on-premises/upgrade-path-for-splunk-soar-on-premises-unprivileged-installations | Supported paths for unprivileged on-premises installations | HTTP 200 | 219928 bytes | SHA-256 5a2256882ab1aceb2b0154fa198e67072530dba4862be3aa277d8d396275b606"
+        },
+        {
+          "sourceId": "cloud88Service",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-05T07:59:58.367842Z",
+          "evidence": "https://help.splunk.com/en/splunk-soar/soar-cloud/soar-cloud-service-description/the-splunk-soar-service/splunk-soar-cloud-introduction | SOAR Cloud service availability and supported versions | HTTP 200 | 239727 bytes | SHA-256 b0e8f84236b7ecab977fb5444f4bbe4bde2d660d7b3afa04f55c631f2106f81c"
+        }
+      ],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for SOAR Cloud and on-premises release paths.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:19:30.457338Z",
+        "disposition": "deferred"
+      }
+    },
+    {
+      "capabilityId": "release-guide.universal-forwarder",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Universal Forwarder upgrade paths.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:17:58.085555Z",
+        "disposition": "assessed-no-change"
+      }
+    },
+    {
+      "capabilityId": "release-guide.heavy-forwarder",
+      "disposition": "deferred",
+      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "discoveredAt": null,
+      "retrievedAt": null,
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [],
+      "assessments": [],
+      "publicOriginEvidence": [],
+      "followUp": {
+        "owner": "version-release-watch",
+        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Heavy Forwarder upgrade paths.",
+        "reviewBy": "2026-12-06"
+      },
+      "lastVerifiedEvidence": {
+        "coverage": "docs/audits/2026-12-04-version-release-watch-review-53009802277996-coverage.json",
+        "assessmentAt": "2026-12-04T08:17:58.086355Z",
+        "disposition": "assessed-no-change"
+      }
+    }
+  ],
+  "validation": {
+    "checks": []
+  },
+  "publication": {
+    "claimedDelivered": false,
+    "status": "held"
+  },
+  "recordedAt": "2026-12-05T08:01:20.647Z",
+  "auditBindings": [
+    {
+      "file": "docs/audits/2026-12-05-version-release-watch-review-198246295088985-sources.json",
+      "reviewDigest": "5dfcf7f19b4a2e59cf84ec38859a40a6e538854faf39a121d4864a842348bda0"
+    }
+  ],
+  "reviewDigest": "2dbcb19ddff5aece0e3f826413bd77dfb1aefbe31ab7066bf84e5148ecbc4029"
+}
