@@ -27,7 +27,7 @@
     "qualification": "The displayed prior result has a distinct run identity. Association with this occurrence failed. No coverage is credited from it."
   },
   "handoffObservation": null,
-  "batch": "fedramp-first",
+  "batch": "seven-sections",
   "baseline": {
     "commit": "42fd8f76c62120cee135cc418c92ef31f1dde8f4",
     "tree": "37a56bedd85d554f93f0f124964930d72030c542",
@@ -55,10 +55,10 @@
     {
       "capabilityId": "advisor.soc-workflow",
       "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint.",
+      "qualification": "Supporting assessment: current 8.8 renamed aggregate and parent articles are substantive; two retired links are separately blocked. Aggregate Cloud 10.2.x+/ES8.6+ versus detailed ES8.7+ remains conflicting. Current Triage Premier and CMP prerequisites are distinct from historical 8.7 lower-edition wording. Response Controlled Availability is separate from 8.8 product GA; availability Cloud-only conflicts with CMP compatibility bullets. Parent 200 analyses/day and 20 revisions per investigation differs from linked Triage first ten per detection batch, approximately 200 findings/day, existing-only and no rerun. Response requires frontier models, paired SOAR and inherited connector, action and asset permissions; no rerun/later findings. Exact pairing, per-agent rollout, entitlement and customer authorization excluded. ES admission is overdue and is not refreshed by this supporting review. Both actual current-clock visitor reports showed needs_review instead of the expected conflicting decision; no successful Advisor exports and no admission credit.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-05T10:02:16.305351Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-05T10:03:52.350155Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -111,11 +111,29 @@
           "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions | Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings | HTTP 200 | 137968 bytes | SHA-256 206599662409a4e727b4ca63afc9e078ad92f84816fdf04bff1d4545571c94d9"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "ai-es-soc",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiEsAgents88",
+            "aiEsSocTask88",
+            "aiEsSocTask87",
+            "aiEsRelease88",
+            "aiEsTriageNote88",
+            "aiSaiaInstall",
+            "aiEsRegions88",
+            "aiEsEditions"
+          ],
+          "assessedAt": "2026-12-05T10:03:52.350155Z",
+          "evidence": "Supporting assessment: current 8.8 renamed aggregate and parent articles are substantive; two retired links are separately blocked. Aggregate Cloud 10.2.x+/ES8.6+ versus detailed ES8.7+ remains conflicting. Current Triage Premier and CMP prerequisites are distinct from historical 8.7 lower-edition wording. Response Controlled Availability is separate from 8.8 product GA; availability Cloud-only conflicts with CMP compatibility bullets. Parent 200 analyses/day and 20 revisions per investigation differs from linked Triage first ten per detection batch, approximately 200 findings/day, existing-only and no rerun. Response requires frontier models, paired SOAR and inherited connector, action and asset permissions; no rerun/later findings. Exact pairing, per-agent rollout, entitlement and customer authorization excluded. ES admission is overdue and is not refreshed by this supporting review.",
+          "qualification": "Assessed deployment-specific prerequisites, the current Cloud version discrepancy and the corrected historical Triage wording. Exclusions: Exact SOAR pairing, agent-specific regional rollout, component entitlement and customer authorization remain separate."
+        }
+      ],
       "publicOriginEvidence": [],
       "followUp": {
         "owner": "es-editions-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Untangle ES AI SOC requirements.",
+        "action": "ES Editions Watch owns overdue admission; CSP and Guidance support review of exact regional/deployment dependencies and repeat the registered Advisor answer/citation at both origins and exports.",
         "reviewBy": "2026-12-06"
       },
       "lastVerifiedEvidence": {
@@ -126,13 +144,13 @@
     },
     {
       "capabilityId": "ai.regional-platform",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "disposition": "assessed-no-change",
+      "qualification": "The full registered 2.3.6 About and Cloud installer service-region tables contain 22 and 21 rows respectively. All common names and dates match. Only About lists AWS EU Dublin, dated June 28, 2024. The 2.4.0 pair repeats the same difference. Both reader origins preserve the uncertainty around base SPL in Dublin and the narrower Agent Mode, Model Runtime, Cloud Connected and ITSI evidence.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-05T10:01:43.737038Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-05T10:03:26.717276Z",
       "publishedAt": null,
-      "liveVerifiedAt": null,
+      "liveVerifiedAt": "2026-12-05T10:03:30.067Z",
       "retrievals": [
         {
           "sourceId": "aiSaiaInstall",
@@ -189,28 +207,382 @@
           "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues | SAIA-9918 Cloud Connected access and 2.1.1 workaround | HTTP 200 | 143787 bytes | SHA-256 f19920de89ae06e8d3c8d3b766cb2dd08363b974189d7518142c9552650b78ad"
         }
       ],
-      "assessments": [],
-      "publicOriginEvidence": [],
-      "followUp": {
-        "owner": "csp-fedramp-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for SAIA and ITSI feature-specific region and regulated scope.",
-        "reviewBy": "2026-12-06"
+      "assessments": [
+        {
+          "claimId": "saia-spl-service-regions",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaInstall",
+            "aiSaiaAbout",
+            "aiHighAnnouncement20261019"
+          ],
+          "assessedAt": "2026-12-05T10:03:26.717276Z",
+          "evidence": "Read both full Supported regions tables, including 17 common AWS and four common Azure labels. The June 28, 2024 Dublin row is in About only. Core SPL in Dublin remains unconfirmed. The October 19 High announcement is an independently scoped eligibility statement.",
+          "qualification": "Base SAIA AI-service regions, provider mappings and evidence version; preserve commercial and regulated qualifications."
+        },
+        {
+          "claimId": "ai-service-region-mappings",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaInstall",
+            "aiSaiaAbout"
+          ],
+          "assessedAt": "2026-12-05T10:03:26.717276Z",
+          "evidence": "The four common Azure AI-service names are AP Japan, UK South, US East and US West. Keep these exact service labels separate from tenant location and from inference and data-storage geography. For AWS Sydney, Model Runtime says inference uses Microsoft’s APAC Data Zone, including locations outside Australia. Data at rest follows the separate Azure geography, subject to documented exceptions.",
+          "qualification": "Preserve AI service-location mappings and distinguish them from the tenant host or implied processing residency."
+        },
+        {
+          "claimId": "ai-regulated-boundaries",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaInstall",
+            "aiHighAnnouncement20261019",
+            "aiEsRegions88",
+            "aiObsAssistant"
+          ],
+          "assessedAt": "2026-12-05T10:03:26.717276Z",
+          "evidence": "The 2.3.6 installer qualifies limited IL2 with no Agent Mode, training/fine-tuning default off and Splunk-hosted models only. The October 19 announcement and 2.4.0 release notes independently qualify core SPL authoring and explanation in eligible High environments and exclude Agent Mode. The ES regional GovCloud exceptions and Observability realm lists cannot establish Platform feature availability or offering/customer authorization.",
+          "qualification": "Separate the documented feature-level regulated boundary from offering authorization. Preserve exclusions and unknowns."
+        },
+        {
+          "claimId": "saia-agent-service-regions",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaAgentMode",
+            "aiSaiaModelRuntime"
+          ],
+          "assessedAt": "2026-12-05T10:03:26.717276Z",
+          "evidence": "The feature-specific guide lists 15 AWS Agent Mode regions including Dublin and Sydney and requires Platform 10.1.x+, enablement and Model Runtime. The separate Model Runtime table documents Dublin Global starting at 2.3.0, without a zone/country routing guarantee, and Sydney Data zone starting at 2.0.0. A third-party inference runtime requires separate opt-in; the hosted/AI tier path has different conditions.",
+          "qualification": "Agent Mode and Model Runtime have their own region evidence; derive no feature inheritance from the base assistant."
+        },
+        {
+          "claimId": "saia-agent-cloud-connected",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaAgentMode",
+            "aiSaiaModelRuntime",
+            "aiSaiaCloudConnected",
+            "aiSaiaKnownIssues"
+          ],
+          "assessedAt": "2026-12-05T10:03:26.717276Z",
+          "evidence": "Conditional Agent Mode enablement instructions and their region/certificate prerequisites remain distinct from the Cloud Connected installer and SAIA-9918, which exclude Enterprise versions of the app 2.2.0–2.3.6 in that path. The 2.1.1 fallback requires repeated token setup and lacks Agent Mode. The released 2.4.0 installer requires paid Enterprise 10.4+, Cloud Connect 2.0+, fresh setup, STC/OAuth signing certificate, admin capabilities, verified email, supported commercial AWS region and outbound HTTPS. Installation is independently qualified from feature access and Global/Data zone routing.",
+          "qualification": "Cloud Connected Agent Mode regional/runtime availability and compatibility stay independently scoped."
+        },
+        {
+          "claimId": "itsi-subagent-regional-qualification",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaAbout",
+            "aiSaiaInstall"
+          ],
+          "assessedAt": "2026-12-05T10:03:26.717276Z",
+          "evidence": "About lists ITSI 5.0.0+, MCP Server 1.2.1+, SAIA 2.2.0+ and six functions for triaging ITSI episodes. These floors do not supersede SAIA-10157, which documents the exact 2.3.6 / MCP 2.1.0 incompatibility. Neither About’s ITSI subsection nor the installer asserts independent Dublin rollout. Base and feature region policies remain separate.",
+          "qualification": "Keep ITSI-specific regional enablement unresolved where a public scoped source does not establish it."
+        }
+      ],
+      "publicOriginEvidence": [
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-apex.json",
+          "receiptSha256": "ef91a78b8426c50385d939cb917b7753334b255865a7f6768b0451a33cc7bbae",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:01:01.611Z",
+          "routeId": "ai-high",
+          "sourceId": "aiHighAnnouncement20261019",
+          "htmlSha256": "fd64dc013efabcf6700dbbd8ca21a6a955e7fdc00a6f4a92b83d06db0f800e3b",
+          "pdfSha256": "924517208364870f9721fdeebf078271dc1554123a438b0e040b808e269f81dc"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-www.json",
+          "receiptSha256": "ba3e55fd33f802560fa4dfdae6881c2225e8f656ba1590d7f9b8644a965e7b02",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:02:29.112Z",
+          "routeId": "ai-high",
+          "sourceId": "aiHighAnnouncement20261019",
+          "htmlSha256": "350881cb2970d3b94611837a0a5611eb058c0e5b735abff010609ecfcb5f854c",
+          "pdfSha256": "a9426df297256c89af9c8af4a39d6608610602913d2456afacf16c6926cd5016"
+        },
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-apex.json",
+          "receiptSha256": "ef91a78b8426c50385d939cb917b7753334b255865a7f6768b0451a33cc7bbae",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:01:53.056Z",
+          "routeId": "ai-platform-dublin",
+          "sourceId": "aiSaiaAbout",
+          "htmlSha256": "687523f865aaa62b982517dbdbe6b337c10cc78cc57249e49050ddff5823efa0",
+          "pdfSha256": "c34513c8e26dfed49b376ceb4e01029b103284a2776c1d68e3d80745e44a14de"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-www.json",
+          "receiptSha256": "ba3e55fd33f802560fa4dfdae6881c2225e8f656ba1590d7f9b8644a965e7b02",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:03:17.743Z",
+          "routeId": "ai-platform-dublin",
+          "sourceId": "aiSaiaAbout",
+          "htmlSha256": "f1d15bac310459904f78239a7fd37691c33b541664c6f7d4338f47440c66bf9c",
+          "pdfSha256": "0f88966883b377c68b0f23e85cbcb00f81a092e1a16baa8c4ddfce9f21eef246"
+        },
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-apex.json",
+          "receiptSha256": "ef91a78b8426c50385d939cb917b7753334b255865a7f6768b0451a33cc7bbae",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:01:53.056Z",
+          "routeId": "ai-platform-dublin",
+          "sourceId": "aiSaiaInstall",
+          "htmlSha256": "687523f865aaa62b982517dbdbe6b337c10cc78cc57249e49050ddff5823efa0",
+          "pdfSha256": "c34513c8e26dfed49b376ceb4e01029b103284a2776c1d68e3d80745e44a14de"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-www.json",
+          "receiptSha256": "ba3e55fd33f802560fa4dfdae6881c2225e8f656ba1590d7f9b8644a965e7b02",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:03:17.743Z",
+          "routeId": "ai-platform-dublin",
+          "sourceId": "aiSaiaInstall",
+          "htmlSha256": "f1d15bac310459904f78239a7fd37691c33b541664c6f7d4338f47440c66bf9c",
+          "pdfSha256": "0f88966883b377c68b0f23e85cbcb00f81a092e1a16baa8c4ddfce9f21eef246"
+        },
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-apex.json",
+          "receiptSha256": "ef91a78b8426c50385d939cb917b7753334b255865a7f6768b0451a33cc7bbae",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:01:53.056Z",
+          "routeId": "ai-platform-dublin",
+          "sourceId": "aiSaiaAgentMode",
+          "htmlSha256": "687523f865aaa62b982517dbdbe6b337c10cc78cc57249e49050ddff5823efa0",
+          "pdfSha256": "c34513c8e26dfed49b376ceb4e01029b103284a2776c1d68e3d80745e44a14de"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-www.json",
+          "receiptSha256": "ba3e55fd33f802560fa4dfdae6881c2225e8f656ba1590d7f9b8644a965e7b02",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:03:17.743Z",
+          "routeId": "ai-platform-dublin",
+          "sourceId": "aiSaiaAgentMode",
+          "htmlSha256": "f1d15bac310459904f78239a7fd37691c33b541664c6f7d4338f47440c66bf9c",
+          "pdfSha256": "0f88966883b377c68b0f23e85cbcb00f81a092e1a16baa8c4ddfce9f21eef246"
+        },
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-apex.json",
+          "receiptSha256": "ef91a78b8426c50385d939cb917b7753334b255865a7f6768b0451a33cc7bbae",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:01:58.541Z",
+          "routeId": "ai-itsi-dublin",
+          "sourceId": "aiSaiaAbout",
+          "htmlSha256": "4b1fe5dde24d34829f86ce259e40779df906374b86ecc762ec7d2f94028a8f6a",
+          "pdfSha256": "eb8e804a9824ad8e3a58f715c1003ad72d48675d95c0bb76b4803de13e3061e4"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-www.json",
+          "receiptSha256": "ba3e55fd33f802560fa4dfdae6881c2225e8f656ba1590d7f9b8644a965e7b02",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:03:24.441Z",
+          "routeId": "ai-itsi-dublin",
+          "sourceId": "aiSaiaAbout",
+          "htmlSha256": "b0be797108ad84a3bfe932a3b415717f5fa4adf34621bd7436da993fe7447c70",
+          "pdfSha256": "fec29afe88ee0c83751a1603876ced602a2acc7d8bc15dc1cfeabd63b3205980"
+        },
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-apex.json",
+          "receiptSha256": "ef91a78b8426c50385d939cb917b7753334b255865a7f6768b0451a33cc7bbae",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:01:01.611Z",
+          "routeId": "ai-high",
+          "sourceId": "aiHighAnnouncement20261019",
+          "htmlSha256": "fd64dc013efabcf6700dbbd8ca21a6a955e7fdc00a6f4a92b83d06db0f800e3b",
+          "pdfSha256": "924517208364870f9721fdeebf078271dc1554123a438b0e040b808e269f81dc"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-www.json",
+          "receiptSha256": "ba3e55fd33f802560fa4dfdae6881c2225e8f656ba1590d7f9b8644a965e7b02",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:02:29.112Z",
+          "routeId": "ai-high",
+          "sourceId": "aiHighAnnouncement20261019",
+          "htmlSha256": "350881cb2970d3b94611837a0a5611eb058c0e5b735abff010609ecfcb5f854c",
+          "pdfSha256": "a9426df297256c89af9c8af4a39d6608610602913d2456afacf16c6926cd5016"
+        },
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-apex.json",
+          "receiptSha256": "ef91a78b8426c50385d939cb917b7753334b255865a7f6768b0451a33cc7bbae",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:02:08.662Z",
+          "routeId": "ai-platform-sydney-runtime",
+          "sourceId": "aiSaiaModelRuntime",
+          "htmlSha256": "2e553eef81b67da7cf2ce519ccc4de16c078accda756d6dd23a6717dc02cbe06",
+          "pdfSha256": "1acd4e44d11ea983cb24bb49c6b5501431f1d4e3ab7b16e25b04046942969000"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-www.json",
+          "receiptSha256": "ba3e55fd33f802560fa4dfdae6881c2225e8f656ba1590d7f9b8644a965e7b02",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:03:30.067Z",
+          "routeId": "ai-platform-sydney-runtime",
+          "sourceId": "aiSaiaModelRuntime",
+          "htmlSha256": "f73eef5508b9b561af68b8442de903f17c143d69af61aa98c745e942d4bd8e66",
+          "pdfSha256": "818fde8399e8b60c1fbc05a1777c50864043874a306f6331ed1215c2ac0b9ab6"
+        },
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-apex.json",
+          "receiptSha256": "ef91a78b8426c50385d939cb917b7753334b255865a7f6768b0451a33cc7bbae",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:01:58.541Z",
+          "routeId": "ai-itsi-dublin",
+          "sourceId": "aiSaiaAbout",
+          "htmlSha256": "4b1fe5dde24d34829f86ce259e40779df906374b86ecc762ec7d2f94028a8f6a",
+          "pdfSha256": "eb8e804a9824ad8e3a58f715c1003ad72d48675d95c0bb76b4803de13e3061e4"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-www.json",
+          "receiptSha256": "ba3e55fd33f802560fa4dfdae6881c2225e8f656ba1590d7f9b8644a965e7b02",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:03:24.441Z",
+          "routeId": "ai-itsi-dublin",
+          "sourceId": "aiSaiaAbout",
+          "htmlSha256": "b0be797108ad84a3bfe932a3b415717f5fa4adf34621bd7436da993fe7447c70",
+          "pdfSha256": "fec29afe88ee0c83751a1603876ced602a2acc7d8bc15dc1cfeabd63b3205980"
+        }
+      ],
+      "readerReview": {
+        "question": "Which SPL assistance functions does the GovCloud announcement cover?",
+        "routeId": "ai-high",
+        "region": "#ai-saia-spl",
+        "sourceId": "aiHighAnnouncement20261019",
+        "answer": "FedRAMP High authorization for AI Assistant SPL authoring and explanation.",
+        "claimIds": [
+          "saia-spl-service-regions"
+        ],
+        "sourceSection": "Expanding Capabilities in AWS GovCloud with FedRAMP High; SPL authoring and explanation",
+        "checkedAt": "2026-12-05T10:02:29.112Z"
       },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-04-csp-fedramp-watch-review-11439891050797-coverage.json",
-        "assessmentAt": "2026-12-04T10:06:55.583057Z",
-        "disposition": "assessed-no-change"
-      }
+      "additionalReaderReviews": [
+        {
+          "question": "Does the 2.3.6 overview list the Dublin region?",
+          "routeId": "ai-platform-dublin",
+          "region": "#ai-saia-spl",
+          "sourceId": "aiSaiaAbout",
+          "answer": "The SAIA 2.3.6 overview lists AWS Dublin.",
+          "claimIds": [
+            "ai-service-region-mappings"
+          ],
+          "sourceSection": "Requirements; features; ITSI subagent; where the assistant runs",
+          "checkedAt": "2026-12-05T10:03:17.743Z"
+        },
+        {
+          "question": "Does the Cloud installer confirm base SPL assistance in Dublin?",
+          "routeId": "ai-platform-dublin",
+          "region": "#ai-saia-spl",
+          "sourceId": "aiSaiaInstall",
+          "answer": "The 2.3.6 Cloud installer omits Dublin from its supported regions. Base SPL assistance in Dublin remains unconfirmed.",
+          "claimIds": [
+            "ai-service-region-mappings"
+          ],
+          "sourceSection": "FedRAMP deployments; supported regions; version compatibility",
+          "checkedAt": "2026-12-05T10:03:17.743Z"
+        },
+        {
+          "question": "What does the Agent Mode feature guide establish for Dublin?",
+          "routeId": "ai-platform-dublin",
+          "region": "#ai-saia-agent",
+          "sourceId": "aiSaiaAgentMode",
+          "answer": "The selected AWS location is listed specifically for Agent Mode.",
+          "claimIds": [
+            "saia-agent-service-regions"
+          ],
+          "sourceSection": "Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites",
+          "checkedAt": "2026-12-05T10:03:17.743Z"
+        },
+        {
+          "question": "Does the ITSI subagent have its own documented Dublin rollout?",
+          "routeId": "ai-itsi-dublin",
+          "region": "#ai-itsi-subagent",
+          "sourceId": "aiSaiaAbout",
+          "answer": "The ITSI subagent has no separately documented Dublin rollout.",
+          "claimIds": [
+            "itsi-subagent-regional-qualification"
+          ],
+          "sourceSection": "Requirements; features; ITSI subagent; where the assistant runs",
+          "checkedAt": "2026-12-05T10:03:24.441Z"
+        },
+        {
+          "question": "Which SAIA 2.4.0 functions do the FedRAMP High release notes document?",
+          "routeId": "ai-high",
+          "region": "#ai-saia-spl",
+          "sourceId": "aiHighAnnouncement20261019",
+          "answer": "The SAIA 2.4.0 release notes document core SPL generation and explanation in supported FedRAMP High environments and explicitly exclude Agent Mode.",
+          "claimIds": [
+            "saia-spl-service-regions"
+          ],
+          "reportAnswer": "The SAIA 2.4.0 release notes document core SPL generation and explanation in supported FedRAMP High environments and explicitly exclude Agent Mode.",
+          "sourceSection": "Expanding Capabilities in AWS GovCloud with FedRAMP High; SPL authoring and explanation",
+          "checkedAt": "2026-12-05T10:02:29.112Z"
+        },
+        {
+          "question": "Where can Model Runtime process inference for the AWS Sydney service location?",
+          "routeId": "ai-platform-sydney-runtime",
+          "region": "#ai-saia-agent",
+          "sourceId": "aiSaiaModelRuntime",
+          "answer": "For AWS Sydney, Model Runtime inference uses the Microsoft APAC Data Zone, which includes locations outside Australia.",
+          "claimIds": [
+            "saia-agent-service-regions"
+          ],
+          "sourceSection": "Supported regions; Feature availability and region standard; Using Model Runtime; Turn Model Runtime on or off",
+          "checkedAt": "2026-12-05T10:03:30.067Z"
+        },
+        {
+          "question": "What exact MCP compatibility exception does Splunk document for SAIA 2.3.6?",
+          "routeId": "ai-itsi-dublin",
+          "region": "#ai-itsi-subagent",
+          "sourceId": "aiSaiaAbout",
+          "answer": "Splunk documents SAIA 2.3.6 as incompatible with MCP 2.1.0 in SAIA-10157.",
+          "claimIds": [
+            "itsi-subagent-regional-qualification"
+          ],
+          "sourceSection": "Requirements; features; ITSI subagent; where the assistant runs",
+          "checkedAt": "2026-12-05T10:03:24.441Z"
+        }
+      ]
     },
     {
       "capabilityId": "ai.regional-es",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "disposition": "assessed-no-change",
+      "qualification": "Read all Essentials, Premier and Cloud Connect AWS rows and GCP/Azure scope, plus the individual Assistant compatibility passage. Essentials Cloud excludes Calgary, Stockholm and both GovCloud regions for Assistant/SOC; Premier Calgary and both GovCloud exclusions differ from Cloud Connect Montreal exception with Calgary unqualified. The Cloud Connect table itself does not split by edition, so it cannot establish Essentials CMP Calgary. Editions overview includes Cloud Connect on-premises in both editions; CMP Cloud Connect setup floors are Platform10.4+, ES8.8+, Cloud Connect2.0+ and SAIA2.4+, with license, certificate, activation and separate feature-region eligibility. GCP/Azure ES and SOAR only in named Cloud regions, Oregon SOAR excepted. No standalone CMP GovCloud or component entitlement is inferred.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-05T10:01:58.452380Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-05T10:03:52.350138Z",
       "publishedAt": null,
-      "liveVerifiedAt": null,
+      "liveVerifiedAt": "2026-12-05T10:03:35.256Z",
       "retrievals": [
         {
           "sourceId": "aiEsRegions88",
@@ -237,28 +609,129 @@
           "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected | Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data | HTTP 200 | 178951 bytes | SHA-256 0fe2ba4690770c8bbda415969406a66e7db5a24218211124472ffe61fc692fec"
         }
       ],
-      "assessments": [],
-      "publicOriginEvidence": [],
-      "followUp": {
-        "owner": "csp-fedramp-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for ES AI regional and regulated scope by edition and service.",
-        "reviewBy": "2026-12-06"
+      "assessments": [
+        {
+          "claimId": "es-essentials-ai-regions",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiEsRegions88",
+            "aiEsEditions"
+          ],
+          "assessedAt": "2026-12-05T10:03:52.350138Z",
+          "evidence": "Read all Essentials, Premier and Cloud Connect AWS rows and GCP/Azure scope, plus the individual Assistant compatibility passage. Essentials Cloud excludes Calgary, Stockholm and both GovCloud regions for Assistant/SOC; Premier Calgary and both GovCloud exclusions differ from Cloud Connect Montreal exception with Calgary unqualified. The Cloud Connect table itself does not split by edition, so it cannot establish Essentials CMP Calgary. Editions overview includes Cloud Connect on-premises in both editions; CMP Cloud Connect setup floors are Platform10.4+, ES8.8+, Cloud Connect2.0+ and SAIA2.4+, with license, certificate, activation and separate feature-region eligibility. GCP/Azure ES and SOAR only in named Cloud regions, Oregon SOAR excepted. No standalone CMP GovCloud or component entitlement is inferred.",
+          "qualification": "Essentials regional table and feature-specific exclusions."
+        },
+        {
+          "claimId": "es-premier-ai-regions",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiEsRegions88",
+            "aiEsEditions"
+          ],
+          "assessedAt": "2026-12-05T10:03:52.350138Z",
+          "evidence": "Read all Essentials, Premier and Cloud Connect AWS rows and GCP/Azure scope, plus the individual Assistant compatibility passage. Essentials Cloud excludes Calgary, Stockholm and both GovCloud regions for Assistant/SOC; Premier Calgary and both GovCloud exclusions differ from Cloud Connect Montreal exception with Calgary unqualified. The Cloud Connect table itself does not split by edition, so it cannot establish Essentials CMP Calgary. Editions overview includes Cloud Connect on-premises in both editions; CMP Cloud Connect setup floors are Platform10.4+, ES8.8+, Cloud Connect2.0+ and SAIA2.4+, with license, certificate, activation and separate feature-region eligibility. GCP/Azure ES and SOAR only in named Cloud regions, Oregon SOAR excepted. No standalone CMP GovCloud or component entitlement is inferred.",
+          "qualification": "Premier regional table, regulated/provider and component boundaries."
+        },
+        {
+          "claimId": "es-cloud-connect-ai-regions",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiEsRegions88",
+            "aiEsCloudConnectAgentic88",
+            "aiSaiaCloudConnected"
+          ],
+          "assessedAt": "2026-12-05T10:03:52.350138Z",
+          "evidence": "Read all Essentials, Premier and Cloud Connect AWS rows and GCP/Azure scope, plus the individual Assistant compatibility passage. Essentials Cloud excludes Calgary, Stockholm and both GovCloud regions for Assistant/SOC; Premier Calgary and both GovCloud exclusions differ from Cloud Connect Montreal exception with Calgary unqualified. The Cloud Connect table itself does not split by edition, so it cannot establish Essentials CMP Calgary. Editions overview includes Cloud Connect on-premises in both editions; CMP Cloud Connect setup floors are Platform10.4+, ES8.8+, Cloud Connect2.0+ and SAIA2.4+, with license, certificate, activation and separate feature-region eligibility. GCP/Azure ES and SOAR only in named Cloud regions, Oregon SOAR excepted. No standalone CMP GovCloud or component entitlement is inferred.",
+          "qualification": "Cloud Connected requirements and regional qualifications stay separate from Cloud-only rules."
+        }
+      ],
+      "publicOriginEvidence": [
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-apex.json",
+          "receiptSha256": "ef91a78b8426c50385d939cb917b7753334b255865a7f6768b0451a33cc7bbae",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:01:07.799Z",
+          "routeId": "ai-cmp",
+          "sourceId": "aiEsRegions88",
+          "htmlSha256": "b8accfb93401de783ca04a2350598b15ef0476ca2c00d9d4618fb6821c519b01",
+          "pdfSha256": "2731d2cf03f3bb722c386b947ee50fc8ca607c6f35f67ddc6c0de8a205138d8e"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-www.json",
+          "receiptSha256": "ba3e55fd33f802560fa4dfdae6881c2225e8f656ba1590d7f9b8644a965e7b02",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:02:34.222Z",
+          "routeId": "ai-cmp",
+          "sourceId": "aiEsRegions88",
+          "htmlSha256": "15d9363ca21afeca8e919c7d61fec62ee7c51b9629f75d5d756404819db05c14",
+          "pdfSha256": "6f010da4c49e85b83949bb56afe793cfbc9febb393948eb6b7317c37c65c9bb1"
+        },
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-apex.json",
+          "receiptSha256": "ef91a78b8426c50385d939cb917b7753334b255865a7f6768b0451a33cc7bbae",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:02:16.058Z",
+          "routeId": "ai-es-essentials-connected-calgary",
+          "sourceId": "aiEsEditions",
+          "htmlSha256": "a989c0e7bbf59c816d25fe7b6fdf4765a29fe66a1cce5dac2cc85ffd2c553c71",
+          "pdfSha256": "fa7a8535b26a15ee73e47f2d426c216787f8ea45ab722763526362e28c7c05d5"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-www.json",
+          "receiptSha256": "ba3e55fd33f802560fa4dfdae6881c2225e8f656ba1590d7f9b8644a965e7b02",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:03:35.256Z",
+          "routeId": "ai-es-essentials-connected-calgary",
+          "sourceId": "aiEsEditions",
+          "htmlSha256": "1d0f99ca2026616b88c04846b7cdad8d02046416537077546191bdb42ce64e6b",
+          "pdfSha256": "091e5f10a8ad2352ce6013a68dba6aa7f4b7d2ae852e4da525cf0fd6d98de2b5"
+        }
+      ],
+      "readerReview": {
+        "question": "Does Premier Cloud Connect in Montreal enable the Security AI Assistant?",
+        "routeId": "ai-cmp",
+        "region": "#ai-results",
+        "answer": "The selected ES 8.8 table explicitly excludes this component in Canada Central.",
+        "reportAnswer": "The selected ES 8.8 table explicitly excludes this component in Canada Central.",
+        "sourceId": "aiEsRegions88",
+        "claimIds": [
+          "es-essentials-ai-regions"
+        ],
+        "sourceSection": "Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility",
+        "checkedAt": "2026-12-05T10:02:34.222Z"
       },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-04-csp-fedramp-watch-review-11439891050797-coverage.json",
-        "assessmentAt": "2026-12-04T10:08:36.988580Z",
-        "disposition": "deferred"
-      }
+      "additionalReaderReviews": [
+        {
+          "question": "Does the current editions overview establish Essentials Cloud Connect service in Calgary?",
+          "routeId": "ai-es-essentials-connected-calgary",
+          "region": "#ai-es-assistant",
+          "sourceId": "aiEsEditions",
+          "answer": "The editions overview lists Security AI Assistant with Cloud Connect for Essentials, but the regional table does not establish this edition and region combination.",
+          "claimIds": [
+            "es-essentials-ai-regions"
+          ],
+          "sourceSection": "Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings",
+          "checkedAt": "2026-12-05T10:03:35.256Z"
+        }
+      ]
     },
     {
       "capabilityId": "ai.regional-observability",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "disposition": "assessed-no-change",
+      "qualification": "Assistant availability is separately AWS outside GovCloud and Google Cloud, English, in realms us0/us1/us2/us3/eu0/eu1/eu2/au0/jp0/sg0 with enumerated product areas and organization controls. The service description maps us2 specifically to Google Cloud Oregon and does not identify us3 in the checked realm table. Troubleshooting/RCA independently names non-Governmental realms, standard default metrics (not custom), manual opt-in or support-assisted automatic enablement, and Kubernetes remediation. Do not infer parity with Assistant, provider mappings from adjacent realms, offering authorization or tenant eligibility.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-05T10:02:06.523837Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-05T10:03:52.350152Z",
       "publishedAt": null,
-      "liveVerifiedAt": null,
+      "liveVerifiedAt": "2026-12-05T10:02:39.993Z",
       "retrievals": [
         {
           "sourceId": "aiObsAssistant",
@@ -279,28 +752,80 @@
           "evidence": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description | Available regions or realms; realm-to-region equivalence; available components per realm | HTTP 200 | 237834 bytes | SHA-256 73c4c2777e3dcea4b4052fab78dc4f7aa6f43b450d6976bf073050b149d03663"
         }
       ],
-      "assessments": [],
-      "publicOriginEvidence": [],
-      "followUp": {
-        "owner": "csp-fedramp-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Observability AI region, realm and provider evidence.",
-        "reviewBy": "2026-12-06"
-      },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-04-csp-fedramp-watch-review-11439891050797-coverage.json",
-        "assessmentAt": "2026-12-04T10:08:36.989003Z",
-        "disposition": "assessed-no-change"
+      "assessments": [
+        {
+          "claimId": "observability-ai-regions",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiObsAssistant",
+            "aiObsRca",
+            "aiObsServiceDetails"
+          ],
+          "assessedAt": "2026-12-05T10:03:52.350152Z",
+          "evidence": "Assistant availability is separately AWS outside GovCloud and Google Cloud, English, in realms us0/us1/us2/us3/eu0/eu1/eu2/au0/jp0/sg0 with enumerated product areas and organization controls. The service description maps us2 specifically to Google Cloud Oregon and does not identify us3 in the checked realm table. Troubleshooting/RCA independently names non-Governmental realms, standard default metrics (not custom), manual opt-in or support-assisted automatic enablement, and Kubernetes remediation. Do not infer parity with Assistant, provider mappings from adjacent realms, offering authorization or tenant eligibility.",
+          "qualification": "Map assistant and troubleshooting eligibility separately to documented service regions; retain the regulated exclusion or unknown."
+        },
+        {
+          "claimId": "observability-ai-realm-conflict",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiObsAssistant",
+            "aiObsServiceDetails"
+          ],
+          "assessedAt": "2026-12-05T10:03:52.350152Z",
+          "evidence": "Assistant availability is separately AWS outside GovCloud and Google Cloud, English, in realms us0/us1/us2/us3/eu0/eu1/eu2/au0/jp0/sg0 with enumerated product areas and organization controls. The service description maps us2 specifically to Google Cloud Oregon and does not identify us3 in the checked realm table. Troubleshooting/RCA independently names non-Governmental realms, standard default metrics (not custom), manual opt-in or support-assisted automatic enablement, and Kubernetes remediation. Do not infer parity with Assistant, provider mappings from adjacent realms, offering authorization or tenant eligibility.",
+          "qualification": "Preserve any conflicting or unmapped realm evidence and distinguish it from inferred neighboring availability."
+        }
+      ],
+      "publicOriginEvidence": [
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-apex.json",
+          "receiptSha256": "ef91a78b8426c50385d939cb917b7753334b255865a7f6768b0451a33cc7bbae",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:01:13.308Z",
+          "routeId": "ai-observability-assistant",
+          "sourceId": "aiObsAssistant",
+          "htmlSha256": "023e8f3542a9353d49ebb1efc2030b56b9a5b3f438a32ab1bec36b67753e6158",
+          "pdfSha256": "c4a207743c5ca7ac3508ada8cfc6d7480dd81ba4a757ce83ccf5e4f93fa6582a"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-www.json",
+          "receiptSha256": "ba3e55fd33f802560fa4dfdae6881c2225e8f656ba1590d7f9b8644a965e7b02",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:02:39.993Z",
+          "routeId": "ai-observability-assistant",
+          "sourceId": "aiObsAssistant",
+          "htmlSha256": "a4933029ec13a7d917c9054ffdb45f8a083e6b448a3eed87a69004bbe99bc0ed",
+          "pdfSha256": "f205fe5a94dac647bcf151ef9526abc06203cfcf2bd0a6df2d17da0b6a922c2c"
+        }
+      ],
+      "readerReview": {
+        "question": "Does selecting commercial AWS Virginia establish my Observability Assistant access and authorization?",
+        "routeId": "ai-observability-assistant",
+        "region": "#ai-observability-assistant",
+        "answer": "The selected region maps to a documented commercial Observability realm.",
+        "reportAnswer": "The selected region maps to a documented commercial Observability realm.",
+        "sourceId": "aiObsAssistant",
+        "claimIds": [
+          "observability-ai-regions"
+        ],
+        "sourceSection": "Availability; supported realms and product areas; access; context limitations; data sharing and use",
+        "checkedAt": "2026-12-05T10:02:39.993Z"
       }
     },
     {
       "capabilityId": "cloud-environment.regions",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "disposition": "assessed-no-change",
+      "qualification": "Compared the 10.7 and 10.8 full new-stack provider table, separate Classic row and date-specific change log. Victoria AWS includes Israel; Classic AWS Stockholm and GovCloud IL5 differ from Victoria GovCloud Moderate/High. GCP Victoria Iowa/Frankfurt/Dammam and Azure Phoenix/Virginia/London/Tokyo remain distinct from Classic footprint. The November 6 Israel entry applies to relevant 10.7, not retrospective availability or FR-H Israel. Both EC2 general HTML and linked Markdown returned 403. AWS service-specific indexed endpoint table corroborates Israel il-central-1, Ireland eu-west-1 and GovCloud east/west endpoints only.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-05T10:01:10.109236Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-05T10:03:26.674008Z",
       "publishedAt": null,
-      "liveVerifiedAt": null,
+      "liveVerifiedAt": "2026-12-05T10:02:47.495Z",
       "retrievals": [
         {
           "sourceId": "service107",
@@ -315,28 +840,68 @@
           "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-service-description-change-log | Dated provider and region changes | HTTP 200 | 411585 bytes | SHA-256 7dc8797a48c12a572439c8cd6841d052e05ea393bd16098ac24f41d24e8bac67"
         }
       ],
-      "assessments": [],
-      "publicOriginEvidence": [],
-      "followUp": {
-        "owner": "csp-fedramp-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Cloud providers and regional service availability.",
-        "reviewBy": "2026-12-06"
-      },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-04-csp-fedramp-watch-review-11439891050797-coverage.json",
-        "assessmentAt": "2026-12-04T10:05:08.117305Z",
-        "disposition": "assessed-no-change"
+      "assessments": [
+        {
+          "claimId": "cloud-environment.regions",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "service107",
+            "changes107"
+          ],
+          "assessedAt": "2026-12-05T10:03:26.674008Z",
+          "evidence": "Compared the 10.7 and 10.8 full new-stack provider table, separate Classic row and date-specific change log. Victoria AWS includes Israel; Classic AWS Stockholm and GovCloud IL5 differ from Victoria GovCloud Moderate/High. GCP Victoria Iowa/Frankfurt/Dammam and Azure Phoenix/Virginia/London/Tokyo remain distinct from Classic footprint. The November 6 Israel entry applies to relevant 10.7, not retrospective availability or FR-H Israel. Both EC2 general HTML and linked Markdown returned 403. AWS service-specific indexed endpoint table corroborates Israel il-central-1, Ireland eu-west-1 and GovCloud east/west endpoints only.",
+          "qualification": "AWS, Azure and Google Cloud service regions and named exceptions. Record changes by provider and region; treat provider catalog evidence as distinct from Splunk availability."
+        }
+      ],
+      "publicOriginEvidence": [
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-apex.json",
+          "receiptSha256": "ef91a78b8426c50385d939cb917b7753334b255865a7f6768b0451a33cc7bbae",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:01:20.738Z",
+          "routeId": "cloud-107-aws-israel",
+          "sourceId": "service107",
+          "htmlSha256": "8a1f7236baf0df0e544a7d970a181046d7951466d6eb2c765c728610edba7cb8",
+          "pdfSha256": "8f174ba3371c1cfc0a2df838a81b4db58ff560a91316e3f9e83f4d03dd7c0181"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-www.json",
+          "receiptSha256": "ba3e55fd33f802560fa4dfdae6881c2225e8f656ba1590d7f9b8644a965e7b02",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:02:47.495Z",
+          "routeId": "cloud-107-aws-israel",
+          "sourceId": "service107",
+          "htmlSha256": "f67702d73991a73998dc94c969596d745e9df3ee5b469e8148bd49b177340fd7",
+          "pdfSha256": "bec61372165529b6c8a7afd17a4a30f26abeb7aa91b207d93e6e25889f11c51b"
+        }
+      ],
+      "readerReview": {
+        "question": "Does the Israel location establish Victoria availability for my historical release and every feature?",
+        "routeId": "cloud-107-aws-israel",
+        "region": "#environment-overview",
+        "answer": "Current service evidence, separate from the selected historical release interval.",
+        "reportAnswer": "The Cloud Platform 10.7 service table lists AWS Israel for new Victoria stacks.",
+        "sourceId": "service107",
+        "claimIds": [
+          "cloud-environment.regions"
+        ],
+        "sourceSection": "Available regions and region differences",
+        "checkedAt": "2026-12-05T10:02:47.495Z"
       }
     },
     {
       "capabilityId": "cloud-environment.experience",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "disposition": "assessed-no-change",
+      "qualification": "Read 10.7 Service Details experience and capability sections, 10.6 and 10.8 ACS matrix and compliance prose, maintenance and Ingest Processor sections. Victoria real-time searches default on, Classic requires a ticket; managed upgrade scheduling is separate from ACS view-only maintenance. Both ACS tables order Victoria then Classic and print High No/Yes, while the separate High compliance prose names both and provides a dedicated endpoint. Preserve operation-specific constraints; maintenance requires sc_admin, 8.0.2007+, separate search heads/SHC, and excludes High maintenance operations. Ingest requires provisioned Victoria, no additional customer cloud resources; its regional lookup does not transfer availability to Classic. Service Details S3 row includes Moderate/excludes High and IL5 in both GovCloud regions, while 10.3 change log adds High/IL5 for relevant 10.3; keep both distinct.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-05T10:01:03.099942Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-05T10:03:26.673987Z",
       "publishedAt": null,
-      "liveVerifiedAt": null,
+      "liveVerifiedAt": "2026-12-05T10:02:56.386Z",
       "retrievals": [
         {
           "sourceId": "service107",
@@ -363,17 +928,59 @@
           "evidence": "https://help.splunk.com/en/splunk-cloud-platform/process-data-at-ingest-time/use-ingest-processors/introduction/about-ingest-processor | Ingest Processor availability and deployment prerequisites | HTTP 200 | 165370 bytes | SHA-256 c0def235b2bc625b4c20071d6867322d89177e721441e0110b59d0a73eb77e3f"
         }
       ],
-      "assessments": [],
-      "publicOriginEvidence": [],
-      "followUp": {
-        "owner": "csp-fedramp-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Classic/Victoria and Cloud service controls.",
-        "reviewBy": "2026-12-06"
-      },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-04-csp-fedramp-watch-review-11439891050797-coverage.json",
-        "assessmentAt": "2026-12-04T10:04:45.716608Z",
-        "disposition": "assessed-no-change"
+      "assessments": [
+        {
+          "claimId": "cloud-environment.experience",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "service107",
+            "acs",
+            "acsMaintenance",
+            "ingest"
+          ],
+          "assessedAt": "2026-12-05T10:03:26.673987Z",
+          "evidence": "Read 10.7 Service Details experience and capability sections, 10.6 and 10.8 ACS matrix and compliance prose, maintenance and Ingest Processor sections. Victoria real-time searches default on, Classic requires a ticket; managed upgrade scheduling is separate from ACS view-only maintenance. Both ACS tables order Victoria then Classic and print High No/Yes, while the separate High compliance prose names both and provides a dedicated endpoint. Preserve operation-specific constraints; maintenance requires sc_admin, 8.0.2007+, separate search heads/SHC, and excludes High maintenance operations. Ingest requires provisioned Victoria, no additional customer cloud resources; its regional lookup does not transfer availability to Classic. Service Details S3 row includes Moderate/excludes High and IL5 in both GovCloud regions, while 10.3 change log adds High/IL5 for relevant 10.3; keep both distinct.",
+          "qualification": "Classic and Victoria experience boundaries, managed upgrades and environment-specific ACS, maintenance, and ingest service prerequisites exposed in the perspectives."
+        }
+      ],
+      "publicOriginEvidence": [
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-apex.json",
+          "receiptSha256": "ef91a78b8426c50385d939cb917b7753334b255865a7f6768b0451a33cc7bbae",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:01:29.424Z",
+          "routeId": "cloud-107-fedramp-high",
+          "sourceId": "acs",
+          "htmlSha256": "347f7179aa0758bcfb9749581077f7028d11365212232fd82d53cf20e8f3bc3a",
+          "pdfSha256": "a59542c1a0a47cdac7963b00358cdf2b4791447d2c05efc3b9f427520759935e"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-www.json",
+          "receiptSha256": "ba3e55fd33f802560fa4dfdae6881c2225e8f656ba1590d7f9b8644a965e7b02",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:02:56.386Z",
+          "routeId": "cloud-107-fedramp-high",
+          "sourceId": "acs",
+          "htmlSha256": "bbec244416c93b30ff33fdab541f7c22083b08dca4ad2af5e27d455358662d99",
+          "pdfSha256": "37dbcde86f235295943e391aeae7aff4dcbba21f58974d7fb0bd9a5c75e8852f"
+        }
+      ],
+      "readerReview": {
+        "question": "Can I plan ACS operations for a FedRAMP High Victoria stack?",
+        "routeId": "cloud-107-fedramp-high",
+        "region": "#environment-overview",
+        "answer": "Confirm support for the exact ACS operation before planning.",
+        "reportAnswer": "Confirm support for the exact ACS operation before planning.",
+        "sourceId": "acs",
+        "claimIds": [
+          "cloud-environment.experience"
+        ],
+        "sourceSection": "Requirements and compatibility matrix",
+        "checkedAt": "2026-12-05T10:02:56.386Z"
       }
     },
     {
@@ -384,7 +991,7 @@
       "retrievedAt": "2026-12-05T10:00:52.343188Z",
       "assessedAt": "2026-12-05T10:02:05.692285Z",
       "publishedAt": null,
-      "liveVerifiedAt": "2026-12-05T10:02:22.611Z",
+      "liveVerifiedAt": "2026-12-05T10:03:05.265Z",
       "retrievals": [
         {
           "sourceId": "moderate",
@@ -429,51 +1036,51 @@
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
-          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-fedramp-first-apex.json",
-          "receiptSha256": "51ffa8afa72cc7e1008cc30b8f937d7b91d9eddd75c1010c3f19fb3ba919b7ff",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-apex.json",
+          "receiptSha256": "ef91a78b8426c50385d939cb917b7753334b255865a7f6768b0451a33cc7bbae",
           "revision": "content-685b1703dfc162a13c128e7f",
           "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
-          "checkedAt": "2026-12-05T10:02:21.090Z",
+          "checkedAt": "2026-12-05T10:01:39.201Z",
           "routeId": "cloud-fedramp-high",
           "sourceId": "highAnnouncement20261019",
-          "htmlSha256": "d45dc0f7c516b22ba6d39e2a8a41a922d57d8bdcf1860defc508670b6dd5438f",
-          "pdfSha256": "4059a02c3459258d9fec95f29415d18b58056474c083ac7d55623a111762c4ed"
+          "htmlSha256": "5ba11f91b312ab6803ec626564392d0e512b3268f332ccb8eea471e22aab1a83",
+          "pdfSha256": "5295c12d7fc7b8e6eed0dd1bb45a2853575c0d644273d1519e5746d56c994c25"
         },
         {
           "origin": "https://www.versioncompass.com",
-          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-fedramp-first-www.json",
-          "receiptSha256": "d88dad343f6b474228f2d22e9502ff8bcd7b8472c236649687543745c850a617",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-www.json",
+          "receiptSha256": "ba3e55fd33f802560fa4dfdae6881c2225e8f656ba1590d7f9b8644a965e7b02",
           "revision": "content-685b1703dfc162a13c128e7f",
           "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
-          "checkedAt": "2026-12-05T10:02:22.611Z",
+          "checkedAt": "2026-12-05T10:03:05.265Z",
           "routeId": "cloud-fedramp-high",
           "sourceId": "highAnnouncement20261019",
-          "htmlSha256": "74d48d2c76296be5224198ef3f836d912887986fb76063dc43b9ecb2bf4bd9fe",
-          "pdfSha256": "e87fa6185541d339aeed124278c593ca0d1e4db61adc72f65057e9f6a8b62468"
+          "htmlSha256": "f6af8a12c180e92ed63b4fce9dbabbab91d0c4c2af6804ea27d1fd0965d69541",
+          "pdfSha256": "6829a010a06938cb59fe4c1966953b121ec732c626e5b40da0388beeaab551d8"
         },
         {
           "origin": "https://versioncompass.com",
-          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-fedramp-first-apex.json",
-          "receiptSha256": "51ffa8afa72cc7e1008cc30b8f937d7b91d9eddd75c1010c3f19fb3ba919b7ff",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-apex.json",
+          "receiptSha256": "ef91a78b8426c50385d939cb917b7753334b255865a7f6768b0451a33cc7bbae",
           "revision": "content-685b1703dfc162a13c128e7f",
           "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
-          "checkedAt": "2026-12-05T10:02:21.090Z",
+          "checkedAt": "2026-12-05T10:01:39.201Z",
           "routeId": "cloud-fedramp-high",
           "sourceId": "highAnnouncement20261019",
-          "htmlSha256": "d45dc0f7c516b22ba6d39e2a8a41a922d57d8bdcf1860defc508670b6dd5438f",
-          "pdfSha256": "4059a02c3459258d9fec95f29415d18b58056474c083ac7d55623a111762c4ed"
+          "htmlSha256": "5ba11f91b312ab6803ec626564392d0e512b3268f332ccb8eea471e22aab1a83",
+          "pdfSha256": "5295c12d7fc7b8e6eed0dd1bb45a2853575c0d644273d1519e5746d56c994c25"
         },
         {
           "origin": "https://www.versioncompass.com",
-          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-fedramp-first-www.json",
-          "receiptSha256": "d88dad343f6b474228f2d22e9502ff8bcd7b8472c236649687543745c850a617",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-www.json",
+          "receiptSha256": "ba3e55fd33f802560fa4dfdae6881c2225e8f656ba1590d7f9b8644a965e7b02",
           "revision": "content-685b1703dfc162a13c128e7f",
           "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
-          "checkedAt": "2026-12-05T10:02:22.611Z",
+          "checkedAt": "2026-12-05T10:03:05.265Z",
           "routeId": "cloud-fedramp-high",
           "sourceId": "highAnnouncement20261019",
-          "htmlSha256": "74d48d2c76296be5224198ef3f836d912887986fb76063dc43b9ecb2bf4bd9fe",
-          "pdfSha256": "e87fa6185541d339aeed124278c593ca0d1e4db61adc72f65057e9f6a8b62468"
+          "htmlSha256": "f6af8a12c180e92ed63b4fce9dbabbab91d0c4c2af6804ea27d1fd0965d69541",
+          "pdfSha256": "6829a010a06938cb59fe4c1966953b121ec732c626e5b40da0388beeaab551d8"
         }
       ],
       "readerReview": {
@@ -486,7 +1093,7 @@
           "cloud-environment.fedramp"
         ],
         "sourceSection": "Specifically named features and High scope",
-        "checkedAt": "2026-12-05T10:02:22.611Z"
+        "checkedAt": "2026-12-05T10:03:05.265Z"
       },
       "additionalReaderReviews": [
         {
@@ -500,19 +1107,19 @@
           ],
           "reportAnswer": "The SAIA 2.4.0 release notes document core SPL generation and explanation in supported FedRAMP High environments and explicitly exclude Agent Mode.",
           "sourceSection": "Specifically named features and High scope",
-          "checkedAt": "2026-12-05T10:02:22.611Z"
+          "checkedAt": "2026-12-05T10:03:05.265Z"
         }
       ]
     },
     {
       "capabilityId": "cloud-environment.product-services",
-      "disposition": "deferred",
-      "qualification": "No current claim decision had been recorded at this checkpoint. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "disposition": "assessed-no-change",
+      "qualification": "The 10.7 and 10.8 Service Details Supported versions table separates Platform 10.7, ES 8.7 and ITSI 5.0 subscriptions from quarterly release documentation and customer rollout. The ES 8.8 compatibility tables distinguish Premier integration from non-Premier pairing, same-provider Cloud pairing, ES 8.8 private/public CA hybrid versus older public CA only, and the specific IL5/Windows limitations. The SOAR 8.8 service details independently scope Moderate to AWS GovCloud East/West and document FIPS 140-3 validated modules, playbook management and native on-premises-to-Cloud migration limitations. The current release notes date Cloud 8.8.0 GA November 4. Preserve the new-deployment retention milestone and separately scoped service-date evidence. The Observability realm table maps us2 to Google Cloud Oregon while Database Monitoring includes us2 in US and says None under Google Cloud. The November 16 High ES expansion names Detection Studio, TIM and UEBA, with UEBA separately entitled. SOAR High and independent regulated Observability authorization remain unresolved.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-05T10:01:21.493895Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-05T10:03:26.717263Z",
       "publishedAt": null,
-      "liveVerifiedAt": null,
+      "liveVerifiedAt": "2026-12-05T10:03:12.621Z",
       "retrievals": [
         {
           "sourceId": "service107",
@@ -545,23 +1152,65 @@
           "evidence": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description#available-components-per-region-or-realm-0 | Available components per region or realm | HTTP 200 | 237834 bytes | SHA-256 121af7b62f29a23f5407683642b5eb1021b13079671dd98aa43ef634dec83d5e"
         }
       ],
-      "assessments": [],
-      "publicOriginEvidence": [],
-      "followUp": {
-        "owner": "csp-fedramp-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Premium products, Observability realms and service scope.",
-        "reviewBy": "2026-12-06"
-      },
-      "lastVerifiedEvidence": {
-        "coverage": "docs/audits/2026-12-04-csp-fedramp-watch-review-11439891050797-coverage.json",
-        "assessmentAt": "2026-12-04T10:05:42.683783Z",
-        "disposition": "assessed-no-change"
+      "assessments": [
+        {
+          "claimId": "cloud-environment.product-services",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "service107",
+            "regions88",
+            "cloud88Service",
+            "o11yRealmUs2",
+            "o11yDatabaseRegions"
+          ],
+          "assessedAt": "2026-12-05T10:03:26.717263Z",
+          "evidence": "The 10.7 and 10.8 Service Details Supported versions table separates Platform 10.7, ES 8.7 and ITSI 5.0 subscriptions from quarterly release documentation and customer rollout. The ES 8.8 compatibility tables distinguish Premier integration from non-Premier pairing, same-provider Cloud pairing, ES 8.8 private/public CA hybrid versus older public CA only, and the specific IL5/Windows limitations. The SOAR 8.8 service details independently scope Moderate to AWS GovCloud East/West and document FIPS 140-3 validated modules, playbook management and native on-premises-to-Cloud migration limitations. The current release notes date Cloud 8.8.0 GA November 4. Preserve the new-deployment retention milestone and separately scoped service-date evidence. The Observability realm table maps us2 to Google Cloud Oregon while Database Monitoring includes us2 in US and says None under Google Cloud. The November 16 High ES expansion names Detection Studio, TIM and UEBA, with UEBA separately entitled. SOAR High and independent regulated Observability authorization remain unresolved.",
+          "qualification": "Check environment-specific ES, ITSI and SOAR service pairings and availability, and Observability realm, provider and component mapping. Keep text explicit about the product, version, service, region, and exceptions."
+        }
+      ],
+      "publicOriginEvidence": [
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-apex.json",
+          "receiptSha256": "ef91a78b8426c50385d939cb917b7753334b255865a7f6768b0451a33cc7bbae",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:01:47.011Z",
+          "routeId": "observability-november-unknown-region",
+          "sourceId": "o11yDatabaseRegions",
+          "htmlSha256": "fd5c259b5de5eb3d002b26605c3c99206fcea0a9860d430e4e86b33f867b49d3",
+          "pdfSha256": "71aa662492db8617669d6b6eda9dcf93ecb8cd5889a6aa48193baf6eeaaac479"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-www.json",
+          "receiptSha256": "ba3e55fd33f802560fa4dfdae6881c2225e8f656ba1590d7f9b8644a965e7b02",
+          "revision": "content-685b1703dfc162a13c128e7f",
+          "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+          "checkedAt": "2026-12-05T10:03:12.621Z",
+          "routeId": "observability-november-unknown-region",
+          "sourceId": "o11yDatabaseRegions",
+          "htmlSha256": "e95f9085ff30b396e273cdd0932c2c6d74b1e55dac9e05452aaacfe7b454e68c",
+          "pdfSha256": "5ac0961f69750ddb67f54361f922af1a4b8924df072539509cc2719bc6e4d9d6"
+        }
+      ],
+      "readerReview": {
+        "question": "Can I rely on Database Monitoring in Google Cloud Oregon realm us2?",
+        "routeId": "observability-november-unknown-region",
+        "region": "#environment-overview",
+        "answer": "The Database Monitoring row lists us2 and says None for Google Cloud regions.",
+        "reportAnswer": "The Database Monitoring row lists us2 and says None for Google Cloud regions.",
+        "sourceId": "o11yDatabaseRegions",
+        "claimIds": [
+          "cloud-environment.product-services"
+        ],
+        "sourceSection": "Available components per region or realm",
+        "checkedAt": "2026-12-05T10:03:12.621Z"
       }
     }
   ],
   "ownedTotals": {
-    "deferred": 6,
-    "assessed-no-change": 1
+    "assessed-no-change": 7
   },
   "sourceChecks": {
     "advisor.soc-workflow": [
@@ -1944,7 +2593,1434 @@
       }
     ]
   },
-  "officialInventory": [],
+  "officialInventory": [
+    {
+      "id": "ingest",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/process-data-at-ingest-time/use-ingest-processors/introduction/about-ingest-processor",
+      "section": "Ingest Processor availability and deployment prerequisites",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:02:39.722460Z",
+          "completedAt": "2026-12-05T10:02:43.515011Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/process-data-at-ingest-time/use-ingest-processors/introduction/about-ingest-processor",
+          "sha256": "c899779b6a49524009339bb60f3c2f9fae25841a208b559f9838dd37e00e5d0d",
+          "bytes": 165370,
+          "error": null
+        }
+      ],
+      "title": "About Ingest Processor | Splunk Cloud Platform (last updated 2026-06-16T02:25:33.481Z)",
+      "articleCharacters": 10630,
+      "key": "8070ab5d5cba82a05010",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "environment:service",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.6/information-about-the-service/splunk-cloud-platform-service-details",
+      "section": "Available regions and region differences; Machine Data Lake search; third-party federated-search limitations; current subscription table lists Cloud 10.6, ES 8.7 and ITSI 5.0; supported forwarder rows extend through 10.6; page modification date",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:02:39.723291Z",
+          "completedAt": "2026-12-05T10:02:43.678980Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.6/information-about-the-service/splunk-cloud-platform-service-details",
+          "sha256": "a8b789458998b2a37a222e6765ac2b782dbf9592ccc65b072f2098351cc71c45",
+          "bytes": 509208,
+          "error": null
+        }
+      ],
+      "title": "Splunk Cloud Platform Service Details | Splunk Cloud Platform (last updated 2026-10-19T21:57:41.837Z)",
+      "articleCharacters": 115720,
+      "key": "bf0eee41cf6ae18623bf",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "environment:changes",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.6/information-about-the-service/splunk-cloud-service-description-change-log",
+      "section": "October 21, 2026 entry adds Cloud Activity Based Pricing across service-description sections for relevant Cloud 10.6 versions; October 6 regional/search/subscription history and April 8 version-scoped S3 guidance remain separate. Individual effective dates do not establish regional rollout, entitlement or authorization.",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:02:43.515435Z",
+          "completedAt": "2026-12-05T10:02:47.180362Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.6/information-about-the-service/splunk-cloud-service-description-change-log",
+          "sha256": "be34fcb44d151bec9301928f841cbaf2bfaeb818206682db8de4d732cfc466aa",
+          "bytes": 407294,
+          "error": null
+        }
+      ],
+      "title": "Splunk Cloud Service Description Change Log | Splunk Cloud Platform (last updated 2026-09-14T19:15:57.121Z)",
+      "articleCharacters": 40165,
+      "key": "312336886206984e809c",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "acs",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/administer/admin-config-service-manual/10.6/using-the-admin-config-service-acs--api/admin-config-service-acs-requirements-and-compatibility-matrix",
+      "section": "Requirements and compatibility matrix",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:02:43.679497Z",
+          "completedAt": "2026-12-05T10:02:47.098953Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/administer/admin-config-service-manual/10.6/using-the-admin-config-service-acs--api/admin-config-service-acs-requirements-and-compatibility-matrix",
+          "sha256": "bda778d82f92efca55ef32a25f4d33449cba0c25f93a6a376bca8f608ae8c9cf",
+          "bytes": 189791,
+          "error": null
+        }
+      ],
+      "title": "Admin Config Service (ACS) requirements and compatibility matrix | Splunk Cloud Platform (last updated 2026-09-14T19:15:57.121Z)",
+      "articleCharacters": 5375,
+      "key": "730e7a6de539ab2a2d58",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "environment:acsRelease",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/admin-configuration-service",
+      "section": "September 15, 2026 ACS API v2 release entry for FedRAMP High; individual operations, versions, experiences, entitlement and authorization remain separate",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:02:47.099243Z",
+          "completedAt": "2026-12-05T10:02:52.755095Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/admin-configuration-service",
+          "sha256": "0858d46ad845f65505ff07478ac87667d1e2d67ef3b382568574ce2a4c3c4948",
+          "bytes": 246762,
+          "error": null
+        }
+      ],
+      "title": "Admin Configuration Service | Splunk Cloud Platform (last updated 2026-09-16T19:51:13.914Z)",
+      "articleCharacters": 13562,
+      "key": "f0d930cb5d157ac84f04",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "acsMaintenance",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/administer/admin-config-service-manual/10.6/administer-splunk-cloud-platform-using-the-admin-config-service-acs-api/manage-maintenance-windows-for-splunk-cloud-platform",
+      "section": "Maintenance window requirements and limitations",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:02:47.183786Z",
+          "completedAt": "2026-12-05T10:02:52.738072Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/administer/admin-config-service-manual/10.6/administer-splunk-cloud-platform-using-the-admin-config-service-acs-api/manage-maintenance-windows-for-splunk-cloud-platform",
+          "sha256": "b9229a2dacdeaa71ae7413db3c1b18c74d796e987812c8752f86d8bd3d34fdfa",
+          "bytes": 220143,
+          "error": null
+        }
+      ],
+      "title": "Manage maintenance windows for Splunk Cloud Platform | Splunk Cloud Platform (last updated 2026-09-14T19:15:57.121Z)",
+      "articleCharacters": 23301,
+      "key": "22af368bb1aebc7a9ab0",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "environment:es",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.7/splunk-enterprise-security-release-notes/compatibility-and-regional-availability",
+      "section": "ES 8.7; page modification date",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:02:52.738385Z",
+          "completedAt": "2026-12-05T10:02:56.518936Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.7/splunk-enterprise-security-release-notes/compatibility-and-regional-availability",
+          "sha256": "cb8a6ac383f6b8d3c7d6c180d3bef44a6a36fc8b3df5caa605be6e19a6aec3ae",
+          "bytes": 237729,
+          "error": null
+        }
+      ],
+      "title": "Compatibility and regional availability | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-09-01T21:55:16.476Z)",
+      "articleCharacters": 10457,
+      "key": "526872634a7c9994f8f3",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "compliance",
+      "url": "https://www.splunk.com/en_us/about-splunk/splunk-data-security-and-privacy/compliance-at-splunk.html",
+      "section": "FedRAMP scope by product and level",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:02:47.105137Z",
+          "completedAt": "2026-12-05T10:02:51.807816Z",
+          "httpStatus": 200,
+          "finalUrl": "https://www.splunk.com/en_us/about-splunk/splunk-data-security-and-privacy/compliance-at-splunk.html",
+          "sha256": "36f9b958339d1e3fd4733120ec5cbd57b46a4e1dddc41d9d04a18e411c8359b1",
+          "bytes": 389521,
+          "error": null
+        }
+      ],
+      "title": "Compliance at Splunk | Splunk",
+      "articleCharacters": 33276,
+      "key": "a5fc592e0297c2019e11",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "high",
+      "url": "https://www.fedramp.gov/marketplace/products/FR2314156865/",
+      "section": "Cloud Platform High product and authorization attributes",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:02:47.209954Z",
+          "completedAt": "2026-12-05T10:02:52.957700Z",
+          "httpStatus": 200,
+          "finalUrl": "https://www.fedramp.gov/marketplace/products/FR2314156865/",
+          "sha256": "138cf62fb0974af5fb9e706a91732a75471e752aba0e7ca9d79d4758d1b14b6b",
+          "bytes": 44439,
+          "error": null
+        }
+      ],
+      "title": "Splunk Cloud Platform for FedRAMP High | FedRAMP Marketplace Expand menu Expand menu Search Submit Icon FedRAMP on X FedRAMP on YouTube FedRAMP on GitHub FedRAMP Email Address",
+      "articleCharacters": 1581,
+      "key": "040fbe9e458b16b5230c",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "moderate",
+      "url": "https://www.fedramp.gov/marketplace/products/F1607197917/",
+      "section": "Cloud Platform Moderate product and authorization attributes",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:02:51.820237Z",
+          "completedAt": "2026-12-05T10:02:52.963391Z",
+          "httpStatus": 200,
+          "finalUrl": "https://www.fedramp.gov/marketplace/products/F1607197917/",
+          "sha256": "0d0ae4d904b373d592f57d5edddc1b405491a8942b2996f2df9bd4ff8067a2dc",
+          "bytes": 46809,
+          "error": null
+        }
+      ],
+      "title": "Splunk Cloud Platform for FedRAMP Moderate | FedRAMP Marketplace Expand menu Expand menu Search Submit Icon FedRAMP on X FedRAMP on YouTube FedRAMP on GitHub FedRAMP Email Address",
+      "articleCharacters": 1595,
+      "key": "24183874b123a88c45e8",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "environment:victoria",
+      "url": "https://www.splunk.com/en_us/blog/industries/splunk-victoria-experience-is-now-authorized-at-fedramp-high.html",
+      "section": "Platform experience authorization announcement",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:02:52.747885Z",
+          "completedAt": "2026-12-05T10:02:55.835665Z",
+          "httpStatus": 200,
+          "finalUrl": "https://www.splunk.com/en_us/blog/industries/splunk-victoria-experience-is-now-authorized-at-fedramp-high.html",
+          "sha256": "72013df5d9f5b46b17aec17bf0f2bc07ba4761f48379b58312fa814ebf922143",
+          "bytes": 25330,
+          "error": null
+        }
+      ],
+      "title": "Modernizing the Mission: Splunk Victoria Experience is Now Authorized at FedRAMP High | Splunk",
+      "articleCharacters": 5737,
+      "key": "6b8e6906df0774ea7480",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "environment:esmoderate",
+      "url": "https://www.splunk.com/en_us/blog/industries/splunk-enterprise-security-premier-achieves-fedramp-moderate-authorization.html",
+      "section": "Premier Moderate announcement; not universal component authorization",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:02:52.768223Z",
+          "completedAt": "2026-12-05T10:02:55.891254Z",
+          "httpStatus": 200,
+          "finalUrl": "https://www.splunk.com/en_us/blog/industries/splunk-enterprise-security-premier-achieves-fedramp-moderate-authorization.html",
+          "sha256": "0ce2d215847dcf1fe2253040b6a60b6b88a42e19286e7439347b1e23482beda1",
+          "bytes": 25933,
+          "error": null
+        }
+      ],
+      "title": "Elevating Federal Security: Splunk Enterprise Security Premier Achieves FedRAMP Moderate Authorization | Splunk",
+      "articleCharacters": 6287,
+      "key": "68de058b673d885b123f",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "aiObsServiceDetails",
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description",
+      "section": "Available regions or realms; realm-to-region equivalence; available components per realm",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:02:52.960603Z",
+          "completedAt": "2026-12-05T10:02:56.370690Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description",
+          "sha256": "31a0ab7968c48251b273385adb1d3601442d4902417b8a3385fb06d085631311",
+          "bytes": 237834,
+          "error": null
+        }
+      ],
+      "title": "Splunk Observability Cloud service description | Observability Cloud (last updated 2026-11-16T19:49:27.176Z)",
+      "articleCharacters": 26285,
+      "key": "20d24966f205ded91363",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "environment:agentSaas",
+      "url": "https://agent-observability-docs.splunk.com/saas/overview",
+      "section": "Current SaaS region and realm availability, access prerequisite and Luna-3 exception; no historical rollout or FedRAMP authorization established",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:02:52.965130Z",
+          "completedAt": "2026-12-05T10:02:58.060499Z",
+          "httpStatus": 200,
+          "finalUrl": "https://agent-observability-docs.splunk.com/saas/overview",
+          "sha256": "a93acf11293130cdb706d1ab558db7bf8f5a8d7165cc7ed604e1de00417048ec",
+          "bytes": 234570,
+          "error": null
+        }
+      ],
+      "title": "Splunk Agent Observability (SaaS) - Splunk Agent Observability",
+      "articleCharacters": 3007,
+      "key": "e9d6dfb5bb271e501cfc",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "aiHighAnnouncement20261019",
+      "url": "https://www.splunk.com/en_us/blog/industries/edge-and-ingest-processors-with-spl2-and-splunk-ai-assistant-achieve-fedramp-high.html",
+      "section": "Expanding Capabilities in AWS GovCloud with FedRAMP High; SPL authoring and explanation",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:02:55.837317Z",
+          "completedAt": "2026-12-05T10:02:59.432013Z",
+          "httpStatus": 200,
+          "finalUrl": "https://www.splunk.com/en_us/blog/industries/edge-and-ingest-processors-with-spl2-and-splunk-ai-assistant-achieve-fedramp-high.html",
+          "sha256": "03c4e5f3e3a790ff073a1eff5c065e2335d689ce4a2d3ff45c1e3afde9564dbe",
+          "bytes": 27002,
+          "error": null
+        }
+      ],
+      "title": "Elevating Public Sector Data Security: Edge and Ingest Processors with SPL2 and Splunk AI Assistant Achieve FedRAMP High | Splunk",
+      "articleCharacters": 7039,
+      "key": "34916216f1f9405c4fa3",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "environment:assistantInstall",
+      "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.2.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+      "section": "Splunk AI Assistant for FedRAMP deployments and Supported regions; limited IL2 support for 2.0.0+, GovCloud rows and commercial-stack lead-in retained separately; no High or offering authorization inferred",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:02:56.371299Z",
+          "completedAt": "2026-12-05T10:03:00.397831Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.2.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+          "sha256": "03cb346f189cca8a7af5d0a3a42ad5b845ffd9e1ac5a495936931ee6c6f54097",
+          "bytes": 179899,
+          "error": null
+        }
+      ],
+      "title": "Install Splunk AI Assistant for Splunk Cloud customers | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-08-07T14:48:27.406Z)",
+      "articleCharacters": 5648,
+      "key": "e508e49fabe949dc6e6b",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "service107",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details",
+      "section": "Premium solutions and availability by service and region",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:02:56.519228Z",
+          "completedAt": "2026-12-05T10:03:00.436250Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details",
+          "sha256": "aa2810c97258889ee2f667f3ccc55f3f336b5908aa61f950645e8789c9256b10",
+          "bytes": 509468,
+          "error": null
+        }
+      ],
+      "title": "Splunk Cloud Platform Service Details | Splunk Cloud Platform (last updated 2026-10-19T21:58:00.210Z)",
+      "articleCharacters": 116020,
+      "key": "2e2e157125c5c312bbb7",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "changes107",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-service-description-change-log",
+      "section": "Dated provider and region changes",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:00.398097Z",
+          "completedAt": "2026-12-05T10:03:05.753972Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-service-description-change-log",
+          "sha256": "baf5e06c6204949f1a4b00834cba7665b6d3fd593c9f60a165b6160fbcafd841",
+          "bytes": 411585,
+          "error": null
+        }
+      ],
+      "title": "Splunk Cloud Service Description Change Log | Splunk Cloud Platform (last updated 2026-10-17T14:19:49.252Z)",
+      "articleCharacters": 40992,
+      "key": "f0b8292b6a8f5016efd7",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "environment:s3Service107",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details#ariaid-title4",
+      "section": "Available regions and region differences > Federated search for Amazon S3; both AWS GovCloud regions; Moderate inclusion and High/IL5 exclusion in this table.",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:00.436906Z",
+          "completedAt": "2026-12-05T10:03:05.681953Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details#ariaid-title4",
+          "sha256": "ffba920daf6baf2c3a91e3c3bf0f6d3db71db0d0cb8788d887c2690097604176",
+          "bytes": 509468,
+          "error": null
+        }
+      ],
+      "title": "Splunk Cloud Platform Service Details | Splunk Cloud Platform (last updated 2026-10-19T21:58:00.210Z)",
+      "articleCharacters": 116020,
+      "key": "968bfc6dc52188719961",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "s3Changes103",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-service-description-change-log#8-april-2026-0",
+      "section": "8 April 2026 > Available region and region differences; added High and DoD IL5 availability in both AWS GovCloud regions for relevant Cloud Platform 10.3 versions.",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:05.682481Z",
+          "completedAt": "2026-12-05T10:03:09.282597Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-service-description-change-log#8-april-2026-0",
+          "sha256": "10f4be55426a3589456be1c36e70df74f57cb478ceb1604a21292ac51df0623c",
+          "bytes": 411585,
+          "error": null
+        }
+      ],
+      "title": "Splunk Cloud Service Description Change Log | Splunk Cloud Platform (last updated 2026-10-17T14:19:49.252Z)",
+      "articleCharacters": 40992,
+      "key": "cbf0a9a482d92d1dea54",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "environment:service107Israel",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details#id_599802a1_7358_493f_851f_15dfde0fbe0e--en__Available_regions_and_region_differences",
+      "section": "Available regions and region differences > Victoria Experience > AWS > Middle East (Israel), for new stacks.",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:05.754378Z",
+          "completedAt": "2026-12-05T10:03:09.259815Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details#id_599802a1_7358_493f_851f_15dfde0fbe0e--en__Available_regions_and_region_differences",
+          "sha256": "9707dee2d14b76f11095a2a8ae43d7ed2db34be904bf05a8631774bd9e655b03",
+          "bytes": 509468,
+          "error": null
+        }
+      ],
+      "title": "Splunk Cloud Platform Service Details | Splunk Cloud Platform (last updated 2026-10-19T21:58:00.210Z)",
+      "articleCharacters": 116020,
+      "key": "e88b33ef7718fd619252",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "supplemental-0",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ec2-service.html",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:00.455265Z",
+          "completedAt": "2026-12-05T10:03:04.453983Z",
+          "httpStatus": 403,
+          "finalUrl": "https://docs.aws.amazon.com/general/latest/gr/ec2-service.html",
+          "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+          "bytes": 195,
+          "error": null
+        }
+      ],
+      "title": "Site Unavailable",
+      "articleCharacters": 61,
+      "key": "9f7551976c1c94308f66",
+      "outcome": "blocked"
+    },
+    {
+      "id": "environment:changes107Israel",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-service-description-change-log#6-november-2026-0",
+      "section": "6 November 2026 > Available regions and region differences > AWS Israel addition for relevant Cloud 10.7 versions.",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:09.260296Z",
+          "completedAt": "2026-12-05T10:03:13.225953Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-service-description-change-log#6-november-2026-0",
+          "sha256": "a6488b0e1e9abf861dcd31049b3e753cf4d846c90ba82eeaf295e5662b10007b",
+          "bytes": 411585,
+          "error": null
+        }
+      ],
+      "title": "Splunk Cloud Service Description Change Log | Splunk Cloud Platform (last updated 2026-10-17T14:19:49.252Z)",
+      "articleCharacters": 40992,
+      "key": "9e9033cbf74a6eeeaa24",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "o11yRealmUs2",
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description#realm-to-region-equivalence-0",
+      "section": "Realm-to-region equivalence",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:09.283026Z",
+          "completedAt": "2026-12-05T10:03:13.234515Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description#realm-to-region-equivalence-0",
+          "sha256": "09cd7962ba5cbc2ae87c0d1f3836cdf98cef4a5077a485a24b64460c78c0162b",
+          "bytes": 237834,
+          "error": null
+        }
+      ],
+      "title": "Splunk Observability Cloud service description | Observability Cloud (last updated 2026-11-16T19:49:27.176Z)",
+      "articleCharacters": 26285,
+      "key": "f4e0d0d33c6c4ce8b7d1",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "o11yDatabaseRegions",
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description#available-components-per-region-or-realm-0",
+      "section": "Available components per region or realm",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:13.226385Z",
+          "completedAt": "2026-12-05T10:03:17.086625Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description#available-components-per-region-or-realm-0",
+          "sha256": "4e0f31b9610c854c30e65978173f1898c4fefeaf24fdaac54b38b8fa48aed709",
+          "bytes": 237834,
+          "error": null
+        }
+      ],
+      "title": "Splunk Observability Cloud service description | Observability Cloud (last updated 2026-11-16T19:49:27.176Z)",
+      "articleCharacters": 26285,
+      "key": "f7f42512a6d4b4a38d27",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "soar:export88Cloud",
+      "url": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar-export/8.8.0/install-or-upgrade-the-splunk-app-for-soar-export-on-splunk-cloud-platform/check-prerequisites-for-splunk-app-for-soar-export-on-splunk-cloud-platform",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:13.234884Z",
+          "completedAt": "2026-12-05T10:03:17.191175Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar-export/8.8.0/install-or-upgrade-the-splunk-app-for-soar-export-on-splunk-cloud-platform/check-prerequisites-for-splunk-app-for-soar-export-on-splunk-cloud-platform",
+          "sha256": "ae7f1605f50cfd8cf7b5f4cc774ad87b7b46ed4ee9896ff73d8ab76da41aa2e6",
+          "bytes": 156025,
+          "error": null
+        }
+      ],
+      "title": "Check prerequisites for Splunk App for SOAR Export on Splunk Cloud Platform | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-10-19T23:11:29.073Z)",
+      "articleCharacters": 2274,
+      "key": "875b45b117e8a96ef413",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "soar:cloud88Ga",
+      "url": "https://help.splunk.com/en/splunk-soar/soar-cloud/release-notes/splunk-soar-cloud-release-notes/welcome-to-splunk-soar-cloud",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:17.086940Z",
+          "completedAt": "2026-12-05T10:03:22.044685Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-soar/soar-cloud/release-notes/splunk-soar-cloud-release-notes/welcome-to-splunk-soar-cloud",
+          "sha256": "76cd4b2f0d98c979513bc126427d5fb6bedb383c5d1a3ace4ebfe8a8608a8d74",
+          "bytes": 417437,
+          "error": null
+        }
+      ],
+      "title": "Welcome to Splunk SOAR (Cloud) | Splunk Cloud Platform, Splunk Enterprise (last updated 2026-10-27T21:50:26.852Z)",
+      "articleCharacters": 78839,
+      "key": "82e4d5d64919b192142d",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "soar:broker",
+      "url": "https://help.splunk.com/en/splunk-soar/splunk-automation-broker/splunk-soar-automation-broker-release-notes/whats-new-in-splunk-soar-automation-broker",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:17.191380Z",
+          "completedAt": "2026-12-05T10:03:21.902559Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-soar/splunk-automation-broker/splunk-soar-automation-broker-release-notes/whats-new-in-splunk-soar-automation-broker",
+          "sha256": "0f2c27a4d0bd2cccdf5056cc71c78cf399fe52d2a3fe6435c8b5847cbe80bd78",
+          "bytes": 167851,
+          "error": null
+        }
+      ],
+      "title": "What's new in Splunk SOAR Automation Broker | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-09-02T16:57:39.567Z)",
+      "articleCharacters": 7881,
+      "key": "02c70293a4bbe16d0cd4",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "soar:broker870245",
+      "url": "https://help.splunk.com/en/splunk-soar/splunk-automation-broker/splunk-soar-automation-broker-release-notes/whats-new-in-splunk-soar-automation-broker#patch-release-8.7.0.245-0",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:21.903501Z",
+          "completedAt": "2026-12-05T10:03:25.404938Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-soar/splunk-automation-broker/splunk-soar-automation-broker-release-notes/whats-new-in-splunk-soar-automation-broker#patch-release-8.7.0.245-0",
+          "sha256": "f9d94367c9264f5e7d60c23a4accd1e899cb0a3d1dad7ad8f708962ac2c06571",
+          "bytes": 167851,
+          "error": null
+        }
+      ],
+      "title": "What's new in Splunk SOAR Automation Broker | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-09-02T16:57:39.567Z)",
+      "articleCharacters": 7881,
+      "key": "3d0b3925336ffd88d2c2",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "soar:cloudKnown",
+      "url": "https://help.splunk.com/en/splunk-soar/soar-cloud/release-notes/splunk-soar-cloud-release-notes/known-issues-for-splunk-soar-cloud",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:22.045283Z",
+          "completedAt": "2026-12-05T10:03:25.643099Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-soar/soar-cloud/release-notes/splunk-soar-cloud-release-notes/known-issues-for-splunk-soar-cloud",
+          "sha256": "7e3b178f2b9367d06849b7be2c54bde535954b76f608ad8edb401e237e8bbb47",
+          "bytes": 803213,
+          "error": null
+        }
+      ],
+      "title": "Known issues for Splunk SOAR (Cloud) | Splunk Cloud Platform, Splunk Enterprise (last updated 2026-04-07T22:34:35.264Z)",
+      "articleCharacters": 108338,
+      "key": "8f7b7692c203d732dc97",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "soar:exportCloud",
+      "url": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar-export/8.7.0/install-or-upgrade-the-splunk-app-for-soar-export-on-splunk-cloud-platform/check-prerequisites-for-splunk-app-for-soar-export-on-splunk-cloud-platform",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:25.405192Z",
+          "completedAt": "2026-12-05T10:03:30.658384Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar-export/8.7.0/install-or-upgrade-the-splunk-app-for-soar-export-on-splunk-cloud-platform/check-prerequisites-for-splunk-app-for-soar-export-on-splunk-cloud-platform",
+          "sha256": "1de1c010071e3097829e1c151743dc0c4b0236e64592b7d5a581d7990d3c6090",
+          "bytes": 159567,
+          "error": null
+        }
+      ],
+      "title": "Check prerequisites for Splunk App for SOAR Export on Splunk Cloud Platform | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-09-01T21:59:58.810Z)",
+      "articleCharacters": 2414,
+      "key": "673139da0582f454dad3",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "cloud88Service",
+      "url": "https://help.splunk.com/en/splunk-soar/soar-cloud/soar-cloud-service-description/the-splunk-soar-service/splunk-soar-cloud-introduction",
+      "section": "SOAR Cloud service scope",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:25.643873Z",
+          "completedAt": "2026-12-05T10:03:30.795467Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-soar/soar-cloud/soar-cloud-service-description/the-splunk-soar-service/splunk-soar-cloud-introduction",
+          "sha256": "c5bb2d43134b08f9e28eb41378fc2b2ba36df00ae1609fd9d80a8d07a1436201",
+          "bytes": 239727,
+          "error": null
+        }
+      ],
+      "title": "Splunk SOAR (Cloud) introduction | Splunk Cloud Platform (last updated 2026-04-07T22:36:14.804Z)",
+      "articleCharacters": 43382,
+      "key": "ac533790b09dc64ef675",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "aiEsTriageNote88",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+      "section": "SOC analyst Triage/Response note; aggregate AI SOC Analyst availability row",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:30.658824Z",
+          "completedAt": "2026-12-05T10:03:34.264351Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+          "sha256": "0416de16ae16da83942d106e42e6a9279c654342bac6ffc5fb7aedbf7e02f16f",
+          "bytes": 197110,
+          "error": null
+        }
+      ],
+      "title": "Agentic AI offerings in Splunk Enterprise Security | Platform (last updated 2026-11-18T23:29:22.145Z)",
+      "articleCharacters": 6270,
+      "key": "0b963040d7879579354b",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "aiEsSocTask88",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security",
+      "section": "Cloud and CMP prerequisites; existing-finding and per-detection/per-tenant limits; frontier-model, connector, action and asset-role permissions",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:30.795810Z",
+          "completedAt": "2026-12-05T10:03:34.399072Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security",
+          "sha256": "5993635450cc61adaaafbffb51798fd842d5800390e15d2306db4eb752e1518e",
+          "bytes": 183835,
+          "error": null
+        }
+      ],
+      "title": "Setting up the Triage and Response agents in Splunk Enterprise Security | Platform (last updated 2026-11-19T00:56:26.084Z)",
+      "articleCharacters": 6940,
+      "key": "966c6347457dd92dfd4e",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "aiEsSocTask87",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.7/ai-assistant-in-security-and-agentic-capabilities/setting-up-the-ai-soc-analyst-agentic-workflow-in-splunk-enterprise-security",
+      "section": "Cloud prerequisites; existing-finding and per-detection/per-tenant limits; model, connector, action and asset-role permissions",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:34.264779Z",
+          "completedAt": "2026-12-05T10:03:37.570589Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.7/ai-assistant-in-security-and-agentic-capabilities/setting-up-the-ai-soc-analyst-agentic-workflow-in-splunk-enterprise-security",
+          "sha256": "41683c0fc650ca98ff7baef187dd4142112e77b9dde1229b9b9dfc286cbc7143",
+          "bytes": 191695,
+          "error": null
+        }
+      ],
+      "title": "Setting up the AI SOC analyst agentic workflow in Splunk Enterprise Security | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-10-26T18:30:10.008Z)",
+      "articleCharacters": 12833,
+      "key": "826680668ee958944bf5",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "aiEsRelease88",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+      "section": "ES 8.8 Controlled Availability",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:34.399367Z",
+          "completedAt": "2026-12-05T10:03:37.494469Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+          "sha256": "8e4c56dfccc8a70ddae18ba73166e28d967eb52306cce5e0670cfcc550ae194f",
+          "bytes": 217526,
+          "error": null
+        }
+      ],
+      "title": "Release notes for Splunk Enterprise Security | Splunk Cloud Platform, Splunk Enterprise (last updated 2026-11-25T13:00:08.469Z)",
+      "articleCharacters": 17798,
+      "key": "d10f9ac6604ba17d7875",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "aiSaiaInstall",
+      "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+      "section": "FedRAMP deployments; supported regions; version compatibility",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:37.499866Z",
+          "completedAt": "2026-12-05T10:03:42.018207Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+          "sha256": "9ac046d401406fe2e79c7553411e85aae45574d4dfb269b025c72519a27fd0fb",
+          "bytes": 183783,
+          "error": null
+        }
+      ],
+      "title": "Install Splunk AI Assistant for Splunk Cloud customers | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-10-15T00:28:12.903Z)",
+      "articleCharacters": 6384,
+      "key": "933d52078c21646b9f1b",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "aiEsRegions88",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability",
+      "section": "Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:37.570863Z",
+          "completedAt": "2026-12-05T10:03:42.203034Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability",
+          "sha256": "8979190ac88b3b9dd549e6bb761ffafeb07b61440898db82b3ac8c978a8a5c8f",
+          "bytes": 259133,
+          "error": null
+        }
+      ],
+      "title": "Compatibility and regional availability | Splunk Cloud Platform, Splunk Enterprise (last updated 2026-10-21T03:25:41.821Z)",
+      "articleCharacters": 15641,
+      "key": "348a24aafee18c00a09b",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "aiEsEditions",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions",
+      "section": "Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:42.018578Z",
+          "completedAt": "2026-12-05T10:03:45.830009Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions/overview-of-splunk-enterprise-security-editions",
+          "sha256": "916469b651b75fb312233971b97a34dddbbb3f65ed6835369c8f72aba5991093",
+          "bytes": 137968,
+          "error": null
+        }
+      ],
+      "title": "Overview of Splunk Enterprise Security Editions | Splunk Cloud Platform, Splunk Enterprise (last updated 2026-12-02T23:51:59.220Z)",
+      "articleCharacters": 2973,
+      "key": "2dc2d849c6eabc9e505e",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "aiSaiaAbout",
+      "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant",
+      "section": "Requirements; features; ITSI subagent; where the assistant runs",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:42.203791Z",
+          "completedAt": "2026-12-05T10:03:45.750877Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant",
+          "sha256": "25893b23d4b4cd7363247f8e09eae0587a7c4d4650fe1bcc96b6625ad1042085",
+          "bytes": 162738,
+          "error": null
+        }
+      ],
+      "title": "About Splunk AI Assistant | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-10-15T00:28:12.903Z)",
+      "articleCharacters": 5710,
+      "key": "a7af3e985cbd086d3974",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "aiObsAssistant",
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud",
+      "section": "Availability; supported realms and product areas; access; context limitations; data sharing and use",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:45.751471Z",
+          "completedAt": "2026-12-05T10:03:49.128995Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud",
+          "sha256": "621fa70120ca2928a493d94453d2bcf0eaf3e72ab7dce2bc1509b59e88d3f1d5",
+          "bytes": 162578,
+          "error": null
+        }
+      ],
+      "title": "AI Assistant in Observability Cloud | Observability Cloud (last updated 2026-12-01T06:12:32.284Z)",
+      "articleCharacters": 10190,
+      "key": "befd90e7f10de13b3883",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "aiSaiaAgentMode",
+      "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant",
+      "section": "Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:45.830195Z",
+          "completedAt": "2026-12-05T10:03:49.251928Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant",
+          "sha256": "1be3cc636620ddfcae3c16695292f441a5a766ca0a262fb53143e07efd6c6b1f",
+          "bytes": 202546,
+          "error": null
+        }
+      ],
+      "title": "Agent Mode in Splunk AI Assistant | Platform (last updated 2026-10-15T00:28:12.903Z)",
+      "articleCharacters": 17263,
+      "key": "a4b22ed4024fa0c247ca",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "aiSaiaModelRuntime",
+      "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant",
+      "section": "Supported regions; Feature availability and region standard; Using Model Runtime; Turn Model Runtime on or off",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:49.129262Z",
+          "completedAt": "2026-12-05T10:03:54.093363Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant",
+          "sha256": "81d9f202a6fae13778de8252055fffc38805db0def3ea6cdf64930b69cadb2cb",
+          "bytes": 175749,
+          "error": null
+        }
+      ],
+      "title": "Model Runtime in Splunk AI Assistant | Platform (last updated 2026-10-15T00:28:12.903Z)",
+      "articleCharacters": 6983,
+      "key": "b2af8c3f2c5d15149dde",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "aiSaiaCloudConnected",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected",
+      "section": "Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:49.256335Z",
+          "completedAt": "2026-12-05T10:03:54.011571Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected",
+          "sha256": "a62c7a9024da23eb6e6db7fe18170e73f34ca441c2901b0e68236aff1e9c3949",
+          "bytes": 178951,
+          "error": null
+        }
+      ],
+      "title": "Install Splunk AI Assistant for Splunk Enterprise customers with Cloud Connected | Platform (last updated 2026-11-03T19:32:46.083Z)",
+      "articleCharacters": 9908,
+      "key": "8f71af7acdb0a6fe115b",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "aiSaiaKnownIssues",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues",
+      "section": "SAIA-9918 Cloud Connected access and 2.1.1 workaround",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:54.011880Z",
+          "completedAt": "2026-12-05T10:03:59.333193Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues",
+          "sha256": "83e3936e0e9da7961b966ea0ce6784baa1073564eab0fe76776820f8277d369c",
+          "bytes": 143787,
+          "error": null
+        }
+      ],
+      "title": "Known issues | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-11-25T20:49:45.554Z)",
+      "articleCharacters": 964,
+      "key": "c8748b9943e651ffba54",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "aiEsCloudConnectAgentic88",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/set-up-splunk-cloud-connect-to-use-the-agentic-soc",
+      "section": "Platform, ES, Cloud Connect and Splunk AI Assistant floors; installation, service activation and token certificate setup",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:54.093849Z",
+          "completedAt": "2026-12-05T10:03:59.535731Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/set-up-splunk-cloud-connect-to-use-the-agentic-soc",
+          "sha256": "38b7b3f7637f6b606f9ca2320153b08c50045868ac09241666d228b61fb9f60a",
+          "bytes": 191923,
+          "error": null
+        }
+      ],
+      "title": "Set up Splunk Cloud Connect to use the agentic SOC | Platform (last updated 2026-11-18T23:29:23.671Z)",
+      "articleCharacters": 7585,
+      "key": "772289d5c453a6cdd71f",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "aiObsRca",
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan",
+      "section": "Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:59.333476Z",
+          "completedAt": "2026-12-05T10:04:03.145979Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan",
+          "sha256": "453c96230bc14e7c4eecdac1f3821041d17ed7173b0d69649c62edbcd6df7835",
+          "bytes": 172514,
+          "error": null
+        }
+      ],
+      "title": "AI troubleshooting agent and remediation plan | Observability Cloud (last updated 2026-07-07T17:58:22.465Z)",
+      "articleCharacters": 7729,
+      "key": "60a63b47568f9b9b7ecb",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "acs108",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/administer/admin-config-service-manual/10.8/using-the-admin-config-service-acs--api/admin-config-service-acs-requirements-and-compatibility-matrix",
+      "section": "Requirements and compatibility matrix, ACS-supported compliance environments",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:59.539693Z",
+          "completedAt": "2026-12-05T10:04:03.068360Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/administer/admin-config-service-manual/10.8/using-the-admin-config-service-acs--api/admin-config-service-acs-requirements-and-compatibility-matrix",
+          "sha256": "12d2ac8a5c2d3ba9ca95716b98326b2b082f3bb8bc64d278f2646ed0524c0aa5",
+          "bytes": 189741,
+          "error": null
+        }
+      ],
+      "title": "Admin Config Service (ACS) requirements and compatibility matrix | Splunk Cloud Platform (last updated 2026-11-08T15:22:50.733Z)",
+      "articleCharacters": 5375,
+      "key": "0990d6c4f91e03d7218e",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "esHighNovember",
+      "url": "https://www.splunk.com/en_us/blog/industries/new-expanded-capabilities-are-now-available-for-splunk-enterprise-security-fedramp-high-customers.html",
+      "section": "November 16 limited UEBA, TIM and Detection Studio High rollout",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:54.098254Z",
+          "completedAt": "2026-12-05T10:03:58.786172Z",
+          "httpStatus": 200,
+          "finalUrl": "https://www.splunk.com/en_us/blog/industries/new-expanded-capabilities-are-now-available-for-splunk-enterprise-security-fedramp-high-customers.html",
+          "sha256": "ece5d0fe3388094f101babe957c44282f89394b222d78cfbd1dd133f5eed68c6",
+          "bytes": 24519,
+          "error": null
+        }
+      ],
+      "title": "New Expanded Capabilities Are Now Available for Splunk Enterprise Security FedRAMP High Customers | Splunk",
+      "articleCharacters": 4460,
+      "key": "f9e4f2c87baa1b4a5966",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "supplemental-6",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/whats-new-in-splunk-ai-assistant",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:03.071746Z",
+          "completedAt": "2026-12-05T10:04:06.483234Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/whats-new-in-splunk-ai-assistant",
+          "sha256": "c68590b84a93b7b06a389dba59079d0f46768ab525c27cbe3501f93a0e1cd8e8",
+          "bytes": 169983,
+          "error": null
+        }
+      ],
+      "title": "What's new in Splunk AI Assistant | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-11-17T19:38:35.570Z)",
+      "articleCharacters": 12470,
+      "key": "c36a363e91af9e486204",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "soar:requirements",
+      "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/install-and-upgrade-soar-on-premises/8.7.0/system-requirements/general-system-requirements",
+      "section": "SOAR 8.7 system requirements",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:03.146217Z",
+          "completedAt": "2026-12-05T10:04:06.562771Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-soar/soar-on-premises/install-and-upgrade-soar-on-premises/8.7.0/system-requirements/general-system-requirements",
+          "sha256": "ee2dd9af8bd8f7e5be37a188041cf33b886570cac713dc7d8dd13ee7aebcd8b6",
+          "bytes": 191039,
+          "error": null
+        }
+      ],
+      "title": "General system requirements | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-09-01T20:32:55.841Z)",
+      "articleCharacters": 5913,
+      "key": "ad251930f0718e03d937",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "soar:requirements86",
+      "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/install-and-upgrade-soar-on-premises/8.6.0/system-requirements/general-system-requirements",
+      "section": "SOAR 8.6 system requirements",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:06.483680Z",
+          "completedAt": "2026-12-05T10:04:10.082397Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-soar/soar-on-premises/install-and-upgrade-soar-on-premises/8.6.0/system-requirements/general-system-requirements",
+          "sha256": "dcc20d39b330fa17baa4434c2c6d62fa725d8e34438d0381158dd68bdb006fbb",
+          "bytes": 190787,
+          "error": null
+        }
+      ],
+      "title": "General system requirements | Splunk Enterprise (last updated 2026-08-03T21:45:47.895Z)",
+      "articleCharacters": 5913,
+      "key": "12c4c13039d25dc1d478",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "supplemental-1",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ec2-service.md",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:03.075046Z",
+          "completedAt": "2026-12-05T10:04:06.225763Z",
+          "httpStatus": 403,
+          "finalUrl": "https://docs.aws.amazon.com/general/latest/gr/ec2-service.md",
+          "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+          "bytes": 195,
+          "error": null
+        }
+      ],
+      "title": "Site Unavailable",
+      "articleCharacters": 61,
+      "key": "5a14c06d43a5ae850b0a",
+      "outcome": "blocked"
+    },
+    {
+      "id": "supplemental-2",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.8/information-about-the-service/splunk-cloud-platform-service-details",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:06.563021Z",
+          "completedAt": "2026-12-05T10:04:10.032069Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.8/information-about-the-service/splunk-cloud-platform-service-details",
+          "sha256": "2300b923f04789ebffed74910cf2674b350ccba490bc1e8d1e38138ff46e0a64",
+          "bytes": 508848,
+          "error": null
+        }
+      ],
+      "title": "Splunk Cloud Platform Service Details | Splunk Cloud Platform (last updated 2026-11-06T23:24:16.390Z)",
+      "articleCharacters": 116020,
+      "key": "6119d65af04e9e2683d3",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "supplemental-3",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.8/information-about-the-service/splunk-cloud-service-description-change-log",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:10.032658Z",
+          "completedAt": "2026-12-05T10:04:13.671200Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.8/information-about-the-service/splunk-cloud-service-description-change-log",
+          "sha256": "c1e9bdda2ae81787a76cc66ffe9f12f0e400656c6ebd268d8f91e41ee0b148a5",
+          "bytes": 411585,
+          "error": null
+        }
+      ],
+      "title": "Splunk Cloud Service Description Change Log | Splunk Cloud Platform (last updated 2026-11-06T23:24:16.390Z)",
+      "articleCharacters": 40992,
+      "key": "7f30691d6fedac683746",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "supplemental-3",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-splunk-cloud-connect",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:10.082676Z",
+          "completedAt": "2026-12-05T10:04:13.524090Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-splunk-cloud-connect",
+          "sha256": "657a27f5c7202d16a5a4bf338b0f78df895c1470050c7921c2efd186588b58f3",
+          "bytes": 160861,
+          "error": null
+        }
+      ],
+      "title": "Install Splunk AI Assistant for Splunk Enterprise customers with Splunk Cloud Connect | Platform (last updated 2026-11-17T19:38:35.570Z)",
+      "articleCharacters": 5682,
+      "key": "bc7753295901b5f5e506",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "supplemental-1",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:13.525577Z",
+          "completedAt": "2026-12-05T10:04:18.267209Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant",
+          "sha256": "dc376d78484de5ea81f16ca8ddb30cb4cc351e7a313a70fcab955ef18c584fa3",
+          "bytes": 161791,
+          "error": null
+        }
+      ],
+      "title": "Agent Mode in Splunk AI Assistant | Platform (last updated 2026-11-17T19:38:35.570Z)",
+      "articleCharacters": 5872,
+      "key": "39c6591ac4ba49ec34f4",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "supplemental-2",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:13.671705Z",
+          "completedAt": "2026-12-05T10:04:18.306196Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant",
+          "sha256": "9169a429343c9c2158f72e186b9fb8d5de2dd4eb9007fc97c25e28fd0907893b",
+          "bytes": 176241,
+          "error": null
+        }
+      ],
+      "title": "Model Runtime in Splunk AI Assistant | Platform (last updated 2026-11-17T19:38:35.570Z)",
+      "articleCharacters": 6983,
+      "key": "9f7edcc182943caedb5a",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "supplemental-3",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/about-splunk-ai-assistant/about-splunk-ai-assistant",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:18.267587Z",
+          "completedAt": "2026-12-05T10:04:22.693725Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/about-splunk-ai-assistant/about-splunk-ai-assistant",
+          "sha256": "e27e70042011af5bce3d4c997b87afaec20fdd105460fef1ab29711d96af456f",
+          "bytes": 163127,
+          "error": null
+        }
+      ],
+      "title": "About Splunk AI Assistant | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-11-17T19:38:35.570Z)",
+      "articleCharacters": 5710,
+      "key": "a4983415380b77aa5d56",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "supplemental-4",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/known-issues",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:18.306512Z",
+          "completedAt": "2026-12-05T10:04:22.695257Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/known-issues",
+          "sha256": "6b7e611e38dfea7f39234cdf0ca7d339062f2f005d02a4d1b569b223598bbeb9",
+          "bytes": 143819,
+          "error": null
+        }
+      ],
+      "title": "Known issues | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-11-18T17:51:28.597Z)",
+      "articleCharacters": 958,
+      "key": "d5dd730be1e1278a5e73",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "supplemental-5",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:22.695502Z",
+          "completedAt": "2026-12-05T10:04:27.712870Z",
+          "httpStatus": null,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "error": "curl: (28) Connection timed out after 5003 milliseconds"
+        },
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:27.712912Z",
+          "completedAt": "2026-12-05T10:04:28.753704Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+          "sha256": "a3ba324215ebeafa3011a5e53e79b0da27d1030f6f902a1e2d27a0bca105cb66",
+          "bytes": 185699,
+          "error": null
+        }
+      ],
+      "title": "Install Splunk AI Assistant for Splunk Cloud customers | Splunk Enterprise, Splunk Cloud Platform (last updated 2026-11-17T19:38:35.570Z)",
+      "articleCharacters": 6620,
+      "key": "ea2902375c70e175f6c2",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "supplemental-0",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/ai-assistant-in-security-and-agentic-capabilities/agentic-ai-offerings-in-splunk-enterprise-security",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:22.698698Z",
+          "completedAt": "2026-12-05T10:04:27.715906Z",
+          "httpStatus": null,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/ai-assistant-in-security-and-agentic-capabilities/agentic-ai-offerings-in-splunk-enterprise-security",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "error": "curl: (28) Connection timed out after 5003 milliseconds"
+        },
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:27.715945Z",
+          "completedAt": "2026-12-05T10:04:28.684962Z",
+          "httpStatus": 404,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/ai-assistant-in-security-and-agentic-capabilities/agentic-ai-offerings-in-splunk-enterprise-security",
+          "sha256": "2b0e76c222e1602a091ee49aee8b14887426f289bace00751e210b0e37fc6beb",
+          "bytes": 124195,
+          "error": null
+        }
+      ],
+      "title": "Error - Heretto Portal",
+      "articleCharacters": 141,
+      "key": "d6c87ecad818dd756db9",
+      "outcome": "blocked"
+    },
+    {
+      "id": "supplemental-1",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/ai-assistant-in-security-and-agentic-capabilities/setting-up-the-ai-soc-analyst-agentic-workflow-in-splunk-enterprise-security",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:28.689291Z",
+          "completedAt": "2026-12-05T10:04:33.707566Z",
+          "httpStatus": null,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/ai-assistant-in-security-and-agentic-capabilities/setting-up-the-ai-soc-analyst-agentic-workflow-in-splunk-enterprise-security",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds"
+        },
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:33.707640Z",
+          "completedAt": "2026-12-05T10:04:34.843105Z",
+          "httpStatus": 404,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/ai-assistant-in-security-and-agentic-capabilities/setting-up-the-ai-soc-analyst-agentic-workflow-in-splunk-enterprise-security",
+          "sha256": "b0bf5ffc69462a125366d71513e8aa89f9b846f30aec38e0c5e477578ec00615",
+          "bytes": 124195,
+          "error": null
+        }
+      ],
+      "title": "Error - Heretto Portal",
+      "articleCharacters": 141,
+      "key": "88f5fe3da30855096e74",
+      "outcome": "blocked"
+    },
+    {
+      "id": "supplemental-2",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/identify-and-run-the-soar-response-actions-on-findings-using-the-autonomous-response-agent-in-splunk-enterprise-security",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:28.754193Z",
+          "completedAt": "2026-12-05T10:04:33.771190Z",
+          "httpStatus": null,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/identify-and-run-the-soar-response-actions-on-findings-using-the-autonomous-response-agent-in-splunk-enterprise-security",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds"
+        },
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:33.771214Z",
+          "completedAt": "2026-12-05T10:04:34.901154Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/identify-and-run-the-soar-response-actions-on-findings-using-the-autonomous-response-agent-in-splunk-enterprise-security",
+          "sha256": "b397113d952e2e4ed03bdb147454739a43f8151107b8a0fc303ead73e0c9894f",
+          "bytes": 188665,
+          "error": null
+        }
+      ],
+      "title": "Identify and run the SOAR response actions on findings using the Autonomous Response agent in Splunk Enterprise Security | Platform (last updated 2026-11-25T13:00:16.548Z)",
+      "articleCharacters": 8262,
+      "key": "2de2443a429dbfe395bc",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "supplemental-4",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/create-custom-dashboards-for-triage-using-the-triage-agent",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:04:34.844602Z",
+          "completedAt": "2026-12-05T10:04:38.697731Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/create-custom-dashboards-for-triage-using-the-triage-agent",
+          "sha256": "178248a328370a7e4fbf3830c23a6f97dd1112e0ee0aa36deeb612bdcaa3301f",
+          "bytes": 219864,
+          "error": null
+        }
+      ],
+      "title": "Create custom dashboards for triage using the Triage agent | Platform (last updated 2026-11-18T23:26:40.163Z)",
+      "articleCharacters": 14565,
+      "key": "81127d1ed4ebaeb38a98",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "acs108",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/administer/admin-config-service-manual/10.8/using-the-admin-config-service-acs--api/admin-config-service-acs-requirements-and-compatibility-matrix",
+      "section": "Requirements and compatibility matrix, ACS-supported compliance environments",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:59.539693Z",
+          "completedAt": "2026-12-05T10:04:03.068360Z",
+          "httpStatus": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/administer/admin-config-service-manual/10.8/using-the-admin-config-service-acs--api/admin-config-service-acs-requirements-and-compatibility-matrix",
+          "sha256": "12d2ac8a5c2d3ba9ca95716b98326b2b082f3bb8bc64d278f2646ed0524c0aa5",
+          "bytes": 189741,
+          "error": null
+        }
+      ],
+      "title": "Admin Config Service (ACS) requirements and compatibility matrix | Splunk Cloud Platform (last updated 2026-11-08T15:22:50.733Z)",
+      "articleCharacters": 5375,
+      "key": "0990d6c4f91e03d7218e",
+      "outcome": "retrieved"
+    },
+    {
+      "id": "esHighNovember",
+      "url": "https://www.splunk.com/en_us/blog/industries/new-expanded-capabilities-are-now-available-for-splunk-enterprise-security-fedramp-high-customers.html",
+      "section": "November 16 limited UEBA, TIM and Detection Studio High rollout",
+      "attempts": [
+        {
+          "method": "direct-public-https",
+          "startedAt": "2026-12-05T10:03:54.098254Z",
+          "completedAt": "2026-12-05T10:03:58.786172Z",
+          "httpStatus": 200,
+          "finalUrl": "https://www.splunk.com/en_us/blog/industries/new-expanded-capabilities-are-now-available-for-splunk-enterprise-security-fedramp-high-customers.html",
+          "sha256": "ece5d0fe3388094f101babe957c44282f89394b222d78cfbd1dd133f5eed68c6",
+          "bytes": 24519,
+          "error": null
+        }
+      ],
+      "title": "New Expanded Capabilities Are Now Available for Splunk Enterprise Security FedRAMP High Customers | Splunk",
+      "articleCharacters": 4460,
+      "key": "f9e4f2c87baa1b4a5966",
+      "outcome": "retrieved"
+    }
+  ],
   "matrixVerification": {
     "at": "2026-12-05T10:01:40.669Z",
     "check": "Current official publisher markup and publisher icon font rendered in Chromium",
@@ -4590,10 +6666,606 @@
     },
     "comparison": "Within each version all common names and dates agree; only About lists Dublin. Separate feature sources do not resolve base availability or ITSI rollout."
   },
-  "supplements": {},
+  "supplements": {
+    "cloud-environment.regions": {
+      "awsIndexed": {
+        "url": "https://docs.aws.amazon.com/ec2/latest/devguide/ec2-endpoints.html",
+        "section": "Service endpoints by Region",
+        "retrievedAt": "2026-12-05T10:03:26.674003Z",
+        "method": "Substantive publisher-indexed article rows, independent of two denied direct representations",
+        "scope": "Provider geography only; no Splunk eligibility."
+      }
+    },
+    "ai.regional-es": {
+      "officialRegionalRows": [
+        [
+          [
+            "AWS region",
+            "Geographic area",
+            "Exception"
+          ],
+          [
+            "ap-northeast-1",
+            "Tokyo",
+            ""
+          ],
+          [
+            "ap-northeast-2",
+            "Seoul / Korea",
+            ""
+          ],
+          [
+            "ap-south-1",
+            "Mumbai / India",
+            ""
+          ],
+          [
+            "ap-southeast-1",
+            "Singapore",
+            ""
+          ],
+          [
+            "ap-southeast-2",
+            "Sydney",
+            ""
+          ],
+          [
+            "ap-southeast-3",
+            "Jakarta / Indonesia",
+            ""
+          ],
+          [
+            "ca-central-1",
+            "Montréal",
+            ""
+          ],
+          [
+            "ca-west-1",
+            "Calgary",
+            "Splunk AI Assistant for Security Splunk Agentic SOC"
+          ],
+          [
+            "eu-central-1",
+            "Frankfurt",
+            ""
+          ],
+          [
+            "eu-north-1",
+            "Stockholm",
+            "Splunk AI Assistant for Security Splunk Agentic SOC"
+          ],
+          [
+            "eu-south-1",
+            "Milan",
+            ""
+          ],
+          [
+            "eu-west-1",
+            "Ireland / Dublin",
+            ""
+          ],
+          [
+            "eu-west-2",
+            "London",
+            ""
+          ],
+          [
+            "eu-west-3",
+            "Paris",
+            ""
+          ],
+          [
+            "sa-east-1",
+            "Sao Paulo/Brazil",
+            ""
+          ],
+          [
+            "us-east-1",
+            "N. Virginia",
+            ""
+          ],
+          [
+            "us-west-2",
+            "Oregon",
+            ""
+          ],
+          [
+            "us-gov-east-1",
+            "US GovCloud (East)",
+            "Splunk AI Assistant for Security Splunk Agentic SOC Talos enrichment feature of Threat Intelligence Management"
+          ],
+          [
+            "us-gov-west-1",
+            "US GovCloud (West)",
+            "Splunk AI Assistant for Security Splunk Agentic SOC Talos enrichment feature of Threat Intelligence Management"
+          ]
+        ],
+        [
+          [
+            "AWS region",
+            "Geographic area",
+            "Exception"
+          ],
+          [
+            "ap-northeast-1",
+            "Tokyo",
+            "Splunk Attack Analyzer"
+          ],
+          [
+            "ap-northeast-2",
+            "Seoul / Korea",
+            "Splunk Attack Analyzer"
+          ],
+          [
+            "ap-south-1",
+            "Mumbai / India",
+            ""
+          ],
+          [
+            "ap-southeast-1",
+            "Singapore",
+            "Splunk Attack Analyzer"
+          ],
+          [
+            "ap-southeast-2",
+            "Sydney",
+            ""
+          ],
+          [
+            "ap-southeast-3",
+            "Jakarta / Indonesia",
+            "Splunk Attack Analyzer"
+          ],
+          [
+            "ca-central-1",
+            "Montréal",
+            ""
+          ],
+          [
+            "ca-west-1",
+            "Calgary",
+            "Splunk AI Assistant for Security Splunk Agentic SOC"
+          ],
+          [
+            "eu-central-1",
+            "Frankfurt",
+            ""
+          ],
+          [
+            "eu-south-1",
+            "Milan",
+            "Splunk Attack Analyzer"
+          ],
+          [
+            "eu-west-1",
+            "Dublin / Ireland",
+            "Splunk Attack Analyzer"
+          ],
+          [
+            "eu-west-2",
+            "London",
+            ""
+          ],
+          [
+            "eu-west-3",
+            "Paris",
+            "Splunk Attack Analyzer"
+          ],
+          [
+            "me-central-1",
+            "UAE",
+            "AWS services disrupted"
+          ],
+          [
+            "sa-east-1",
+            "Sao Paulo/Brazil",
+            "Splunk Attack Analyzer"
+          ],
+          [
+            "us-east-1",
+            "N. Virginia",
+            ""
+          ],
+          [
+            "us-west-2",
+            "Oregon",
+            ""
+          ],
+          [
+            "us-gov-east-1",
+            "US GovCloud (East)",
+            "Splunk AI Assistant for Security Splunk Agentic SOC Splunk Attack Analyzer Talos enrichment feature of Threat Intelligence Management"
+          ],
+          [
+            "us-gov-west-1",
+            "US GovCloud (West)",
+            "Splunk AI Assistant for Security Splunk Agentic SOC Splunk Attack Analyzer Talos enrichment feature of Threat Intelligence Management"
+          ]
+        ],
+        [
+          [
+            "AWS region",
+            "Geographic area",
+            "Exception"
+          ],
+          [
+            "ap-northeast-1",
+            "Tokyo",
+            "Automated Threat Analysis Splunk Attack Analyzer"
+          ],
+          [
+            "ap-northeast-2",
+            "Seoul / Korea",
+            "Automated Threat Analysis Splunk Attack Analyzer"
+          ],
+          [
+            "ap-south-1",
+            "Mumbai / India",
+            ""
+          ],
+          [
+            "ap-southeast-1",
+            "Singapore",
+            "Automated Threat Analysis Splunk Attack Analyzer"
+          ],
+          [
+            "ap-southeast-2",
+            "Sydney",
+            ""
+          ],
+          [
+            "ap-southeast-3",
+            "Jakarta / Indonesia",
+            "Automated Threat Analysis Splunk Attack Analyzer"
+          ],
+          [
+            "ca-central-1",
+            "Montréal",
+            "Automated Threat Analysis Splunk Attack Analyzer Splunk AI Assistant for Security"
+          ],
+          [
+            "ca-west-1",
+            "Calgary",
+            ""
+          ],
+          [
+            "eu-central-1",
+            "Frankfurt",
+            ""
+          ],
+          [
+            "eu-south-1",
+            "Milan",
+            "Automated Threat Analysis Splunk Attack Analyzer"
+          ],
+          [
+            "eu-west-1",
+            "Ireland / Dublin",
+            "Automated Threat Analysis Splunk Attack Analyzer"
+          ],
+          [
+            "eu-west-2",
+            "London",
+            ""
+          ],
+          [
+            "eu-west-3",
+            "Paris",
+            "Automated Threat Analysis Splunk Attack Analyzer"
+          ],
+          [
+            "sa-east-1",
+            "Sao Paulo",
+            "Automated Threat Analysis Splunk Attack Analyzer"
+          ],
+          [
+            "us-east-1",
+            "N. Virginia",
+            ""
+          ],
+          [
+            "us-west-2",
+            "Oregon",
+            ""
+          ]
+        ],
+        [
+          [
+            "GCP region",
+            "Geographic area",
+            "Exception"
+          ],
+          [
+            "Australia",
+            "Sydney",
+            ""
+          ],
+          [
+            "Belgium",
+            "",
+            ""
+          ],
+          [
+            "Canada",
+            "Montreal",
+            ""
+          ],
+          [
+            "Germany",
+            "Frankfurt",
+            ""
+          ],
+          [
+            "Saudi Arabia",
+            "Dammam",
+            ""
+          ],
+          [
+            "Singapore",
+            "",
+            ""
+          ],
+          [
+            "UK",
+            "London",
+            ""
+          ],
+          [
+            "US Central",
+            "Iowa",
+            ""
+          ],
+          [
+            "US West",
+            "Oregon",
+            "SOAR Not available"
+          ]
+        ],
+        [
+          [
+            "Azure region",
+            "Geographic area",
+            "Exception"
+          ],
+          [
+            "Japan",
+            "Tokyo",
+            ""
+          ],
+          [
+            "UK",
+            "London",
+            ""
+          ],
+          [
+            "US East",
+            "Virginia",
+            ""
+          ],
+          [
+            "US West",
+            "Phoenix",
+            ""
+          ]
+        ]
+      ]
+    }
+  },
   "renderedIssueObservations": [],
   "publicPublicationReadback": null,
-  "issueObservations": [],
+  "issueObservations": [
+    {
+      "findingId": "vci-fedramp-high-certified-services-display",
+      "capabilityId": "cloud-environment.fedramp",
+      "outcome": "still-present",
+      "sourceIds": [
+        "high",
+        "compliance"
+      ],
+      "assessedAt": "2026-12-05T10:02:05.692285Z",
+      "rationale": "High FR2314156865 remains Rev5 Agency Class D, Certified since September 13, 2024, with the current named-service list empty. Preserve historical ES/ITSI names; current vendor matrix indicates its own audit scope and does not restore the package list."
+    },
+    {
+      "findingId": "vci-fedramp-moderate-certified-services-display",
+      "capabilityId": "cloud-environment.fedramp",
+      "outcome": "still-present",
+      "sourceIds": [
+        "moderate",
+        "compliance"
+      ],
+      "assessedAt": "2026-12-05T10:02:05.692285Z",
+      "rationale": "Moderate F1607197917 remains Rev5 Agency Class C, Certified since October 11, 2019, with no named certified services in its current package. Historical list remains dated. A vendor matrix tick does not restore regulator component details."
+    },
+    {
+      "findingId": "vci-acs-fedramp-high-victoria-conflict",
+      "capabilityId": "cloud-environment.experience",
+      "outcome": "still-present",
+      "sourceIds": [
+        "acs",
+        "acs108",
+        "acsMaintenance"
+      ],
+      "assessedAt": "2026-12-05T10:03:26.673987Z",
+      "rationale": "In both versioned matrices the FedRAMP High row says Victoria No, Classic Yes; the compliance guidance lists High support with its own endpoint. High maintenance operations and CMC visibility remain separately excluded. Confirm the exact operation."
+    },
+    {
+      "findingId": "vci-cloud-s3-restricted-scope",
+      "capabilityId": "cloud-environment.experience",
+      "outcome": "still-present",
+      "sourceIds": [
+        "service107",
+        "s3Changes103"
+      ],
+      "assessedAt": "2026-12-05T10:03:26.673987Z",
+      "rationale": "The10.7 service table retains Moderate inclusion and High/IL5 exclusion for the older S3 federation scope, while the April8 change log names High for relevant10.3. The separate third-party federated search paragraph excludes Moderate; do not replace any scope with another."
+    },
+    {
+      "findingId": "vci-o11y-database-monitoring-us2-conflict",
+      "capabilityId": "cloud-environment.product-services",
+      "outcome": "still-present",
+      "sourceIds": [
+        "o11yRealmUs2",
+        "o11yDatabaseRegions"
+      ],
+      "assessedAt": "2026-12-05T10:03:26.717263Z",
+      "rationale": "The current component table lists US us2 but Google Cloud None for Database Monitoring. The realm table places us2 on Google Cloud Oregon. Both public domain reports retain the conflict and direct citation; actual availability unresolved."
+    },
+    {
+      "findingId": "vci-saia-dublin-base-service-listing",
+      "capabilityId": "ai.regional-platform",
+      "outcome": "still-present",
+      "sourceIds": [
+        "aiSaiaAbout",
+        "aiSaiaInstall"
+      ],
+      "assessedAt": "2026-12-05T10:03:26.717276Z",
+      "rationale": "All21 shared 2.3.6 region rows match; only the overview has Dublin. 2.4.0 documents repeat the difference. Both public answers and exports retain the two citations and base availability uncertainty."
+    },
+    {
+      "findingId": "vci-itsi-subagent-region",
+      "capabilityId": "ai.regional-platform",
+      "outcome": "still-present",
+      "sourceIds": [
+        "aiSaiaAbout",
+        "aiSaiaInstall",
+        "aiSaiaKnownIssues"
+      ],
+      "assessedAt": "2026-12-05T10:03:26.717276Z",
+      "rationale": "Current documented ITSI, SAIA and MCP floors and observed exact incompatibility do not document Dublin-specific rollout. Both public origin reports show the uncertainty."
+    },
+    {
+      "findingId": "vci-saia-agent-runtime-processing-scope",
+      "capabilityId": "ai.regional-platform",
+      "outcome": "still-present",
+      "sourceIds": [
+        "aiSaiaModelRuntime",
+        "aiSaiaCloudConnected",
+        "supplemental-0"
+      ],
+      "assessedAt": "2026-12-05T10:03:26.717276Z",
+      "rationale": "Cloud Connected setup speaks to Splunk-hosted processing; separate Model Runtime describes possible external handling. Sydney inference can go out of Australia within the APAC data zone and Dublin Global has no zone/country guarantee."
+    },
+    {
+      "findingId": "vci-saia-cloud-connected-agent-mode-scope",
+      "capabilityId": "ai.regional-platform",
+      "outcome": "partially-addressed",
+      "sourceIds": [
+        "aiSaiaAgentMode",
+        "aiSaiaCloudConnected",
+        "aiSaiaKnownIssues",
+        "supplemental-0"
+      ],
+      "assessedAt": "2026-12-05T10:03:26.717276Z",
+      "rationale": "Older general2.1.0+ feature path still contrasts with2.2–2.3.6 installer exclusion and2.1.1 fallback lacking Agent Mode. Released2.4.0 supports a distinct fresh Cloud Connect setup and does not change older restrictions."
+    },
+    {
+      "findingId": "vci-saia-high-runtime-scope",
+      "capabilityId": "ai.regional-platform",
+      "outcome": "partially-addressed",
+      "sourceIds": [
+        "aiSaiaInstall",
+        "aiHighAnnouncement20261019",
+        "supplemental-6"
+      ],
+      "assessedAt": "2026-12-05T10:03:26.717276Z",
+      "rationale": "2.4.0 release notes document scoped High core SPL and explicitly exclude Agent Mode. Exact eligible tenant and runtime handling remain distinct from limited historical IL2 and package authorization."
+    },
+    {
+      "findingId": "vci-observability-ai-us3-region-mapping",
+      "capabilityId": "ai.regional-observability",
+      "outcome": "still-present",
+      "sourceIds": [
+        "aiObsAssistant",
+        "aiObsServiceDetails"
+      ],
+      "assessedAt": "2026-12-05T10:03:52.350152Z",
+      "rationale": "Assistant explicitly lists us3; service description still does not map its provider/location. Do not assign an adjacent realm."
+    },
+    {
+      "findingId": "vci-observability-chat-history-scope",
+      "capabilityId": "ai.regional-observability",
+      "outcome": "still-present",
+      "sourceIds": [
+        "aiObsAssistant"
+      ],
+      "assessedAt": "2026-12-05T10:03:52.350152Z",
+      "rationale": "The current Assistant chat management section limits access to the most recent interaction in the last 30 days; the passage does not establish a universal storage or deletion period."
+    },
+    {
+      "findingId": "vci-observability-rca-custom-metric-scope",
+      "capabilityId": "ai.regional-observability",
+      "outcome": "still-present",
+      "sourceIds": [
+        "aiObsRca"
+      ],
+      "assessedAt": "2026-12-05T10:03:52.350152Z",
+      "rationale": "The support subsection says standard/default metrics and no custom metrics; the diagnostics discussion mentions custom metrics may help when standard dimensions are supplied. This does not establish supported custom-metric triggers."
+    },
+    {
+      "findingId": "vci-saia-236-mcp-210-incompatibility",
+      "capabilityId": "ai.regional-platform",
+      "outcome": "still-present",
+      "sourceIds": [
+        "aiSaiaKnownIssues",
+        "aiSaiaAbout"
+      ],
+      "assessedAt": "2026-12-05T10:03:26.717276Z",
+      "rationale": "Exact SAIA2.3.6 plus MCP2.1.0 remains listed incompatible in SAIA-10157 despite generic ITSI integration floors. Both public reports preserve the exact exception."
+    },
+    {
+      "findingId": "vci-cloud-107-aws-israel-filter",
+      "capabilityId": "cloud-environment.regions",
+      "outcome": "addressed-in-reviewed-scope",
+      "sourceIds": [
+        "service107",
+        "changes107"
+      ],
+      "assessedAt": "2026-12-05T10:03:26.674008Z",
+      "rationale": "The 10.7 Available regions AWS Victoria row includes Israel and the dated change log scopes the entry to applicable 10.7 versions. The matching selected answer and source passed screen, reopened HTML and PDF on both origins. Provider geography is separate from service and authorization eligibility."
+    },
+    {
+      "findingId": "vci-es-88-ai-regional-mapping-discrepancy",
+      "capabilityId": "ai.regional-es",
+      "outcome": "partially-addressed",
+      "sourceIds": [
+        "aiEsRegions88",
+        "aiEsEditions",
+        "aiEsCloudConnectAgentic88"
+      ],
+      "assessedAt": "2026-12-05T10:03:52.350138Z",
+      "rationale": "Both editions are listed with Cloud Connect in the current official overview. Both current origins and exports now show the corrected Essentials answer and retain Calgary CMP as unknown, while the distinct Premier Montreal exclusion, non-edition-specific CMP table and deployment qualifications remain."
+    },
+    {
+      "findingId": "vci-es-soc-analyst-version-floor",
+      "capabilityId": "advisor.soc-workflow",
+      "outcome": "still-present",
+      "sourceIds": [
+        "aiEsAgents88",
+        "supplemental-4",
+        "supplemental-2",
+        "aiEsSocTask87"
+      ],
+      "assessedAt": "2026-12-05T10:03:52.350155Z",
+      "rationale": "Aggregate Cloud ES8.6+, detailed Triage/Response ES8.7+; specific historical and CMP scopes remain separate. Append this shared assessment after the qualified ES checkpoint.",
+      "feedState": "deferred-after-es",
+      "feedOwner": "CSP FedRAMP Watch",
+      "feedNextAction": "Append supporting version-floor reassessment only after ES PR 364 feed records are retained on main.",
+      "reviewBy": "2026-12-06"
+    },
+    {
+      "findingId": "vci-es-88-soc-source-locators",
+      "capabilityId": "advisor.soc-workflow",
+      "outcome": "addressed-in-reviewed-scope",
+      "sourceIds": [
+        "supplemental-0",
+        "aiEsAgents88",
+        "supplemental-1",
+        "aiEsSocTask88"
+      ],
+      "assessedAt": "2026-12-05T10:03:52.350155Z",
+      "rationale": "Both old8.8 topics remain404, and current renamed aggregate and parent were retrieved and semantically checked. This corrects locator applicability only, not product floors."
+    }
+  ],
   "ownerReaderArtifact": [],
   "ownerSourceTransportProbe": {
     "watchId": "csp-fedramp-watch",
@@ -5157,6 +7829,38 @@
       "revision": "content-685b1703dfc162a13c128e7f",
       "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
       "checkedAt": "2026-12-05T10:02:26.243Z"
+    },
+    {
+      "origin": "https://versioncompass.com",
+      "file": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-apex.json",
+      "sha256": "ef91a78b8426c50385d939cb917b7753334b255865a7f6768b0451a33cc7bbae",
+      "revision": "content-685b1703dfc162a13c128e7f",
+      "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+      "checkedAt": "2026-12-05T10:02:19.069Z"
+    },
+    {
+      "origin": "https://www.versioncompass.com",
+      "file": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-www.json",
+      "sha256": "ba3e55fd33f802560fa4dfdae6881c2225e8f656ba1590d7f9b8644a965e7b02",
+      "revision": "content-685b1703dfc162a13c128e7f",
+      "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+      "checkedAt": "2026-12-05T10:03:39.106Z"
+    },
+    {
+      "origin": "https://versioncompass.com",
+      "file": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-support-apex.json",
+      "sha256": "0b9516826866ecb944888689c6ea40bfee511f1d893ea39ff2da9b4c3fd1477b",
+      "revision": "content-685b1703dfc162a13c128e7f",
+      "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+      "checkedAt": "2026-12-05T10:04:38.218Z"
+    },
+    {
+      "origin": "https://www.versioncompass.com",
+      "file": "docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-reader-local-support-www.json",
+      "sha256": "c881bcfef80305582add22393f25a36dc4ff458cdff7d2fe7afaa416eaa7936d",
+      "revision": "content-685b1703dfc162a13c128e7f",
+      "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+      "checkedAt": "2026-12-05T10:04:36.030Z"
     }
   ],
   "outcome": "partial",
@@ -5174,25 +7878,21 @@
   "issueFeed": {
     "schemaVersion": 1,
     "watchId": "csp-fedramp-watch",
-    "status": "no-new-observations",
-    "recordedAt": "2026-12-05T10:02:39.387Z",
-    "reviewDigest": "2bca202863413b4531ce513d24fd720036807e0f55903dd5a202723137f93ddb",
+    "status": "pending-public-provenance",
+    "recordedAt": "2026-12-05T10:04:59.055Z",
+    "reviewDigest": "d37eda6f30f08eec4aa1d6f01e461a96ef7bc4f4e2d5f9c1a6e12c0cbaf0fda2",
     "publicationId": "vci-bc2672aafa3e7729687fe01725e5f402950783e4b2c38807ec327966930f1131",
     "recordKeys": [],
     "notReassessedFindingIds": [
-      "vci-acs-fedramp-high-victoria-conflict",
       "vci-ai-report-source-directory",
       "vci-app-for-soar-88-onprem-matrix-cell",
       "vci-app-for-soar-es-pairing",
-      "vci-cloud-107-aws-israel-filter",
       "vci-cloud-107-release-service-pairing",
-      "vci-cloud-s3-restricted-scope",
       "vci-enterprise-104-legacy-tls-scope",
       "vci-enterprise-106-legacy-tls-override-conflict",
       "vci-enterprise-1062-httpclientrequest-issue-scope",
       "vci-enterprise-kv-106-upgrade-bridge",
       "vci-es-87-connector-builder-editions",
-      "vci-es-88-ai-regional-mapping-discrepancy",
       "vci-es-88-ai-release-stage-copy",
       "vci-es-88-cloud-connected-trial-entitlement-copy",
       "vci-es-88-enterprise-106-maintenance-pairing-coverage",
@@ -5200,7 +7900,6 @@
       "vci-es-88-premier-uae-service-disruption",
       "vci-es-88-response-agent-rerun-coverage",
       "vci-es-88-response-deployment-column-conflict",
-      "vci-es-88-soc-source-locators",
       "vci-es-88-sop-upload-format-scope",
       "vci-es-88-threat-graph-minimum-event-copy",
       "vci-es-88-triage-credit-revision-scope",
@@ -5215,25 +7914,13 @@
       "vci-es-security-assistant-runtime-default",
       "vci-es-soc-analyst-version-floor",
       "vci-es-taxii-protocol-version-scope",
-      "vci-fedramp-high-certified-services-display",
-      "vci-fedramp-moderate-certified-services-display",
       "vci-forwarder-104-stale-maintenance-wording",
       "vci-itsi-503-enterprise-102-patch-scope",
       "vci-itsi-503-service-discovery-46607",
       "vci-itsi-503-service-discovery-46608",
-      "vci-itsi-subagent-region",
-      "vci-o11y-database-monitoring-us2-conflict",
       "vci-o11y-november-saas-milestone-coverage",
       "vci-o11y-november-unmatched-pdf-heading-split",
       "vci-o11y-secure-app-dotnet-dual-mode-realms",
-      "vci-observability-ai-us3-region-mapping",
-      "vci-observability-chat-history-scope",
-      "vci-observability-rca-custom-metric-scope",
-      "vci-saia-236-mcp-210-incompatibility",
-      "vci-saia-agent-runtime-processing-scope",
-      "vci-saia-cloud-connected-agent-mode-scope",
-      "vci-saia-dublin-base-service-listing",
-      "vci-saia-high-runtime-scope",
       "vci-soar-broker-870245-maintenance-visibility",
       "vci-soar-cloud-88-intermittent-blank-pdf",
       "vci-soar-cloud-880-release-stage",
@@ -5244,7 +7931,9 @@
       "vci-svd-2026-1015-applicability",
       "vci-uf-remote-upgrader-route-coverage"
     ],
-    "deferredConcerns": [],
+    "deferredConcerns": [
+      "Append supported assessments to the verified canonical checkpoint after this source audit becomes public. CSP FedRAMP Watch. Review by December 6."
+    ],
     "qualification": "Retain the current checkpoint and all existing immutable histories."
   }
 }
