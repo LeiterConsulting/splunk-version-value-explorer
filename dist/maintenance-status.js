@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-12-04T10:00:35.438654Z",
-      "lastSuccess": "2026-12-03T10:11:10.560881Z",
-      "outcome": "blocked",
-      "summary": "Six sections match the reviewed sources and public reports. The Essentials Cloud Connect explanation requires the staged correction and further public verification.",
+      "lastAttempt": "2026-12-05T10:10:43.049076Z",
+      "lastSuccess": "2026-12-05T10:10:43.177976Z",
+      "outcome": "no-change",
+      "summary": "Seven Cloud Environment and regional AI sections matched their public reports; the separate SOC decision still needs renewed evidence.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -855,9 +855,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Six sections match the reviewed sources and public reports. The Essentials Cloud Connect explanation requires the staged correction and further public verification.",
           "scope": "Seven primary Cloud and AI sections, with separate SOC prerequisite support."
+        },
+        {
+          "at": "2026-12-05T10:10:43.049076Z",
+          "outcome": "running",
+          "summary": "Reviewing Cloud Environment and regional AI source evidence.",
+          "scope": "FedRAMP, experience controls, provider geography, premium services and Platform, ES and Observability regional AI. No change to product or lifecycle facts."
+        },
+        {
+          "at": "2026-12-05T10:10:43.177976Z",
+          "outcome": "no-change",
+          "summary": "Seven Cloud Environment and regional AI sections matched their public reports; the separate SOC decision still needs renewed evidence.",
+          "scope": "FedRAMP, experience controls, provider geography, premium services and Platform, ES and Observability regional AI. No change to product or lifecycle facts."
         }
       ],
-      "scope": "Seven primary Cloud and AI sections, with separate SOC prerequisite support."
+      "scope": "FedRAMP, experience controls, provider geography, premium services and Platform, ES and Observability regional AI. No change to product or lifecycle facts."
     },
     {
       "id": "version-release-watch",
