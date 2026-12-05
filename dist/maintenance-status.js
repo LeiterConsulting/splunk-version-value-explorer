@@ -1910,10 +1910,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
-      "lastAttempt": "2026-12-04T08:58:51.262153Z",
+      "lastAttempt": "2026-12-05T09:10:35.608957Z",
       "lastSuccess": "2026-12-02T09:39:31.204792Z",
       "outcome": "blocked",
-      "summary": "Four ES sections match the reviewed official evidence and public reports. The Assistant edition summary needs a correction and further report verification.",
+      "summary": "Five Enterprise Security sections passed source and public report checks; the SOC decision remains pending renewed evidence review.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2819,9 +2819,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Four ES sections match the reviewed official evidence and public reports. The Assistant edition summary needs a correction and further report verification.",
           "scope": "Six ES Editions sections with source and reader verification."
+        },
+        {
+          "at": "2026-12-05T09:10:35.608957Z",
+          "outcome": "running",
+          "summary": "Reviewing the six Enterprise Security evidence and report sections.",
+          "scope": "Licensing, edition history, deployment prerequisites, workflows, AI capabilities and the SOC decision. Existing vendor conflicts and unknown pairings remain explicit."
+        },
+        {
+          "at": "2026-12-05T09:10:35.694112Z",
+          "outcome": "blocked",
+          "summary": "Five Enterprise Security sections passed source and public report checks; the SOC decision remains pending renewed evidence review.",
+          "scope": "Licensing, edition history, deployment prerequisites, workflows, AI capabilities and the SOC decision. Existing vendor conflicts and unknown pairings remain explicit."
         }
       ],
-      "scope": "Six ES Editions sections with source and reader verification."
+      "scope": "Licensing, edition history, deployment prerequisites, workflows, AI capabilities and the SOC decision. Existing vendor conflicts and unknown pairings remain explicit."
     },
     {
       "id": "version-guidance-audit",

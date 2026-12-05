@@ -26,8 +26,20 @@
     "status": "earlier-result-isolated",
     "qualification": "The earlier result belongs to a prior occurrence and has a distinct run identity. It supplies historical evidence only."
   },
-  "handoffObservation": null,
-  "batch": "assessed-followthrough",
+  "handoffObservation": {
+    "taskId": "6ab2aa014df881918687cc1e30393ea9",
+    "last": {
+      "id": "135ad159-3ac0-8324-b0ef-ccbb8a1befbc",
+      "recorded_status": "in_progress",
+      "scheduled_for": "2026-12-05T09:00:00Z",
+      "started_at": "2026-12-05T08:56:29.388831Z",
+      "completed_at": null,
+      "chat_ref": null
+    },
+    "latestResultRunId": "c49995b7-1ebc-8332-9fd2-1fc8f1fc1bcd",
+    "observedAt": "2026-12-05T09:09:45.696Z"
+  },
+  "batch": "feed-followthrough",
   "baseline": {
     "commit": "42fd8f76c62120cee135cc418c92ef31f1dde8f4",
     "tree": "37a56bedd85d554f93f0f124964930d72030c542",
@@ -55,7 +67,7 @@
     {
       "capabilityId": "advisor.soc-workflow",
       "disposition": "deferred",
-      "qualification": "Parent says200 analyses/tenant/day and20 triage revisions/investigation/day versus linked Triage task first10 findings, about200 findings/day, existing-only/no-rerun. Aggregate Cloud ES8.6 differs from detailed ES8.7; CMP floor10.4/8.8/Cloud Connect2.0 and setup SAIA2.4. Response CA Cloud-only cell conflicts with CMP bullets, requires frontier models, paired SOAR and connector/actions/es_soar_integration_user_role. It cannot rerun or process later findings. All these current disagreements remain in canonical qualifications; old8.7 Triage wording is preserved as historical. Compared the admitted SOC decision and exact dependency sources; keep excluded exact pairing, individual rollout, entitlement and customer authorization open. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
+      "qualification": "Parent says200 analyses/tenant/day and20 triage revisions/investigation/day versus linked Triage task first10 findings, about200 findings/day, existing-only/no-rerun. Aggregate Cloud ES8.6 differs from detailed ES8.7; CMP floor10.4/8.8/Cloud Connect2.0 and setup SAIA2.4. Response CA Cloud-only cell conflicts with CMP bullets, requires frontier models, paired SOAR and connector/actions/es_soar_integration_user_role. It cannot rerun or process later findings. All these current disagreements remain in canonical qualifications; old8.7 Triage wording is preserved as historical. Compared the admitted SOC decision and exact dependency sources; keep excluded exact pairing, individual rollout, entitlement and customer authorization open. The admitted SOC evidence is overdue at the real public clock. Both live hosts and the owner CI preview show needs_review instead of the fixture conflicting result. The source families were assessed but the required reader answer and its offline/PDF check did not complete. Both-origin screen, offline HTML and PDF evidence remains incomplete.",
       "discoveredAt": null,
       "retrievedAt": "2026-12-05T08:58:31.446415Z",
       "assessedAt": "2026-12-05T09:00:14.511814Z",
@@ -114,7 +126,7 @@
       "assessments": [
         {
           "claimId": "ai-es-soc",
-          "outcome": "assessed-no-change",
+          "outcome": "unable-to-verify",
           "sourceIds": [
             "aiEsAgents88",
             "aiEsSocTask88",
@@ -133,7 +145,7 @@
       "publicOriginEvidence": [],
       "followUp": {
         "owner": "es-editions-watch",
-        "action": "Compare the exact registered source passages, then verify the registered answer and citations on both public reports for Untangle ES AI SOC requirements.",
+        "action": "ES Editions Watch and supporting CSP/Guidance must reconcile the exact admission dependencies and due scope, preserve the overdue live result, then repeat the registered SOC question and citation on both origins, downloaded offline HTML and printed PDF. Do not extend pins merely to clear the gate.",
         "reviewBy": "2026-12-06"
       },
       "lastVerifiedEvidence": {
@@ -2995,7 +3007,102 @@
       "title": "Splunk App for SOAR Export | Splunkbase",
       "articleCharacters": 51,
       "key": "e75e11df4ec1f6d81a1b",
-      "outcome": "blocked"
+      "outcome": "blocked",
+      "structuredPackageAssessment": {
+        "assessedAt": "2026-12-05T09:06:03.170200+00:00",
+        "method": "Official appDetails.releases embedded in current public Splunkbase HTML",
+        "releases": [
+          {
+            "id": 125608,
+            "name": "8.8.1",
+            "filename": "splunk-app-for-soar-export_881.tgz",
+            "sha256": "beb7d714d4fe30e3214fab5c9e8a7048875a5c6a0e9e56add016a703ed5527b1",
+            "versionCompatibility": [
+              {
+                "id": 138,
+                "status": "live",
+                "versionString": "10.8"
+              },
+              {
+                "id": 137,
+                "status": "live",
+                "versionString": "10.7"
+              },
+              {
+                "id": 136,
+                "status": "live",
+                "versionString": "10.6"
+              },
+              {
+                "id": 132,
+                "status": "live",
+                "versionString": "10.5"
+              },
+              {
+                "id": 129,
+                "status": "live",
+                "versionString": "10.4"
+              },
+              {
+                "id": 128,
+                "status": "live",
+                "versionString": "10.3"
+              },
+              {
+                "id": 127,
+                "status": "live",
+                "versionString": "10.2"
+              }
+            ],
+            "cloudCompatible": true
+          },
+          {
+            "id": 125214,
+            "name": "8.8.0",
+            "filename": "splunk-app-for-soar-export_880.tgz",
+            "sha256": "367bc4d490176f4c5460e80b60c916b3365a937cbbaf1d09cf8cdda822416b5e",
+            "versionCompatibility": [
+              {
+                "id": 138,
+                "status": "live",
+                "versionString": "10.8"
+              },
+              {
+                "id": 137,
+                "status": "live",
+                "versionString": "10.7"
+              },
+              {
+                "id": 136,
+                "status": "live",
+                "versionString": "10.6"
+              },
+              {
+                "id": 132,
+                "status": "live",
+                "versionString": "10.5"
+              },
+              {
+                "id": 129,
+                "status": "live",
+                "versionString": "10.4"
+              },
+              {
+                "id": 128,
+                "status": "live",
+                "versionString": "10.3"
+              },
+              {
+                "id": 127,
+                "status": "live",
+                "versionString": "10.2"
+              }
+            ],
+            "cloudCompatible": true
+          }
+        ],
+        "qualification": "Package listing and versionCompatibility remain separate from functionality-tested ES/SOAR pairings and entitlement. The short visible article was retained as a separate transport qualification."
+      }
     },
     {
       "id": "taxii88Compatibility",
@@ -3750,7 +3857,193 @@
   "priorReceipt": "docs/audits/2026-12-04-es-editions-watch-review-172723925935952-sources.json",
   "supplements": {},
   "renderedIssueObservations": [],
-  "publicPublicationReadback": null,
+  "publicPublicationReadback": {
+    "apex": {
+      "evaluatedAt": "2026-12-05T09:07:17.763Z",
+      "target": "https://versioncompass.com",
+      "expectedRevision": "content-685b1703dfc162a13c128e7f",
+      "status": "delivery-checks-passed",
+      "checks": {
+        "database-health": {
+          "outcome": "passed",
+          "evidence": {
+            "status": "ready",
+            "storage": "bundled",
+            "revision": "content-685b1703dfc162a13c128e7f",
+            "engineRevision": "engine-a812be4d9a24d8f3d8a3",
+            "recordCount": 1048
+          },
+          "checkedAt": "2026-12-05T09:06:40.630Z",
+          "elapsedMs": 4187.808806999999
+        },
+        "live-manifest": {
+          "outcome": "passed",
+          "evidence": {
+            "schemaVersion": 1,
+            "revision": "content-685b1703dfc162a13c128e7f",
+            "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+            "engineRevision": "engine-a812be4d9a24d8f3d8a3",
+            "datasetHashes": {
+              "platform": "2203d5b21b95a062c8321828aaab42949cbf2bbf274eed65a81524dce133b40e",
+              "products": "d1809aacf7c081e2a3569c98e8573e98d8b9327a87f210a704e206c27ec94d69",
+              "guidance": "44dc22a9fe9e1f09dc0b168426a352ec7cb603537ddd3b3d4c433e48681378aa",
+              "environment": "eaa93e0752311530f72e5974c435d0be2aebeb29815b6a4dbd2f59ae17029da5",
+              "editions": "747b4f1267913faec114400b3c6a53cfa16dd3dd9ec0a86a4d9c877419de19f3",
+              "forwarders": "ce7572f1f419a259a470fbe4bc3ff044de730c8282537f999bbf8436e57ac4f1",
+              "soar": "3d671ff5a70ab903d8aac1a9dd8d1f268b4ce2e1418627f09a69bb0d6d8b49c0"
+            },
+            "recordCount": 1048,
+            "provenance": "Canonical content/datasets JSON in the public VersionCompass repository",
+            "verificationPolicy": "Migration and delivery do not create verification dates",
+            "phase": "content-model-and-database-delivery"
+          },
+          "checkedAt": "2026-12-05T09:06:40.776Z",
+          "elapsedMs": 146.18856400000004
+        },
+        "bundle-integrity": {
+          "outcome": "passed",
+          "evidence": {
+            "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+            "recordCount": 1048,
+            "engineRevision": "engine-a812be4d9a24d8f3d8a3"
+          },
+          "checkedAt": "2026-12-05T09:06:41.324Z",
+          "elapsedMs": 547.6724050000003
+        },
+        "bounded-record-query": {
+          "outcome": "passed",
+          "evidence": {
+            "recordCount": 1048,
+            "pages": 7,
+            "pageSize": 200,
+            "terminalEmptyPage": true,
+            "filterAndLimitGuard": "passed"
+          },
+          "checkedAt": "2026-12-05T09:07:07.127Z",
+          "elapsedMs": 25803.023741
+        },
+        "read-only-api": {
+          "outcome": "passed",
+          "evidence": "POST rejected with 405",
+          "checkedAt": "2026-12-05T09:07:10.502Z",
+          "elapsedMs": 3374.6089209999955
+        },
+        "bundled-fallback-assets": {
+          "outcome": "passed",
+          "evidence": "All seven fallback adapters match local generated byte digests",
+          "checkedAt": "2026-12-05T09:07:17.763Z",
+          "elapsedMs": 7260.351316
+        }
+      },
+      "findings": [],
+      "budget": {
+        "requests": 27,
+        "maxRequests": 64,
+        "requestMs": 10000,
+        "totalMs": 120000,
+        "elapsedMs": 41321.154191
+      },
+      "limitations": [
+        "Public checks are read-only. Bundled health reports availability of the deployed package only.",
+        "No automatic retry, warm-up, deployment or activation is performed.",
+        "Sequential observations are not an atomic database snapshot.",
+        "Browser journeys, actual HTML reopening and native PDF rendering require separate evidence."
+      ]
+    },
+    "www": {
+      "evaluatedAt": "2026-12-05T09:07:30.634Z",
+      "target": "https://www.versioncompass.com",
+      "expectedRevision": "content-685b1703dfc162a13c128e7f",
+      "status": "delivery-checks-passed",
+      "checks": {
+        "database-health": {
+          "outcome": "passed",
+          "evidence": {
+            "status": "ready",
+            "storage": "bundled",
+            "revision": "content-685b1703dfc162a13c128e7f",
+            "engineRevision": "engine-a812be4d9a24d8f3d8a3",
+            "recordCount": 1048
+          },
+          "checkedAt": "2026-12-05T09:07:22.006Z",
+          "elapsedMs": 4131.943757
+        },
+        "live-manifest": {
+          "outcome": "passed",
+          "evidence": {
+            "schemaVersion": 1,
+            "revision": "content-685b1703dfc162a13c128e7f",
+            "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+            "engineRevision": "engine-a812be4d9a24d8f3d8a3",
+            "datasetHashes": {
+              "platform": "2203d5b21b95a062c8321828aaab42949cbf2bbf274eed65a81524dce133b40e",
+              "products": "d1809aacf7c081e2a3569c98e8573e98d8b9327a87f210a704e206c27ec94d69",
+              "guidance": "44dc22a9fe9e1f09dc0b168426a352ec7cb603537ddd3b3d4c433e48681378aa",
+              "environment": "eaa93e0752311530f72e5974c435d0be2aebeb29815b6a4dbd2f59ae17029da5",
+              "editions": "747b4f1267913faec114400b3c6a53cfa16dd3dd9ec0a86a4d9c877419de19f3",
+              "forwarders": "ce7572f1f419a259a470fbe4bc3ff044de730c8282537f999bbf8436e57ac4f1",
+              "soar": "3d671ff5a70ab903d8aac1a9dd8d1f268b4ce2e1418627f09a69bb0d6d8b49c0"
+            },
+            "recordCount": 1048,
+            "provenance": "Canonical content/datasets JSON in the public VersionCompass repository",
+            "verificationPolicy": "Migration and delivery do not create verification dates",
+            "phase": "content-model-and-database-delivery"
+          },
+          "checkedAt": "2026-12-05T09:07:22.160Z",
+          "elapsedMs": 154.53836799999954
+        },
+        "bundle-integrity": {
+          "outcome": "passed",
+          "evidence": {
+            "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+            "recordCount": 1048,
+            "engineRevision": "engine-a812be4d9a24d8f3d8a3"
+          },
+          "checkedAt": "2026-12-05T09:07:22.792Z",
+          "elapsedMs": 631.1858729999994
+        },
+        "bounded-record-query": {
+          "outcome": "passed",
+          "evidence": {
+            "recordCount": 1048,
+            "pages": 7,
+            "pageSize": 200,
+            "terminalEmptyPage": true,
+            "filterAndLimitGuard": "passed"
+          },
+          "checkedAt": "2026-12-05T09:07:29.087Z",
+          "elapsedMs": 6294.845853999999
+        },
+        "read-only-api": {
+          "outcome": "passed",
+          "evidence": "POST rejected with 405",
+          "checkedAt": "2026-12-05T09:07:29.256Z",
+          "elapsedMs": 168.77460900000005
+        },
+        "bundled-fallback-assets": {
+          "outcome": "passed",
+          "evidence": "All seven fallback adapters match local generated byte digests",
+          "checkedAt": "2026-12-05T09:07:30.634Z",
+          "elapsedMs": 1377.8440900000005
+        }
+      },
+      "findings": [],
+      "budget": {
+        "requests": 27,
+        "maxRequests": 64,
+        "requestMs": 10000,
+        "totalMs": 120000,
+        "elapsedMs": 12760.622657
+      },
+      "limitations": [
+        "Public checks are read-only. Bundled health reports availability of the deployed package only.",
+        "No automatic retry, warm-up, deployment or activation is performed.",
+        "Sequential observations are not an atomic database snapshot.",
+        "Browser journeys, actual HTML reopening and native PDF rendering require separate evidence."
+      ]
+    },
+    "qualification": "Bundled runtime readback only; no D1 activation or database read verification."
+  },
   "issueObservations": [
     {
       "findingId": "vci-es-87-connector-builder-editions",
@@ -3897,7 +4190,515 @@
       "rationale": "Both public origins now match the corrected Essentials and Premier Security AI Assistant Cloud/Cloud Connect scope. The exact current visible answer, official citation, reopened HTML and printed PDF pass. Feature regional eligibility, installation requirements, enablement and customer entitlement remain separately qualified."
     }
   ],
-  "ownerReaderArtifact": [],
+  "ownerReaderArtifact": [
+    {
+      "runId": 47502565048,
+      "jobId": 145619632955,
+      "head": "aae64a638670d38f34b57362a1a87b0b5aa3cab3",
+      "artifactId": 15925167755,
+      "zipSha256": "d79dc8083c15a256e8f408a813ee4c65878ad9b8022b82d6c99b27396a8aaf42",
+      "archiveVerified": true,
+      "handoff": {
+        "watchId": "es-editions-watch",
+        "head": "aae64a638670d38f34b57362a1a87b0b5aa3cab3",
+        "base": "42fd8f76c62120cee135cc418c92ef31f1dde8f4",
+        "receipts": [
+          {
+            "file": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-coverage.json",
+            "blob": "79b5755962d515cd1d234e02d11b99142014c57d",
+            "kind": "saved-task-execution",
+            "sourceAuditBindsAttempt": true
+          }
+        ],
+        "assessedSources": [
+          {
+            "watchId": "es-editions-watch",
+            "url": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions",
+            "capabilityId": "es-editions.licensing",
+            "sourceId": "editions",
+            "section": "Edition definitions and capability table",
+            "retrievedAt": "2026-12-05T08:57:40.500733Z",
+            "assessmentDate": "2026-12-05",
+            "claimIds": [
+              "es-editions.licensing"
+            ],
+            "receipt": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-coverage.json",
+            "blob": "79b5755962d515cd1d234e02d11b99142014c57d",
+            "sourceAudits": [
+              {
+                "file": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-sources.json",
+                "blob": "52b4f4d851f4b8896eaccea6fb99d59380cf26fd",
+                "reviewDigest": "0fa5a3161bb685b67329304ee434ad22b16870bc8ee523a1d9ad7232ebe40007"
+              }
+            ]
+          },
+          {
+            "watchId": "es-editions-watch",
+            "url": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/licensing-for-splunk-enterprise-security",
+            "capabilityId": "es-editions.licensing",
+            "sourceId": "licensing88",
+            "section": "Licenses, editions and trial prerequisites",
+            "retrievedAt": "2026-12-05T08:57:40.322029Z",
+            "assessmentDate": "2026-12-05",
+            "claimIds": [
+              "es-editions.licensing"
+            ],
+            "receipt": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-coverage.json",
+            "blob": "79b5755962d515cd1d234e02d11b99142014c57d",
+            "sourceAudits": [
+              {
+                "file": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-sources.json",
+                "blob": "52b4f4d851f4b8896eaccea6fb99d59380cf26fd",
+                "reviewDigest": "0fa5a3161bb685b67329304ee434ad22b16870bc8ee523a1d9ad7232ebe40007"
+              }
+            ]
+          },
+          {
+            "watchId": "es-editions-watch",
+            "url": "https://www.splunk.com/en_us/products/pricing.html",
+            "capabilityId": "es-editions.licensing",
+            "sourceId": "pricing",
+            "section": "Enterprise Security and SOAR pricing models",
+            "retrievedAt": "2026-12-05T08:57:41.612427Z",
+            "assessmentDate": "2026-12-05",
+            "claimIds": [
+              "es-editions.licensing"
+            ],
+            "receipt": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-coverage.json",
+            "blob": "79b5755962d515cd1d234e02d11b99142014c57d",
+            "sourceAudits": [
+              {
+                "file": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-sources.json",
+                "blob": "52b4f4d851f4b8896eaccea6fb99d59380cf26fd",
+                "reviewDigest": "0fa5a3161bb685b67329304ee434ad22b16870bc8ee523a1d9ad7232ebe40007"
+              }
+            ]
+          },
+          {
+            "watchId": "es-editions-watch",
+            "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.7/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+            "capabilityId": "es-editions.history",
+            "sourceId": "rn87",
+            "section": "8.7 release milestones and edition table",
+            "retrievedAt": "2026-12-05T08:57:45.831942Z",
+            "assessmentDate": "2026-12-05",
+            "claimIds": [
+              "es-editions.history"
+            ],
+            "receipt": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-coverage.json",
+            "blob": "79b5755962d515cd1d234e02d11b99142014c57d",
+            "sourceAudits": [
+              {
+                "file": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-sources.json",
+                "blob": "52b4f4d851f4b8896eaccea6fb99d59380cf26fd",
+                "reviewDigest": "0fa5a3161bb685b67329304ee434ad22b16870bc8ee523a1d9ad7232ebe40007"
+              }
+            ]
+          },
+          {
+            "watchId": "es-editions-watch",
+            "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+            "capabilityId": "es-editions.history",
+            "sourceId": "rn88",
+            "section": "8.8 release milestones and edition table",
+            "retrievedAt": "2026-12-05T08:57:45.814302Z",
+            "assessmentDate": "2026-12-05",
+            "claimIds": [
+              "es-editions.history"
+            ],
+            "receipt": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-coverage.json",
+            "blob": "79b5755962d515cd1d234e02d11b99142014c57d",
+            "sourceAudits": [
+              {
+                "file": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-sources.json",
+                "blob": "52b4f4d851f4b8896eaccea6fb99d59380cf26fd",
+                "reviewDigest": "0fa5a3161bb685b67329304ee434ad22b16870bc8ee523a1d9ad7232ebe40007"
+              }
+            ]
+          },
+          {
+            "watchId": "es-editions-watch",
+            "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/splunk-enterprise-security-editions-cloud-capability-matrix",
+            "capabilityId": "es-editions.deployment",
+            "sourceId": "matrix88",
+            "section": "Edition and Cloud capability rows",
+            "retrievedAt": "2026-12-05T08:57:56.734025Z",
+            "assessmentDate": "2026-12-05",
+            "claimIds": [
+              "es-editions.deployment"
+            ],
+            "receipt": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-coverage.json",
+            "blob": "79b5755962d515cd1d234e02d11b99142014c57d",
+            "sourceAudits": [
+              {
+                "file": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-sources.json",
+                "blob": "52b4f4d851f4b8896eaccea6fb99d59380cf26fd",
+                "reviewDigest": "0fa5a3161bb685b67329304ee434ad22b16870bc8ee523a1d9ad7232ebe40007"
+              }
+            ]
+          },
+          {
+            "watchId": "es-editions-watch",
+            "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability",
+            "capabilityId": "es-editions.deployment",
+            "sourceId": "regions88",
+            "section": "Compatibility and Regional Availability tables",
+            "retrievedAt": "2026-12-05T08:57:56.827859Z",
+            "assessmentDate": "2026-12-05",
+            "claimIds": [
+              "es-editions.deployment"
+            ],
+            "receipt": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-coverage.json",
+            "blob": "79b5755962d515cd1d234e02d11b99142014c57d",
+            "sourceAudits": [
+              {
+                "file": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-sources.json",
+                "blob": "52b4f4d851f4b8896eaccea6fb99d59380cf26fd",
+                "reviewDigest": "0fa5a3161bb685b67329304ee434ad22b16870bc8ee523a1d9ad7232ebe40007"
+              }
+            ]
+          },
+          {
+            "watchId": "es-editions-watch",
+            "url": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/access-splunk-cloud-connect-in-splunk-enterprise-security-to-access-cloud-extensions",
+            "capabilityId": "es-editions.deployment",
+            "sourceId": "cloudcx88",
+            "section": "Cloud Connect scope and access prerequisites",
+            "retrievedAt": "2026-12-05T08:58:00.526304Z",
+            "assessmentDate": "2026-12-05",
+            "claimIds": [
+              "es-editions.deployment"
+            ],
+            "receipt": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-coverage.json",
+            "blob": "79b5755962d515cd1d234e02d11b99142014c57d",
+            "sourceAudits": [
+              {
+                "file": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-sources.json",
+                "blob": "52b4f4d851f4b8896eaccea6fb99d59380cf26fd",
+                "reviewDigest": "0fa5a3161bb685b67329304ee434ad22b16870bc8ee523a1d9ad7232ebe40007"
+              }
+            ]
+          },
+          {
+            "watchId": "es-editions-watch",
+            "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/splunk-enterprise-security-editions-cloud-capability-matrix",
+            "capabilityId": "es-editions.workflows",
+            "sourceId": "matrix88",
+            "section": "Workflow and feature availability by edition",
+            "retrievedAt": "2026-12-05T08:57:56.734025Z",
+            "assessmentDate": "2026-12-05",
+            "claimIds": [
+              "es-editions.workflows"
+            ],
+            "receipt": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-coverage.json",
+            "blob": "79b5755962d515cd1d234e02d11b99142014c57d",
+            "sourceAudits": [
+              {
+                "file": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-sources.json",
+                "blob": "52b4f4d851f4b8896eaccea6fb99d59380cf26fd",
+                "reviewDigest": "0fa5a3161bb685b67329304ee434ad22b16870bc8ee523a1d9ad7232ebe40007"
+              }
+            ]
+          },
+          {
+            "watchId": "es-editions-watch",
+            "url": "https://www.splunk.com/en_us/products/user-and-entity-behavior-analytics.html",
+            "capabilityId": "es-editions.workflows",
+            "sourceId": "ueba",
+            "section": "UEBA capabilities and prerequisites",
+            "retrievedAt": "2026-12-05T08:58:05.295094Z",
+            "assessmentDate": "2026-12-05",
+            "claimIds": [
+              "es-editions.workflows"
+            ],
+            "receipt": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-coverage.json",
+            "blob": "79b5755962d515cd1d234e02d11b99142014c57d",
+            "sourceAudits": [
+              {
+                "file": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-sources.json",
+                "blob": "52b4f4d851f4b8896eaccea6fb99d59380cf26fd",
+                "reviewDigest": "0fa5a3161bb685b67329304ee434ad22b16870bc8ee523a1d9ad7232ebe40007"
+              }
+            ]
+          },
+          {
+            "watchId": "es-editions-watch",
+            "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+            "capabilityId": "es-editions.workflows",
+            "sourceId": "agentic88",
+            "section": "Agentic offerings and their feature-specific scopes",
+            "retrievedAt": "2026-12-05T08:58:03.946942Z",
+            "assessmentDate": "2026-12-05",
+            "claimIds": [
+              "es-editions.workflows"
+            ],
+            "receipt": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-coverage.json",
+            "blob": "79b5755962d515cd1d234e02d11b99142014c57d",
+            "sourceAudits": [
+              {
+                "file": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-sources.json",
+                "blob": "52b4f4d851f4b8896eaccea6fb99d59380cf26fd",
+                "reviewDigest": "0fa5a3161bb685b67329304ee434ad22b16870bc8ee523a1d9ad7232ebe40007"
+              }
+            ]
+          },
+          {
+            "watchId": "es-editions-watch",
+            "url": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar/install-and-configure/8.8.0/install-splunk-app-for-soar/check-prerequisites-for-splunk-app-for-soar",
+            "capabilityId": "es-editions.workflows",
+            "sourceId": "appForSoar88",
+            "section": "App for SOAR prerequisites, compatibility and required ports",
+            "retrievedAt": "2026-12-05T08:58:03.961234Z",
+            "assessmentDate": "2026-12-05",
+            "claimIds": [
+              "es-editions.workflows"
+            ],
+            "receipt": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-coverage.json",
+            "blob": "79b5755962d515cd1d234e02d11b99142014c57d",
+            "sourceAudits": [
+              {
+                "file": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-sources.json",
+                "blob": "52b4f4d851f4b8896eaccea6fb99d59380cf26fd",
+                "reviewDigest": "0fa5a3161bb685b67329304ee434ad22b16870bc8ee523a1d9ad7232ebe40007"
+              }
+            ]
+          },
+          {
+            "watchId": "es-editions-watch",
+            "url": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar-export/8.8.0/install-or-upgrade-the-splunk-app-for-soar-export-on-splunk-cloud-platform/check-prerequisites-for-splunk-app-for-soar-export-on-splunk-cloud-platform",
+            "capabilityId": "es-editions.workflows",
+            "sourceId": "soarExportCloud88",
+            "section": "Cloud Platform prerequisites and functionality-tested pairings",
+            "retrievedAt": "2026-12-05T08:58:07.433909Z",
+            "assessmentDate": "2026-12-05",
+            "claimIds": [
+              "es-editions.workflows"
+            ],
+            "receipt": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-coverage.json",
+            "blob": "79b5755962d515cd1d234e02d11b99142014c57d",
+            "sourceAudits": [
+              {
+                "file": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-sources.json",
+                "blob": "52b4f4d851f4b8896eaccea6fb99d59380cf26fd",
+                "reviewDigest": "0fa5a3161bb685b67329304ee434ad22b16870bc8ee523a1d9ad7232ebe40007"
+              }
+            ]
+          },
+          {
+            "watchId": "es-editions-watch",
+            "url": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar-export/8.8.0/install-or-upgrade-the-splunk-app-for-soar-export-on-splunk-enterprise/check-prerequisites-for-splunk-app-for-soar-export-on-splunk-enterprise",
+            "capabilityId": "es-editions.workflows",
+            "sourceId": "soarExportEnterprise88",
+            "section": "Enterprise prerequisites and functionality-tested pairings",
+            "retrievedAt": "2026-12-05T08:58:07.426505Z",
+            "assessmentDate": "2026-12-05",
+            "claimIds": [
+              "es-editions.workflows"
+            ],
+            "receipt": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-coverage.json",
+            "blob": "79b5755962d515cd1d234e02d11b99142014c57d",
+            "sourceAudits": [
+              {
+                "file": "docs/audits/2026-12-05-es-editions-watch-review-198727736050937-sources.json",
+                "blob": "52b4f4d851f4b8896eaccea6fb99d59380cf26fd",
+                "reviewDigest": "0fa5a3161bb685b67329304ee434ad22b16870bc8ee523a1d9ad7232ebe40007"
+              }
+            ]
+          }
+        ]
+      },
+      "candidateReaders": {
+        "origin": "http://127.0.0.1:4173",
+        "revision": "content-3ad3b05fae319c9dbd6f0566",
+        "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+        "checkedAt": "2026-12-05T09:08:05.633Z",
+        "checks": [
+          {
+            "routeId": "advisor-conflict",
+            "sections": [
+              "advisor.soc-workflow"
+            ],
+            "expectations": [
+              {
+                "capabilityId": "advisor.soc-workflow",
+                "question": "Can I select the lower Cloud ES minimum when the aggregate and detailed workflow guides disagree?",
+                "routeId": "advisor-conflict",
+                "region": "#advisor-result",
+                "answer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+                "reportAnswer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+                "claimIds": [
+                  "ai-es-soc"
+                ],
+                "sourceId": "aiEsAgents88",
+                "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+              }
+            ],
+            "status": "failed",
+            "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'needs_review'\n- 'conflicting'\n"
+          },
+          {
+            "routeId": "ai-overview",
+            "sections": [
+              "ai.es-capabilities",
+              "ai.es-capabilities",
+              "ai.es-capabilities",
+              "ai.es-capabilities",
+              "ai.es-capabilities",
+              "ai.es-capabilities"
+            ],
+            "expectations": [
+              {
+                "capabilityId": "ai.es-capabilities",
+                "question": "Does ES 8.8 GA make Threat Graph generally available for every edition and deployment?",
+                "routeId": "ai-overview",
+                "region": "#ai-es-threat-graph",
+                "answer": "Alpha feature · ES 8.8 release General Availability",
+                "reportAnswer": "Alpha feature · ES 8.8 release General Availability",
+                "claimIds": [
+                  "ai-es-threat-graph"
+                ],
+                "sourceId": "aiEsAgents88",
+                "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+              },
+              {
+                "capabilityId": "ai.es-capabilities",
+                "question": "What prerequisites does the current Alpha Threat Graph Detection guide document?",
+                "routeId": "ai-overview",
+                "region": "#ai-es-threat-graph",
+                "answer": "at least one intermediate finding and at least one finding",
+                "reportAnswer": "at least one intermediate finding and at least one finding",
+                "claimIds": [
+                  "ai-es-threat-graph"
+                ],
+                "sourceId": "aiEsThreatGraph88",
+                "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/surface-findings-based-on-risk-using-the-ai-threat-graph-detection-agent"
+              },
+              {
+                "capabilityId": "ai.es-capabilities",
+                "question": "Which edition and deployment paths apply to the ES Security AI Assistant?",
+                "routeId": "ai-overview",
+                "region": "#ai-es-assistant",
+                "sourceId": "aiEsEditions",
+                "answer": "Both editions list the Security AI Assistant on Cloud and on-premises with Cloud Connect; exact regional eligibility remains separately qualified.",
+                "claimIds": [
+                  "ai-es-assistant"
+                ],
+                "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions"
+              },
+              {
+                "capabilityId": "ai.es-capabilities",
+                "question": "What does the current Detection Builder task require for Cloud?",
+                "routeId": "ai-overview",
+                "region": "#ai-es-detection",
+                "sourceId": "aiEsAgents88",
+                "answer": "Cloud: Platform 10.1.x+ and ES 8.6+",
+                "claimIds": [
+                  "ai-es-detection"
+                ],
+                "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+              },
+              {
+                "capabilityId": "ai.es-capabilities",
+                "question": "What access is required for the SOP agent?",
+                "routeId": "ai-overview",
+                "region": "#ai-es-sop",
+                "sourceId": "aiEsAgents88",
+                "answer": "Response-template view and edit permissions.",
+                "claimIds": [
+                  "ai-es-sop"
+                ],
+                "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+              },
+              {
+                "capabilityId": "ai.es-capabilities",
+                "question": "Can Autonomous Response rerun or process later findings?",
+                "routeId": "ai-overview",
+                "region": "#ai-es-soc",
+                "sourceId": "aiEsSocTask88",
+                "answer": "In ES 8.8, the Response agent cannot rerun or process findings added after it has already processed the investigation.",
+                "claimIds": [
+                  "ai-es-soc"
+                ],
+                "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security"
+              }
+            ],
+            "checkedAt": "2026-12-05T09:08:04.875Z",
+            "htmlSha256": "26b51f1ee0b62449641f3983f5c131e76349e30d56cdb6681c3d012389c45b60",
+            "pdfSha256": "340e9ad62480eaa8b260e31c3515ef1411e8c162102a79aaec11f53ef3f37f59",
+            "status": "passed"
+          },
+          {
+            "routeId": "editions",
+            "sections": [
+              "es-editions.licensing",
+              "es-editions.history",
+              "es-editions.deployment",
+              "es-editions.workflows"
+            ],
+            "expectations": [
+              {
+                "capabilityId": "es-editions.licensing",
+                "question": "Does buying ES increase ingest capacity, and how long are the edition trials?",
+                "routeId": "editions",
+                "region": "#note-licensing",
+                "answer": "ES is used with Splunk Enterprise or Cloud Platform and does not add ingestion capacity.",
+                "reportAnswer": "ES is used with Splunk Enterprise or Cloud Platform and does not add ingestion capacity.",
+                "claimIds": [
+                  "es-editions.licensing"
+                ],
+                "sourceId": "licensing88",
+                "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/licensing-for-splunk-enterprise-security"
+              },
+              {
+                "capabilityId": "es-editions.history",
+                "question": "What can an ES 8.8 operator automate with entity actions?",
+                "routeId": "editions",
+                "region": ".edition-highlights",
+                "answer": "Entity actions automate configured follow-up.",
+                "reportAnswer": "Entity actions automate configured follow-up.",
+                "claimIds": [
+                  "es-editions.history"
+                ],
+                "sourceId": "rn88",
+                "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security"
+              },
+              {
+                "capabilityId": "es-editions.deployment",
+                "question": "Does edition inclusion establish availability on every regional or regulated stack?",
+                "routeId": "editions",
+                "region": "#note-availability",
+                "answer": "A Cloud listing does not establish availability on every stack, cloud provider or regulated deployment.",
+                "reportAnswer": "A Cloud listing does not establish availability on every stack, cloud provider or regulated deployment.",
+                "claimIds": [
+                  "es-editions.deployment"
+                ],
+                "sourceId": "regions88",
+                "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability"
+              },
+              {
+                "capabilityId": "es-editions.workflows",
+                "question": "Does the current ES 8.8 Guided Response table include Cloud Connected CMP?",
+                "routeId": "editions",
+                "region": ".edition-row",
+                "answer": "The current 8.8 aggregate table lists both editions on Cloud and Cloud Connected CMP",
+                "reportAnswer": "The current 8.8 aggregate table lists both editions on Cloud and Cloud Connected CMP",
+                "claimIds": [
+                  "es-editions.workflows"
+                ],
+                "sourceId": "agentic88",
+                "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+              }
+            ],
+            "checkedAt": "2026-12-05T09:08:05.618Z",
+            "htmlSha256": "22e8306dd4f8918eb64ef4d7a39daf6b898e761539425a8ed2d430edb9765d3d",
+            "pdfSha256": "f6ba78f81187c1c96c77dc91ea22a41655e2ba8a5a285e74c3479222f8aded36",
+            "status": "passed"
+          }
+        ]
+      },
+      "qualification": "Original source-first artifact was independently downloaded, ZIP digest matched and exact receipt/source blob identities checked. ES/AI passed; Advisor failed actual needs_review versus expected conflicting. This artifact does not validate a later changed head."
+    }
+  ],
   "readerEvidence": [
     {
       "origin": "https://versioncompass.com",
@@ -3950,7 +4751,138 @@
   ],
   "outcome": "partial",
   "validation": {
-    "candidateExport": "pending"
+    "candidatePrepush": "pending-exact-commit",
+    "candidateLinuxQualification": "pending",
+    "automatedHumanVisualReview": false,
+    "admittedMainExports": {
+      "commit": "42fd8f76c62120cee135cc418c92ef31f1dde8f4",
+      "workflowRun": 47447248385,
+      "validateJob": 145439747528,
+      "attestationJob": 145445737892,
+      "artifact": 15900607977,
+      "zipSha256": "535a56c7eb1729410e52188b8c96c16abd1e5e5db662fef925c3dbe4b20897d5",
+      "outcome": "passed",
+      "cases": 250,
+      "method": "Retained original ZIP bytes independently hashed in this occurrence against a fresh GitHub artifact listing. Exact-main checkout independently checked all extracted export inputs. Not a new candidate or production D1 pass."
+    },
+    "advisor": {
+      "checkedAt": "2026-12-05T09:02:18.488Z",
+      "decisions": [
+        {
+          "id": "agent-mode",
+          "coverage": "Feature-specific Platform and Cloud Connect installation minimums, supported AWS AI service locations and Model Runtime requirements. Distinguishes the historical SAIA 2.3.6 restriction from the released 2.4.0 Enterprise path.",
+          "exclusions": "Full app/Platform compatibility, tenant activation, entitlement and regulated authorization are not established.",
+          "owners": [
+            "Version Release Watch",
+            "CSP FedRAMP Watch",
+            "Version Guidance Audit"
+          ],
+          "dependencies": [
+            "ai-saia-agent",
+            "region-context",
+            "serviceRegions",
+            "saiaRegions",
+            "source-aiSaiaAbout",
+            "source-aiSaiaInstall",
+            "source-aiSaiaAgentMode",
+            "source-aiSaiaModelRuntime",
+            "source-aiSaiaCloudConnected",
+            "agentModeRegions",
+            "source-aiSaiaKnownIssues",
+            "agentModeCloudConnected",
+            "source-aiSaiaRelease240",
+            "source-aiSaiaCloudConnected240",
+            "source-aiSaiaAgentMode240",
+            "source-aiSaiaKnownIssues240",
+            "source-aiSaiaModelRuntime240",
+            "source-aiSaiaInstall240"
+          ],
+          "status": "overdue",
+          "sourceChecks": [
+            "2026-11-20",
+            "2026-11-21"
+          ],
+          "claimAndSectionAssessments": [
+            "2026-11-20",
+            "2026-11-21"
+          ],
+          "reviewDue": "2026-12-04",
+          "rejectedDependencies": []
+        },
+        {
+          "id": "itsi-versions",
+          "coverage": "Three documented version minimums, missing dependencies and the next pairing/enablement questions.",
+          "exclusions": "Meeting the minimums does not establish a supported complete pairing or subagent-specific regional rollout.",
+          "owners": [
+            "Version Release Watch",
+            "CSP FedRAMP Watch",
+            "Version Guidance Audit"
+          ],
+          "dependencies": [
+            "ai-itsi-subagent",
+            "source-aiSaiaAbout",
+            "source-aiSaiaInstall",
+            "source-aiSaiaAbout240"
+          ],
+          "status": "recorded",
+          "sourceChecks": [
+            "2026-11-21"
+          ],
+          "claimAndSectionAssessments": [
+            "2026-11-21"
+          ],
+          "reviewDue": "2026-12-05",
+          "rejectedDependencies": []
+        },
+        {
+          "id": "soc-workflow",
+          "coverage": "Assessed deployment-specific prerequisites, the current Cloud version discrepancy and the corrected historical Triage wording.",
+          "exclusions": "Exact SOAR pairing, agent-specific regional rollout, component entitlement and customer authorization remain separate.",
+          "owners": [
+            "ES Editions Watch",
+            "CSP FedRAMP Watch",
+            "Version Guidance Audit"
+          ],
+          "dependencies": [
+            "ai-es-soc",
+            "region-context",
+            "serviceRegions",
+            "esEssentials",
+            "esPremier",
+            "esCloudConnect",
+            "source-aiEsAgents88",
+            "source-aiEsTriageNote88",
+            "source-aiEsSocTask88",
+            "source-aiEsSocTask87",
+            "source-aiEsEditions",
+            "source-aiEsRegions88",
+            "source-aiEsRelease88",
+            "source-aiSaiaInstall",
+            "source-aiEsTriageTask88",
+            "source-aiEsAutonomousResponse88",
+            "source-aiEsCloudConnectAgentic88",
+            "source-aiSaiaCloudConnected",
+            "source-aiSaiaCloudConnected240"
+          ],
+          "status": "overdue",
+          "sourceChecks": [
+            "2026-11-20",
+            "2026-11-21",
+            "2026-11-24"
+          ],
+          "claimAndSectionAssessments": [
+            "2026-11-20",
+            "2026-11-21"
+          ],
+          "reviewDue": "2026-12-04",
+          "rejectedDependencies": []
+        }
+      ],
+      "current": 1,
+      "total": 3,
+      "qualification": "Freshness and identity of the three repository decision briefs at the evaluation time. Daily owner assessments and public delivery have separate receipts."
+    },
+    "uiImpact": "No canonical product facts, navigation, controls, themes, CSS, tools or export logic changed. Per-section review metadata requires exact-candidate PR qualification. No new layout is introduced; no human visual-review claim."
   },
   "publication": {
     "claimedDelivered": false,
@@ -3963,11 +4895,25 @@
   "issueFeed": {
     "schemaVersion": 1,
     "watchId": "es-editions-watch",
-    "status": "pending-public-provenance",
-    "recordedAt": "2026-12-05T09:04:12.528Z",
-    "reviewDigest": "4d15427f905fdc67b8027703028b1862c6d453a6d2ca93a16300c80e8780aa03",
-    "publicationId": "vci-bc2672aafa3e7729687fe01725e5f402950783e4b2c38807ec327966930f1131",
-    "recordKeys": [],
+    "status": "published",
+    "recordedAt": "2026-12-05T09:13:36.771Z",
+    "reviewDigest": "25cf2525a6a0e6db2c30d0e01d66970e989f8fccd18bace3f995b8150fb2a415",
+    "publicationId": "vci-c7d79aec96e1db10436ed82d62d9eff20d50008de4698bc6dad78f0ae0fdf42b",
+    "recordKeys": [
+      "assessment:vcia-es-20261205-135ad159-1@1",
+      "assessment:vcia-es-20261205-135ad159-2@1",
+      "assessment:vcia-es-20261205-135ad159-3@1",
+      "assessment:vcia-es-20261205-135ad159-4@1",
+      "assessment:vcia-es-20261205-135ad159-5@1",
+      "assessment:vcia-es-20261205-135ad159-6@1",
+      "assessment:vcia-es-20261205-135ad159-7@1",
+      "assessment:vcia-es-20261205-135ad159-8@1",
+      "assessment:vcia-es-20261205-135ad159-9@1",
+      "assessment:vcia-es-20261205-135ad159-10@1",
+      "assessment:vcia-es-20261205-135ad159-11@1",
+      "assessment:vcia-es-20261205-135ad159-12@1",
+      "assessment:vcia-es-20261205-135ad159-13@1"
+    ],
     "notReassessedFindingIds": [
       "vci-acs-fedramp-high-victoria-conflict",
       "vci-ai-report-source-directory",
@@ -4021,8 +4967,8 @@
       "vci-uf-remote-upgrader-route-coverage"
     ],
     "deferredConcerns": [
-      "Append supported assessments to the verified canonical checkpoint after this source audit becomes public. ES Editions Watch. Review by December 6."
+      "Guidance integrates the verified append against the current canonical checkpoint; the release steward independently selects Site delivery. ES Editions Watch will recheck scope on December 6."
     ],
-    "qualification": "Retain the current checkpoint and all existing immutable histories."
+    "qualification": "Thirteen assessment records pin the independently readable public source-audit commit c83db30d19718e268232f8d12c8d531ebfadf279. This branch binds a repository checkpoint for integration. Canonical main discovery and public Site delivery remain pending."
   }
 }
