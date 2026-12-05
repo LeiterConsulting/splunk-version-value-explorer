@@ -862,10 +862,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "version-release-watch",
       "name": "Version Release Watch",
-      "lastAttempt": "2026-12-04T08:13:23.662662Z",
+      "lastAttempt": "2026-12-05T07:56:15.398193Z",
       "lastSuccess": "2026-12-04T08:23:17.265Z",
-      "outcome": "no-change",
-      "summary": "Bounded source and reader review found no factual change in 23 completed sections. Four Cloud, ES, ITSI and SOAR scopes retain explicit follow-up.",
+      "outcome": "blocked",
+      "summary": "Twenty-four primary sections match the evidence and public reports. Advisor, ES release and SOAR release remain open.",
       "history": [
         {
           "at": "2026-09-25T09:49:25.513366+00:00",
@@ -1903,9 +1903,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Bounded source and reader review found no factual change in 23 completed sections. Four Cloud, ES, ITSI and SOAR scopes retain explicit follow-up.",
           "scope": "23 of 27 primary sections and the supporting SOC prerequisites"
+        },
+        {
+          "at": "2026-12-05T07:56:15.398193Z",
+          "outcome": "running",
+          "summary": "Reviewing release and upgrade guidance and verifying the public reports.",
+          "scope": "Twenty-seven release topics plus scoped supporting SOC. Release, package, deployment and entitlement are separate."
+        },
+        {
+          "at": "2026-12-05T08:16:28.037132+00:00",
+          "outcome": "blocked",
+          "summary": "Twenty-four primary sections match the evidence and public reports. Advisor, ES release and SOAR release remain open.",
+          "scope": "Twenty-seven release topics plus scoped supporting SOC. Release, package, deployment and entitlement are separate."
         }
       ],
-      "scope": "23 of 27 primary sections and the supporting SOC prerequisites"
+      "scope": "Twenty-seven release topics plus scoped supporting SOC. Release, package, deployment and entitlement are separate."
     },
     {
       "id": "es-editions-watch",
