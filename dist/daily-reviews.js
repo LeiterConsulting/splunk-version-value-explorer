@@ -225,43 +225,34 @@ window.VersionCompassDailyReviews = {
       "id": "ai.regional-platform",
       "title": "SAIA and ITSI feature-specific region and regulated scope",
       "owner": "csp-fedramp-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-06-csp-fedramp-watch-review-264758582410474-coverage.json",
-      "followUp": {
-        "owner": "csp-fedramp-watch",
-        "reviewBy": "2026-12-07"
-      },
-      "lastAssessedAt": "2026-12-04T10:06:55.583057Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-04-csp-fedramp-watch-review-11439891050797-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-06T10:04:05.051234+00:00",
+      "lastAssessmentReceipt": "docs/audits/2026-12-06-csp-fedramp-watch-review-264758582410474-coverage.json"
     },
     {
       "id": "ai.regional-es",
       "title": "ES AI regional and regulated scope by edition and service",
       "owner": "csp-fedramp-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-06-csp-fedramp-watch-review-264758582410474-coverage.json",
-      "followUp": {
-        "owner": "csp-fedramp-watch",
-        "reviewBy": "2026-12-07"
-      },
-      "lastAssessedAt": "2026-12-03T10:06:54.550299Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-03-csp-fedramp-watch-review-2210139477858-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-06T10:04:05.051238+00:00",
+      "lastAssessmentReceipt": "docs/audits/2026-12-06-csp-fedramp-watch-review-264758582410474-coverage.json"
     },
     {
       "id": "ai.regional-observability",
       "title": "Observability AI region, realm and provider evidence",
       "owner": "csp-fedramp-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-06-csp-fedramp-watch-review-264758582410474-coverage.json",
-      "followUp": {
-        "owner": "csp-fedramp-watch",
-        "reviewBy": "2026-12-07"
-      },
-      "lastAssessedAt": "2026-12-04T10:08:36.989003Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-04-csp-fedramp-watch-review-11439891050797-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-06T10:04:05.051244+00:00",
+      "lastAssessmentReceipt": "docs/audits/2026-12-06-csp-fedramp-watch-review-264758582410474-coverage.json"
     },
     {
       "id": "release-guide.enterprise",
@@ -410,29 +401,23 @@ window.VersionCompassDailyReviews = {
       "id": "cloud-environment.regions",
       "title": "Cloud providers and regional service availability",
       "owner": "csp-fedramp-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-06-csp-fedramp-watch-review-264758582410474-coverage.json",
-      "followUp": {
-        "owner": "csp-fedramp-watch",
-        "reviewBy": "2026-12-07"
-      },
-      "lastAssessedAt": "2026-12-04T10:05:08.117305Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-04-csp-fedramp-watch-review-11439891050797-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-06T10:05:19.320063+00:00",
+      "lastAssessmentReceipt": "docs/audits/2026-12-06-csp-fedramp-watch-review-264758582410474-coverage.json"
     },
     {
       "id": "cloud-environment.experience",
       "title": "Classic/Victoria and Cloud service controls",
       "owner": "csp-fedramp-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-06-csp-fedramp-watch-review-264758582410474-coverage.json",
-      "followUp": {
-        "owner": "csp-fedramp-watch",
-        "reviewBy": "2026-12-07"
-      },
-      "lastAssessedAt": "2026-12-04T10:04:45.716608Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-04-csp-fedramp-watch-review-11439891050797-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-06T10:05:19.320049+00:00",
+      "lastAssessmentReceipt": "docs/audits/2026-12-06-csp-fedramp-watch-review-264758582410474-coverage.json"
     },
     {
       "id": "cloud-environment.fedramp",
@@ -449,15 +434,12 @@ window.VersionCompassDailyReviews = {
       "id": "cloud-environment.product-services",
       "title": "Premium products, Observability realms and service scope",
       "owner": "csp-fedramp-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-06-csp-fedramp-watch-review-264758582410474-coverage.json",
-      "followUp": {
-        "owner": "csp-fedramp-watch",
-        "reviewBy": "2026-12-07"
-      },
-      "lastAssessedAt": "2026-12-04T10:05:42.683783Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-04-csp-fedramp-watch-review-11439891050797-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-06T10:05:19.320066+00:00",
+      "lastAssessmentReceipt": "docs/audits/2026-12-06-csp-fedramp-watch-review-264758582410474-coverage.json"
     }
   ]
 };

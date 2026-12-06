@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-12-04T10:00:35.438654Z",
+      "lastAttempt": "2026-12-06T09:59:19.445863Z",
       "lastSuccess": "2026-12-03T10:11:10.560881Z",
       "outcome": "blocked",
-      "summary": "Six sections match the reviewed sources and public reports. The Essentials Cloud Connect explanation requires the staged correction and further public verification.",
+      "summary": "Seven primary Cloud and AI regional sections passed; the supporting SOC decision remains paused for overdue evidence.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -855,9 +855,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Six sections match the reviewed sources and public reports. The Essentials Cloud Connect explanation requires the staged correction and further public verification.",
           "scope": "Seven primary Cloud and AI sections, with separate SOC prerequisite support."
+        },
+        {
+          "at": "2026-12-06T09:59:19.445863Z",
+          "outcome": "running",
+          "summary": "Reviewing Cloud environment and AI regional qualifications.",
+          "scope": "Cloud regions, experience, offering scope and services; Platform, ES and Observability AI regions."
+        },
+        {
+          "at": "2026-12-06T10:07:02.722649+00:00",
+          "outcome": "blocked",
+          "summary": "Seven primary Cloud and AI regional sections passed; the supporting SOC decision remains paused for overdue evidence.",
+          "scope": "Cloud regions, experience, offering scope and services; Platform, ES and Observability AI regions."
         }
       ],
-      "scope": "Seven primary Cloud and AI sections, with separate SOC prerequisite support."
+      "scope": "Cloud regions, experience, offering scope and services; Platform, ES and Observability AI regions."
     },
     {
       "id": "version-release-watch",
