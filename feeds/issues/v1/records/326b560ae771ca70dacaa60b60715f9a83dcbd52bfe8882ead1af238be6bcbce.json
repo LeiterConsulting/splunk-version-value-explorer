@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "findingId": "vci-observability-rca-custom-metric-scope",
+  "revision": 1,
+  "recordedAt": "2026-12-06T10:11:27.605Z",
+  "assessmentId": "vcia-csp-20261206-2393104a-13",
+  "assessedAt": "2026-12-06T10:04:05.051Z",
+  "originalAssessedAt": "2026-12-06T10:04:05.051244+00:00",
+  "outcome": "still-present",
+  "rationale": "The Supported alerts and metrics section restricts triggers to standard/default metrics and explicitly excludes custom metrics. Do not infer custom triggering when discussing diagnostic context.",
+  "reviewedScope": {
+    "products": [
+      "ai.regional-observability"
+    ],
+    "versions": null,
+    "editions": null,
+    "deployments": null,
+    "regions": null,
+    "audiences": null,
+    "exclusions": [
+      "Scope stays with the named release and deployment. No tenant eligibility, unstated region, undocumented pairing or offering authorization is established."
+    ]
+  },
+  "comparedAssessmentIds": [
+    "vcia-csp-20261204-4e0bea0d-13"
+  ],
+  "remainingConcerns": [
+    "Review the exact documentation and unresolved applicability with CSP FedRAMP Watch on December 7. Prior issue evidence retains its original scope and time."
+  ],
+  "evidence": [
+    {
+      "evidenceId": "vcia-csp-20261206-2393104a-13-0",
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan",
+      "section": "Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans",
+      "statement": "The Supported alerts and metrics section restricts triggers to standard/default metrics and explicitly excludes custom metrics. Do not infer custom triggering when discussing diagnostic context.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-12-06T10:01:53.637Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "cea0a42c80848ae3fcba5e613b4074a955f79389e5f34909f7456e3324fe589a",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/d35131bfd73d46f8e3260bdf055d2d1bf0a73a8b/docs/audits/2026-12-06-csp-fedramp-watch-review-264758582410474-sources.json",
+      "pointer": "/issueObservations/12",
+      "originalLabel": "still-present"
+    }
+  ]
+}
