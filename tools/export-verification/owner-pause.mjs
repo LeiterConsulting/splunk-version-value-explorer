@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {isDeepStrictEqual} from 'node:util';
 
 // Only these versioned Advisor decisions have a fail-closed reader contract.
 // A pause is delivery evidence for this query, never fresh source coverage.
@@ -47,4 +48,18 @@ export async function verifyPause(page, pause) {
   assert(isoDay(actual.due) && actual.due < actual.day, 'Missing original review deadline');
   return {title:actual.title+' is paused', due:'Advisor’s review was due by '+actual.due+' (UTC date).',
     next:pause.next, none:'No current recommendation is available for this decision.'};
+}
+
+// A combined handoff can include yesterday's copy of the same registered
+// reader assertion. The newer bound deferral owns current availability, but
+// must not swallow a different claim, source, answer, or same-day obligation.
+export function obsoletePauseDuplicate(question, recordedAt, registered, latest) {
+  const old = Date.parse(recordedAt);
+  if (!latest || !Number.isFinite(old) || !(old < latest.time) ||
+      !(ET.format(new Date(old)) < ET.format(new Date(latest.time)))) return false;
+  const shape = q => [
+    q.capabilityId,q.routeId,q.region,q.question,q.sourceId,q.claimIds,q.answer,
+    q.reportAnswer,q.additionalCitationUrls
+  ];
+  return !!registered.pause && isDeepStrictEqual(shape(question),shape(registered));
 }

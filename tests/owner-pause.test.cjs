@@ -27,3 +27,16 @@ test('changed evidence, a false pause, or missing due date cannot pass',async()=
   for(const x of [{status:'changed'},{status:'undated'},{outcome:'version_gap'},{due:null},{due:'2026-12-07'}])
     await assert.rejects(verifyPause(page(x),p));
 });
+test('only a strictly earlier review day and identical obligation can be superseded',async()=>{
+  const {obsoletePauseDuplicate,ownerPause}=await load();
+  const current=good(), old='2026-12-05T09:00:00Z';
+  current.time=Date.parse(current.recordedAt);
+  const q={...template,region:'#advisor-result',sourceId:'agent',claimIds:['claim'],answer:'Original registered answer'};
+  const effective={...q,pause:ownerPause(q,current,now)};
+  assert.equal(obsoletePauseDuplicate(q,old,effective,current),true);
+  for(const x of [{answer:'New answer'},{sourceId:'other'},{claimIds:['other']},{reportAnswer:'New export answer'}])
+    assert.equal(obsoletePauseDuplicate({...q,...x},old,effective,current),false);
+  for(const t of ['2026-12-06T08:00:00Z',current.recordedAt,'unavailable'])
+    assert.equal(obsoletePauseDuplicate(q,t,effective,current),false);
+  assert.equal(obsoletePauseDuplicate(q,old,q,current),false);
+});
