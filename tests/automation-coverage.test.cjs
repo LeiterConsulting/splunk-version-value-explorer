@@ -29,7 +29,7 @@ const bind = run => { run.reviewDigest = reviewDigest(run); return run; };
 test('current source contract preserves 1.3.0 ownership and retains earlier execution history',()=>{
  const current=JSON.parse(fs.readFileSync('content/automation-coverage.json'));
  const previous=JSON.parse(fs.readFileSync('content/automation-registries/1.3.0.json'));
- assert.equal(current.registryVersion,'1.5.2');assert.equal(current.activation,'pending-first-executions');validateRegistry(current);
+ assert.equal(current.registryVersion,'1.5.3');assert.equal(current.activation,'pending-first-executions');validateRegistry(current);
  const canonical=JSON.parse(fs.readFileSync('content/datasets/guidance.json')).sources;
  for (const cap of previous.capabilities) for (const source of cap.sources) {
   if (['aiEsAgents88','aiEsTriageNote88','aiEsSocTask88','aiEsThreatGraph88'].includes(source.id)) source.url=canonical[source.id].url;
@@ -39,7 +39,7 @@ test('current source contract preserves 1.3.0 ownership and retains earlier exec
  for(const id of ['aiSaiaAgentMode','aiSaiaModelRuntime','aiSaiaCloudConnected'])assert(agent.claimFamilies[0].sourceIds.includes(id));
  const soc=current.capabilities.find(c=>c.id==='advisor.soc-workflow');assert.equal(soc.primaryOwner,'es-editions-watch');assert(soc.participatingWatches.includes('csp-fedramp-watch'));
  assert.match(soc.claimFamilies[0].scope,/customer authorization remain separate/);
- assert.deepEqual(JSON.parse(fs.readFileSync('content/automation-registries/1.5.2.json')),current);
+ assert.deepEqual(JSON.parse(fs.readFileSync('content/automation-registries/1.5.3.json')),current);
  assert.equal(validateRun(original,current).gaps.length,5); // Historical implementation outcome is not relabeled.
 });
 test('each daily surface row has the intended owner and an exact canonical source link', () => {
@@ -90,12 +90,14 @@ test('concurrent CSP recoveries keep distinct paths and preserve the original re
 });
 test('the recorder binds ES and CSP receipts only to their own audits under the current registry', t => {
   const current = JSON.parse(fs.readFileSync('content/automation-coverage.json'));
+  // Test the new-contract write path independently of the wall clock on CI.
+  current.readerReview.registryTransition.effectiveOn='2026-12-01';
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vc-record-coverage-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   copyHistoricalFixture('tools/export-verification/routes.json', root);
   copyHistoricalFixture('content/advisor-goals.json', root);
   fs.cpSync('content/datasets',path.join(root,'content/datasets'),{recursive:true});
-  for (const version of current.readerReview.recoveryVersions) copyHistoricalFixture('content/automation-registries/'+version+'.json',root);
+  for (const version of [...current.readerReview.recoveryVersions,current.readerReview.registryTransition.previousRegistryVersion]) copyHistoricalFixture('content/automation-registries/'+version+'.json',root);
   fs.writeFileSync(path.join(root, 'content/automation-coverage.json'), JSON.stringify(current));
   fs.mkdirSync(path.join(root, 'docs/audits'), { recursive: true });
   const record = (run, auditFile, runFile) => execFileSync(process.execPath, [path.resolve('scripts/record-automation-coverage.cjs'), '--run', runFile, '--audit', auditFile], { cwd: root, input: JSON.stringify(run), stdio: ['pipe', 'pipe', 'pipe'] });
@@ -372,4 +374,36 @@ test('a native run can have progressive receipts from one task but cannot be bor
   bindSchedulerAttempt(owners, receipt('release'));
   assert.throws(() => bindSchedulerAttempt(owners,receipt('csp')), /different saved tasks/);
   assert.throws(() => bindSchedulerAttempt(owners,receipt(null)), /task identity/);
+});
+
+test('versioned Exact Releases enrollment preserves Sunday, requires Monday proof and has no credited first run', async () => {
+ const current=JSON.parse(fs.readFileSync('content/automation-coverage.json'));
+ const old=JSON.parse(fs.readFileSync('content/automation-registries/1.5.2.json'));
+ const {registryForDay}=require('../scripts/lib/automation-coverage.cjs');
+ assert.equal(registryForDay(current,'2026-12-06').registryVersion,'1.5.2');
+ assert.equal(registryForDay(current,'2026-12-07').registryVersion,'1.5.3');
+ const file=fs.readdirSync('docs/audits').find(f=>/^2026-12-06-version-release-watch-.*-coverage\.json$/.test(f));
+ const run=JSON.parse(fs.readFileSync('docs/audits/'+file));
+ assert.equal(run.registryVersion,'1.5.2');
+ const retained=validateRun(run,current);
+ assert.equal(retained.runId,run.runId);
+ assert(!retained.gaps.some(g=>g.capabilityId==='exact.kvstore-defaults'));
+ const oldAfter={...run,execution:{...run.execution,startedAt:'2026-12-07T08:00:00.000Z'}};
+ assert.throws(()=>validateRun(oldAfter,current),/current reader-review contract/);
+ assert.throws(()=>validateRun({...run,registryVersion:'1.5.3'},current),/current reader-review contract/);
+ const cap=current.capabilities.find(c=>c.id==='exact.kvstore-defaults');
+ assert.equal(cap.primaryOwner,'version-release-watch');
+ assert.deepEqual(cap.independentVerification,['version-guidance-audit']);
+ const questions=require('../tools/export-verification/owner-questions.json').filter(q=>q.capabilityId===cap.id);
+ assert.deepEqual(questions.flatMap(q=>q.claimIds).sort(),cap.claimFamilies.map(f=>f.id).sort());
+ const newRun={...run,registryVersion:'1.5.3',execution:{...run.execution,startedAt:'2026-12-07T08:00:00.000Z'}};
+ newRun.reviewDigest=reviewDigest(newRun);
+ assert.throws(()=>validateRun(newRun,current,process.cwd(),Date.parse('2026-12-07T10:00:00Z')),/Missing mandatory capability disposition/);
+ const {dailyReview}=await import('../scripts/pipeline-status.mjs');
+ const sunday=dailyReview(current,[{run,result:{file}}],'2026-12-06');
+ assert.deepEqual(sunday,dailyReview(old,[{run,result:{file}}],'2026-12-06'));
+ const monday=dailyReview(current,[{run:oldAfter,result:{file}}],'2026-12-07');
+ assert.equal(monday.registered,sunday.registered+1);
+ assert.equal(monday.sections.find(r=>r.capabilityId===cap.id).latestDisposition,'missing-receipt');
+ assert.equal(monday.reviewed,0);
 });

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "registryVersion": "1.5.2",
+  "registryVersion": "1.5.3",
   "activation": "pending-first-executions",
   "constitution": "docs/automation-constitution.md",
   "publicSourceHosts": [
@@ -3655,6 +3655,173 @@
         "trigger": "Missing, contradictory or stale evidence for the named review scope.",
         "action": "Publish the bounded result with the exact gap and next review date. Preserve prior facts, dates and qualifications when unresolved."
       }
+    },
+    {
+      "id": "exact.kvstore-defaults",
+      "title": "Exact Enterprise KV Store defaults and migration limits",
+      "mandatory": true,
+      "primaryOwner": "version-release-watch",
+      "independentVerification": [
+        "version-guidance-audit"
+      ],
+      "supportingOwners": [],
+      "participatingWatches": [
+        "version-release-watch",
+        "version-guidance-audit"
+      ],
+      "requiredDisposition": "every-participating-run",
+      "claimFamilies": [
+        {
+          "id": "kvstore-default-type-10.4.4",
+          "dataset": "guidance",
+          "pointer": "/exactReleases/claims/13",
+          "scope": "Reassess the exact Enterprise specification and migration preflight without inferring an installed backend, migration success, app pairing or supported upgrade edge.",
+          "sourceIds": [
+            "exactEnterprise1044Server"
+          ],
+          "recordId": "kvstore-default-type-10.4.4"
+        },
+        {
+          "id": "kvstore-default-type-10.6.0.5",
+          "dataset": "guidance",
+          "pointer": "/exactReleases/claims/14",
+          "scope": "Reassess the exact Enterprise specification and migration preflight without inferring an installed backend, migration success, app pairing or supported upgrade edge.",
+          "sourceIds": [
+            "exactEnterprise10605Server",
+            "exactEnterprise106KVPreflight"
+          ],
+          "recordId": "kvstore-default-type-10.6.0.5"
+        },
+        {
+          "id": "kvstore-default-type-10.6.1.1",
+          "dataset": "guidance",
+          "pointer": "/exactReleases/claims/15",
+          "scope": "Reassess the exact Enterprise specification and migration preflight without inferring an installed backend, migration success, app pairing or supported upgrade edge.",
+          "sourceIds": [
+            "exactEnterprise10611Server",
+            "exactEnterprise106KVPreflight"
+          ],
+          "recordId": "kvstore-default-type-10.6.1.1"
+        },
+        {
+          "id": "kvstore-default-type-10.6.2.5",
+          "dataset": "guidance",
+          "pointer": "/exactReleases/claims/16",
+          "scope": "Reassess the exact Enterprise specification and migration preflight without inferring an installed backend, migration success, app pairing or supported upgrade edge.",
+          "sourceIds": [
+            "exactEnterprise10625Server",
+            "exactEnterprise106KVPreflight"
+          ],
+          "recordId": "kvstore-default-type-10.6.2.5"
+        },
+        {
+          "id": "kvstore-startup-migration-10.4.4",
+          "dataset": "guidance",
+          "pointer": "/exactReleases/claims/17",
+          "scope": "Reassess the exact Enterprise specification and migration preflight without inferring an installed backend, migration success, app pairing or supported upgrade edge.",
+          "sourceIds": [
+            "exactEnterprise1044Server"
+          ],
+          "recordId": "kvstore-startup-migration-10.4.4"
+        },
+        {
+          "id": "kvstore-startup-migration-10.6.0.5",
+          "dataset": "guidance",
+          "pointer": "/exactReleases/claims/18",
+          "scope": "Reassess the exact Enterprise specification and migration preflight without inferring an installed backend, migration success, app pairing or supported upgrade edge.",
+          "sourceIds": [
+            "exactEnterprise10605Server",
+            "exactEnterprise106KVPreflight"
+          ],
+          "recordId": "kvstore-startup-migration-10.6.0.5"
+        },
+        {
+          "id": "kvstore-startup-migration-10.6.1.1",
+          "dataset": "guidance",
+          "pointer": "/exactReleases/claims/19",
+          "scope": "Reassess the exact Enterprise specification and migration preflight without inferring an installed backend, migration success, app pairing or supported upgrade edge.",
+          "sourceIds": [
+            "exactEnterprise10611Server",
+            "exactEnterprise106KVPreflight"
+          ],
+          "recordId": "kvstore-startup-migration-10.6.1.1"
+        },
+        {
+          "id": "kvstore-startup-migration-10.6.2.5",
+          "dataset": "guidance",
+          "pointer": "/exactReleases/claims/20",
+          "scope": "Reassess the exact Enterprise specification and migration preflight without inferring an installed backend, migration success, app pairing or supported upgrade edge.",
+          "sourceIds": [
+            "exactEnterprise10625Server",
+            "exactEnterprise106KVPreflight"
+          ],
+          "recordId": "kvstore-startup-migration-10.6.2.5"
+        }
+      ],
+      "sources": [
+        {
+          "id": "exactEnterprise1044Server",
+          "dataset": "guidance",
+          "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.4/configuration-file-reference/10.4.4-configuration-file-reference/server.conf",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "id": "exactEnterprise10605Server",
+          "dataset": "guidance",
+          "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/server.conf",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "id": "exactEnterprise106KVPreflight",
+          "dataset": "guidance",
+          "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store",
+          "section": "Upgrade prerequisites, Operator exclusion, migration read-only behavior, and postponement"
+        },
+        {
+          "id": "exactEnterprise10611Server",
+          "dataset": "guidance",
+          "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/server.conf",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "id": "exactEnterprise10625Server",
+          "dataset": "guidance",
+          "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.2-configuration-file-reference/server.conf",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        }
+      ],
+      "interfaces": [
+        "/?view=exact-releases",
+        "versioncompass_compare_exact_releases"
+      ],
+      "exports": [
+        "screen",
+        "native-pdf",
+        "offline-html",
+        "shared-invalid-links",
+        "both-themes-phone"
+      ],
+      "freshness": {
+        "sourceCheckDays": 14,
+        "claimAssessmentDays": 30,
+        "onDependencyChange": "reassess-affected-scope"
+      },
+      "requiredChecks": [
+        "sync-gates",
+        "unit-suite",
+        "advisor-maintenance",
+        "native-issue-feed",
+        "coverage-gate",
+        "build",
+        "exact-candidate-exports",
+        "artifact-readback",
+        "live-ui-assets-d1"
+      ],
+      "escalation": {
+        "owner": "version-release-watch",
+        "trigger": "Conflicting, unavailable, changed or overdue evidence or failed interface parity.",
+        "action": "Record exact affected scope and finite follow-up. Preserve qualifiers and verify supported changes before steward handoff."
+      }
     }
   ],
   "expansion": [
@@ -3697,6 +3864,10 @@
     "recoveryVersions": [
       "1.5.0",
       "1.5.1"
-    ]
+    ],
+    "registryTransition": {
+      "effectiveOn": "2026-12-07",
+      "previousRegistryVersion": "1.5.2"
+    }
   }
 }

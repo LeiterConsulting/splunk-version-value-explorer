@@ -15,7 +15,15 @@ const rootRepo = path.resolve(__dirname,'..');
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(),'vc-es-supplement-'));
   t.after(() => fs.rmSync(root,{recursive:true,force:true}));
-  for (const name of [supplement.ownerReceipt, oldFile, 'content/automation-coverage.json', evidenceFile, ...evidence.inputs.map(i=>i.file)]) {
+  const registries = ['content/automation-coverage.json'];
+  let registry = require('../' + registries[0]);
+  while (registry.readerReview?.registryTransition) {
+    const file='content/automation-registries/'+registry.readerReview.registryTransition.previousRegistryVersion+'.json';
+    assert(!registries.includes(file),'Fixture registry transition must be acyclic');
+    registries.push(file);
+    registry=require('../'+file);
+  }
+  for (const name of [supplement.ownerReceipt, oldFile, ...registries, evidenceFile, ...evidence.inputs.map(i=>i.file)]) {
     fs.mkdirSync(path.join(root,path.dirname(name)),{recursive:true});
     fs.copyFileSync(path.join(rootRepo,name),path.join(root,name));
   }

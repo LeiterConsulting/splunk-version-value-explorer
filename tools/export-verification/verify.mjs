@@ -74,6 +74,29 @@ async function productLabelFit(page) {
       });
     }));
 }
+async function replayLegacyProductLabel(page) {
+  const css = '.product-options strong,.product-options small{min-width:auto!important;max-width:none!important;overflow-wrap:normal!important}.product-options strong{white-space:normal!important}.product-options small{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}';
+  async function legacyViolations() {
+    const legacy = await page.addStyleTag({content:css});
+    try { return await productLabelFit(page); }
+    finally { await legacy.evaluate(el=>el.remove()); }
+  }
+  let mode = 'actual-tile-width', violations = await legacyViolations();
+  if (!violations.length) {
+    // Fonts can make the old subtitle fit at this viewport. Keep the actual
+    // text and padding, and reproduce the same defect at a bounded tile width.
+    mode = 'bounded-tile-width';
+    const narrow = await page.addStyleTag({content:'.product-options label:has(input[value="es"]) > span{inline-size:6rem!important}'});
+    try {
+      assert.equal((await productLabelFit(page)).length,0,'Current label wraps inside the bounded tile');
+      violations = await legacyViolations();
+      assert(violations.some(({text})=>text==='Enterprise Security'),'Bounded legacy ES label did not cross its padded tile');
+    } finally { await narrow.evaluate(el=>el.remove()); }
+  }
+  assert(violations.length>0,'Legacy label fixture did not reproduce the actual padded-tile defect');
+  assert.equal((await productLabelFit(page)).length,0,'Label layout did not recover after fixture');
+  return {outcome:'reproduced',mode,violations};
+}
 async function keyboardReach(page, locator) {
   // Exercise actual browser Tab navigation, rather than DOM focus simulation.
   // Comparison reports can legitimately contain more than 180 cited links.
@@ -383,14 +406,7 @@ try {
       }
     }
     if(route.id==='enterprise-102-security-notice') {
-      // Replay the exact pre-repair sizing/nowrap declarations in real Chromium.
-      // This is a rendered negative fixture, not a source-code string assertion.
-      const legacy=await page.addStyleTag({content:'.product-options strong,.product-options small{min-width:auto!important;max-width:none!important;overflow-wrap:normal!important}.product-options strong{white-space:normal!important}.product-options small{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}'});
-      const before=await productLabelFit(page);
-      await legacy.evaluate(el=>el.remove());
-      assert(before.length>0,'Legacy label fixture did not reproduce the actual padded-tile defect');
-      assert.equal((await productLabelFit(page)).length,0,'Label layout did not recover after fixture');
-      entry.productLabels.legacyReplay={outcome:'reproduced',violations:before};
+      entry.productLabels.legacyReplay=await replayLegacyProductLabel(page);
     }
     const narrow = await checkLayout(page);
     if(narrow.scroll > narrow.width + 3 || narrow.overflow.length) {

@@ -18,8 +18,10 @@ try {
   }
   const run = JSON.parse(fs.readFileSync(0, 'utf8'));
   if (fs.existsSync(args[1])) coverage.preserveReceiptIdentity(JSON.parse(fs.readFileSync(args[1],'utf8')),run,args[1]);
-  if (audits.length && run.registryVersion !== registry.registryVersion) throw Error('New watch audit bindings require the current coverage registry');
   run.recordedAt = new Date().toISOString();
+  const start = run.execution?.startedAt || run.recordedAt;
+  const effective = coverage.registryForDay(registry, require('./lib/reader-review.cjs').dayOf(start));
+  if (audits.length && run.registryVersion !== effective.registryVersion) throw Error('New watch audit bindings require the current coverage registry for their review day');
   run.auditBindings = audits.map(a => ({ file: a.file, reviewDigest: native.reviewDigest(a.value) }));
   if (audits.some(a => native.watchFor(a.file) !== run.watchId ||
       (run.kind !== 'saved-task-execution' && !coverage.editorialReplay(run, a.value)))) {

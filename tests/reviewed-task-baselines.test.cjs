@@ -58,3 +58,13 @@ test('fails closed when independent and existing baselines conflict at the same 
   c.ledger.amendments[0].savedTasks[0].configurationHistory.push({ watchId:'release',taskId:'watch1',afterDigest:E,readbackAt:second });
   assert.throws(() => withReviewedBaselines(evidence(),c), /Conflicting/);
 });
+
+test('a declared predecessor contributes settings evidence only for an unchanged task map', () => {
+ const input=structuredClone(context);
+ input.registry={registryVersion:'1.5.3',readerReview:{registryTransition:{previousRegistryVersion:'1.5.2'}}};
+ input.ledger.amendments.push({registryVersion:'1.5.3',savedTasks:structuredClone(input.ledger.amendments[0].savedTasks)});
+ assert.doesNotThrow(()=>withReviewedBaselines(evidence(),input));
+ const changed=structuredClone(input);
+ changed.ledger.amendments.at(-1).savedTasks[0].taskId='other';
+ assert.throws(()=>withReviewedBaselines(evidence(),changed),/Invalid reviewed configuration evidence envelope/);
+});

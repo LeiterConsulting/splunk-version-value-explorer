@@ -6214,15 +6214,91 @@ window.VersionCompassSources = {
       ]
     },
     {
-      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store",
-      "title": "upgrade to a cohosted kv store",
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.4/configuration-file-reference/10.4.4-configuration-file-reference/server.conf",
+      "title": "Enterprise 10.4.4 server.conf specification",
       "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.guidance.sources.exactEnterprise1044Server.url",
+        "guidance: guidance.exactReleases.claims.13.assessments.0",
+        "guidance: guidance.exactReleases.claims.17.assessments.0"
+      ],
+      "reviews": [
+        "2026-12-06"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.exactReleases.claims.13.assessments.0",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.17.assessments.0",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-06",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-06",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-06",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store",
+      "title": "Enterprise 10.6 cohosted KV Store migration prerequisites",
+      "areas": [
+        "Release guide",
         "Shared guidance"
       ],
       "references": [
-        "content-updates.js"
+        "release.guidance.sources.exactEnterprise106KVPreflight.url",
+        "content-updates.js",
+        "guidance: guidance.exactReleases.claims.14.assessments.0",
+        "guidance: guidance.exactReleases.claims.15.assessments.0",
+        "guidance: guidance.exactReleases.claims.16.assessments.0",
+        "guidance: guidance.exactReleases.claims.18.assessments.0",
+        "guidance: guidance.exactReleases.claims.19.assessments.0",
+        "guidance: guidance.exactReleases.claims.20.assessments.0"
       ],
-      "reviews": [],
+      "reviews": [
+        "2026-12-06"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.exactReleases.claims.14.assessments.0",
+          "section": "Upgrade prerequisites, Operator exclusion, migration read-only behavior, and postponement"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.15.assessments.0",
+          "section": "Upgrade prerequisites, Operator exclusion, migration read-only behavior, and postponement"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.16.assessments.0",
+          "section": "Upgrade prerequisites, Operator exclusion, migration read-only behavior, and postponement"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.18.assessments.0",
+          "section": "Upgrade prerequisites, Operator exclusion, migration read-only behavior, and postponement"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.19.assessments.0",
+          "section": "Upgrade prerequisites, Operator exclusion, migration read-only behavior, and postponement"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.20.assessments.0",
+          "section": "Upgrade prerequisites, Operator exclusion, migration read-only behavior, and postponement"
+        }
+      ],
       "usage": "In use",
       "reviewed": "2026-10-01",
       "status": "Reviewed",
@@ -6235,6 +6311,161 @@ window.VersionCompassSources = {
       "events": [
         {
           "date": "2026-10-01",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/server.conf",
+      "title": "Enterprise 10.6.0.5 server.conf specification",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.guidance.sources.exactEnterprise10605Server.url",
+        "guidance: guidance.exactReleases.releases.13",
+        "guidance: guidance.exactReleases.claims.14.assessments.0",
+        "guidance: guidance.exactReleases.claims.18.assessments.0",
+        "guidance: guidance.exactReleases.relationships.11"
+      ],
+      "reviews": [
+        "2026-12-06"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.exactReleases.releases.13",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.14.assessments.0",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.18.assessments.0",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.relationships.11",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-06",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-06",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-06",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/server.conf",
+      "title": "Enterprise 10.6.1.1 server.conf specification",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.guidance.sources.exactEnterprise10611Server.url",
+        "guidance: guidance.exactReleases.releases.14",
+        "guidance: guidance.exactReleases.claims.15.assessments.0",
+        "guidance: guidance.exactReleases.claims.19.assessments.0",
+        "guidance: guidance.exactReleases.relationships.11",
+        "guidance: guidance.exactReleases.relationships.12"
+      ],
+      "reviews": [
+        "2026-12-06"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.exactReleases.releases.14",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.15.assessments.0",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.19.assessments.0",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.relationships.11",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.relationships.12",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-06",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-06",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-06",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.2-configuration-file-reference/server.conf",
+      "title": "Enterprise 10.6.2.5 server.conf specification",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.guidance.sources.exactEnterprise10625Server.url",
+        "guidance: guidance.exactReleases.releases.15",
+        "guidance: guidance.exactReleases.claims.16.assessments.0",
+        "guidance: guidance.exactReleases.claims.20.assessments.0",
+        "guidance: guidance.exactReleases.relationships.12"
+      ],
+      "reviews": [
+        "2026-12-06"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.exactReleases.releases.15",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.16.assessments.0",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.20.assessments.0",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.relationships.12",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-06",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-06",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-06",
           "event": "First recorded in source register; earlier usage date not established"
         }
       ]
