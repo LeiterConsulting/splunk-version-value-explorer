@@ -24,6 +24,15 @@ export async function verifyExact(page,route,theme){
  if(route.id==='exact-backport')assert.equal(result.rows.find(r=>r.entity==='CVE-2026-76288').to.status,'fixed');
  if(route.id==='exact-cross-line')assert.equal(result.rows.find(r=>r.entity==='CVE-2026-76288').to.status,'affected');
  if(route.id==='exact-uf')assert.equal(result.rows.find(r=>r.entity==='uf-useack').to.status,'fixed');
+ if(route.id==='exact-enterprise-kv-defaults'||route.id==='exact-enterprise-kv-106-match'){
+   const rows=result.rows.filter(r=>['kvstore-default-type','kvstore-startup-migration'].includes(r.entity));
+   assert.equal(rows.length,2);
+   const cross=route.id==='exact-enterprise-kv-defaults';
+   assert(rows.every(r=>r.net===(cross?'different assessed state':'same assessed state')));
+   assert.equal(result.from.release.version,cross?'10.4.4':'10.6.0.5');
+   assert.equal(result.to.release.version,cross?'10.6.2.5':'10.6.1.1');
+   if(cross)assert(text.includes('Operator-managed deployments are excluded')&&text.includes('more than 50% free disk'));
+ }
  if(route.id==='exact-stale')assert(text.includes('stale'));
  const documentation=await page.locator('#exact-documentation').innerText();
  if(result.to.release.component==='universal-forwarder'||[result.from.release.branch,result.to.release.branch].every(b=>b==='enterprise-10.4'))assert(!documentation.includes('9.4.8 / enterprise'),'Documentation correction escaped component or branch scope');

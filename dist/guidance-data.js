@@ -435,6 +435,46 @@ window.SPLUNK_DATA.guidance = {
       "scope": "Sydney inference uses Microsoft APAC Data Zone, which extends outside Australia. Storage at rest follows the Azure resource geography, with Microsoft’s documented exceptions and no guarantee of a specific Azure region.",
       "checked": "2026-11-26",
       "reviewed": "2026-11-26"
+    },
+    "exactEnterprise1044Server": {
+      "title": "Enterprise 10.4.4 server.conf specification",
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.4/configuration-file-reference/10.4.4-configuration-file-reference/server.conf",
+      "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup",
+      "checked": "2026-12-06",
+      "reviewed": "2026-12-06",
+      "qualification": "Exact configuration defaults are not installed configuration, automatic eligibility, migration success, or an exact supported upgrade path."
+    },
+    "exactEnterprise10605Server": {
+      "title": "Enterprise 10.6.0.5 server.conf specification",
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/server.conf",
+      "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup",
+      "checked": "2026-12-06",
+      "reviewed": "2026-12-06",
+      "qualification": "Exact configuration defaults are not installed configuration, automatic eligibility, migration success, or an exact supported upgrade path."
+    },
+    "exactEnterprise10611Server": {
+      "title": "Enterprise 10.6.1.1 server.conf specification",
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/server.conf",
+      "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup",
+      "checked": "2026-12-06",
+      "reviewed": "2026-12-06",
+      "qualification": "Exact configuration defaults are not installed configuration, automatic eligibility, migration success, or an exact supported upgrade path."
+    },
+    "exactEnterprise10625Server": {
+      "title": "Enterprise 10.6.2.5 server.conf specification",
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.2-configuration-file-reference/server.conf",
+      "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup",
+      "checked": "2026-12-06",
+      "reviewed": "2026-12-06",
+      "qualification": "Exact configuration defaults are not installed configuration, automatic eligibility, migration success, or an exact supported upgrade path."
+    },
+    "exactEnterprise106KVPreflight": {
+      "title": "Enterprise 10.6 cohosted KV Store migration prerequisites",
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store",
+      "section": "Upgrade prerequisites, Operator exclusion, migration read-only behavior, and postponement",
+      "checked": "2026-12-06",
+      "reviewed": "2026-12-06",
+      "qualification": "Enterprise 10.6 family preparation context, not documentation of an exact pairing, migration outcome, or support edge."
     }
   },
   "preparation11": {
@@ -1265,7 +1305,7 @@ window.SPLUNK_DATA.guidance = {
     "schemaVersion": 1,
     "id": "exact-release-pilot-v1",
     "reviewWindowDays": 30,
-    "boundary": "Bounded pilot: selected Splunk Enterprise 9.4 and 10.4 releases, plus the named Universal Forwarder 10.4 regression. This is not comprehensive release history, a security posture assessment, or a supported upgrade plan. Unlisted releases remain unassessed.",
+    "boundary": "Bounded pilot: selected Splunk Enterprise 9.4, 10.4 and 10.6 releases, plus the named Universal Forwarder 10.4 regression. This is not comprehensive release history, a security posture assessment, or a supported upgrade plan. Unlisted releases remain unassessed.",
     "branches": [
       {
         "id": "enterprise-9.4",
@@ -1274,6 +1314,10 @@ window.SPLUNK_DATA.guidance = {
       {
         "id": "enterprise-10.4",
         "version": "10.4"
+      },
+      {
+        "id": "enterprise-10.6",
+        "version": "10.6"
       }
     ],
     "releases": [
@@ -1406,6 +1450,36 @@ window.SPLUNK_DATA.guidance = {
         "src": [
           "exactUF"
         ]
+      },
+      {
+        "id": "splunk:enterprise:10.6.0.5",
+        "product": "splunk",
+        "component": "enterprise",
+        "branch": "enterprise-10.6",
+        "version": "10.6.0.5",
+        "src": [
+          "exactEnterprise10605Server"
+        ]
+      },
+      {
+        "id": "splunk:enterprise:10.6.1.1",
+        "product": "splunk",
+        "component": "enterprise",
+        "branch": "enterprise-10.6",
+        "version": "10.6.1.1",
+        "src": [
+          "exactEnterprise10611Server"
+        ]
+      },
+      {
+        "id": "splunk:enterprise:10.6.2.5",
+        "product": "splunk",
+        "component": "enterprise",
+        "branch": "enterprise-10.6",
+        "version": "10.6.2.5",
+        "src": [
+          "exactEnterprise10625Server"
+        ]
       }
     ],
     "entities": [
@@ -1457,6 +1531,22 @@ window.SPLUNK_DATA.guidance = {
         "components": [
           "enterprise",
           "universal-forwarder"
+        ]
+      },
+      {
+        "id": "kvstore-default-type",
+        "title": "KV Store backend default",
+        "kind": "capability",
+        "components": [
+          "enterprise"
+        ]
+      },
+      {
+        "id": "kvstore-startup-migration",
+        "title": "KV Store startup migration default",
+        "kind": "capability",
+        "components": [
+          "enterprise"
         ]
       }
     ],
@@ -1798,6 +1888,228 @@ window.SPLUNK_DATA.guidance = {
             "reason": "Public section assessed for this exact bounded scope; no inference to another component or branch."
           }
         ]
+      },
+      {
+        "id": "kvstore-default-type-10.4.4",
+        "entity": "kvstore-default-type",
+        "state": "local",
+        "scope": {
+          "product": "splunk",
+          "component": "enterprise",
+          "branch": "enterprise-10.4",
+          "versions": [
+            "10.4.4"
+          ]
+        },
+        "text": "The 10.4.4 specification documents defaultKVStoreType defaulting to local.",
+        "qualification": "The 10.4.4 default does not exclude other configured backends.",
+        "assessments": [
+          {
+            "id": "kvstore-default-type-10.4.4-20261206",
+            "date": "2026-12-06",
+            "status": "supported",
+            "src": [
+              "exactEnterprise1044Server"
+            ],
+            "section": "[kvstore] / defaultKVStoreType",
+            "reason": "The retrieved server.conf specification names this exact build and explicitly declares the setting’s default."
+          }
+        ]
+      },
+      {
+        "id": "kvstore-default-type-10.6.0.5",
+        "entity": "kvstore-default-type",
+        "state": "cohosted",
+        "scope": {
+          "product": "splunk",
+          "component": "enterprise",
+          "branch": "enterprise-10.6",
+          "versions": [
+            "10.6.0.5"
+          ]
+        },
+        "text": "The 10.6.0.5 specification documents defaultKVStoreType defaulting to cohosted.",
+        "qualification": "Cohosted uses PostgreSQL. This is the documented default, not the backend already running on an upgraded instance. Operator-managed deployments are excluded from the documented cohosted migration.",
+        "assessments": [
+          {
+            "id": "kvstore-default-type-10.6.0.5-20261206",
+            "date": "2026-12-06",
+            "status": "supported",
+            "src": [
+              "exactEnterprise10605Server",
+              "exactEnterprise106KVPreflight"
+            ],
+            "section": "[kvstore] / defaultKVStoreType",
+            "reason": "The retrieved server.conf specification names this exact build and explicitly declares the setting’s default."
+          }
+        ]
+      },
+      {
+        "id": "kvstore-default-type-10.6.1.1",
+        "entity": "kvstore-default-type",
+        "state": "cohosted",
+        "scope": {
+          "product": "splunk",
+          "component": "enterprise",
+          "branch": "enterprise-10.6",
+          "versions": [
+            "10.6.1.1"
+          ]
+        },
+        "text": "The 10.6.1.1 specification documents defaultKVStoreType defaulting to cohosted.",
+        "qualification": "Cohosted uses PostgreSQL. This is the documented default, not the backend already running on an upgraded instance. Operator-managed deployments are excluded from the documented cohosted migration.",
+        "assessments": [
+          {
+            "id": "kvstore-default-type-10.6.1.1-20261206",
+            "date": "2026-12-06",
+            "status": "supported",
+            "src": [
+              "exactEnterprise10611Server",
+              "exactEnterprise106KVPreflight"
+            ],
+            "section": "[kvstore] / defaultKVStoreType",
+            "reason": "The retrieved server.conf specification names this exact build and explicitly declares the setting’s default."
+          }
+        ]
+      },
+      {
+        "id": "kvstore-default-type-10.6.2.5",
+        "entity": "kvstore-default-type",
+        "state": "cohosted",
+        "scope": {
+          "product": "splunk",
+          "component": "enterprise",
+          "branch": "enterprise-10.6",
+          "versions": [
+            "10.6.2.5"
+          ]
+        },
+        "text": "The 10.6.2.5 specification documents defaultKVStoreType defaulting to cohosted.",
+        "qualification": "Cohosted uses PostgreSQL. This is the documented default, not the backend already running on an upgraded instance. Operator-managed deployments are excluded from the documented cohosted migration.",
+        "assessments": [
+          {
+            "id": "kvstore-default-type-10.6.2.5-20261206",
+            "date": "2026-12-06",
+            "status": "supported",
+            "src": [
+              "exactEnterprise10625Server",
+              "exactEnterprise106KVPreflight"
+            ],
+            "section": "[kvstore] / defaultKVStoreType",
+            "reason": "The retrieved server.conf specification names this exact build and explicitly declares the setting’s default."
+          }
+        ]
+      },
+      {
+        "id": "kvstore-startup-migration-10.4.4",
+        "entity": "kvstore-startup-migration",
+        "state": "automatic-migration-disabled",
+        "scope": {
+          "product": "splunk",
+          "component": "enterprise",
+          "branch": "enterprise-10.4",
+          "versions": [
+            "10.4.4"
+          ]
+        },
+        "text": "The 10.4.4 specification documents postgresMigrateOnStartup defaulting to false.",
+        "qualification": "The default does not initiate PostgreSQL migration at startup.",
+        "assessments": [
+          {
+            "id": "kvstore-startup-migration-10.4.4-20261206",
+            "date": "2026-12-06",
+            "status": "supported",
+            "src": [
+              "exactEnterprise1044Server"
+            ],
+            "section": "[kvstore] / postgresMigrateOnStartup",
+            "reason": "The retrieved server.conf specification names this exact build and explicitly declares the setting’s default."
+          }
+        ]
+      },
+      {
+        "id": "kvstore-startup-migration-10.6.0.5",
+        "entity": "kvstore-startup-migration",
+        "state": "automatic-migration-enabled",
+        "scope": {
+          "product": "splunk",
+          "component": "enterprise",
+          "branch": "enterprise-10.6",
+          "versions": [
+            "10.6.0.5"
+          ]
+        },
+        "text": "The 10.6.0.5 specification documents postgresMigrateOnStartup defaulting to true.",
+        "qualification": "The default requests migration at startup on eligible deployments, not immediate completion. Verify KV Store 7.0 or later, more than 50% free disk, and read-only maintenance impact before upgrading; verify product compatibility separately.",
+        "assessments": [
+          {
+            "id": "kvstore-startup-migration-10.6.0.5-20261206",
+            "date": "2026-12-06",
+            "status": "supported",
+            "src": [
+              "exactEnterprise10605Server",
+              "exactEnterprise106KVPreflight"
+            ],
+            "section": "[kvstore] / postgresMigrateOnStartup",
+            "reason": "The retrieved server.conf specification names this exact build and explicitly declares the setting’s default."
+          }
+        ]
+      },
+      {
+        "id": "kvstore-startup-migration-10.6.1.1",
+        "entity": "kvstore-startup-migration",
+        "state": "automatic-migration-enabled",
+        "scope": {
+          "product": "splunk",
+          "component": "enterprise",
+          "branch": "enterprise-10.6",
+          "versions": [
+            "10.6.1.1"
+          ]
+        },
+        "text": "The 10.6.1.1 specification documents postgresMigrateOnStartup defaulting to true.",
+        "qualification": "The default requests migration at startup on eligible deployments, not immediate completion. Verify KV Store 7.0 or later, more than 50% free disk, and read-only maintenance impact before upgrading; verify product compatibility separately.",
+        "assessments": [
+          {
+            "id": "kvstore-startup-migration-10.6.1.1-20261206",
+            "date": "2026-12-06",
+            "status": "supported",
+            "src": [
+              "exactEnterprise10611Server",
+              "exactEnterprise106KVPreflight"
+            ],
+            "section": "[kvstore] / postgresMigrateOnStartup",
+            "reason": "The retrieved server.conf specification names this exact build and explicitly declares the setting’s default."
+          }
+        ]
+      },
+      {
+        "id": "kvstore-startup-migration-10.6.2.5",
+        "entity": "kvstore-startup-migration",
+        "state": "automatic-migration-enabled",
+        "scope": {
+          "product": "splunk",
+          "component": "enterprise",
+          "branch": "enterprise-10.6",
+          "versions": [
+            "10.6.2.5"
+          ]
+        },
+        "text": "The 10.6.2.5 specification documents postgresMigrateOnStartup defaulting to true.",
+        "qualification": "The default requests migration at startup on eligible deployments, not immediate completion. Verify KV Store 7.0 or later, more than 50% free disk, and read-only maintenance impact before upgrading; verify product compatibility separately.",
+        "assessments": [
+          {
+            "id": "kvstore-startup-migration-10.6.2.5-20261206",
+            "date": "2026-12-06",
+            "status": "supported",
+            "src": [
+              "exactEnterprise10625Server",
+              "exactEnterprise106KVPreflight"
+            ],
+            "section": "[kvstore] / postgresMigrateOnStartup",
+            "reason": "The retrieved server.conf specification names this exact build and explicitly declares the setting’s default."
+          }
+        ]
       }
     ],
     "events": [
@@ -1927,6 +2239,78 @@ window.SPLUNK_DATA.guidance = {
           "uf-fixed"
         ],
         "softwareChange": true
+      },
+      {
+        "id": "event-kvstore-default-type-10.4.4",
+        "type": "assessment",
+        "release": "splunk:enterprise:10.4.4",
+        "claims": [
+          "kvstore-default-type-10.4.4"
+        ],
+        "softwareChange": false
+      },
+      {
+        "id": "event-kvstore-default-type-10.6.0.5",
+        "type": "assessment",
+        "release": "splunk:enterprise:10.6.0.5",
+        "claims": [
+          "kvstore-default-type-10.6.0.5"
+        ],
+        "softwareChange": false
+      },
+      {
+        "id": "event-kvstore-default-type-10.6.1.1",
+        "type": "assessment",
+        "release": "splunk:enterprise:10.6.1.1",
+        "claims": [
+          "kvstore-default-type-10.6.1.1"
+        ],
+        "softwareChange": false
+      },
+      {
+        "id": "event-kvstore-default-type-10.6.2.5",
+        "type": "assessment",
+        "release": "splunk:enterprise:10.6.2.5",
+        "claims": [
+          "kvstore-default-type-10.6.2.5"
+        ],
+        "softwareChange": false
+      },
+      {
+        "id": "event-kvstore-startup-migration-10.4.4",
+        "type": "assessment",
+        "release": "splunk:enterprise:10.4.4",
+        "claims": [
+          "kvstore-startup-migration-10.4.4"
+        ],
+        "softwareChange": false
+      },
+      {
+        "id": "event-kvstore-startup-migration-10.6.0.5",
+        "type": "assessment",
+        "release": "splunk:enterprise:10.6.0.5",
+        "claims": [
+          "kvstore-startup-migration-10.6.0.5"
+        ],
+        "softwareChange": false
+      },
+      {
+        "id": "event-kvstore-startup-migration-10.6.1.1",
+        "type": "assessment",
+        "release": "splunk:enterprise:10.6.1.1",
+        "claims": [
+          "kvstore-startup-migration-10.6.1.1"
+        ],
+        "softwareChange": false
+      },
+      {
+        "id": "event-kvstore-startup-migration-10.6.2.5",
+        "type": "assessment",
+        "release": "splunk:enterprise:10.6.2.5",
+        "claims": [
+          "kvstore-startup-migration-10.6.2.5"
+        ],
+        "softwareChange": false
       }
     ],
     "relationships": [
@@ -2038,6 +2422,28 @@ window.SPLUNK_DATA.guidance = {
         "to": "splunk:universal-forwarder:10.4.3",
         "src": [
           "exactUF"
+        ],
+        "qualification": "Catalog ordering only; not evidence inheritance or a supported upgrade edge."
+      },
+      {
+        "id": "order-enterprise-10.6.1.1",
+        "type": "precedes",
+        "from": "splunk:enterprise:10.6.0.5",
+        "to": "splunk:enterprise:10.6.1.1",
+        "src": [
+          "exactEnterprise10605Server",
+          "exactEnterprise10611Server"
+        ],
+        "qualification": "Catalog ordering only; not evidence inheritance or a supported upgrade edge."
+      },
+      {
+        "id": "order-enterprise-10.6.2.5",
+        "type": "precedes",
+        "from": "splunk:enterprise:10.6.1.1",
+        "to": "splunk:enterprise:10.6.2.5",
+        "src": [
+          "exactEnterprise10611Server",
+          "exactEnterprise10625Server"
         ],
         "qualification": "Catalog ordering only; not evidence inheritance or a supported upgrade edge."
       }
