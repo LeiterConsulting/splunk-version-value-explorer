@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const {readerChecks, proofId, inventory} = require('./lib/reader-review.cjs');
+const {registryForDay} = require('./lib/automation-coverage.cjs');
 const {compareInstants} = require('./lib/task-runtime.cjs');
 const {reviewFollowUps} = require('./lib/review-follow-ups.cjs');
 const repository = 'LeiterConsulting/splunk-version-value-explorer';
@@ -145,6 +146,7 @@ export function latestWatchReceipts(registryVersion, receipts, today) {
 }
 // Receipts are structurally validated by the coverage gate before this projection.
 export function dailyReview(registry, receipts, day, runtime, previous = []) {
+  registry = registryForDay(registry, day);
   const observations = [runtime,...previous].filter(Boolean);
   const sameClock = (a,b) => a === b || compareInstants(a,b) === 0;
   const taskByOccurrence = new Map(), conflicts = new Set();

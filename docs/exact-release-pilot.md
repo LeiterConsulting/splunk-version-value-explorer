@@ -152,3 +152,11 @@ exact upgrade path are not inferred. The 10.6.2.5 spec's added guidance on
 legacy status fields is documentation, not proof older builds used those
 fields differently. These claims are eligible as cited inputs for a separately
 reviewed Advisor or 11.x Prep answer; this cohort does not renew any admission.
+
+The versioned 1.5.3 review contract assigns the eight endpoint claims to Release
+Watch and independent Guidance review in one separate section. The transition
+begins on December 7 Eastern. Earlier attempts are still evaluated against the
+immutable contract in force on their actual start day; those receipts do not
+qualify the new section. Existing scopes, dates, schedules and the sole steward
+are unchanged. The contract amendment stays pending until real saved-task
+readback and first executions are independently verified.

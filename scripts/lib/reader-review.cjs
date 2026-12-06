@@ -132,7 +132,7 @@ function supplementalProofs(readBytes, files, attempts, registry, routes) {
 
 function inventory(root = process.cwd(), {readBytes = file => fs.readFileSync(path.join(root,file)), list = dir => fs.readdirSync(path.join(root,dir))} = {}) {
   const read = file => JSON.parse(readBytes(file));
-  const registry = read('content/automation-coverage.json');
+  let registry = read('content/automation-coverage.json');
   const dir = 'docs/audits';
   const files = list(dir).sort();
   const attempts = files.filter(file => file.endsWith('-coverage.json'))
@@ -142,6 +142,14 @@ function inventory(root = process.cwd(), {readBytes = file => fs.readFileSync(pa
       Date.parse(b.run.recordedAt) - Date.parse(a.run.recordedAt) || a.file.localeCompare(b.file));
   const latestOwner = attempts.find(({run}) => dailyOwners.has(run.watchId));
   const date = latestOwner ? dayOf(latestOwner.run.execution.startedAt) : null;
+  const seen = new Set();
+  while (date && registry.readerReview?.registryTransition && date < registry.readerReview.registryTransition.effectiveOn) {
+    const version = registry.readerReview.registryTransition.previousRegistryVersion;
+    if (!/^\d+\.\d+\.\d+$/.test(version) || seen.has(version) || registry.registryVersion === version) throw Error('Invalid reader registry transition');
+    seen.add(version);
+    registry = read('content/automation-registries/' + version + '.json');
+    if (registry.registryVersion !== version) throw Error('Reader registry transition version mismatch');
+  }
   const proofs = [];
   const supplements = supplementalProofs(readBytes, files, attempts, registry,
     files.some(file => file.endsWith('-reader-supplement.json')) ? read('tools/export-verification/routes.json') : []);
