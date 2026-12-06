@@ -220,3 +220,19 @@ Public maintenance history shows the dates, outcomes and scope of reader-facing 
 The [Threat Graph citation check](audits/2026-11-24-threat-graph-source-locator.json) records the official ES 8.8 topic move and its published prerequisites.
 
 For the November Observability SaaS guide, check the host-based edition comparison in the benefits list. Verify the edition qualification and direct Splunk comparison link in the saved HTML and PDF as well as the live guide.
+
+### Verify an overdue Advisor decision without blocking unrelated updates
+
+An exact candidate can ship independently verified changes while a named Advisor
+decision is paused. The owner check still runs the registered query. Only the
+latest candidate receipt from the exact primary owner, bound to its source audit,
+can qualify a short, dated deferral for a registered pause-aware route. It cannot
+qualify a missing, changed, undated or prematurely future-dated admission. The
+active answer and source assertions still run whenever admission is current.
+A claimed fresh reader answer in a receipt never receives a pause alternative.
+
+A qualified pause must show the exact decision, original evidence deadline,
+decision-specific next step and absence of a current recommendation on screen,
+downloaded HTML and printed PDF. It earns no source-review credit and the
+original section remains deferred. Other owner checks, live-reader verification,
+the exact-main export attestation and sole publisher stay unchanged.

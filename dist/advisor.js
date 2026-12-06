@@ -84,6 +84,11 @@
     if(s.goal!=='agent-mode'||s.deployment!=='enterprise'||s.compliance!=='commercial'||floor(s.platformVersion,'10.4.0')!=='below'||!line||!review('agent-mode',now).ok)return null;
     return {schemaVersion:1,goal:'agent-mode',reportedVersion:s.platformVersion,releaseLine:line,documentedMinimum:'10.4.x+',createdAt:new Date(now).toISOString(),expiresAt:new Date(Date.parse(now)+10*60000).toISOString()};
   }
+  const pauseChecks={
+    'agent-mode':'Confirm the exact Platform, SAIA and (if applicable) Cloud Connect versions, AI service location, and Model Runtime policy against current Splunk documentation before selecting an upgrade or enabling Agent Mode.',
+    'itsi-versions':'Record the exact ITSI, SAIA and Splunk MCP Server versions. Verify their complete pairing and capability availability against current Splunk documentation before changing versions.',
+    'soc-workflow':'Check the exact ES edition, installed versions and deployment path for Triage or Autonomous Response in current Splunk documentation. Verify component access and any SOAR pairing before enabling the workflow.'
+  };
   function evaluate(input,options={}){
     const state=normalize(input),goal=definition(state.goal),now=options.now||new Date().toISOString();
     const r={state,goal,createdAt:new Date(now).toISOString(),status:'start',title:'Choose a decision to begin',summary:'See what this build can answer before adding your context.',established:[],checks:[],missingFacts:[],missingEvidence:[],conflicts:[],history:[],actions:[],sources:[],record:null,authorization:'not_established'};
@@ -91,10 +96,14 @@
     if(!goal)return r;
     r.review=review(state.goal,now);
     if(!r.review.ok){
-      r.status='needs_review';r.title='This decision needs an evidence review';
-      r.summary=r.review.status==='changed'?'A supporting claim or source no longer matches the assessed record. This decision is paused; changed content is not used as fresh evidence.':'The recorded evidence is overdue or missing a review date. This brief cannot establish a current decision path.';
-      r.missingEvidence.push({text:'The affected claim and its supporting section need reassessment.',impact:'A stored content match proves identity, not that the upstream documentation is unchanged.'});
-      r.actions.push({title:'Request a scoped evidence review',detail:'The existing '+goal.owners.join(', ')+' owners maintain this decision. Review changed or overdue dependencies before offering a path.'});
+      r.status='needs_review';r.title=goal.title+' is paused';
+      const {status,due}=r.review;
+      r.summary=status==='overdue'?'The recorded evidence is overdue. Advisor’s review was due by '+due+' (UTC date).'
+        :status==='changed'?'A required claim or source is missing or no longer matches the assessed record.'
+        :'A required source check or claim assessment is undated or later than the date of this brief.';
+      r.missingEvidence.push({text:'No current recommendation is available for this decision.',impact:'A pause does not mean the feature is unsupported or unavailable. Your reported environment was not evaluated.'});
+      r.actions.push({title:'Verify before acting',detail:pauseChecks[state.goal]});
+      r.actions.push({title:'Request a scoped evidence review',detail:goal.owners.join(', ')+' maintain the Advisor evidence for this decision.'});
       return r;
     }
     r.sources=r.review.sources;r.record=JSON.parse(JSON.stringify(resolve('capability:'+goal.record)));r.status='needs_facts';r.title='Confirm the context that affects this decision';

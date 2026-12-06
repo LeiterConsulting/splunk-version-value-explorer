@@ -11,14 +11,17 @@ export function setAdvisorFixtureTime(page){
   return page.clock.setFixedTime(new Date(fixtureAsOf));
 }
 
-export async function configureAdvisorRoute(page,route){
+export async function configureAdvisorRoute(page,route,{allowOverduePause=false}={}){
   if(!route.id.startsWith('advisor')||route.invalid||route.exportsBlocked)return;
   const fixture=advisorFixtures.cases[route.id];
   assert(fixture,'Missing Advisor export fixture: '+route.id);
   for(const [field,value]of Object.entries(fixture.input)){const control=page.locator('#advisor-'+field);if((await control.evaluate(el=>el.tagName))==='SELECT')await control.selectOption(value);else await control.fill(value);}
   if(fixture.evidenceChanged)await page.evaluate(()=>{window.SPLUNK_DATA.guidance.aiAvailability.capabilities.find(row=>row.id==='ai-itsi-subagent').requirements[0]='UNASSESSED_CI_CHANGE_DO_NOT_PUBLISH';});
   await page.locator('#advisor-build').click();
-  assert.equal(await page.locator('#advisor-result .advisor-result').getAttribute('data-outcome'),fixture.outcome);
+  const observed=await page.locator('#advisor-result .advisor-result').getAttribute('data-outcome');
+  if (allowOverduePause && observed==='needs_review' && fixture.outcome!=='needs_review') return 'needs_review';
+  assert.equal(observed,fixture.outcome);
+  return 'active';
 }
 
 export async function verifyAdvisor(browser,output,base='http://127.0.0.1:4173'){

@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const {readerChecks, proofId, inventory} = require('./lib/reader-review.cjs');
 const {compareInstants} = require('./lib/task-runtime.cjs');
+const {reviewFollowUps} = require('./lib/review-follow-ups.cjs');
 const repository = 'LeiterConsulting/splunk-version-value-explorer';
 const steward = require('./lib/operational-roles.cjs').roles.find(role => role.roleId === 'github-steward');
 const easternDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', dateStyle: 'short' });
@@ -406,7 +407,8 @@ async function main(args) {
   });
   const advisor = require('./advisor-maintenance.cjs').reviewDecisions(new Date(now).toISOString());
   const readiness = watchReadiness(coverage.registryVersion, executions, runtime), operations = operationalReadiness(runtime);
-  console.log(JSON.stringify({ evaluatedAt: new Date(now).toISOString(), repository, ...result, siteDelivery, selectedPackageReaderHealth, readerDelivery, readiness, operations, coverage: { activation: coverage.activation, daily, advisor,
+  const followUps = reviewFollowUps({ main:head, registry, receipts, today, observedAt:new Date(now).toISOString() });
+  console.log(JSON.stringify({ evaluatedAt: new Date(now).toISOString(), repository, ...result, siteDelivery, selectedPackageReaderHealth, readerDelivery, readiness, operations, coverage: { activation: coverage.activation, daily, advisor, followUps,
     currentSavedExecutions: executions, retainedHistory: coverage.runs.map(({ file, runId, watchId }) => ({ file, runId, watchId })),
     qualification: 'Latest retained saved execution per watch uses the recorded attempt start when present. Native attempts and result identities require separate reconciliation.' } }, null, 2));
   if ((registry.readerReview && today >= registry.readerReview.effectiveOn && (readerDelivery.status !== 'verified' || readerDelivery.scheduledVerifiedSections !== daily.registered)) || !advisor.total || advisor.current !== advisor.total || !daily.registered || daily.nativeReviewMatched !== daily.registered || result.validation.status !== 'success' || siteDelivery.status !== 'readback-matched' || readiness.status !== 'evidence-matched' || operations.status !== 'evidence-matched') process.exitCode = 1;
