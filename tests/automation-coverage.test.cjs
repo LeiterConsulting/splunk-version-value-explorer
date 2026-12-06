@@ -90,12 +90,14 @@ test('concurrent CSP recoveries keep distinct paths and preserve the original re
 });
 test('the recorder binds ES and CSP receipts only to their own audits under the current registry', t => {
   const current = JSON.parse(fs.readFileSync('content/automation-coverage.json'));
+  // Test the new-contract write path independently of the wall clock on CI.
+  current.readerReview.registryTransition.effectiveOn='2026-12-01';
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vc-record-coverage-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   copyHistoricalFixture('tools/export-verification/routes.json', root);
   copyHistoricalFixture('content/advisor-goals.json', root);
   fs.cpSync('content/datasets',path.join(root,'content/datasets'),{recursive:true});
-  for (const version of current.readerReview.recoveryVersions) copyHistoricalFixture('content/automation-registries/'+version+'.json',root);
+  for (const version of [...current.readerReview.recoveryVersions,current.readerReview.registryTransition.previousRegistryVersion]) copyHistoricalFixture('content/automation-registries/'+version+'.json',root);
   fs.writeFileSync(path.join(root, 'content/automation-coverage.json'), JSON.stringify(current));
   fs.mkdirSync(path.join(root, 'docs/audits'), { recursive: true });
   const record = (run, auditFile, runFile) => execFileSync(process.execPath, [path.resolve('scripts/record-automation-coverage.cjs'), '--run', runFile, '--audit', auditFile], { cwd: root, input: JSON.stringify(run), stdio: ['pipe', 'pipe', 'pipe'] });
