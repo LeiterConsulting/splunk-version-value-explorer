@@ -31,8 +31,8 @@ export async function checkReaderReport(browser, host, route, proofs, directory)
     }
     const outcome = await configureAdvisorRoute(page,route,{allowOverduePause:!!pause});
     const paused = outcome === 'needs_review' && pause ? await verifyPause(page,pause) : null;
-    const checkPause = async target => {
-      const locator = target.locator('.advisor-result[data-outcome="needs_review"]');
+    const checkPause = async (target, offline = false) => {
+      const locator = target.locator((offline ? 'section.report-section ' : '#advisor-result > ') + '.advisor-result[data-outcome="needs_review"]');
       const text = (await locator.innerText()).replace(/\s+/g,' ');
       for(const expected of Object.values(paused)) assert(text.includes(expected),'Paused brief missing: '+expected);
       assert(!text.includes('What the assessed documentation establishes'),'A paused brief must not recommend a path');
@@ -47,7 +47,7 @@ export async function checkReaderReport(browser, host, route, proofs, directory)
     await download.saveAs(html);
     const reopened = await offline.newPage();
     await reopened.goto(pathToFileURL(html).href);
-    if (paused) await checkPause(reopened);
+    if (paused) await checkPause(reopened,true);
     else await checkReaderSurface(reopened,citations,true);
     const pdf = path.join(directory, route.id + '.pdf');
     await page.bringToFront();
