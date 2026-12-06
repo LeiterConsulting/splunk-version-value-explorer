@@ -31,7 +31,10 @@ export async function verifyExact(page,route,theme){
    assert(rows.every(r=>r.net===(cross?'different assessed state':'same assessed state')));
    assert.equal(result.from.release.version,cross?'10.4.4':'10.6.0.5');
    assert.equal(result.to.release.version,cross?'10.6.2.5':'10.6.1.1');
-   if(cross)assert(text.includes('Operator-managed deployments are excluded')&&text.includes('more than 50% free disk'));
+   if(cross){
+     const summary=await page.locator('#exact-decision').innerText();
+     assert(summary.includes('Operator-managed deployments are excluded')&&summary.includes('more than 50% free disk'));
+   }
  }
  if(route.id==='exact-stale')assert(text.includes('stale'));
  const documentation=await page.locator('#exact-documentation').innerText();
