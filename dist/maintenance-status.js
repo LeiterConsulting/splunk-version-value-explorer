@@ -862,10 +862,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "version-release-watch",
       "name": "Version Release Watch",
-      "lastAttempt": "2026-12-04T08:13:23.662662Z",
+      "lastAttempt": "2026-12-06T07:56:35.243629Z",
       "lastSuccess": "2026-12-04T08:23:17.265Z",
-      "outcome": "no-change",
-      "summary": "Bounded source and reader review found no factual change in 23 completed sections. Four Cloud, ES, ITSI and SOAR scopes retain explicit follow-up.",
+      "outcome": "blocked",
+      "summary": "Twenty-two primary sections matched sources and public reports; five remain open, including two Advisor decisions that paused for overdue evidence.",
       "history": [
         {
           "at": "2026-09-25T09:49:25.513366+00:00",
@@ -1903,9 +1903,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Bounded source and reader review found no factual change in 23 completed sections. Four Cloud, ES, ITSI and SOAR scopes retain explicit follow-up.",
           "scope": "23 of 27 primary sections and the supporting SOC prerequisites"
+        },
+        {
+          "at": "2026-12-06T07:56:35.243629Z",
+          "outcome": "running",
+          "summary": "Reviewing release evidence and the matching public reports.",
+          "scope": "Release guides, 11.x preparation, Exact Releases and AI capabilities. Public package identity, issue scope and deployment are reviewed separately."
+        },
+        {
+          "at": "2026-12-06T08:09:29.597319+00:00",
+          "outcome": "blocked",
+          "summary": "Twenty-two primary sections matched sources and public reports; five remain open, including two Advisor decisions that paused for overdue evidence.",
+          "scope": "Release guides, 11.x preparation, Exact Releases and AI capabilities. Public package identity, issue scope and deployment are reviewed separately."
         }
       ],
-      "scope": "23 of 27 primary sections and the supporting SOC prerequisites"
+      "scope": "Release guides, 11.x preparation, Exact Releases and AI capabilities. Public package identity, issue scope and deployment are reviewed separately."
     },
     {
       "id": "es-editions-watch",
