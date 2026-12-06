@@ -1,0 +1,42 @@
+{
+  "watchId": "csp-fedramp-watch",
+  "attempt": {
+    "taskId": "6ab54b477dc88191873e8abb9c735bf7",
+    "schedulerRunId": "2393104a-3a20-8328-9290-31fdb0c3361d",
+    "scheduledFor": "2026-12-06T10:00:00Z",
+    "startedAt": "2026-12-06T09:59:19.445863Z",
+    "completedAt": null
+  },
+  "source": "local-support",
+  "ownerReaderResult": {
+    "origin": "https://versioncompass.com",
+    "revision": "content-685b1703dfc162a13c128e7f",
+    "digest": "7565948d2c233c242875c6660862270e4d826fab81eca45848ed9f1304722ae1",
+    "checkedAt": "2026-12-06T10:04:33.944Z",
+    "checks": [
+      {
+        "routeId": "advisor-conflict",
+        "sections": [
+          "advisor.soc-workflow"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "advisor.soc-workflow",
+            "question": "Can I select the lower Cloud ES minimum when the aggregate and detailed workflow guides disagree?",
+            "routeId": "advisor-conflict",
+            "region": "#advisor-result",
+            "answer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+            "reportAnswer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+            "claimIds": [
+              "ai-es-soc"
+            ],
+            "sourceId": "aiEsAgents88",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+          }
+        ],
+        "status": "failed",
+        "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'needs_review'\n- 'conflicting'\n"
+      }
+    ]
+  }
+}
