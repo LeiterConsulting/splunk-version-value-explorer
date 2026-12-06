@@ -80,3 +80,38 @@ test('documentation corrections match the selected component and endpoint branch
  assert(v.corrections(compare('9.4.2','9.4.8')).includes('9.4.8 / enterprise'));
  assert(v.corrections(compare('9.4.16','10.4.3')).includes('9.4.8 / enterprise'));
 });
+
+test('decision summary answers the default upgrade, cites the narrow change and does not equate missing evidence',()=>{
+ const r=compare('9.4.15','10.4.4','enterprise',seed,{asOf:'2026-12-05'}), v=view(d);
+ const bothUnknown=r.rows.find(x=>x.entity==='html-dashboards');
+ const onlySource=r.rows.find(x=>x.entity==='filter-type');
+ assert.equal(bothUnknown.net,'exact difference not established');
+ assert.equal(onlySource.net,'exact difference not established');
+ const html=v.decision(r);
+ assert.match(html,/1 documented difference/);
+ assert.match(html,/0 matching assessed states/);
+ assert.match(html,/5 unresolved topics/);
+ assert.match(html,/affected → fixed/);
+ assert.match(html,/Splunk Web/);
+ assert.match(html,/svd-2026-1007/i);
+ assert.match(html,/4 catalog topics have no exact evidence for either release/);
+ assert.match(html,/Review overdue/);
+ assert.match(html,/Not verified for this exact pair/);
+ assert.match(v.report(r),/At a glance/);
+});
+test('decision summary does not count a source conflict or one-sided scope as a documented difference',()=>{
+ const r=compare('9.4.0','10.4.0'), html=view(d).decision(r);
+ assert.equal(r.rows.find(x=>x.entity==='legacy-tls').net,'exact difference not established');
+ assert.match(html,/1 documented difference/);
+ assert.match(html,/HTML dashboard support.*deprecated → removed/);
+ assert.match(html,/TLS 1\.0 \/ 1\.1 migration availability \(No exact evidence → conflicting\)/);
+ assert.match(html,/TLS 1\.3 support \(No exact evidence → available\)/);
+});
+test('decision summary handles no-evidence dates and component-specific fallback without substitution',()=>{
+ const r=compare('10.4.2','10.4.3','universal-forwarder',seed,{asOf:'2026-11-01'}),v=view(d);
+ const html=v.decision(r,{theme:'cisco'});
+ assert.match(html,/No difference was established/);
+ assert.match(html,/does not mean the releases are identical/);
+ assert.match(html,/product=forwarders&amp;type=uf&amp;theme=cisco/);
+ assert.doesNotMatch(html,/from=|to=/);
+});

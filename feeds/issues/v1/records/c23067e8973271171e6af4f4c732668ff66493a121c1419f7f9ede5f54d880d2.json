@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "findingId": "vci-es-88-response-agent-rerun-coverage",
+  "revision": 1,
+  "recordedAt": "2026-12-06T09:14:12.673Z",
+  "assessmentId": "vcia-es-20261206-b427479c-9",
+  "assessedAt": "2026-12-06T09:06:07.525Z",
+  "originalAssessedAt": "2026-12-06T09:06:07.525857Z",
+  "outcome": "still-present",
+  "rationale": "The separate Response task disallows rerun and later-added findings and requires frontier models. The Triage revision model does not clear this independent component limitation.",
+  "reviewedScope": {
+    "products": [
+      "ai.es-capabilities"
+    ],
+    "versions": [
+      "Exact ES 8.8 and named historical versions in the source audit"
+    ],
+    "editions": null,
+    "deployments": [
+      "Exact Cloud or Cloud Connected CMP scope in the source audit"
+    ],
+    "regions": null,
+    "audiences": null,
+    "exclusions": [
+      "Scope stays with the named release and deployment. No tenant eligibility, unstated region, undocumented pairing or offering authorization is established."
+    ]
+  },
+  "comparedAssessmentIds": [
+    "vcia-es-20261204-c49995b7-10"
+  ],
+  "remainingConcerns": [
+    "Review the exact documentation and unresolved applicability with ES Editions Watch on December 7. Prior issue evidence retains its original scope and time."
+  ],
+  "evidence": [
+    {
+      "evidenceId": "vcia-es-20261206-b427479c-9-0",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/identify-and-run-the-soar-response-actions-on-findings-using-the-autonomous-response-agent-in-splunk-enterprise-security",
+      "section": "Identify and run the SOAR response actions on findings using the Autonomous Response agent in Splunk Enterprise Security",
+      "statement": "The separate Response task disallows rerun and later-added findings and requires frontier models. The Triage revision model does not clear this independent component limitation.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-12-06T09:04:45.023Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "a8044d70bf74f9c534d89da7a2d386f8f88d781444b20f53754c5e4c4cab9870",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/7ead4b565f6d8e3f88bf56a50e87596875151612/docs/audits/2026-12-06-es-editions-watch-review-160274209745449-sources.json",
+      "pointer": "/issueObservations/8",
+      "originalLabel": "still-present"
+    }
+  ]
+}

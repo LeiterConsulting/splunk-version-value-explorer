@@ -60,6 +60,16 @@ exact upgrade edges, and consistently reports the route unknown. Synthetic unit
 fixtures demonstrate regression-then-fix along an evidenced route without adding
 those edges to customer data. No pairwise comparison facts are independently stored.
 
+The comparison starts with an **At a glance** summary derived from these same
+endpoint snapshots. A documented difference requires two resolved endpoint
+states; conflicts, uncertainty and missing scope do not count as changes or as
+matching states. Matching states apply only to one named topic. Cited differences
+retain the original claim qualifications and an overdue-evidence notice, if
+applicable. Unresolved topics remain in the detailed view. An unlisted build
+still receives no exact answer; the component's existing broader guide is
+offered separately for planning context, with no silent substitution.
+
+
 ## Assessed evidence and limits
 
 - Enterprise 9.4 release notes: the app-level implicit `filterType` default changes

@@ -3,7 +3,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {after, before, test} from 'node:test';
 import {chromium} from 'playwright';
-import {inspectArticle, releaseTargets} from './splunk-issue-tables.mjs';
+import {inspectArticle, newIssueContext, releaseTargets} from './splunk-issue-tables.mjs';
 
 const [target] = releaseTargets();
 const heading = '<h1>Splunk Enterprise 10.6.2 fixed issues</h1>';
@@ -28,6 +28,22 @@ async function inspect(html, {wiki, afterLoad, waitMs = 0} = {}) {
 
 test('owner questions cover both issue classes for both releases', () => {
   assert.deepEqual(releaseTargets().map(x=>x.id).sort(),['enterprise-fixed','enterprise-known','soar-fixed','soar-known']);
+});
+test('issue reader blocks third-party requests before they reach the network', async () => {
+  const context = await newIssueContext(browser);
+  try {
+    const page = await context.newPage();
+    await page.route(target.url, route => route.fulfill({
+      contentType:'text/html', body:'<article>'+heading+table+'</article>'
+    }));
+    await page.goto(target.url);
+    const rejected = page.waitForEvent('requestfailed', {
+      predicate:r=>r.url()==='https://tracking.example.invalid/pixel'
+    });
+    await page.evaluate(() => { new Image().src = 'https://tracking.example.invalid/pixel'; });
+    assert.match((await rejected).failure().errorText,/ABORTED|BLOCKED/i);
+    assert.equal((await inspectArticle(page,target,{waitMs:0})).status,'rows-read');
+  } finally { await context.close(); }
 });
 test('static source rows must have an identifier in the issue-number cell', async () => {
   assert.equal((await inspect(heading+table)).status,'rows-read');
