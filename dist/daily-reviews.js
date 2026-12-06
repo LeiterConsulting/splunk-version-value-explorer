@@ -206,15 +206,12 @@ window.VersionCompassDailyReviews = {
       "id": "ai.es-capabilities",
       "title": "ES AI capabilities, editions and dependencies",
       "owner": "es-editions-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-06-es-editions-watch-review-160274209745449-coverage.json",
-      "followUp": {
-        "owner": "es-editions-watch",
-        "reviewBy": "2026-12-07"
-      },
-      "lastAssessedAt": "2026-12-02T09:35:06.590059Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-02-es-editions-watch-review-64883449772167-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-06T09:06:07.525857Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-06-es-editions-watch-review-160274209745449-coverage.json"
     },
     {
       "id": "ai.observability-capabilities",
@@ -396,15 +393,12 @@ window.VersionCompassDailyReviews = {
       "id": "es-editions.workflows",
       "title": "ES feature and workflow dependencies",
       "owner": "es-editions-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-06-es-editions-watch-review-160274209745449-coverage.json",
-      "followUp": {
-        "owner": "es-editions-watch",
-        "reviewBy": "2026-12-07"
-      },
-      "lastAssessedAt": "2026-12-04T09:08:06.905360Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-04-es-editions-watch-review-172723925935952-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-06T09:06:07.525841Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-06-es-editions-watch-review-160274209745449-coverage.json"
     },
     {
       "id": "cloud-environment.regions",

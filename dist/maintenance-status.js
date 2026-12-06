@@ -1910,10 +1910,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
-      "lastAttempt": "2026-12-04T08:58:51.262153Z",
+      "lastAttempt": "2026-12-06T09:09:04.383094Z",
       "lastSuccess": "2026-12-02T09:39:31.204792Z",
       "outcome": "blocked",
-      "summary": "Four ES sections match the reviewed official evidence and public reports. The Assistant edition summary needs a correction and further report verification.",
+      "summary": "Five ES review sections passed; SOC Advisor remains paused for overdue evidence and report verification.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2819,9 +2819,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Four ES sections match the reviewed official evidence and public reports. The Assistant edition summary needs a correction and further report verification.",
           "scope": "Six ES Editions sections with source and reader verification."
+        },
+        {
+          "at": "2026-12-06T09:09:04.383094Z",
+          "outcome": "running",
+          "summary": "Reviewing ES edition, release, deployment and AI prerequisite guidance.",
+          "scope": "Licensing, release history, deployment, workflows, ES AI capabilities and SOC Advisor."
+        },
+        {
+          "at": "2026-12-06T09:09:04.383094Z",
+          "outcome": "blocked",
+          "summary": "Five ES review sections passed; SOC Advisor remains paused for overdue evidence and report verification.",
+          "scope": "Licensing, release history, deployment, workflows, ES AI capabilities and SOC Advisor."
         }
       ],
-      "scope": "Six ES Editions sections with source and reader verification."
+      "scope": "Licensing, release history, deployment, workflows, ES AI capabilities and SOC Advisor."
     },
     {
       "id": "version-guidance-audit",
