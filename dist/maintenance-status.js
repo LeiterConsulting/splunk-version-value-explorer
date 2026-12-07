@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-12-05T10:10:43.049076Z",
+      "lastAttempt": "2026-12-07T10:04:40.092555Z",
       "lastSuccess": "2026-12-05T10:10:43.177976Z",
-      "outcome": "no-change",
-      "summary": "Seven Cloud Environment and regional AI sections matched their public reports; the separate SOC decision still needs renewed evidence.",
+      "outcome": "blocked",
+      "summary": "Seven Cloud Environment and AI regional sections passed; the supporting SOC Advisor needs review.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -867,9 +867,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Seven Cloud Environment and regional AI sections matched their public reports; the separate SOC decision still needs renewed evidence.",
           "scope": "FedRAMP, experience controls, provider geography, premium services and Platform, ES and Observability regional AI. No change to product or lifecycle facts."
+        },
+        {
+          "at": "2026-12-07T10:04:40.092555Z",
+          "outcome": "running",
+          "summary": "Reviewing Cloud Environment and AI regional guidance.",
+          "scope": "FedRAMP, regional and service controls, premium products, AI regional qualifiers and the supporting SOC Advisor."
+        },
+        {
+          "at": "2026-12-07T10:11:21.370Z",
+          "outcome": "blocked",
+          "summary": "Seven Cloud Environment and AI regional sections passed; the supporting SOC Advisor needs review.",
+          "scope": "Both public domains and their reopened HTML and printed reports preserve the registered claims. Prior AWS endpoint evidence retains its date."
         }
       ],
-      "scope": "FedRAMP, experience controls, provider geography, premium services and Platform, ES and Observability regional AI. No change to product or lifecycle facts."
+      "scope": "Both public domains and their reopened HTML and printed reports preserve the registered claims. Prior AWS endpoint evidence retains its date."
     },
     {
       "id": "version-release-watch",
