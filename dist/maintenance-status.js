@@ -1934,10 +1934,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
-      "lastAttempt": "2026-12-05T09:10:35.608957Z",
+      "lastAttempt": "2026-12-07T09:15:06.953680Z",
       "lastSuccess": "2026-12-02T09:39:31.204792Z",
       "outcome": "blocked",
-      "summary": "Five Enterprise Security sections passed source and public report checks; the SOC decision remains pending renewed evidence review.",
+      "summary": "All six source sections were assessed, but current public report and export evidence was unavailable.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2855,9 +2855,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Five Enterprise Security sections passed source and public report checks; the SOC decision remains pending renewed evidence review.",
           "scope": "Licensing, edition history, deployment prerequisites, workflows, AI capabilities and the SOC decision. Existing vendor conflicts and unknown pairings remain explicit."
+        },
+        {
+          "at": "2026-12-07T09:15:06.953680Z",
+          "outcome": "running",
+          "summary": "Reviewing current Enterprise Security edition guidance and public report evidence.",
+          "scope": "Licensing, edition history, deployment prerequisites, workflows, AI capabilities and the SOC decision."
+        },
+        {
+          "at": "2026-12-07T09:20:30.000Z",
+          "outcome": "blocked",
+          "summary": "All six source sections were assessed, but current public report and export evidence was unavailable.",
+          "scope": "Licensing, edition history, deployment prerequisites, workflows, AI capabilities and the SOC decision. Both public report origins require renewed browser and export evidence."
         }
       ],
-      "scope": "Licensing, edition history, deployment prerequisites, workflows, AI capabilities and the SOC decision. Existing vendor conflicts and unknown pairings remain explicit."
+      "scope": "Licensing, edition history, deployment prerequisites, workflows, AI capabilities and the SOC decision. Both public report origins require renewed browser and export evidence."
     },
     {
       "id": "version-guidance-audit",
