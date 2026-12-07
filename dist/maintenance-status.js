@@ -874,10 +874,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "version-release-watch",
       "name": "Version Release Watch",
-      "lastAttempt": "2026-12-05T07:56:15.398193Z",
+      "lastAttempt": "2026-12-07T08:03:27.378761Z",
       "lastSuccess": "2026-12-04T08:23:17.265Z",
       "outcome": "blocked",
-      "summary": "Twenty-four primary sections match the evidence and public reports. Advisor, ES release and SOAR release remain open.",
+      "summary": "Twenty-three primary sections match current evidence and public reports; five primary sections and supporting SOC remain open.",
       "history": [
         {
           "at": "2026-09-25T09:49:25.513366+00:00",
@@ -1927,9 +1927,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Twenty-four primary sections match the evidence and public reports. Advisor, ES release and SOAR release remain open.",
           "scope": "Twenty-seven release topics plus scoped supporting SOC. Release, package, deployment and entitlement are separate."
+        },
+        {
+          "at": "2026-12-07T08:03:27.378761Z",
+          "outcome": "running",
+          "summary": "Reviewing current release evidence, reader answers and report citations.",
+          "scope": "Twenty-eight primary release topics plus the scoped supporting SOC decision."
+        },
+        {
+          "at": "2026-12-07T08:28:30.000Z",
+          "outcome": "blocked",
+          "summary": "Twenty-three primary sections match current evidence and public reports; five primary sections and supporting SOC remain open.",
+          "scope": "Current release registry, both public reports, reopened HTML, printed PDFs and bounded issue-table recovery."
         }
       ],
-      "scope": "Twenty-seven release topics plus scoped supporting SOC. Release, package, deployment and entitlement are separate."
+      "scope": "Current release registry, both public reports, reopened HTML, printed PDFs and bounded issue-table recovery."
     },
     {
       "id": "es-editions-watch",
