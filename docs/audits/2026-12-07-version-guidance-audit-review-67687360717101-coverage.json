@@ -1,0 +1,1714 @@
+{
+  "watchId": "version-guidance-audit",
+  "kind": "saved-task-execution",
+  "execution": {
+    "taskId": "6aa953b3525c81918e61d1584274573e",
+    "schedulerRunId": "12d6116e-0b08-8322-b688-4f72715b797f",
+    "scheduledFor": "2026-12-07T11:15:00Z",
+    "startedAt": "2026-12-07T11:26:59.566169Z",
+    "completedAt": null
+  },
+  "runId": "2026-12-07-guidance-12d6116e",
+  "schemaVersion": 1,
+  "registryVersion": "1.5.3",
+  "outcome": "partial",
+  "claimedComplete": false,
+  "coverage": [
+    {
+      "capabilityId": "prep11.discovery",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:30:43.381515Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11enterprise",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:43.381515Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6 | Release introduction; upgrade and system-requirement links | HTTP 200 | SHA256 55db18d9b3fc74c404a2cf56b54ef63e4bc19753d4ce9f202602290d6af8b716"
+        },
+        {
+          "sourceId": "prep11platformnews",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:43.158626Z",
+          "evidence": "https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html | Keep Apps and Integrations Ready for Updated Versioning | HTTP 200 | SHA256 cc5846b0ccaa70d4c6aa93e8c3d11cfca40bef1bbd4150ed6977a44a5aa42004"
+        },
+        {
+          "sourceId": "prep11ainews",
+          "outcome": "blocked",
+          "retrievedAt": "2026-12-07T11:30:42.632735Z",
+          "evidence": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-delivers-trusted-ai-at-scale-through-new-splunk-advancements.html | Self-managed Splunk AI, accelerated by NVIDIA | HTTP 403 | SHA256 5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for prep11.discovery; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "prep11.operator",
+      "disposition": "deferred",
+      "qualification": "Read exact SOK 3.2 Help tuple: dated September 24, K8s 1.32–1.37, Enterprise 10.0.12–10.6.0; changelog dates 3.2.0 September 8 and lists narrower K8s/Enterprise combinations by topology. Preserve both source scopes and date disagreement; neither is an 11.x support statement. Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:30:46.291262Z",
+      "assessedAt": "2026-12-07T11:33:07.870594Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11operator",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:43.375468Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/splunk-operator-for-kubernetes-guide/3.2/splunk-operator-for-kubernetes-overview/splunk-operator-compatibility-matrix | SOK to Splunk Enterprise version compatibility; Upgrade path guidance | HTTP 200 | SHA256 dd8835f1fd750f272d8c3db9c9a42d49dff598deb79847dda94e2b4fc86a82b5"
+        },
+        {
+          "sourceId": "prep11changelog",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:46.291262Z",
+          "evidence": "https://splunk.github.io/splunk-operator/reference/ChangeLog.html | 3.2.0 (2026-09-08); Breaking Changes; Supported Kubernetes and Splunk versions | HTTP 200 | SHA256 26ab5b4459deeb2ae2d6fd8ad0f544e8c7ddbda5d85880e2b6805fffb833908e"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-operator-baseline",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11operator",
+            "prep11changelog"
+          ],
+          "assessedAt": "2026-12-07T11:33:07.870594Z",
+          "evidence": "Read exact SOK 3.2 Help tuple: dated September 24, K8s 1.32–1.37, Enterprise 10.0.12–10.6.0; changelog dates 3.2.0 September 8 and lists narrower K8s/Enterprise combinations by topology. Preserve both source scopes and date disagreement; neither is an 11.x support statement.",
+          "qualification": "Preserve both published scopes. Confirm the exact Kubernetes, Operator and Enterprise combination before using it; neither source certifies 11.x."
+        }
+      ],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for prep11.operator; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "prep11.architecture",
+      "disposition": "deferred",
+      "qualification": "Read Deployment Options, SmartStore/PV/PVC storage and Resilience/Scaling: remote storage does not remove local hot bucket/cache needs; resource demands persist; StatefulSets, persistent volumes, health checks and PDBs are recovery controls, not a promise of lossless upgrades or 11.x compatibility. Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:30:47.246178Z",
+      "assessedAt": "2026-12-07T11:33:07.870620Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11architecture",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:47.246178Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes | Deployment Options; Storage Considerations; Application Lifecycle Management / App Framework / Premium Apps; Resilience and Scaling | HTTP 200 | SHA256 bcf61a4ce53ae4766043589611912c4ea3710e8636c17e91d003bbc89ede0e38"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-architecture-baseline",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11architecture"
+          ],
+          "assessedAt": "2026-12-07T11:33:07.870620Z",
+          "evidence": "Read Deployment Options, SmartStore/PV/PVC storage and Resilience/Scaling: remote storage does not remove local hot bucket/cache needs; resource demands persist; StatefulSets, persistent volumes, health checks and PDBs are recovery controls, not a promise of lossless upgrades or 11.x compatibility.",
+          "qualification": "Current architecture guidance is preparation context. An 11.x topology, sizing or migration requirement is not established."
+        }
+      ],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for prep11.architecture; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "prep11.app-delivery",
+      "disposition": "deferred",
+      "qualification": "Read App Framework and Premium Apps: external object storage distributes apps but does not validate app contents or versions. ES search-head-cluster and indexer supplemental app delivery require separate steps. ITSI add-ons and topology limits remain conditional. No new version compatibility inferred. Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:30:47.246178Z",
+      "assessedAt": "2026-12-07T11:33:07.870628Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11architecture",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:47.246178Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes | Deployment Options; Storage Considerations; Application Lifecycle Management / App Framework / Premium Apps; Resilience and Scaling | HTTP 200 | SHA256 bcf61a4ce53ae4766043589611912c4ea3710e8636c17e91d003bbc89ede0e38"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-app-delivery",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11architecture"
+          ],
+          "assessedAt": "2026-12-07T11:33:07.870628Z",
+          "evidence": "Read App Framework and Premium Apps: external object storage distributes apps but does not validate app contents or versions. ES search-head-cluster and indexer supplemental app delivery require separate steps. ITSI add-ons and topology limits remain conditional. No new version compatibility inferred.",
+          "qualification": "App installation and a container image do not prove ES, ITSI, SOAR or third-party compatibility with 11.x."
+        }
+      ],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for prep11.app-delivery; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "prep11.workload",
+      "disposition": "deferred",
+      "qualification": "Read exact 10.6 Workload management modes: Advanced requires writable cgroup CPU/memory controllers and supports pools/categories/placement, monitoring and admission; Basic supports admission on environments without cgroups and does not establish pool/placement parity. Current 10.4+ Kubernetes behavior is not an 11.x promise. Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:30:47.187012Z",
+      "assessedAt": "2026-12-07T11:33:07.870636Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11workload",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:47.187012Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/administer/manage-workloads/10.6/use-workload-management-on-kubernetes | Workload management modes | HTTP 200 | SHA256 eeb007f56b94c589e7c1003d87c4b92f7835827e5b385412b28c23b6ce440591"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-workload-baseline",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11workload"
+          ],
+          "assessedAt": "2026-12-07T11:33:07.870636Z",
+          "evidence": "Read exact 10.6 Workload management modes: Advanced requires writable cgroup CPU/memory controllers and supports pools/categories/placement, monitoring and admission; Basic supports admission on environments without cgroups and does not establish pool/placement parity. Current 10.4+ Kubernetes behavior is not an 11.x promise.",
+          "qualification": "Basic mode does not establish full workload-pool or placement-rule parity. This is current-release behavior, not an 11.x promise."
+        }
+      ],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for prep11.workload; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "prep11.cloud-option",
+      "disposition": "deferred",
+      "qualification": "Read Lantern staffing, communications and post-migration staffing transition guidance; organizational readiness is independent of product compatibility and exact migration execution. Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:30:48.204063Z",
+      "assessedAt": "2026-12-07T11:33:07.870644Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11migration",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:48.204063Z",
+          "evidence": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Readiness | Organizational readiness guide: staffing plan, communications plan and post-migration staffing transition plan | HTTP 200 | SHA256 17acc67006122ee8fed19669c5cb25274e32a85924c055050c54d0b4d0be8a2b"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-cloud-option",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11migration"
+          ],
+          "assessedAt": "2026-12-07T11:33:07.870644Z",
+          "evidence": "Read Lantern staffing, communications and post-migration staffing transition guidance; organizational readiness is independent of product compatibility and exact migration execution.",
+          "qualification": "Cloud is a separate migration program. Enterprise announcements do not establish Cloud rollout, entitlement or FedRAMP Moderate/High authorization."
+        }
+      ],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for prep11.cloud-option; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "prep11.context-versioning",
+      "disposition": "deferred",
+      "qualification": "Read September 30 versioning announcement: apps must use supported product identification methods instead of version number alone. Four-segment format is current 10.6 scope and does not establish release 11 requirements. Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:30:43.158626Z",
+      "assessedAt": "2026-12-07T11:33:07.870649Z",
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11platformnews",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:43.158626Z",
+          "evidence": "https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html | Keep Apps and Integrations Ready for Updated Versioning | HTTP 200 | SHA256 cc5846b0ccaa70d4c6aa93e8c3d11cfca40bef1bbd4150ed6977a44a5aa42004"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-news-versioning",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11platformnews"
+          ],
+          "assessedAt": "2026-12-07T11:33:07.870649Z",
+          "evidence": "Read September 30 versioning announcement: apps must use supported product identification methods instead of version number alone. Four-segment format is current 10.6 scope and does not establish release 11 requirements.",
+          "qualification": "This is published 10.6 guidance and a useful preparation task. It does not announce an 11.x release or a migration path."
+        }
+      ],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for prep11.context-versioning; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "prep11.context-ai",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:30:42.632735Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "prep11ainews",
+          "outcome": "blocked",
+          "retrievedAt": "2026-12-07T11:30:42.632735Z",
+          "evidence": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-delivers-trusted-ai-at-scale-through-new-splunk-advancements.html | Self-managed Splunk AI, accelerated by NVIDIA | HTTP 403 | SHA256 5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for prep11.context-ai; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "advisor.agent-mode",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:00.717789Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiSaiaInstall",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:52.537575Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers | FedRAMP deployments; supported regions; version compatibility | HTTP 200 | SHA256 5ea96188cf01025a66a17dbc499e8ee8a825cb581da94a3fb0194aaf593d4b5f"
+        },
+        {
+          "sourceId": "aiSaiaAbout",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:52.534430Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant | Requirements; features; ITSI subagent; where the assistant runs | HTTP 200 | SHA256 e4413a538e340c908d5d5b0679301341cebe5a922a688af20020bc3d6f59340d"
+        },
+        {
+          "sourceId": "aiSaiaAgentMode",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:56.740070Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant | Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites | HTTP 200 | SHA256 4b047aa93b6505c90f4432ba8091aceab921568abec4b1316402a15a08099acb"
+        },
+        {
+          "sourceId": "aiSaiaModelRuntime",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:56.734422Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant | Supported regions; Feature availability and region standard; Using Model Runtime; Turn Model Runtime on or off | HTTP 200 | SHA256 5308bea8264943caf2f30acff91c68126a499b0090494892d411294384488fd5"
+        },
+        {
+          "sourceId": "aiSaiaCloudConnected",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:00.717789Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected | Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data | HTTP 200 | SHA256 7b1b015c1f74622636e7ce90a8d3f4da61d3fd196abbacf758a0052cda9187e5"
+        },
+        {
+          "sourceId": "aiSaiaKnownIssues",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:00.655924Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues | SAIA-9918 Cloud Connected access and 2.1.1 workaround | HTTP 200 | SHA256 1e9c81fd57dc8ac8cf27ca2b57755e24989c87eeba64d2e440b5c6358491abd7"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for advisor.agent-mode; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "advisor.itsi-versions",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:30:52.537575Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiSaiaAbout",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:52.534430Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant | Requirements; features; ITSI subagent; where the assistant runs | HTTP 200 | SHA256 e4413a538e340c908d5d5b0679301341cebe5a922a688af20020bc3d6f59340d"
+        },
+        {
+          "sourceId": "aiSaiaInstall",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:52.537575Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers | FedRAMP deployments; supported regions; version compatibility | HTTP 200 | SHA256 5ea96188cf01025a66a17dbc499e8ee8a825cb581da94a3fb0194aaf593d4b5f"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for advisor.itsi-versions; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "advisor.soc-workflow",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:12.966200Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiEsAgents88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:04.602229Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security | Agent and component edition notes; compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, AI SOC Analyst, Malware/Phishing and SOP agents; agentic chat model note | HTTP 200 | SHA256 91b91c9743d837a10084ffcbc5f15bc0afd600f3655de644f5a9e16b99045c54"
+        },
+        {
+          "sourceId": "aiEsSocTask88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:04.489782Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security | Cloud and CMP prerequisites; existing-finding and per-detection/per-tenant limits; frontier-model, connector, action and asset-role permissions | HTTP 200 | SHA256 a25b1cd98c40d3fd709d4f9db87deea1a14dc8678cf117d66b66081ec6325599"
+        },
+        {
+          "sourceId": "aiEsSocTask87",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:07.954375Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.7/ai-assistant-in-security-and-agentic-capabilities/setting-up-the-ai-soc-analyst-agentic-workflow-in-splunk-enterprise-security | Cloud prerequisites; existing-finding and per-detection/per-tenant limits; model, connector, action and asset-role permissions | HTTP 200 | SHA256 83caf08bce84d5ea6a71efa36fc2cac54a278d126f817da2ab55867fc7728993"
+        },
+        {
+          "sourceId": "aiEsRelease88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:07.756603Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security | ES 8.8 Controlled Availability | HTTP 200 | SHA256 77832936584886c853e4399c162a77b766cfa1546fb90b9c0187be5d56212ba1"
+        },
+        {
+          "sourceId": "aiEsTriageNote88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:04.602229Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security | SOC analyst Triage/Response note; aggregate AI SOC Analyst availability row | HTTP 200 | SHA256 91b91c9743d837a10084ffcbc5f15bc0afd600f3655de644f5a9e16b99045c54"
+        },
+        {
+          "sourceId": "aiSaiaInstall",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:52.537575Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers | FedRAMP deployments; supported regions; version compatibility | HTTP 200 | SHA256 5ea96188cf01025a66a17dbc499e8ee8a825cb581da94a3fb0194aaf593d4b5f"
+        },
+        {
+          "sourceId": "aiEsRegions88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:12.966200Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability | Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility | HTTP 200 | SHA256 ffe0598d8be321ed0976bf1ee9c5a88d926f17119a0b415859a20b77bce6da4d"
+        },
+        {
+          "sourceId": "aiEsEditions",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:12.930666Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions | Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings | HTTP 200 | SHA256 c596b90086518ffecaafbcdd9d0556e570ed8a972eb995a430101aafd206d26a"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for advisor.soc-workflow; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "exact.identity",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:20.375868Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "exact94",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:17.018721Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/whats-new/welcome-to-splunk-enterprise-9.4 | 9.4 release headings; 9.4.3 filterType default and later documentation visibility | HTTP 200 | SHA256 32c7769b5ae478ea748da37395a0fb5bc4fb332d5f5d0e8be96d881863c248d1"
+        },
+        {
+          "sourceId": "exact104",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:17.018910Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4 | 10.4 TLS 1.3 and legacy TLS availability; 10.4.2/10.4.3 UF warning; maintenance release headings | HTTP 200 | SHA256 d2481d94d0fbd659315fd387aa1ce7399cfdadbcc69380edfe41050008c1ea20"
+        },
+        {
+          "sourceId": "exactUF",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:20.375868Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues | Important: UF 10.4.2 warning; fixed in UF 10.4.3; receiver acknowledgements | HTTP 200 | SHA256 e0caecb35b3f43ef06d371df49e0cb621f7509dba631637ade5bf1d537b6d5f2"
+        },
+        {
+          "sourceId": "exactSecurity",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:17.176294Z",
+          "evidence": "https://advisory.splunk.com/advisories/SVD-2026-1007 | Product Status; CVE-2026-76288 Description and Mitigations. Other CVEs are outside this pilot. | HTTP 200 | SHA256 c0d93b514cc692d38e90880245d68d352cc312298081ed889feac3e062e2386b"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for exact.identity; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "exact.capabilities",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:23.868049Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "exact94",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:17.018721Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/whats-new/welcome-to-splunk-enterprise-9.4 | 9.4 release headings; 9.4.3 filterType default and later documentation visibility | HTTP 200 | SHA256 32c7769b5ae478ea748da37395a0fb5bc4fb332d5f5d0e8be96d881863c248d1"
+        },
+        {
+          "sourceId": "exactDeprecated",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:20.486211Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/deprecated-features/deprecated-and-removed-in-version-9.4 | Still deprecated: HTML dashboards | HTTP 200 | SHA256 9712d0f73281c4290d5736b7e21f95d02c4e9d96cb7d5680bd9cad4f79cb1a65"
+        },
+        {
+          "sourceId": "exactRemoved",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:23.868049Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/deprecated-features/deprecated-and-removed-in-version-10.4 | Removed features: HTML dashboards | HTTP 200 | SHA256 58aae16e85beb25a9fb279d3f982df2ce8af61fb9531bbc2aee0144f48b1d45c"
+        },
+        {
+          "sourceId": "exact104",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:17.018910Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4 | 10.4 TLS 1.3 and legacy TLS availability; 10.4.2/10.4.3 UF warning; maintenance release headings | HTTP 200 | SHA256 d2481d94d0fbd659315fd387aa1ce7399cfdadbcc69380edfe41050008c1ea20"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for exact.capabilities; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "exact.branch-security",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:17.176294Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "exactSecurity",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:17.176294Z",
+          "evidence": "https://advisory.splunk.com/advisories/SVD-2026-1007 | Product Status; CVE-2026-76288 Description and Mitigations. Other CVEs are outside this pilot. | HTTP 200 | SHA256 c0d93b514cc692d38e90880245d68d352cc312298081ed889feac3e062e2386b"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for exact.branch-security; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "exact.uf-useack",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:20.375868Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "exactUF",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:20.375868Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues | Important: UF 10.4.2 warning; fixed in UF 10.4.3; receiver acknowledgements | HTTP 200 | SHA256 e0caecb35b3f43ef06d371df49e0cb621f7509dba631637ade5bf1d537b6d5f2"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for exact.uf-useack; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "exact.uncertainty-parity",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:23.869768Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "exact104",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:17.018910Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4 | 10.4 TLS 1.3 and legacy TLS availability; 10.4.2/10.4.3 UF warning; maintenance release headings | HTTP 200 | SHA256 d2481d94d0fbd659315fd387aa1ce7399cfdadbcc69380edfe41050008c1ea20"
+        },
+        {
+          "sourceId": "exactUpgrade",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:23.869768Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/administer/install-and-upgrade/10.4/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.4-read-this-first | Splunk has removed support for versions 1.0 and 1.1 of TLS; Enterprise component, all operating systems, introduced 10.4 | HTTP 200 | SHA256 34a2fcab7ff7be1128b6bec74aaa0055c13bfc73050aff271f93521187de3724"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for exact.uncertainty-parity; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "ai.discovery",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:29.141848Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiSaiaAbout",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:52.534430Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant | Requirements; features; ITSI subagent; where the assistant runs | HTTP 200 | SHA256 e4413a538e340c908d5d5b0679301341cebe5a922a688af20020bc3d6f59340d"
+        },
+        {
+          "sourceId": "aiEsAgents88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:04.602229Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security | Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage and Response, Malware/Phishing and SOP agents; agentic chat model note | HTTP 200 | SHA256 91b91c9743d837a10084ffcbc5f15bc0afd600f3655de644f5a9e16b99045c54"
+        },
+        {
+          "sourceId": "aiObsAssistant",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:28.969902Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud | Availability; supported realms and product areas; access; context limitations; data sharing and use | HTTP 200 | SHA256 82070588018b2a7454b0f2d858fb34b6820b1ebce1607da3053c6957b8ccf098"
+        },
+        {
+          "sourceId": "aiObsRca",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:29.141848Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan | Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans | HTTP 200 | SHA256 7dbf2a2e31aa4ecaa9e317a89897a5532c7d9f5f6025d6d8f5ba751db2dca747"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for ai.discovery; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "ai.saia-itsi",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:00.717789Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiSaiaAbout",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:52.534430Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant | Requirements; features; ITSI subagent; where the assistant runs | HTTP 200 | SHA256 e4413a538e340c908d5d5b0679301341cebe5a922a688af20020bc3d6f59340d"
+        },
+        {
+          "sourceId": "aiSaiaInstall",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:52.537575Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers | FedRAMP deployments; supported regions; version compatibility | HTTP 200 | SHA256 5ea96188cf01025a66a17dbc499e8ee8a825cb581da94a3fb0194aaf593d4b5f"
+        },
+        {
+          "sourceId": "aiSaiaAgentMode",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:56.740070Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant | Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites | HTTP 200 | SHA256 4b047aa93b6505c90f4432ba8091aceab921568abec4b1316402a15a08099acb"
+        },
+        {
+          "sourceId": "aiSaiaModelRuntime",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:56.734422Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant | Supported regions; Feature availability and region standard; Using Model Runtime; Turn Model Runtime on or off | HTTP 200 | SHA256 5308bea8264943caf2f30acff91c68126a499b0090494892d411294384488fd5"
+        },
+        {
+          "sourceId": "aiSaiaCloudConnected",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:00.717789Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected | Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data | HTTP 200 | SHA256 7b1b015c1f74622636e7ce90a8d3f4da61d3fd196abbacf758a0052cda9187e5"
+        },
+        {
+          "sourceId": "aiSaiaKnownIssues",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:00.655924Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues | SAIA-9918 Cloud Connected access and 2.1.1 workaround | HTTP 200 | SHA256 1e9c81fd57dc8ac8cf27ca2b57755e24989c87eeba64d2e440b5c6358491abd7"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for ai.saia-itsi; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "ai.es-capabilities",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:32.773875Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiEsRegions88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:12.966200Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability | Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility | HTTP 200 | SHA256 ffe0598d8be321ed0976bf1ee9c5a88d926f17119a0b415859a20b77bce6da4d"
+        },
+        {
+          "sourceId": "aiEsEditions",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:12.930666Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions | Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings | HTTP 200 | SHA256 c596b90086518ffecaafbcdd9d0556e570ed8a972eb995a430101aafd206d26a"
+        },
+        {
+          "sourceId": "aiEsRelease88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:07.756603Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security | What's new in 8.8.0 / November 4 General Availability and edition table | HTTP 200 | SHA256 77832936584886c853e4399c162a77b766cfa1546fb90b9c0187be5d56212ba1"
+        },
+        {
+          "sourceId": "aiEsAgents88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:04.602229Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security | Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage and Response, Malware/Phishing and SOP agents; agentic chat model note | HTTP 200 | SHA256 91b91c9743d837a10084ffcbc5f15bc0afd600f3655de644f5a9e16b99045c54"
+        },
+        {
+          "sourceId": "aiEsCloudConnectAgentic88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:32.736640Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/set-up-splunk-cloud-connect-to-use-the-agentic-soc | Platform, ES, Cloud Connect and Splunk AI Assistant floors; installation, service activation and token certificate setup | HTTP 200 | SHA256 4549612abe261e8a422ef38da8d83c1c3f91a7b68939787d8b09e02fd401f357"
+        },
+        {
+          "sourceId": "aiEsThreatGraph88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:32.773875Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/surface-findings-based-on-risk-using-the-ai-threat-graph-detection-agent | Alpha stage; risk-based detection and event-volume prerequisites; enablement and test mode | HTTP 200 | SHA256 bef0b3b7103e2be6d3a145b0874ab96fc7c1ac472d82be6adc0c2acb7f1997fd"
+        },
+        {
+          "sourceId": "aiEsSocTask88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:04.489782Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security | Cloud and CMP prerequisites; existing-finding and per-detection/per-tenant limits; frontier-model, connector, action and asset-role permissions | HTTP 200 | SHA256 a25b1cd98c40d3fd709d4f9db87deea1a14dc8678cf117d66b66081ec6325599"
+        },
+        {
+          "sourceId": "aiEsSocTask87",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:07.954375Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.7/ai-assistant-in-security-and-agentic-capabilities/setting-up-the-ai-soc-analyst-agentic-workflow-in-splunk-enterprise-security | Cloud prerequisites; existing-finding and per-detection/per-tenant limits; model, connector, action and asset-role permissions | HTTP 200 | SHA256 83caf08bce84d5ea6a71efa36fc2cac54a278d126f817da2ab55867fc7728993"
+        },
+        {
+          "sourceId": "aiEsTriageNote88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:04.602229Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security | Triage and Response agent aggregate availability and compatibility row | HTTP 200 | SHA256 91b91c9743d837a10084ffcbc5f15bc0afd600f3655de644f5a9e16b99045c54"
+        },
+        {
+          "sourceId": "aiSaiaInstall",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:52.537575Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers | FedRAMP deployments; supported regions; version compatibility | HTTP 200 | SHA256 5ea96188cf01025a66a17dbc499e8ee8a825cb581da94a3fb0194aaf593d4b5f"
+        },
+        {
+          "sourceId": "aiSaiaCloudConnected",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:00.717789Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected | Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data | HTTP 200 | SHA256 7b1b015c1f74622636e7ce90a8d3f4da61d3fd196abbacf758a0052cda9187e5"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for ai.es-capabilities; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "ai.observability-capabilities",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:37.004398Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiObsAssistant",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:28.969902Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud | Availability; supported realms and product areas; access; context limitations; data sharing and use | HTTP 200 | SHA256 82070588018b2a7454b0f2d858fb34b6820b1ebce1607da3053c6957b8ccf098"
+        },
+        {
+          "sourceId": "aiObsServiceDetails",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:37.004398Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description | Available regions or realms; realm-to-region equivalence; available components per realm | HTTP 200 | SHA256 48c8f10d3a96c60e291e5ad0e51ad9302cdb8a327c8778dee3f149b33ad7aebb"
+        },
+        {
+          "sourceId": "aiObsRca",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:29.141848Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan | Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans | HTTP 200 | SHA256 7dbf2a2e31aa4ecaa9e317a89897a5532c7d9f5f6025d6d8f5ba751db2dca747"
+        },
+        {
+          "sourceId": "aiObsJulyRelease",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:36.949743Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/july-2026 | July 8 AI troubleshooting agent and remediation plan milestone | HTTP 200 | SHA256 993a70725f7a707c9e79bff3a7a61c36c6366fb1999c3217ef98ac3b8aff5378"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for ai.observability-capabilities; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "ai.regional-platform",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:36.807846Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiSaiaInstall",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:52.537575Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers | FedRAMP deployments; supported regions; version compatibility | HTTP 200 | SHA256 5ea96188cf01025a66a17dbc499e8ee8a825cb581da94a3fb0194aaf593d4b5f"
+        },
+        {
+          "sourceId": "aiSaiaAbout",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:52.534430Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant | Requirements; features; ITSI subagent; where the assistant runs | HTTP 200 | SHA256 e4413a538e340c908d5d5b0679301341cebe5a922a688af20020bc3d6f59340d"
+        },
+        {
+          "sourceId": "aiHighAnnouncement20261019",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:36.807846Z",
+          "evidence": "https://www.splunk.com/en_us/blog/industries/edge-and-ingest-processors-with-spl2-and-splunk-ai-assistant-achieve-fedramp-high.html | Expanding Capabilities in AWS GovCloud with FedRAMP High; SPL authoring and explanation | HTTP 200 | SHA256 423367ab6038e5f06c7d8b815274579c56938a8544ee3832e35315c54587d10f"
+        },
+        {
+          "sourceId": "aiEsRegions88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:12.966200Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability | Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility | HTTP 200 | SHA256 ffe0598d8be321ed0976bf1ee9c5a88d926f17119a0b415859a20b77bce6da4d"
+        },
+        {
+          "sourceId": "aiObsAssistant",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:28.969902Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud | Availability; supported realms and product areas; access; context limitations; data sharing and use | HTTP 200 | SHA256 82070588018b2a7454b0f2d858fb34b6820b1ebce1607da3053c6957b8ccf098"
+        },
+        {
+          "sourceId": "aiSaiaAgentMode",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:56.740070Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant | Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites | HTTP 200 | SHA256 4b047aa93b6505c90f4432ba8091aceab921568abec4b1316402a15a08099acb"
+        },
+        {
+          "sourceId": "aiSaiaModelRuntime",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:56.734422Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant | Supported regions; Feature availability and region standard; Using Model Runtime; Turn Model Runtime on or off | HTTP 200 | SHA256 5308bea8264943caf2f30acff91c68126a499b0090494892d411294384488fd5"
+        },
+        {
+          "sourceId": "aiSaiaCloudConnected",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:00.717789Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected | Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data | HTTP 200 | SHA256 7b1b015c1f74622636e7ce90a8d3f4da61d3fd196abbacf758a0052cda9187e5"
+        },
+        {
+          "sourceId": "aiSaiaKnownIssues",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:00.655924Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues | SAIA-9918 Cloud Connected access and 2.1.1 workaround | HTTP 200 | SHA256 1e9c81fd57dc8ac8cf27ca2b57755e24989c87eeba64d2e440b5c6358491abd7"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for ai.regional-platform; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "ai.regional-es",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:32.736640Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiEsRegions88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:12.966200Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability | Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility | HTTP 200 | SHA256 ffe0598d8be321ed0976bf1ee9c5a88d926f17119a0b415859a20b77bce6da4d"
+        },
+        {
+          "sourceId": "aiEsEditions",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:12.930666Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions | Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings | HTTP 200 | SHA256 c596b90086518ffecaafbcdd9d0556e570ed8a972eb995a430101aafd206d26a"
+        },
+        {
+          "sourceId": "aiEsCloudConnectAgentic88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:32.736640Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/set-up-splunk-cloud-connect-to-use-the-agentic-soc | Platform, ES, Cloud Connect and Splunk AI Assistant floors; installation, service activation and token certificate setup | HTTP 200 | SHA256 4549612abe261e8a422ef38da8d83c1c3f91a7b68939787d8b09e02fd401f357"
+        },
+        {
+          "sourceId": "aiSaiaCloudConnected",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:00.717789Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected | Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data | HTTP 200 | SHA256 7b1b015c1f74622636e7ce90a8d3f4da61d3fd196abbacf758a0052cda9187e5"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for ai.regional-es; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "ai.regional-observability",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:37.004398Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "aiObsAssistant",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:28.969902Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud | Availability; supported realms and product areas; access; context limitations; data sharing and use | HTTP 200 | SHA256 82070588018b2a7454b0f2d858fb34b6820b1ebce1607da3053c6957b8ccf098"
+        },
+        {
+          "sourceId": "aiObsRca",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:29.141848Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan | Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans | HTTP 200 | SHA256 7dbf2a2e31aa4ecaa9e317a89897a5532c7d9f5f6025d6d8f5ba751db2dca747"
+        },
+        {
+          "sourceId": "aiObsServiceDetails",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:37.004398Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description | Available regions or realms; realm-to-region equivalence; available components per realm | HTTP 200 | SHA256 48c8f10d3a96c60e291e5ad0e51ad9302cdb8a327c8778dee3f149b33ad7aebb"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for ai.regional-observability; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "release-guide.enterprise",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:40.995451Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "enterprise106Notes",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:30:43.381515Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6 | What’s New headings and maintenance-release markers | HTTP 200 | SHA256 55db18d9b3fc74c404a2cf56b54ef63e4bc19753d4ce9f202602290d6af8b716"
+        },
+        {
+          "sourceId": "enterprise106Upgrade",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:40.995451Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/how-to-upgrade-splunk-enterprise | Supported upgrade paths and upgrade planning | HTTP 200 | SHA256 230f8da16e19c7c999f1a73c5cac1dbc52c0a973b25b22d4653786151d8420a5"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for release-guide.enterprise; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "release-guide.cloud",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:44.418298Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "cloud107Notes",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:40.990595Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.7/splunk-cloud-platform-release-notes/whats-new | What’s New and release headings | HTTP 200 | SHA256 38d28b7e568f46b6e6859334c831c6034b3392af4220ae56418eb7d84f5b06ed"
+        },
+        {
+          "sourceId": "service107",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:44.418298Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Splunk Cloud Platform versions and feature availability | HTTP 200 | SHA256 c7abb910dea55347a8582fedf354d513d172d8d913e0b5574a5ae7e4053033cf"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for release-guide.cloud; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "release-guide.enterprise-to-cloud",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:49.403965Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "migrationOverview",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:41.904195Z",
+          "evidence": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Overview | Migration phases and transition | HTTP 200 | SHA256 d345feb61500b70643c44fd15003a0606f3393afacc9f30fd46f7e419d262340"
+        },
+        {
+          "sourceId": "migrationPrepare",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:42.166520Z",
+          "evidence": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Prepare | Preparation, app and data readiness | HTTP 200 | SHA256 d1597586f7b14dc3f5affbd0469435ccd1b8c0e367a91fb24f155c599971d167"
+        },
+        {
+          "sourceId": "migrationValidate",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:49.403965Z",
+          "evidence": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Validate | Validation and transition criteria | HTTP 200 | SHA256 9afa951c6f7cbadcebe14de6e856b2e6344f9e04d3c4b9c637c06f048bffbf04"
+        },
+        {
+          "sourceId": "scma",
+          "outcome": "blocked",
+          "retrievedAt": "2026-12-07T11:31:46.274405Z",
+          "evidence": "https://splunkbase.splunk.com/app/4974 | Release history and Splunk Enterprise compatibility | HTTP 200 | SHA256 0df82fae7c7765b31ceaab54f43a85ef5eac58fed1c0928be8e57bc79cd13b52"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for release-guide.enterprise-to-cloud; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "release-guide.es",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:44.418298Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "rn88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:07.756603Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security | What’s New, upgrade caveats and release stage | HTTP 200 | SHA256 77832936584886c853e4399c162a77b766cfa1546fb90b9c0187be5d56212ba1"
+        },
+        {
+          "sourceId": "esCompatibility",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:44.277031Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix | Enterprise Security compatibility rows | HTTP 200 | SHA256 71a8e3f7f68ed41cafc9a52b875a13619fb10fa2da4bab3f98dae9af73cd031c"
+        },
+        {
+          "sourceId": "service107",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:44.418298Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Premium solutions and Splunk-managed service compatibility | HTTP 200 | SHA256 c7abb910dea55347a8582fedf354d513d172d8d913e0b5574a5ae7e4053033cf"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for release-guide.es; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "release-guide.itsi",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:48.976765Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "itsiPackage",
+          "outcome": "blocked",
+          "retrievedAt": "2026-12-07T11:31:46.218736Z",
+          "evidence": "https://splunkbase.splunk.com/app/1841 | Release history and Enterprise compatibility | HTTP 200 | SHA256 21ceafbabf35ca456b25352b2da1a5c83a1203a814b9fa5235cf14203f3e9895"
+        },
+        {
+          "sourceId": "itsiCompatibility",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:44.277031Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix | ITSI compatibility rows | HTTP 200 | SHA256 71a8e3f7f68ed41cafc9a52b875a13619fb10fa2da4bab3f98dae9af73cd031c"
+        },
+        {
+          "sourceId": "itsiRelatedApps",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:48.976765Z",
+          "evidence": "https://help.splunk.com/en/splunk-it-service-intelligence/splunk-it-service-intelligence/install-and-upgrade/5.0/planning/itsi-compatibility-with-related-apps-and-add-ons | Related apps and add-ons compatibility | HTTP 200 | SHA256 ddc6be54d55c36fb89ee597918050c4661b35c43e2ec5161dc44718299994d3f"
+        },
+        {
+          "sourceId": "service107",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:44.418298Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Premium solutions and Splunk-managed service compatibility | HTTP 200 | SHA256 c7abb910dea55347a8582fedf354d513d172d8d913e0b5574a5ae7e4053033cf"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for release-guide.itsi; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "release-guide.observability",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:31:51.951304Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "observabilityNotes",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:48.861890Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/release-notes-overview | Latest monthly release-note headings and component changes | HTTP 200 | SHA256 17f211da2b7b2450922dcdb9050d834d4267bea949c40f71e11411b9930d8e6b"
+        },
+        {
+          "sourceId": "collectorDocs",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:51.951304Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/manage-data/splunk-distribution-of-the-opentelemetry-collector/get-started-with-the-splunk-distribution-of-the-opentelemetry-collector | Collector installation, deployment and linked component releases | HTTP 200 | SHA256 5353f6fd480ee5a7242424486a6b6b28e1cc8770bb01f06b89965b7ab4a27f77"
+        },
+        {
+          "sourceId": "o11y",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:37.004398Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description | Available components, regions and realms | HTTP 200 | SHA256 48c8f10d3a96c60e291e5ad0e51ad9302cdb8a327c8778dee3f149b33ad7aebb"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for release-guide.observability; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "release-guide.soar",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:32:02.914924Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "cloud88Ga",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:52.373225Z",
+          "evidence": "https://help.splunk.com/en/splunk-soar/soar-cloud/release-notes/splunk-soar-cloud-release-notes/welcome-to-splunk-soar-cloud | Current release and Cloud release history | HTTP 200 | SHA256 e9b8dcbace1048c92e87cf34a0f2e70b8c8e31f0bf229a3293c53e6833aec325"
+        },
+        {
+          "sourceId": "on87",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:58.327902Z",
+          "evidence": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.7.0/splunk-soar-on-premises-release-notes/welcome-to-splunk-soar-on-premises | On-premises release version, changes and prerequisites | HTTP 200 | SHA256 7318199f4014af7e17f3d318f16f92ee05dcb11a76d9327893c476aa4aa50386"
+        },
+        {
+          "sourceId": "path87",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:58.420826Z",
+          "evidence": "https://help.splunk.com/en/splunk-soar/soar-on-premises/install-and-upgrade-soar-on-premises/8.7.0/upgrade-splunk-soar-on-premises/upgrade-path-for-splunk-soar-on-premises-unprivileged-installations | Supported paths for unprivileged on-premises installations | HTTP 200 | SHA256 b982ca131bca5280ba185376c1b234dadb1aa64581b69aabac664b45ecb6a386"
+        },
+        {
+          "sourceId": "cloud88Service",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:02.914924Z",
+          "evidence": "https://help.splunk.com/en/splunk-soar/soar-cloud/soar-cloud-service-description/the-splunk-soar-service/splunk-soar-cloud-introduction | SOAR Cloud service availability and supported versions | HTTP 200 | SHA256 17b0ff3ad1fea65653881fd7393d1b3a199cd8e019f1c90d5978a44a5448b8ca"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for release-guide.soar; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "release-guide.universal-forwarder",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:32:10.418080Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "upgrade106",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:02.850479Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.6-read-this-first | Universal Forwarder release upgrade paths | HTTP 200 | SHA256 54debd1c8e4f5409dcb68b614121595e5aa9bf3bef51ed28857c94784e609336"
+        },
+        {
+          "sourceId": "receiver",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:06.988264Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/compatibility-between-forwarders-and-splunk-enterprise-indexers#ariaid-title2 | Forwarder-to-indexer compatibility | HTTP 200 | SHA256 5d366c7c0aba52b5c4a4a13a1294379af2e6d3980256b2780abd038398870cc3"
+        },
+        {
+          "sourceId": "os106",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:06.929408Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/plan-your-splunk-enterprise-installation/system-requirements-for-use-of-splunk-enterprise-on-premises | Supported operating systems for Universal Forwarder | HTTP 200 | SHA256 e6f46974651105b3c40c092fa1de0f5718c31eb57ef6e031542688874d95fca2"
+        },
+        {
+          "sourceId": "cloud107",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:10.418080Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details#supported-forwarder-versions-0 | Supported forwarder versions and Cloud credentials | HTTP 200 | SHA256 4634d4d8902cf0d9764564e76b141404c267198c8e60e0af3d039130360a1ea1"
+        },
+        {
+          "sourceId": "ack",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:20.375868Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues | Universal Forwarder receiver acknowledgment warning and resolution | HTTP 200 | SHA256 e0caecb35b3f43ef06d371df49e0cb621f7509dba631637ade5bf1d537b6d5f2"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for release-guide.universal-forwarder; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "release-guide.heavy-forwarder",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:32:10.418080Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "enterprise106",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:40.995451Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/how-to-upgrade-splunk-enterprise | Enterprise upgrade path and Heavy Forwarder applicability | HTTP 200 | SHA256 230f8da16e19c7c999f1a73c5cac1dbc52c0a973b25b22d4653786151d8420a5"
+        },
+        {
+          "sourceId": "os106",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:06.929408Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/plan-your-splunk-enterprise-installation/system-requirements-for-use-of-splunk-enterprise-on-premises | Splunk Enterprise system requirements | HTTP 200 | SHA256 e6f46974651105b3c40c092fa1de0f5718c31eb57ef6e031542688874d95fca2"
+        },
+        {
+          "sourceId": "receiver",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:06.988264Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/compatibility-between-forwarders-and-splunk-enterprise-indexers#ariaid-title2 | Forwarding and receiver compatibility | HTTP 200 | SHA256 5d366c7c0aba52b5c4a4a13a1294379af2e6d3980256b2780abd038398870cc3"
+        },
+        {
+          "sourceId": "cloud107",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:10.418080Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details#supported-forwarder-versions-0 | Supported forwarder versions for Cloud destinations | HTTP 200 | SHA256 4634d4d8902cf0d9764564e76b141404c267198c8e60e0af3d039130360a1ea1"
+        },
+        {
+          "sourceId": "kv106",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:10.314720Z",
+          "evidence": "https://help.splunk.com/en/data-management/splunk-enterprise-admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store | Co-hosted KV store migration requirements and scope | HTTP 200 | SHA256 b35233d18c7dd4b7ab8df9a70e902a9e95af4ac38fcde3c496850e0e230e501c"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for release-guide.heavy-forwarder; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "es-editions.licensing",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:32:13.861935Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "editions",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:12.930666Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions | Edition definitions and capability table | HTTP 200 | SHA256 c596b90086518ffecaafbcdd9d0556e570ed8a972eb995a430101aafd206d26a"
+        },
+        {
+          "sourceId": "licensing88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:13.861935Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/licensing-for-splunk-enterprise-security | Licenses, editions and trial prerequisites | HTTP 200 | SHA256 45f63a027706bcc010593b44b3fdd09efd217a885cdd38d4e02babe711f4c961"
+        },
+        {
+          "sourceId": "pricing",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:12.290193Z",
+          "evidence": "https://www.splunk.com/en_us/products/pricing.html | Enterprise Security and SOAR pricing models | HTTP 200 | SHA256 4c8383940b4cce805cab7241f43f58018034bca1dae46e91636f0fa55dbef0ea"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for es-editions.licensing; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "es-editions.history",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:32:13.813456Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "rn87",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:13.813456Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.7/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security | 8.7 release milestones and edition table | HTTP 200 | SHA256 1596bbeb1cedc5f8ac02d90f42d051c785b7b4f86a11a0bdf6de32e1af6bac1d"
+        },
+        {
+          "sourceId": "rn88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:07.756603Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security | 8.8 release milestones and edition table | HTTP 200 | SHA256 77832936584886c853e4399c162a77b766cfa1546fb90b9c0187be5d56212ba1"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for es-editions.history; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "es-editions.deployment",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:32:17.273862Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "matrix88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:17.209645Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/splunk-enterprise-security-editions-cloud-capability-matrix | Edition and Cloud capability rows | HTTP 200 | SHA256 00213bb1a05c7129c5b3dd7e60207285ab1962cce6bd5291c2014932f4310f15"
+        },
+        {
+          "sourceId": "regions88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:12.966200Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability | Compatibility and Regional Availability tables | HTTP 200 | SHA256 ffe0598d8be321ed0976bf1ee9c5a88d926f17119a0b415859a20b77bce6da4d"
+        },
+        {
+          "sourceId": "cloudcx88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:17.273862Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/access-splunk-cloud-connect-in-splunk-enterprise-security-to-access-cloud-extensions | Cloud Connect scope and access prerequisites | HTTP 200 | SHA256 ab9a8b9eb6903b6858ed2c90d9ef68f93dff77f7cc8b0cbbdbfa701b081fe877"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for es-editions.deployment; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "es-editions.workflows",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:32:24.957835Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "matrix88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:17.209645Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/splunk-enterprise-security-editions-cloud-capability-matrix | Workflow and feature availability by edition | HTTP 200 | SHA256 00213bb1a05c7129c5b3dd7e60207285ab1962cce6bd5291c2014932f4310f15"
+        },
+        {
+          "sourceId": "ueba",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:16.934539Z",
+          "evidence": "https://www.splunk.com/en_us/products/user-and-entity-behavior-analytics.html | UEBA capabilities and prerequisites | HTTP 200 | SHA256 a5280c1132796049ab85be387f81c3db7f15fd5429167d281d20394609f520e8"
+        },
+        {
+          "sourceId": "agentic88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:04.602229Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security | Agentic offerings and their feature-specific scopes | HTTP 200 | SHA256 91b91c9743d837a10084ffcbc5f15bc0afd600f3655de644f5a9e16b99045c54"
+        },
+        {
+          "sourceId": "appForSoar88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:21.358569Z",
+          "evidence": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar/install-and-configure/8.8.0/install-splunk-app-for-soar/check-prerequisites-for-splunk-app-for-soar | App for SOAR prerequisites, compatibility and required ports | HTTP 200 | SHA256 051ab5ef1cb5d8611fa09cf3f5023edf229d5d494d40904740caa5b744811d02"
+        },
+        {
+          "sourceId": "soarExportCloud88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:21.259102Z",
+          "evidence": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar-export/8.8.0/install-or-upgrade-the-splunk-app-for-soar-export-on-splunk-cloud-platform/check-prerequisites-for-splunk-app-for-soar-export-on-splunk-cloud-platform | Cloud Platform prerequisites and functionality-tested pairings | HTTP 200 | SHA256 67f33143ad30b2ed7b4433ea591424c2b9d256e932cb438f08bc60069d4d9112"
+        },
+        {
+          "sourceId": "soarExportEnterprise88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:24.957835Z",
+          "evidence": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar-export/8.8.0/install-or-upgrade-the-splunk-app-for-soar-export-on-splunk-enterprise/check-prerequisites-for-splunk-app-for-soar-export-on-splunk-enterprise | Enterprise prerequisites and functionality-tested pairings | HTTP 200 | SHA256 fbf65ae0e8e149d651f4884cf10ae41603097c7e49d431f7a7a03343771f227a"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for es-editions.workflows; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "cloud-environment.regions",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:32:24.961670Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "service107",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:44.418298Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Available regions and region differences | HTTP 200 | SHA256 c7abb910dea55347a8582fedf354d513d172d8d913e0b5574a5ae7e4053033cf"
+        },
+        {
+          "sourceId": "changes107",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:24.961670Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-service-description-change-log | Dated provider and region changes | HTTP 200 | SHA256 8a9727d1c4b44b1108dabac8d993c4b8525bd876f12803713a742ae6501737ef"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for cloud-environment.regions; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "cloud-environment.experience",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:32:31.736130Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "service107",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:44.418298Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Classic and Victoria experience, availability and service controls | HTTP 200 | SHA256 c7abb910dea55347a8582fedf354d513d172d8d913e0b5574a5ae7e4053033cf"
+        },
+        {
+          "sourceId": "acs",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:28.512324Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/administer/admin-config-service-manual/10.6/using-the-admin-config-service-acs--api/admin-config-service-acs-requirements-and-compatibility-matrix | Requirements and compatibility matrix | HTTP 200 | SHA256 04f975395b556311a553b3fc7980e8d7ebd23252a83fd603d3390f60420d3c16"
+        },
+        {
+          "sourceId": "acsMaintenance",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:31.736130Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/administer/admin-config-service-manual/10.6/administer-splunk-cloud-platform-using-the-admin-config-service-acs-api/manage-maintenance-windows-for-splunk-cloud-platform | Maintenance window requirements and limitations | HTTP 200 | SHA256 11653f108e6b7548c359def0f932d0214e66c9ebcda2663a2d011720043862a6"
+        },
+        {
+          "sourceId": "ingest",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:28.446816Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/process-data-at-ingest-time/use-ingest-processors/introduction/about-ingest-processor | Ingest Processor availability and deployment prerequisites | HTTP 200 | SHA256 d3640aa1a89f7cdb5d3971265975dce9e69628d3feccd10eace17d56001208d6"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for cloud-environment.experience; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "cloud-environment.fedramp",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:32:32.005494Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "moderate",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:29.359126Z",
+          "evidence": "https://www.fedramp.gov/marketplace/products/F1607197917/ | Cloud Platform Moderate product and authorization attributes | HTTP 200 | SHA256 538668c324beb0bd847819cd9b3815e0e9fd46de2de564038fc1fed06f2e83aa"
+        },
+        {
+          "sourceId": "high",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:29.279783Z",
+          "evidence": "https://www.fedramp.gov/marketplace/products/FR2314156865/ | Cloud Platform High product and authorization attributes | HTTP 200 | SHA256 44fe4c50d92b7330c71ebe13f011f85cdb08d0c9b0345661ff494a14d39d91c1"
+        },
+        {
+          "sourceId": "compliance",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:32.005494Z",
+          "evidence": "https://www.splunk.com/en_us/about-splunk/splunk-data-security-and-privacy/compliance-at-splunk.html | FedRAMP scope by product and level | HTTP 200 | SHA256 c8bfcb81067681058efc427c51c055b13463e7193d1acb228dafa49628c3183e"
+        },
+        {
+          "sourceId": "highAnnouncement20261019",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:36.807846Z",
+          "evidence": "https://www.splunk.com/en_us/blog/industries/edge-and-ingest-processors-with-spl2-and-splunk-ai-assistant-achieve-fedramp-high.html | Specifically named features and High scope | HTTP 200 | SHA256 423367ab6038e5f06c7d8b815274579c56938a8544ee3832e35315c54587d10f"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for cloud-environment.fedramp; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "cloud-environment.product-services",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:32:35.071850Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "service107",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:44.418298Z",
+          "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Premium solutions and availability by service and region | HTTP 200 | SHA256 c7abb910dea55347a8582fedf354d513d172d8d913e0b5574a5ae7e4053033cf"
+        },
+        {
+          "sourceId": "regions88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:31:12.966200Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability | Regional version and product compatibility | HTTP 200 | SHA256 ffe0598d8be321ed0976bf1ee9c5a88d926f17119a0b415859a20b77bce6da4d"
+        },
+        {
+          "sourceId": "cloud88Service",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:02.914924Z",
+          "evidence": "https://help.splunk.com/en/splunk-soar/soar-cloud/soar-cloud-service-description/the-splunk-soar-service/splunk-soar-cloud-introduction | SOAR Cloud service scope | HTTP 200 | SHA256 17b0ff3ad1fea65653881fd7393d1b3a199cd8e019f1c90d5978a44a5448b8ca"
+        },
+        {
+          "sourceId": "o11yRealmUs2",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:31.797614Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description#realm-to-region-equivalence-0 | Realm-to-region equivalence | HTTP 200 | SHA256 07adcbbc81fdabfd036738fb42fca6f03ac61044953f6869eaad6e23453f2582"
+        },
+        {
+          "sourceId": "o11yDatabaseRegions",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:35.071850Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description#available-components-per-region-or-realm-0 | Available components per region or realm | HTTP 200 | SHA256 269cbec48aa90fa8610f89c20618b6f2485c73d26e7b056d6f196b987f5d9029"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for cloud-environment.product-services; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    },
+    {
+      "capabilityId": "exact.kvstore-defaults",
+      "disposition": "deferred",
+      "qualification": "Independent complete reader/source judgment for every mapped claim family was not completed in this bounded integration pass. Owner work remains separately attributed; no Guidance completion credit.",
+      "discoveredAt": null,
+      "retrievedAt": "2026-12-07T11:32:41.428653Z",
+      "assessedAt": null,
+      "publishedAt": null,
+      "liveVerifiedAt": null,
+      "retrievals": [
+        {
+          "sourceId": "exactEnterprise1044Server",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:35.207321Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.4/configuration-file-reference/10.4.4-configuration-file-reference/server.conf | Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup | HTTP 200 | SHA256 538c88ab8db721a16e2378ad6f1a45db1acf4160bb8175fa1568fa09077669b2"
+        },
+        {
+          "sourceId": "exactEnterprise10605Server",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:38.218778Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/server.conf | Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup | HTTP 200 | SHA256 e3bc07488c5a1e342a0209e16e6861f4d7fb0eeae0e3930076dc773f74626be0"
+        },
+        {
+          "sourceId": "exactEnterprise106KVPreflight",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:38.087160Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store | Upgrade prerequisites, Operator exclusion, migration read-only behavior, and postponement | HTTP 200 | SHA256 035718d229eb7e1fdf76b065260ee96b9e4515b311a62bd1ed606a535a726627"
+        },
+        {
+          "sourceId": "exactEnterprise10611Server",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:41.428653Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/server.conf | Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup | HTTP 200 | SHA256 2ea0efe1d76b10efa64b9bf62cfaa622c7e82d3ccedbaea5072f4ecfcacb6171"
+        },
+        {
+          "sourceId": "exactEnterprise10625Server",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T11:32:41.401876Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.2-configuration-file-reference/server.conf | Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup | HTTP 200 | SHA256 71253beaaad59807d885bec8da2b5bec33b5242196f74e869669d34c7666b534"
+        }
+      ],
+      "assessments": [],
+      "followUp": {
+        "owner": "version-guidance-audit",
+        "action": "Finish independent mapped claim comparisons and current screen/HTML/PDF parity for exact.kvstore-defaults; retain owner dates.",
+        "reviewBy": "2026-12-10"
+      }
+    }
+  ],
+  "validation": {
+    "checks": []
+  },
+  "publication": {
+    "claimedDelivered": false,
+    "status": "held"
+  },
+  "recordedAt": "2026-12-07T11:33:07.938Z",
+  "auditBindings": [
+    {
+      "file": "docs/audits/2026-12-07-version-guidance-audit-review-67687360717101-sources.json",
+      "reviewDigest": "9b876329d1a5300e00b8d31b0c5aaa11644de1c6b187989008a6c2de115d5a0b"
+    }
+  ],
+  "reviewDigest": "b5b2013d20c53dd6030fbfd0c0c1dca3424341dac1d12312b4b5bd5a4c14b41d"
+}

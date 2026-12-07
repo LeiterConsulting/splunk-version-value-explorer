@@ -1,0 +1,424 @@
+{
+  "watchId": "version-guidance-audit",
+  "execution": {
+    "taskId": "6aa953b3525c81918e61d1584274573e",
+    "schedulerRunId": "12d6116e-0b08-8322-b688-4f72715b797f",
+    "scheduledFor": "2026-12-07T11:15:00Z",
+    "startedAt": "2026-12-07T11:26:59.566169Z",
+    "completedAt": null
+  },
+  "checkedAt": "2026-12-07T11:33:38.646894+00:00",
+  "originalResult": {
+    "origin": "https://versioncompass.com",
+    "revision": "content-65805af35056e548b5dc542d",
+    "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+    "checkedAt": "2026-12-07T11:32:34.600Z",
+    "checks": [
+      {
+        "routeId": "advisor-agent-gap",
+        "sections": [
+          "advisor.agent-mode"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "advisor.agent-mode",
+            "question": "What must the administrator confirm before enabling Agent Mode?",
+            "routeId": "advisor-agent-gap",
+            "region": ".advisor-brief-section",
+            "sourceId": "aiSaiaModelRuntime",
+            "answer": "Model Runtime and administrator enablement still need confirmation.",
+            "claimIds": [
+              "ai-saia-agent"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant"
+          }
+        ],
+        "status": "failed",
+        "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'needs_review'\n- 'version_gap'\n"
+      },
+      {
+        "routeId": "advisor-prerequisites",
+        "sections": [
+          "advisor.itsi-versions"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "advisor.itsi-versions",
+            "question": "Does the base assistant service region establish ITSI subagent availability?",
+            "routeId": "advisor-prerequisites",
+            "region": ".advisor-brief-section",
+            "sourceId": "aiSaiaInstall",
+            "answer": "A listed base-assistant service region cannot establish ITSI subagent availability.",
+            "claimIds": [
+              "ai-itsi-subagent"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers"
+          }
+        ],
+        "status": "failed",
+        "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'needs_review'\n- 'no_change'\n"
+      },
+      {
+        "routeId": "advisor-conflict",
+        "sections": [
+          "advisor.soc-workflow"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "advisor.soc-workflow",
+            "question": "Can I select the lower Cloud ES minimum when the aggregate and detailed workflow guides disagree?",
+            "routeId": "advisor-conflict",
+            "region": "#advisor-result",
+            "answer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+            "reportAnswer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+            "claimIds": [
+              "ai-es-soc"
+            ],
+            "sourceId": "aiEsAgents88",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+          }
+        ],
+        "status": "failed",
+        "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'needs_review'\n- 'conflicting'\n"
+      },
+      {
+        "routeId": "exact-enterprise-kv-defaults",
+        "sections": [
+          "exact.kvstore-defaults",
+          "exact.kvstore-defaults",
+          "exact.kvstore-defaults",
+          "exact.kvstore-defaults"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "exact.kvstore-defaults",
+            "question": "Which defaultKVStoreType default does the versioned Splunk Enterprise 10.4.4 specification document?",
+            "routeId": "exact-enterprise-kv-defaults",
+            "region": "#exact-results",
+            "sourceId": "exactEnterprise1044Server",
+            "answer": "The 10.4.4 specification documents defaultKVStoreType defaulting to local.",
+            "claimIds": [
+              "kvstore-default-type-10.4.4"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.4/configuration-file-reference/10.4.4-configuration-file-reference/server.conf"
+          },
+          {
+            "capabilityId": "exact.kvstore-defaults",
+            "question": "Which defaultKVStoreType default does the versioned Splunk Enterprise 10.6.2.5 specification document?",
+            "routeId": "exact-enterprise-kv-defaults",
+            "region": "#exact-results",
+            "sourceId": "exactEnterprise10625Server",
+            "answer": "The 10.6.2.5 specification documents defaultKVStoreType defaulting to cohosted.",
+            "claimIds": [
+              "kvstore-default-type-10.6.2.5"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.2-configuration-file-reference/server.conf"
+          },
+          {
+            "capabilityId": "exact.kvstore-defaults",
+            "question": "Which postgresMigrateOnStartup default does the versioned Splunk Enterprise 10.4.4 specification document?",
+            "routeId": "exact-enterprise-kv-defaults",
+            "region": "#exact-results",
+            "sourceId": "exactEnterprise1044Server",
+            "answer": "The 10.4.4 specification documents postgresMigrateOnStartup defaulting to false.",
+            "claimIds": [
+              "kvstore-startup-migration-10.4.4"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.4/configuration-file-reference/10.4.4-configuration-file-reference/server.conf"
+          },
+          {
+            "capabilityId": "exact.kvstore-defaults",
+            "question": "Which postgresMigrateOnStartup default does the versioned Splunk Enterprise 10.6.2.5 specification document?",
+            "routeId": "exact-enterprise-kv-defaults",
+            "region": "#exact-results",
+            "sourceId": "exactEnterprise10625Server",
+            "answer": "The 10.6.2.5 specification documents postgresMigrateOnStartup defaulting to true.",
+            "claimIds": [
+              "kvstore-startup-migration-10.6.2.5"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.2-configuration-file-reference/server.conf"
+          }
+        ],
+        "checkedAt": "2026-12-07T11:31:53.261Z",
+        "htmlSha256": "182f2da7858b8f8a0a2a0d829d5d14088a297a1efc4c75e68b7c1e2acfa20e7a",
+        "pdfSha256": "24778178e1a2d1a09d9f752ede412e061ae4a677a997d781a6ede5ea187aed60",
+        "status": "passed"
+      },
+      {
+        "routeId": "exact-enterprise-kv-106-match",
+        "sections": [
+          "exact.kvstore-defaults",
+          "exact.kvstore-defaults",
+          "exact.kvstore-defaults",
+          "exact.kvstore-defaults"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "exact.kvstore-defaults",
+            "question": "Which defaultKVStoreType default does the versioned Splunk Enterprise 10.6.0.5 specification document?",
+            "routeId": "exact-enterprise-kv-106-match",
+            "region": "#exact-results",
+            "sourceId": "exactEnterprise10605Server",
+            "answer": "The 10.6.0.5 specification documents defaultKVStoreType defaulting to cohosted.",
+            "claimIds": [
+              "kvstore-default-type-10.6.0.5"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/server.conf"
+          },
+          {
+            "capabilityId": "exact.kvstore-defaults",
+            "question": "Which defaultKVStoreType default does the versioned Splunk Enterprise 10.6.1.1 specification document?",
+            "routeId": "exact-enterprise-kv-106-match",
+            "region": "#exact-results",
+            "sourceId": "exactEnterprise10611Server",
+            "answer": "The 10.6.1.1 specification documents defaultKVStoreType defaulting to cohosted.",
+            "claimIds": [
+              "kvstore-default-type-10.6.1.1"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/server.conf"
+          },
+          {
+            "capabilityId": "exact.kvstore-defaults",
+            "question": "Which postgresMigrateOnStartup default does the versioned Splunk Enterprise 10.6.0.5 specification document?",
+            "routeId": "exact-enterprise-kv-106-match",
+            "region": "#exact-results",
+            "sourceId": "exactEnterprise10605Server",
+            "answer": "The 10.6.0.5 specification documents postgresMigrateOnStartup defaulting to true.",
+            "claimIds": [
+              "kvstore-startup-migration-10.6.0.5"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/server.conf"
+          },
+          {
+            "capabilityId": "exact.kvstore-defaults",
+            "question": "Which postgresMigrateOnStartup default does the versioned Splunk Enterprise 10.6.1.1 specification document?",
+            "routeId": "exact-enterprise-kv-106-match",
+            "region": "#exact-results",
+            "sourceId": "exactEnterprise10611Server",
+            "answer": "The 10.6.1.1 specification documents postgresMigrateOnStartup defaulting to true.",
+            "claimIds": [
+              "kvstore-startup-migration-10.6.1.1"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/server.conf"
+          }
+        ],
+        "checkedAt": "2026-12-07T11:31:58.924Z",
+        "htmlSha256": "e90351ce54f03dad550e0078f5ffe05bd04b37f399496033c8a865007e988ddc",
+        "pdfSha256": "80443b5d5da0bb371ae9d651858a0ada1041fab34e5c9c5dfa8670812b5d34fc",
+        "status": "passed"
+      },
+      {
+        "routeId": "ai-high",
+        "sections": [
+          "ai.regional-platform",
+          "ai.regional-platform"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "ai.regional-platform",
+            "question": "Which SPL assistance functions does the GovCloud announcement cover?",
+            "routeId": "ai-high",
+            "region": "#ai-saia-spl",
+            "sourceId": "aiHighAnnouncement20261019",
+            "answer": "FedRAMP High authorization for AI Assistant SPL authoring and explanation.",
+            "claimIds": [
+              "saia-spl-service-regions"
+            ],
+            "sourceUrl": "https://www.splunk.com/en_us/blog/industries/edge-and-ingest-processors-with-spl2-and-splunk-ai-assistant-achieve-fedramp-high.html"
+          },
+          {
+            "capabilityId": "ai.regional-platform",
+            "question": "Which SAIA 2.4.0 functions do the FedRAMP High release notes document?",
+            "routeId": "ai-high",
+            "region": "#ai-saia-spl",
+            "sourceId": "aiHighAnnouncement20261019",
+            "answer": "The SAIA 2.4.0 release notes document core SPL generation and explanation in supported FedRAMP High environments and explicitly exclude Agent Mode.",
+            "claimIds": [
+              "saia-spl-service-regions"
+            ],
+            "reportAnswer": "The SAIA 2.4.0 release notes document core SPL generation and explanation in supported FedRAMP High environments and explicitly exclude Agent Mode.",
+            "additionalCitationUrls": [
+              "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/whats-new-in-splunk-ai-assistant"
+            ],
+            "sourceUrl": "https://www.splunk.com/en_us/blog/industries/edge-and-ingest-processors-with-spl2-and-splunk-ai-assistant-achieve-fedramp-high.html"
+          }
+        ],
+        "checkedAt": "2026-12-07T11:32:05.573Z",
+        "htmlSha256": "3f4ad5a5a7232d86a1c2ebbad5f2d3510ca3666684740b86fd7ab7bb1f1dcacf",
+        "pdfSha256": "a9009a7f1f804a6dee8a57f93b8182a1be609cb7414034d8ce9791bbf603a03a",
+        "status": "passed"
+      },
+      {
+        "routeId": "observability-november",
+        "sections": [
+          "release-guide.observability",
+          "release-guide.observability",
+          "release-guide.observability"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "release-guide.observability",
+            "question": "Should a November SaaS feature be treated as a Collector or language-agent upgrade?",
+            "routeId": "observability-november",
+            "region": "#readiness-list",
+            "sourceId": "collectorDocs",
+            "answer": "Inventory collectors and instrumentation",
+            "claimIds": [
+              "release-guide.observability"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-observability-cloud/manage-data/splunk-distribution-of-the-opentelemetry-collector/get-started-with-the-splunk-distribution-of-the-opentelemetry-collector"
+          },
+          {
+            "capabilityId": "release-guide.observability",
+            "question": "Which capabilities do both host-based editions include, and what does the announcement establish about tenant enablement?",
+            "routeId": "observability-november",
+            "region": "#benefit-grid",
+            "sourceId": "observabilityNotes",
+            "additionalCitationUrls": [
+              "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier"
+            ],
+            "answer": "Both host-based editions include Observability Logs, AI-assisted troubleshooting, and Agent Observability. Premier adds Database Monitoring, Secure Application, Synthetic Monitoring, RUM, Digital Experience Analytics, Business Journeys, and AI Agent Evaluation, with a higher monthly Agent Observability span allowance. Check the edition and contract for your organization. The edition announcement does not establish tenant enablement, realm availability, or an instrumentation upgrade. Splunk\u2019s edition comparison also lists Remediation Agent for Premier.",
+            "reportAnswer": "The edition announcement does not establish tenant enablement, realm availability, or an instrumentation upgrade.",
+            "claimIds": [
+              "release-guide.observability"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/release-notes-overview"
+          },
+          {
+            "capabilityId": "release-guide.observability",
+            "question": "What does the host-based edition comparison include, and which tenant, realm and instrumentation limits remain?",
+            "routeId": "observability-november",
+            "region": "#benefit-grid",
+            "sourceId": "observabilityNotes",
+            "additionalCitationUrls": [
+              "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier"
+            ],
+            "answer": "Both host-based editions include Observability Logs, AI-assisted troubleshooting, and Agent Observability. Premier adds Database Monitoring, Secure Application, Synthetic Monitoring, RUM, Digital Experience Analytics, Business Journeys, and AI Agent Evaluation, with a higher monthly Agent Observability span allowance. Check the edition and contract for your organization. The edition announcement does not establish tenant enablement, realm availability, or an instrumentation upgrade. Splunk\u2019s edition comparison also lists Remediation Agent for Premier.",
+            "claimIds": [
+              "release-guide.observability"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/release-notes-overview"
+          }
+        ],
+        "checkedAt": "2026-12-07T11:32:12.692Z",
+        "htmlSha256": "8a8d7d281fb0ecc410ab7a89a348623385c9615810ce8fe3f8ad94c3068adab9",
+        "pdfSha256": "6c82824c062732f8f03b3cf98b78f365891e5ff987cc01387a7c7c657af92723",
+        "status": "passed"
+      },
+      {
+        "routeId": "ai-platform-dublin",
+        "sections": [
+          "ai.regional-platform",
+          "ai.regional-platform",
+          "ai.regional-platform"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "ai.regional-platform",
+            "question": "Does the 2.3.6 overview list the Dublin region?",
+            "routeId": "ai-platform-dublin",
+            "region": "#ai-saia-spl",
+            "sourceId": "aiSaiaAbout",
+            "answer": "The SAIA 2.3.6 overview lists AWS Dublin.",
+            "claimIds": [
+              "ai-service-region-mappings"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant"
+          },
+          {
+            "capabilityId": "ai.regional-platform",
+            "question": "Does the Cloud installer confirm base SPL assistance in Dublin?",
+            "routeId": "ai-platform-dublin",
+            "region": "#ai-saia-spl",
+            "sourceId": "aiSaiaInstall",
+            "answer": "The 2.3.6 Cloud installer omits Dublin from its supported regions. Base SPL assistance in Dublin remains unconfirmed.",
+            "claimIds": [
+              "ai-service-region-mappings"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers"
+          },
+          {
+            "capabilityId": "ai.regional-platform",
+            "question": "What does the Agent Mode feature guide establish for Dublin?",
+            "routeId": "ai-platform-dublin",
+            "region": "#ai-saia-agent",
+            "sourceId": "aiSaiaAgentMode",
+            "answer": "The selected AWS location is listed specifically for Agent Mode.",
+            "claimIds": [
+              "saia-agent-service-regions"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant"
+          }
+        ],
+        "checkedAt": "2026-12-07T11:32:17.991Z",
+        "htmlSha256": "bd500d509a2ec6dce694d86de7fed5b39e98dcf34cba9fee6217ab69c93e5255",
+        "pdfSha256": "8a42c7fb45c23de2da21258ba3c4d3456a86144a9ea280cf7da90d276b65023f",
+        "status": "passed"
+      },
+      {
+        "routeId": "ai-itsi-dublin",
+        "sections": [
+          "ai.regional-platform",
+          "ai.regional-platform"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "ai.regional-platform",
+            "question": "Does the ITSI subagent have its own documented Dublin rollout?",
+            "routeId": "ai-itsi-dublin",
+            "region": "#ai-itsi-subagent",
+            "sourceId": "aiSaiaAbout",
+            "answer": "The ITSI subagent has no separately documented Dublin rollout.",
+            "claimIds": [
+              "itsi-subagent-regional-qualification"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant"
+          },
+          {
+            "capabilityId": "ai.regional-platform",
+            "question": "What exact MCP compatibility exception does Splunk document for SAIA 2.3.6?",
+            "routeId": "ai-itsi-dublin",
+            "region": "#ai-itsi-subagent",
+            "sourceId": "aiSaiaAbout",
+            "answer": "Splunk documents SAIA 2.3.6 as incompatible with MCP 2.1.0 in SAIA-10157.",
+            "claimIds": [
+              "itsi-subagent-regional-qualification"
+            ],
+            "additionalCitationUrls": [
+              "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant"
+          }
+        ],
+        "checkedAt": "2026-12-07T11:32:24.041Z",
+        "htmlSha256": "6c646ccd39a0b428d1a046f5b0365c83d80ac023702abde64c10848633b35f00",
+        "pdfSha256": "a4af0434d7545eabccec27bdc509075ee0e87f07e2c8a1548fa16a16d9186c48",
+        "status": "passed"
+      },
+      {
+        "routeId": "ai-platform-sydney-runtime",
+        "sections": [
+          "ai.regional-platform"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "ai.regional-platform",
+            "question": "Where can Model Runtime process inference for the AWS Sydney service location?",
+            "routeId": "ai-platform-sydney-runtime",
+            "region": "#ai-saia-agent",
+            "sourceId": "aiSaiaModelRuntime",
+            "answer": "For AWS Sydney, Model Runtime inference uses the Microsoft APAC Data Zone, which includes locations outside Australia.",
+            "claimIds": [
+              "saia-agent-service-regions"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant"
+          }
+        ],
+        "checkedAt": "2026-12-07T11:32:31.032Z",
+        "htmlSha256": "c49c2a8c738813e4c5c627296ed76d6232fe32ebcc970f009847ac7d2aa02223",
+        "pdfSha256": "7fe73ae2857cd022b0f859c3c260bdce86767f27ea52d717a9d30ee5e12721ce",
+        "status": "passed"
+      }
+    ]
+  }
+}
