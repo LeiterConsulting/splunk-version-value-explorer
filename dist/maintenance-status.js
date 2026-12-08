@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-12-05T10:10:43.049076Z",
+      "lastAttempt": "2026-12-08T09:56:53.837309Z",
       "lastSuccess": "2026-12-05T10:10:43.177976Z",
-      "outcome": "no-change",
-      "summary": "Seven Cloud Environment and regional AI sections matched their public reports; the separate SOC decision still needs renewed evidence.",
+      "outcome": "blocked",
+      "summary": "Seven Cloud Environment and regional AI sections passed public report checks. Supporting SOC admission remains open.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -867,9 +867,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Seven Cloud Environment and regional AI sections matched their public reports; the separate SOC decision still needs renewed evidence.",
           "scope": "FedRAMP, experience controls, provider geography, premium services and Platform, ES and Observability regional AI. No change to product or lifecycle facts."
+        },
+        {
+          "at": "2026-12-08T09:56:53.837309Z",
+          "outcome": "running",
+          "summary": "Reviewing Cloud Environment and AI availability against public evidence.",
+          "scope": "Seven primary sections and supporting SOC scope."
+        },
+        {
+          "at": "2026-12-08T10:02:16.591Z",
+          "outcome": "blocked",
+          "summary": "Seven Cloud Environment and regional AI sections passed public report checks. Supporting SOC admission remains open.",
+          "scope": "Both public domains, reopened HTML and native PDF passed the primary reader questions. The supporting SOC response differs from the registered answer."
         }
       ],
-      "scope": "FedRAMP, experience controls, provider geography, premium services and Platform, ES and Observability regional AI. No change to product or lifecycle facts."
+      "scope": "Both public domains, reopened HTML and native PDF passed the primary reader questions. The supporting SOC response differs from the registered answer."
     },
     {
       "id": "version-release-watch",
