@@ -38,7 +38,12 @@ test('scoped follow-up refreshes exact workload and migration claims without bor
 test('current AI product manuals do not relabel the historical Cisco source or imply 11.x',()=>{
  const a=model(),d=a.data(),context=d.contextUpdates.find(r=>r.id==='prep11-news-selfmanaged-ai');
  assert.equal(context.verified,'2026-12-08');assert.equal(context.sourceDate,'2026-11-13');assert.equal(context.effectiveDate,null);
- assert.match(context.reviewStatus,/earlier semantic Site Unavailable/);assert.match(context.qualification,/does not establish an 11.x deployment model/);
+ assert.match(context.reviewStatus,/earlier semantic Site Unavailable/);assert.match(context.qualification,/establish an 11\.x deployment model/);
+ assert.match(context.qualification,/September 15, 2026 announcement described AI Assistant as available and Agent Launchpad as coming later in 2026\. That was a forecast, not confirmation of delivery\./);
+ const receipt=JSON.parse(fs.readFileSync('docs/audits/2026-12-06-version-release-watch-review-142432544408292-coverage.json'));
+ const proof=receipt.coverage.find(row=>row.capabilityId==='prep11.context-ai').readerReview;
+ assert.equal(proof.sourceId,'prep11ainews');
+ assert(context.qualification.includes(proof.answer),'Preserve the stored historical reader proof alongside the corrected scope');
  assert.match(context.text,/AI POD.*Enterprise 10\.2.*Assistant 2\.3\.2.*Toolkit 6\.1\.0/);
  assert.match(context.text,/Separately, AI tier 1\.0\.0.*Assistant 2\.3\.6.*but not AI Toolkit Agent Launchpad/);
  assert.equal(a.source('prep11ainews').checked,'2026-11-03');
