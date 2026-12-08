@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {checkReaderSurface} from './reader-checks.mjs';
 const soarReadOnlyRecords = new Map([
  ['soar', 'broker870245'],
  ['soar-cloud', 'broker870245'],
@@ -35,6 +36,15 @@ export async function verifyExact(page,route,theme){
      const summary=await page.locator('#exact-decision').innerText();
      assert(summary.includes('Operator-managed deployments are excluded')&&summary.includes('more than 50% free disk'));
    }
+ }
+ if(route.id==='exact-uf-106-default'){
+   assert.equal(result.from.release.component,'universal-forwarder');
+   assert.equal(result.to.release.component,'universal-forwarder');
+   assert.equal(result.from.release.version,'10.6.0.5');
+   assert.equal(result.to.release.version,'10.6.1.1');
+   assert.equal(result.rows.find(r=>r.entity==='uf-useack-default').net,'same assessed state');
+   const sourceUrl=await page.evaluate(()=>window.SPLUNK_DATA.guidance.sources.uf106FamilyAck.url);
+   await checkReaderSurface(page,[{region:'#exact-results',answer:'Exact patch behavior and a direct upgrade path have not been verified.',sourceUrl,capabilityId:'exact.uf106-useack-default',routeId:route.id}]);
  }
  if(route.id==='exact-stale')assert(text.includes('stale'));
  const documentation=await page.locator('#exact-documentation').innerText();

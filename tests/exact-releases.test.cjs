@@ -138,3 +138,21 @@ test('Enterprise 10.6 cohort compares two exact, dated KV Store defaults without
  assert.throws(()=>compare('10.4.2','10.6.2.5','universal-forwarder',seed,date),/outside/);
  assert.throws(()=>compare('10.4.4','10.6.2','enterprise',seed,date),/outside/);
 });
+
+test('UF 10.6 packages compare the acknowledgement default without establishing patch behavior',()=>{
+ const current={asOf:'2026-12-07'};
+ const r=compare('10.6.0.5','10.6.1.1','universal-forwarder',seed,current);
+ const scoped=r.rows.find(x=>x.entity==='uf-useack-default');
+ assert.equal(scoped.from.status,'disabled-by-default');
+ assert.equal(scoped.to.status,'disabled-by-default');
+ assert.equal(scoped.net,'same assessed state');
+ assert.equal(r.rows.find(x=>x.entity==='uf-useack').to.status,'unknown');
+ assert.equal(r.path.status,'unknown');
+ assert.equal(row(compare('10.6.0.5','10.6.1.1','universal-forwarder',seed,{asOf:'2026-12-06'}).to,'uf-useack-default').status,'unknown');
+ const enterprise=compare('10.6.0.5','10.6.1.1','enterprise',seed,current);
+ assert(!row(enterprise.to,'uf-useack-default'));
+ const html=view(d).report(r);
+ assert.match(html,/pipeline blockage/);
+ assert.match(html,/Exact patch behavior and a direct upgrade path have not been verified/);
+ assert.match(html,/Not verified for this exact pair/);
+});

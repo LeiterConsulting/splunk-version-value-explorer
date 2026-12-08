@@ -48,4 +48,17 @@ class Tests(unittest.TestCase):
   def opener(url,auth=True):raise urllib.error.HTTPError(url,302,'redirect',{'Location':'https://x.blob.core.windows.net/file'},None)
   a.open=opener
   with tempfile.TemporaryDirectory() as d,self.assertRaises(urllib.error.HTTPError):a.download('456',pathlib.Path(d)/'x',3)
+ def test_cli_reports_fixed_phases_and_never_exception_text(self):
+  for phase in m.PHASES:
+   def fails(mark):
+    mark(phase)
+    raise RuntimeError('https://x.blob.core.windows.net/file?sig=private')
+   with self.subTest(phase=phase),self.assertRaises(SystemExit) as raised:
+    m.run_safely(fails)
+   self.assertEqual(str(raised.exception),'Export attestation preparation held; phase='+phase+'.')
+   self.assertTrue(raised.exception.__suppress_context__)
+ def test_cli_rejects_untrusted_phase_label(self):
+  with self.assertRaises(SystemExit) as raised:
+   m.run_safely(lambda mark:mark('untrusted output'))
+  self.assertEqual(str(raised.exception),'Export attestation preparation held; phase=setup.')
 if __name__=='__main__':unittest.main()
