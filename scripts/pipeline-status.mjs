@@ -149,13 +149,20 @@ export function dailyReview(registry, receipts, day, runtime, previous = []) {
   registry = registryForDay(registry, day);
   const observations = [runtime,...previous].filter(Boolean);
   const sameClock = (a,b) => a === b || compareInstants(a,b) === 0;
-  const taskByOccurrence = new Map(), conflicts = new Set();
+  const taskByOccurrence = new Map(), latestByOccurrence = new Map(), conflicts = new Set();
   for (const observation of observations) {
     for (const role of [...observation.watches,...(observation.operational?.roles || [])]) {
       if (!role.schedulerRunId || !role.taskId) continue;
       const owner = taskByOccurrence.get(role.schedulerRunId);
       if (owner && owner !== role.taskId) conflicts.add(role.schedulerRunId);
       taskByOccurrence.set(role.schedulerRunId,role.taskId);
+      // A retained snapshot can establish a distinct occurrence but cannot restore
+      // a receipt invalidated by a newer observation of the same scheduler ID.
+      if (!validInstant(observation.observedAt)) continue;
+      const latest = latestByOccurrence.get(role.schedulerRunId);
+      const order = latest ? compareInstants(observation.observedAt,latest.at) : 1;
+      if (order > 0) latestByOccurrence.set(role.schedulerRunId,{at:observation.observedAt,roles:[role]});
+      else if (order === 0) latest.roles.push(role);
     }
   }
   const onDay = value => Number.isFinite(Date.parse(value)) && easternDate.format(Date.parse(value)) === day;
@@ -181,11 +188,15 @@ export function dailyReview(registry, receipts, day, runtime, previous = []) {
     const history = attempts.filter(({ run }) => run.watchId === owner).map(({ run, result }) => {
       const row = run.coverage.find(entry => entry.capabilityId === cap.id);
       if (!row) return null;
-      const matches = watches.filter(w => [w.matchingReceiptIds,w.verifiedReviewReceiptIds].some(ids => ids?.includes(run.runId)));
+      const claimsReceipt = w => [w.matchingReceiptIds,w.verifiedReviewReceiptIds].some(ids => ids?.includes(run.runId));
+      const retainedMatches = watches.filter(claimsReceipt);
+      const latest = latestByOccurrence.get(run.execution?.schedulerRunId);
+      const matches = latest ? latest.roles.filter(w => w.watchId === owner && w.taskId === run.execution.taskId && claimsReceipt(w)) : retainedMatches;
+      const observationDisagrees = !!latest && matches.length !== latest.roles.length;
       const first = matches[0];
       const contradictory = matches.some(w => w.schedulerRunId !== first.schedulerRunId ||
         !sameClock(w.attempt?.startedAt,first.attempt?.startedAt) || !sameClock(w.attempt?.completedAt,first.attempt?.completedAt));
-      const watch = !contradictory && !conflicts.has(run.execution?.schedulerRunId) ? first : null;
+      const watch = !observationDisagrees && !contradictory && !conflicts.has(run.execution?.schedulerRunId) ? first : null;
       const reviewedToday = ['changed', 'assessed-no-change'].includes(row.disposition) && onDay(row.assessedAt)
         && row.assessments.length > 0 && row.assessments.every(claim => onDay(claim.assessedAt));
       const inAttempt = t => onDay(t) &&
@@ -203,6 +214,7 @@ export function dailyReview(registry, receipts, day, runtime, previous = []) {
         inAttempt(row.assessedAt) && Array.isArray(row.assessments) && row.assessments.some(claim => inAttempt(claim.assessedAt));
       return { freshSources, readerCheckedDuringAttempt, assessedDeferral, runId: run.runId, registryVersion: run.registryVersion, receipt: result.file, disposition: row.disposition, assessedAt: row.assessedAt,
         reviewedToday, readerChecks: proofs.map(proof => ({id:proofId(proof), routeId:proof.routeId, checkedAt:proof.checkedAt})), matchesNativeAttempt: watches.length ? !!watch : null,
+        ...(retainedMatches.length && observationDisagrees && {nativeAttributionIssue:'latest-observation-does-not-confirm-retained-receipt'}),
         followUp: row.followUp || null };
     }).filter(Boolean);
     // An owner's new assessment can reopen a previously verified section. Keep the

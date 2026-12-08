@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "findingId": "vci-o11y-database-monitoring-us2-conflict",
+  "revision": 1,
+  "recordedAt": "2026-12-08T10:11:12.086Z",
+  "assessmentId": "vcia-csp-20261208-bcb18997-5",
+  "assessedAt": "2026-12-08T10:01:05.568Z",
+  "originalAssessedAt": "2026-12-08T10:01:05.568933Z",
+  "outcome": "still-present",
+  "rationale": "The Database Monitoring row includes us2 under US but says None under Google Cloud. The realm mapping locates us2 in Google Cloud Oregon. Neither row resolves the deployment question.",
+  "reviewedScope": {
+    "products": [
+      "cloud-environment.product-services"
+    ],
+    "versions": null,
+    "editions": null,
+    "deployments": null,
+    "regions": null,
+    "audiences": null,
+    "exclusions": [
+      "Scope stays with the named release and deployment. No tenant eligibility, unstated region, undocumented pairing or offering authorization is established."
+    ]
+  },
+  "comparedAssessmentIds": [
+    "vcia-csp-20261206-2393104a-5"
+  ],
+  "remainingConcerns": [
+    "Review the exact documentation and unresolved applicability with CSP FedRAMP Watch on December 9. Prior issue evidence retains its original scope and time."
+  ],
+  "evidence": [
+    {
+      "evidenceId": "vcia-csp-20261208-bcb18997-5-0",
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description#realm-to-region-equivalence-0",
+      "section": "Realm-to-region equivalence",
+      "statement": "The Database Monitoring row includes us2 under US but says None under Google Cloud. The realm mapping locates us2 in Google Cloud Oregon. Neither row resolves the deployment question.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-12-08T09:58:09.041Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "804c3a57c279304974f959da8c27aa5bccb82f48ec237597584a55ba0a712288",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    },
+    {
+      "evidenceId": "vcia-csp-20261208-bcb18997-5-1",
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description#available-components-per-region-or-realm-0",
+      "section": "Available components per region or realm",
+      "statement": "Exact supporting or contrasting vendor section examined during this review; see the source audit for release and deployment scope.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-12-08T09:58:09.002Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "bcf6610e11325e4518e3f8ece434112c0f95bb5cd9309f639f115f24eb284c50",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/e6495cd3fe4d24653bb5a01ae3df57177bfbbe01/docs/audits/2026-12-08-csp-fedramp-watch-review-234369817068270-sources.json",
+      "pointer": "/issueObservations/4",
+      "originalLabel": "still-present"
+    }
+  ]
+}
