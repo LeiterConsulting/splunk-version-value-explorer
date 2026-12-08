@@ -6316,6 +6316,46 @@ window.VersionCompassSources = {
       ]
     },
     {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/outputs.conf",
+      "title": "Universal Forwarder 10.6.0.5 outputs.conf default (Linux AMD64 build 86587d4e3b27)",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.guidance.sources.ufOutputs10605.url",
+        "guidance: guidance.exactReleases.releases.16",
+        "guidance: guidance.exactReleases.claims.21.assessments.0"
+      ],
+      "reviews": [
+        "2026-12-07"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.exactReleases.releases.16",
+          "section": "Exact version header and [tcpout] useACK"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.21.assessments.0",
+          "section": "Exact version header and [tcpout] useACK"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-07",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-08",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-08",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
       "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/server.conf",
       "title": "Enterprise 10.6.0.5 server.conf specification",
       "areas": [
@@ -6361,6 +6401,46 @@ window.VersionCompassSources = {
       "events": [
         {
           "date": "2026-12-06",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/outputs.conf",
+      "title": "Universal Forwarder 10.6.1.1 outputs.conf default (Linux AMD64 build b2ae2962645c)",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.guidance.sources.ufOutputs10611.url",
+        "guidance: guidance.exactReleases.releases.17",
+        "guidance: guidance.exactReleases.claims.22.assessments.0"
+      ],
+      "reviews": [
+        "2026-12-07"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.exactReleases.releases.17",
+          "section": "Exact version header and [tcpout] useACK"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.22.assessments.0",
+          "section": "Exact version header and [tcpout] useACK"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-07",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-08",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-08",
           "event": "First recorded in source register; earlier usage date not established"
         }
       ]
@@ -7297,6 +7377,76 @@ window.VersionCompassSources = {
       ]
     },
     {
+      "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-pod/1.0/use-splunk-ai-capabilities-with-cisco-ai-pod-for-splunk",
+      "title": "Cisco AI POD for Splunk 1.0: version compatibility",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.guidance.sources.prep11aiPod10.url",
+        "guidance: guidance.preparation11.contextUpdates.1"
+      ],
+      "reviews": [
+        "2026-12-08"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.preparation11.contextUpdates.1",
+          "section": "Version compatibility"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-08",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-08",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-08",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier",
+      "title": "Splunk AI tier 1.0.0: toolkit and assistant",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.guidance.sources.prep11aiTier100.url",
+        "guidance: guidance.preparation11.contextUpdates.1"
+      ],
+      "reviews": [
+        "2026-12-08"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.preparation11.contextUpdates.1",
+          "section": "AI Toolkit and AI Assistant feature limits"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-08",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-08",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-08",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
       "url": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.0/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.0-read-this-first",
       "title": "Universal Forwarder upgrade to 10.0",
       "areas": [
@@ -8018,6 +8168,46 @@ window.VersionCompassSources = {
       "events": [
         {
           "date": "2026-11-24",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/known-issues-for-this-release/known-issues/splunk-enterprise-10.6.0-known-issues",
+      "title": "Splunk Universal Forwarder 10.6 acknowledgement issue and correction",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.guidance.sources.uf106FamilyAck.url",
+        "guidance: guidance.exactReleases.claims.21.assessments.0",
+        "guidance: guidance.exactReleases.claims.22.assessments.0"
+      ],
+      "reviews": [
+        "2026-12-07"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.exactReleases.claims.21.assessments.0",
+          "section": "Important Universal Forwarder 10.6.0 acknowledgement warning"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.22.assessments.0",
+          "section": "Important Universal Forwarder 10.6.0 acknowledgement warning"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-07",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-08",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-08",
           "event": "First recorded in source register; earlier usage date not established"
         }
       ]

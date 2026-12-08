@@ -6,7 +6,7 @@ test('future-release preparation preserves unknown requirements and exact curren
  const a=model(),d=a.data();assert.equal(d.announcements.length,0);assert.match(d.boundary,/No version-specific public 11\.x.*located/);assert.match(d.boundary,/unconfirmed/);assert.equal(d.questions.length,6);
  const r=d.baseline.find(x=>x.id==='prep11-operator-baseline');assert.match(r.text,/1\.32–1\.37/);assert.match(r.text,/1\.32–1\.36/);assert.match(r.text,/September 8.*September 24/);assert.equal(r.src.length,2);
  assert(d.contextUpdates.every(r=>r.kind==='context'&&r.qualification.includes('11.x')));
- for(const r of [...d.baseline,...d.contextUpdates]){assert(r.verified);assert(r.qualification);for(const id of r.src){const s=a.source(id);assert(s.section);assert(s.checked);assert(s.reviewed);assert(['help.splunk.com','www.splunk.com','newsroom.cisco.com','lantern.splunk.com','splunk.github.io'].includes(new URL(s.url).hostname));}}
+ for(const r of [...d.baseline,...d.contextUpdates]){assert(r.verified);assert(r.qualification);for(const id of r.src){assert(d.sourceIds.includes(id),id+" missing from PDF and offline HTML citations");const s=a.source(id);assert(s.section);assert(s.checked);assert(s.reviewed);assert(['help.splunk.com','www.splunk.com','newsroom.cisco.com','lantern.splunk.com','splunk.github.io'].includes(new URL(s.url).hostname));}}
 });
 test('preparation links round-trip selected filters, theme, search and meaningful anchor',()=>{
  const a=model(),state={area:'apps',updates:'context',q:'apps & scripts',theme:'cisco'};
@@ -35,10 +35,25 @@ test('scoped follow-up refreshes exact workload and migration claims without bor
  assert.equal(operator.verified,'2026-11-02');assert.equal(d.contextUpdates.find(r=>r.id==='prep11-news-versioning').verified,'2026-11-02');
  const report=a.report({area:'all',updates:'all',q:'',theme:''});assert(report.includes('Discovery checked 2026-11-03'));assert(report.includes(a.esc(workload.reviewStatus)));assert(report.includes(a.esc(cloud.reviewStatus)));assert(report.includes('not an 11.x promise'));
 });
-test('recovered Cisco context and bounded discovery retain historical failure and future-release uncertainty',()=>{
+test('current AI product manuals do not relabel the historical Cisco source or imply 11.x',()=>{
  const a=model(),d=a.data(),context=d.contextUpdates.find(r=>r.id==='prep11-news-selfmanaged-ai');
- assert.equal(context.verified,'2026-11-03');assert.equal(context.sourceDate,'2026-09-15');assert.equal(context.effectiveDate,null);
+ assert.equal(context.verified,'2026-12-08');assert.equal(context.sourceDate,'2026-11-13');assert.equal(context.effectiveDate,null);
  assert.match(context.reviewStatus,/earlier semantic Site Unavailable/);assert.match(context.qualification,/does not establish an 11.x deployment model/);
+ assert.match(context.text,/AI POD.*Enterprise 10\.2.*Assistant 2\.3\.2.*Toolkit 6\.1\.0/);
+ assert.match(context.text,/Separately, AI tier 1\.0\.0.*Assistant 2\.3\.6.*but not AI Toolkit Agent Launchpad/);
+ assert.equal(a.source('prep11ainews').checked,'2026-11-03');
+ assert.equal(a.source('prep11ainews').sourceDate,'2026-09-15');
+ const reg=JSON.parse(fs.readFileSync('content/automation-coverage.json'));
+ const past=JSON.parse(fs.readFileSync('content/automation-registries/1.5.3.json'));
+ const active=reg.capabilities.find(c=>c.id==='prep11.context-ai');
+ assert.deepEqual(active.sources.map(s=>s.id), ['prep11aiPod10','prep11aiTier100']);
+ assert.deepEqual(reg.readerReview.registryTransition,{effectiveOn:'2026-12-10',previousRegistryVersion:'1.5.3'});
+ assert.equal(past.capabilities.find(c=>c.id==='prep11.context-ai').sources[0].id,'prep11ainews');
+ assert(!reg.capabilities.flatMap(c=>c.sources).some(s=>s.id==='prep11ainews'));
+ assert.deepEqual(reg.publicSourceHosts,past.publicSourceHosts);
+ const {registryForDay}=require('../scripts/lib/automation-coverage.cjs');
+ assert.equal(registryForDay(reg,'2026-12-09').registryVersion,'1.5.3');
+ assert.equal(registryForDay(reg,'2026-12-10').registryVersion,'1.5.4');
  assert.match(d.boundary,/November 3, 2026/);assert.match(d.boundary,/does not prove none exists/);
  const prior=JSON.parse(fs.readFileSync('docs/audits/2026-11-03-release-watch-scheduled-coverage.json'));
  assert.equal(prior.coverage.find(c=>c.capabilityId==='prep11.context-ai').disposition,'blocked');

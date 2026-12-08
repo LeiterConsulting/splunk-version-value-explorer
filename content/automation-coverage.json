@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "registryVersion": "1.5.3",
+  "registryVersion": "1.5.4",
   "activation": "pending-first-executions",
   "constitution": "docs/automation-constitution.md",
   "publicSourceHosts": [
@@ -64,8 +64,7 @@
           "scope": "Release timing, stage, deployment, upgrade/pairing/security and Cloud questions; no universal absence inference.",
           "sourceIds": [
             "prep11enterprise",
-            "prep11platformnews",
-            "prep11ainews"
+            "prep11platformnews"
           ]
         }
       ],
@@ -81,12 +80,6 @@
           "dataset": "guidance",
           "url": "https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html",
           "section": "Keep Apps and Integrations Ready for Updated Versioning"
-        },
-        {
-          "id": "prep11ainews",
-          "dataset": "guidance",
-          "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-delivers-trusted-ai-at-scale-through-new-splunk-advancements.html",
-          "section": "Self-managed Splunk AI, accelerated by NVIDIA"
         }
       ],
       "interfaces": [
@@ -520,7 +513,7 @@
     },
     {
       "id": "prep11.context-ai",
-      "title": "Kubernetes-based architecture announced for Cisco AI POD for Splunk",
+      "title": "Cisco AI POD and AI tier have separate documented versions",
       "mandatory": true,
       "primaryOwner": "version-release-watch",
       "independentVerification": [
@@ -537,18 +530,25 @@
           "id": "prep11-news-selfmanaged-ai",
           "dataset": "guidance",
           "pointer": "/preparation11/contextUpdates/1",
-          "scope": "The statement is specific to self-managed AI and Cisco AI POD for Splunk. It does not establish an 11.x deployment model or confirm later delivery of the named planned feature.",
+          "scope": "Documented adjacent self-managed AI POD and AI tier product versions and feature limits, with no 11.x architecture, exact Enterprise build, or upgrade-path inference.",
           "sourceIds": [
-            "prep11ainews"
+            "prep11aiPod10",
+            "prep11aiTier100"
           ]
         }
       ],
       "sources": [
         {
-          "id": "prep11ainews",
+          "id": "prep11aiPod10",
           "dataset": "guidance",
-          "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-delivers-trusted-ai-at-scale-through-new-splunk-advancements.html",
-          "section": "Self-managed Splunk AI, accelerated by NVIDIA"
+          "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-pod/1.0/use-splunk-ai-capabilities-with-cisco-ai-pod-for-splunk",
+          "section": "Version compatibility"
+        },
+        {
+          "id": "prep11aiTier100",
+          "dataset": "guidance",
+          "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier",
+          "section": "AI Toolkit and AI Assistant feature limits"
         }
       ],
       "interfaces": [
@@ -3822,6 +3822,97 @@
         "trigger": "Conflicting, unavailable, changed or overdue evidence or failed interface parity.",
         "action": "Record exact affected scope and finite follow-up. Preserve qualifiers and verify supported changes before steward handoff."
       }
+    },
+    {
+      "id": "exact.uf106-useack-default",
+      "title": "Exact Universal Forwarder 10.6 acknowledgement defaults",
+      "mandatory": true,
+      "primaryOwner": "version-release-watch",
+      "independentVerification": [
+        "version-guidance-audit"
+      ],
+      "supportingOwners": [],
+      "participatingWatches": [
+        "version-release-watch",
+        "version-guidance-audit"
+      ],
+      "requiredDisposition": "every-participating-run",
+      "claimFamilies": [
+        {
+          "id": "uf-useack-default-10.6.0.5",
+          "dataset": "guidance",
+          "pointer": "/exactReleases/claims/21",
+          "scope": "Verify the default in the exact UF specification. Keep vendor family issue context separate; no exact runtime or supported upgrade path is implied.",
+          "sourceIds": [
+            "ufOutputs10605",
+            "uf106FamilyAck"
+          ],
+          "recordId": "uf-useack-default-10.6.0.5"
+        },
+        {
+          "id": "uf-useack-default-10.6.1.1",
+          "dataset": "guidance",
+          "pointer": "/exactReleases/claims/22",
+          "scope": "Verify the default in the exact UF specification. Keep vendor family issue context separate; no exact runtime or supported upgrade path is implied.",
+          "sourceIds": [
+            "ufOutputs10611",
+            "uf106FamilyAck"
+          ],
+          "recordId": "uf-useack-default-10.6.1.1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "ufOutputs10605",
+          "dataset": "guidance",
+          "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/outputs.conf",
+          "section": "Exact version header and [tcpout] useACK"
+        },
+        {
+          "id": "ufOutputs10611",
+          "dataset": "guidance",
+          "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/outputs.conf",
+          "section": "Exact version header and [tcpout] useACK"
+        },
+        {
+          "id": "uf106FamilyAck",
+          "dataset": "guidance",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/known-issues-for-this-release/known-issues/splunk-enterprise-10.6.0-known-issues",
+          "section": "Important Universal Forwarder 10.6.0 acknowledgement warning"
+        }
+      ],
+      "interfaces": [
+        "/?view=exact-releases",
+        "versioncompass_compare_exact_releases"
+      ],
+      "exports": [
+        "screen",
+        "native-pdf",
+        "offline-html",
+        "shared-invalid-links",
+        "both-themes-phone"
+      ],
+      "freshness": {
+        "sourceCheckDays": 14,
+        "claimAssessmentDays": 30,
+        "onDependencyChange": "reassess-affected-scope"
+      },
+      "requiredChecks": [
+        "sync-gates",
+        "unit-suite",
+        "advisor-maintenance",
+        "native-issue-feed",
+        "coverage-gate",
+        "build",
+        "exact-candidate-exports",
+        "artifact-readback",
+        "live-ui-assets-d1"
+      ],
+      "escalation": {
+        "owner": "version-release-watch",
+        "trigger": "Conflicting, unavailable, changed or overdue evidence or failed interface parity.",
+        "action": "Record exact affected scope and finite follow-up. Preserve qualifiers and verify supported changes before steward handoff."
+      }
     }
   ],
   "expansion": [
@@ -3866,8 +3957,8 @@
       "1.5.1"
     ],
     "registryTransition": {
-      "effectiveOn": "2026-12-07",
-      "previousRegistryVersion": "1.5.2"
+      "effectiveOn": "2026-12-10",
+      "previousRegistryVersion": "1.5.3"
     }
   }
 }
