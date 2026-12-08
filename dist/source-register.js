@@ -7794,15 +7794,14 @@ window.VersionCompassSources = {
       "title": "welcome to splunk enterprise 10.4",
       "areas": [
         "Release guide",
-        "Splunk Forwarders",
-        "Shared guidance"
+        "Shared guidance",
+        "Splunk Forwarders"
       ],
       "references": [
         "release.enterprise.releasesData.10.4.source",
         "release.enterprise.releasesData.10.4.technicalChanges.5.source",
         "release.enterprise.releasesData.10.4.technicalChanges.9.source",
         "release.guidance.sources.exact104.url",
-        "forwarders.sources.maintenance.url",
         "content-updates.js",
         "guidance: guidance.exactReleases.releases.6",
         "guidance: guidance.exactReleases.releases.7",
@@ -7815,13 +7814,11 @@ window.VersionCompassSources = {
         "guidance: guidance.exactReleases.relationships.7",
         "guidance: guidance.exactReleases.relationships.8",
         "guidance: guidance.exactReleases.relationships.9",
-        "forwarders: forwarders.claimSources.maintenance.10.4",
         "forwarders: borrowed.technical.hf.10.4.python-application-runtime",
         "forwarders: borrowed.technical.hf.10.4.kv-store-database-engine"
       ],
       "reviews": [
-        "2026-11-02",
-        "2026-11-14"
+        "2026-11-02"
       ],
       "claimReferences": [
         {
@@ -7867,10 +7864,6 @@ window.VersionCompassSources = {
         {
           "path": "guidance: guidance.exactReleases.relationships.9",
           "section": "10.4 TLS 1.3 and legacy TLS availability; 10.4.2/10.4.3 UF warning; maintenance release headings"
-        },
-        {
-          "path": "forwarders: forwarders.claimSources.maintenance.10.4",
-          "section": "What's new in 10.4.2, 10.4.3, 10.4.4 and 10.4.5"
         },
         {
           "path": "forwarders: borrowed.technical.hf.10.4.python-application-runtime",
@@ -7931,7 +7924,7 @@ window.VersionCompassSources = {
         "release.enterprise.releasesData.10.4.technicalChanges.4.source"
       ],
       "reviews": [],
-      "usage": "In use",
+      "usage": "Retired",
       "reviewed": null,
       "status": "Review date unknown",
       "firstRecorded": "2026-11-14",
@@ -7944,6 +7937,10 @@ window.VersionCompassSources = {
         {
           "date": "2026-11-14",
           "event": "First recorded in source register; earlier usage date not established"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "No longer cited in the maintained datasets"
         }
       ]
     },
@@ -12593,6 +12590,43 @@ window.VersionCompassSources = {
       "events": [
         {
           "date": "2026-11-24",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://www.splunk.com/en_us/download/previous-releases.html",
+      "title": "previous releases.html",
+      "areas": [
+        "Release guide",
+        "Splunk Forwarders"
+      ],
+      "references": [
+        "release.enterprise.releasesData.10.4.technicalChanges.4.source",
+        "forwarders.sources.maintenance.url",
+        "forwarders: forwarders.claimSources.maintenance.10.4"
+      ],
+      "reviews": [
+        "2026-12-08"
+      ],
+      "claimReferences": [
+        {
+          "path": "forwarders: forwarders.claimSources.maintenance.10.4",
+          "section": "Splunk Enterprise 10.4.6 package, build 9074c80013a8"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-08",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-08",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-08",
           "event": "First recorded in source register; earlier usage date not established"
         }
       ]
