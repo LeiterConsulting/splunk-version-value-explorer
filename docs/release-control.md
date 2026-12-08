@@ -80,6 +80,11 @@ Pass `--tasks FILE` for the supported native task snapshot. The result exposes
 matching coverage receipt IDs even for a partial assessment. A failed retry,
 different result ID or mismatched native start stays separate from the earlier
 receipt.
+When retained native snapshots are supplied, a separately identified occurrence
+can still earn its own review credit. For a reused scheduler run ID, only the
+latest native observation can confirm the saved-task receipt. Conflicting
+observations at the same time fail closed. An unconfirmed earlier assessment
+stays in source history but cannot supply current native review credit.
 
 Optionally pass `--reviewed-task-baselines FILE` with `--tasks FILE`. Use only a
 separately retained and reviewed private evidence file, not a value derived from
