@@ -1934,10 +1934,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
-      "lastAttempt": "2026-12-05T09:10:35.608957Z",
+      "lastAttempt": "2026-12-08T09:04:17.954529Z",
       "lastSuccess": "2026-12-02T09:39:31.204792Z",
       "outcome": "blocked",
-      "summary": "Five Enterprise Security sections passed source and public report checks; the SOC decision remains pending renewed evidence review.",
+      "summary": "Five ES sections passed source and public report checks. SOC guidance remains paused for dependency review.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2855,9 +2855,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Five Enterprise Security sections passed source and public report checks; the SOC decision remains pending renewed evidence review.",
           "scope": "Licensing, edition history, deployment prerequisites, workflows, AI capabilities and the SOC decision. Existing vendor conflicts and unknown pairings remain explicit."
+        },
+        {
+          "at": "2026-12-08T09:04:17.954529Z",
+          "outcome": "running",
+          "summary": "Reviewing ES edition, deployment and AI guidance against public documentation.",
+          "scope": "Six registered ES sections, official citations and reader reports."
+        },
+        {
+          "at": "2026-12-08T09:12:00Z",
+          "outcome": "blocked",
+          "summary": "Five ES sections passed source and public report checks. SOC guidance remains paused for dependency review.",
+          "scope": "Licensing, history, deployment, workflows and AI reports passed on both public domains, saved HTML and PDF; SOC and issue-feed follow-up remain open."
         }
       ],
-      "scope": "Licensing, edition history, deployment prerequisites, workflows, AI capabilities and the SOC decision. Existing vendor conflicts and unknown pairings remain explicit."
+      "scope": "Licensing, history, deployment, workflows and AI reports passed on both public domains, saved HTML and PDF; SOC and issue-feed follow-up remain open."
     },
     {
       "id": "version-guidance-audit",
