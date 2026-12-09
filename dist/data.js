@@ -1010,10 +1010,10 @@ window.SPLUNK_DATA = {
             "changeType": "Maintenance target updated",
             "actionLevel": "Required",
             "from": "Splunk Enterprise 10.4.2",
-            "to": "Splunk Enterprise 10.4.5 was released October 30, 2026. Version 10.4.4 remains the October 21 advisory-specific floor.",
+            "to": "Splunk lists Enterprise 10.4.6 (build 9074c80013a8) in its download catalog as checked December 8, 2026. Version 10.4.4 remains the October 21 advisory-specific floor.",
             "implication": "Version 10.4.2 can block tcpout forwarding pipelines when acknowledgements are enabled, and the October 21 advisories now identify 10.4.0 through 10.4.3 as affected. The earlier 10.4.3 operational floor is no longer a security-safe fallback.",
-            "action": "Validate Enterprise 10.4.5 against package, app and receiving requirements before choosing a target. Avoid 10.4.2 for acknowledged forwarding and complete the applicable October advisory actions.",
-            "source": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4#ariaid-title8"
+            "action": "Check for a newer applicable 10.4 patch and validate the exact Enterprise package, apps and receiving requirements before choosing a target. Avoid 10.4.2 for acknowledged forwarding and complete the applicable October advisory actions.",
+            "source": "https://www.splunk.com/en_us/download/previous-releases.html"
           },
           {
             "component": "Python application runtime",

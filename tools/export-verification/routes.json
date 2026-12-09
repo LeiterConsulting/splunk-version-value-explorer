@@ -31,7 +31,16 @@
   },
   {
     "id": "uf-security-notice",
-    "query": "product=forwarders&type=uf&from=10.0&to=10.4&destination=cmp&receiver=10.4"
+    "query": "product=forwarders&type=uf&from=10.0&to=10.4&destination=cmp&receiver=10.4",
+    "sourceReadback": {
+      "phrases": [
+        "Enterprise 10.4.6 (build 9074c80013a8)",
+        "not Universal Forwarder availability or exact receiver qualification"
+      ],
+      "urls": [
+        "https://www.splunk.com/en_us/download/previous-releases.html"
+      ]
+    }
   },
   {
     "id": "enterprise",
@@ -394,7 +403,18 @@
   },
   {
     "id": "prep11",
-    "query": "view=splunk-11"
+    "query": "view=splunk-11",
+    "sourceReadback": {
+      "phrases": [
+        "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0.",
+        "AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+        "This does not establish an 11.x deployment model"
+      ],
+      "urls": [
+        "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-pod/1.0/use-splunk-ai-capabilities-with-cisco-ai-pod-for-splunk",
+        "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier"
+      ]
+    }
   },
   {
     "id": "prep11-shared",
@@ -652,6 +672,10 @@
   {
     "id": "exact-uf",
     "query": "view=exact-releases&component=universal-forwarder&from=10.4.2&to=10.4.3&asOf=2026-11-02"
+  },
+  {
+    "id": "exact-uf-106-default",
+    "query": "view=exact-releases&component=universal-forwarder&from=10.6.0.5&to=10.6.1.1"
   },
   {
     "id": "exact-docs",

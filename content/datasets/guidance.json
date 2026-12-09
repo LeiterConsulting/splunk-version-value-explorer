@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-08",
+  "reviewed": "2026-12-09",
   "lifecycle": {
     "source": "https://www.splunk.com/en_us/legal/splunk-software-support-policy.html",
     "reviewed": "2026-10-01",
@@ -474,6 +474,46 @@
       "checked": "2026-12-06",
       "reviewed": "2026-12-06",
       "qualification": "Enterprise 10.6 family preparation context, not documentation of an exact pairing, migration outcome, or support edge."
+    },
+    "prep11aiPod10": {
+      "title": "Cisco AI POD for Splunk 1.0: version compatibility",
+      "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-pod/1.0/use-splunk-ai-capabilities-with-cisco-ai-pod-for-splunk",
+      "section": "Version compatibility",
+      "checked": "2026-12-08",
+      "reviewed": "2026-12-08",
+      "sourceDate": "2026-11-13"
+    },
+    "prep11aiTier100": {
+      "title": "Splunk AI tier 1.0.0: toolkit and assistant",
+      "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier",
+      "section": "AI Toolkit and AI Assistant feature limits",
+      "checked": "2026-12-08",
+      "reviewed": "2026-12-08",
+      "sourceDate": "2026-09-08"
+    },
+    "uf106FamilyAck": {
+      "title": "Splunk Universal Forwarder 10.6 acknowledgement issue and correction",
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/known-issues-for-this-release/known-issues/splunk-enterprise-10.6.0-known-issues",
+      "section": "Important Universal Forwarder 10.6.0 acknowledgement warning",
+      "checked": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "qualification": "Vendor release-family scope; no independent exact patch runtime test."
+    },
+    "ufOutputs10605": {
+      "title": "Universal Forwarder 10.6.0.5 outputs.conf default (Linux AMD64 build 86587d4e3b27)",
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/outputs.conf",
+      "section": "Exact version header and [tcpout] useACK",
+      "checked": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "qualification": "The published spec and checksum-verified Universal Forwarder archive agree for this setting. Installed configuration and forwarding behavior are not established."
+    },
+    "ufOutputs10611": {
+      "title": "Universal Forwarder 10.6.1.1 outputs.conf default (Linux AMD64 build b2ae2962645c)",
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/outputs.conf",
+      "section": "Exact version header and [tcpout] useACK",
+      "checked": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "qualification": "The published spec and checksum-verified Universal Forwarder archive agree for this setting. Installed configuration and forwarding behavior are not established."
     }
   },
   "preparation11": {
@@ -617,7 +657,9 @@
       "prep11migration",
       "prep11enterprise",
       "prep11platformnews",
-      "prep11ainews"
+      "prep11ainews",
+      "prep11aiPod10",
+      "prep11aiTier100"
     ],
     "monitoring": {
       "owner": "Version Release Watch",
@@ -644,18 +686,20 @@
       },
       {
         "id": "prep11-news-selfmanaged-ai",
-        "title": "Kubernetes-based architecture announced for Cisco AI POD for Splunk",
+        "title": "Cisco AI POD and AI tier have separate documented versions",
         "kind": "context",
-        "status": "Published announcement · adjacent product scope",
-        "sourceDate": "2026-09-15",
+        "status": "Current product manuals · adjacent product scope",
+        "sourceDate": "2026-11-13",
         "effectiveDate": null,
-        "verified": "2026-11-03",
-        "text": "Cisco’s announcement describes Kubernetes-based self-managed AI infrastructure for Splunk customers. It describes AI Assistant as available and Agent Launchpad as coming later in 2026.",
-        "qualification": "The statement is specific to self-managed AI and Cisco AI POD for Splunk. It does not establish an 11.x deployment model or confirm later delivery of the named planned feature.",
+        "verified": "2026-12-08",
+        "text": "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+        "qualification": "Cisco’s September 15, 2026 announcement described AI Assistant as available and Agent Launchpad as coming later in 2026. That was a forecast, not confirmation of delivery. These are separate self-managed product scopes. This does not establish an 11.x deployment model, a supported exact Enterprise build or upgrade path, or Agent Launchpad support on the AI POD.",
         "src": [
+          "prep11aiPod10",
+          "prep11aiTier100",
           "prep11ainews"
         ],
-        "reviewStatus": "Exact September 15 newsroom section assessed November 3 after the earlier semantic Site Unavailable response. The announcement is adjacent self-managed AI context; no 11.x release or later Launchpad delivery is inferred."
+        "reviewStatus": "December 8 editorial review of two versioned manuals. The date above is the more recent manual update, not a release date. Cisco’s September 15 announcement and its historical access failures, including the earlier semantic Site Unavailable response and later HTTP 403, remain separate. This is not a scheduled Enterprise 11.x discovery review."
       }
     ]
   },
@@ -1479,6 +1523,26 @@
         "src": [
           "exactEnterprise10625Server"
         ]
+      },
+      {
+        "id": "splunk:universal-forwarder:10.6.0.5",
+        "product": "splunk",
+        "component": "universal-forwarder",
+        "branch": "enterprise-10.6",
+        "version": "10.6.0.5",
+        "src": [
+          "ufOutputs10605"
+        ]
+      },
+      {
+        "id": "splunk:universal-forwarder:10.6.1.1",
+        "product": "splunk",
+        "component": "universal-forwarder",
+        "branch": "enterprise-10.6",
+        "version": "10.6.1.1",
+        "src": [
+          "ufOutputs10611"
+        ]
       }
     ],
     "entities": [
@@ -1546,6 +1610,14 @@
         "kind": "capability",
         "components": [
           "enterprise"
+        ]
+      },
+      {
+        "id": "uf-useack-default",
+        "title": "Forwarder acknowledgement default",
+        "kind": "capability",
+        "components": [
+          "universal-forwarder"
         ]
       }
     ],
@@ -2109,6 +2181,62 @@
             "reason": "The retrieved server.conf specification names this exact build and explicitly declares the setting’s default."
           }
         ]
+      },
+      {
+        "id": "uf-useack-default-10.6.0.5",
+        "entity": "uf-useack-default",
+        "state": "disabled-by-default",
+        "scope": {
+          "product": "splunk",
+          "component": "universal-forwarder",
+          "branch": "enterprise-10.6",
+          "versions": [
+            "10.6.0.5"
+          ]
+        },
+        "text": "The 10.6.0.5 Universal Forwarder specification defaults useACK to false.",
+        "qualification": "Check effective useACK before deployment. Separately, Splunk warns of possible pipeline blockage in UF 10.6.0 when useACK is enabled, and documents the correction at the UF 10.6.1 release line. Exact patch behavior and a direct upgrade path have not been verified.",
+        "assessments": [
+          {
+            "id": "uf-useack-default-10.6.0.5-20261207",
+            "date": "2026-12-07",
+            "status": "supported",
+            "src": [
+              "ufOutputs10605",
+              "uf106FamilyAck"
+            ],
+            "section": "[tcpout] useACK default; vendor family-level issue warning is separate",
+            "reason": "The public exact version specification and checksum-verified packaged specification agree. This is not a runtime result."
+          }
+        ]
+      },
+      {
+        "id": "uf-useack-default-10.6.1.1",
+        "entity": "uf-useack-default",
+        "state": "disabled-by-default",
+        "scope": {
+          "product": "splunk",
+          "component": "universal-forwarder",
+          "branch": "enterprise-10.6",
+          "versions": [
+            "10.6.1.1"
+          ]
+        },
+        "text": "The 10.6.1.1 Universal Forwarder specification defaults useACK to false.",
+        "qualification": "Check effective useACK before deployment. Separately, Splunk warns of possible pipeline blockage in UF 10.6.0 when useACK is enabled, and documents the correction at the UF 10.6.1 release line. Exact patch behavior and a direct upgrade path have not been verified.",
+        "assessments": [
+          {
+            "id": "uf-useack-default-10.6.1.1-20261207",
+            "date": "2026-12-07",
+            "status": "supported",
+            "src": [
+              "ufOutputs10611",
+              "uf106FamilyAck"
+            ],
+            "section": "[tcpout] useACK default; vendor family-level issue warning is separate",
+            "reason": "The public exact version specification and checksum-verified packaged specification agree. This is not a runtime result."
+          }
+        ]
       }
     ],
     "events": [
@@ -2308,6 +2436,24 @@
         "release": "splunk:enterprise:10.6.2.5",
         "claims": [
           "kvstore-startup-migration-10.6.2.5"
+        ],
+        "softwareChange": false
+      },
+      {
+        "id": "event-uf-useack-default-10.6.0.5",
+        "type": "assessment",
+        "release": "splunk:universal-forwarder:10.6.0.5",
+        "claims": [
+          "uf-useack-default-10.6.0.5"
+        ],
+        "softwareChange": false
+      },
+      {
+        "id": "event-uf-useack-default-10.6.1.1",
+        "type": "assessment",
+        "release": "splunk:universal-forwarder:10.6.1.1",
+        "claims": [
+          "uf-useack-default-10.6.1.1"
         ],
         "softwareChange": false
       }

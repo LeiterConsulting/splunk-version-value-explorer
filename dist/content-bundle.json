@@ -1,19 +1,19 @@
 {
   "manifest": {
     "schemaVersion": 1,
-    "revision": "content-e85c96294d69c1f8c377d14c",
-    "digest": "a0c4cb8ba5eeafc0d0d6f739aeaf8ab379e29045de97599c91e0af7d09569c7a",
-    "engineRevision": "engine-b956cf4a5ba8427d5573",
+    "revision": "content-6960342a752e4f0e5a223736",
+    "digest": "05d07085ea26fa93e7c50c7b620e9f79110f86cb512409f68fb2aeca65346997",
+    "engineRevision": "engine-c60b6bb5e76211d2e522",
     "datasetHashes": {
-      "platform": "2203d5b21b95a062c8321828aaab42949cbf2bbf274eed65a81524dce133b40e",
+      "platform": "0bce2ca309e16f6c4fb11b7d8af88cc11fca7f9d223677a58bdb215d0e0b8cd7",
       "products": "d1809aacf7c081e2a3569c98e8573e98d8b9327a87f210a704e206c27ec94d69",
-      "guidance": "8d68b090475b6d153532195ae076f4a545c7dc08d709d86ed37b0f18aeebc404",
+      "guidance": "4d2d6203db42d870d85db86c9c755c756d0b07e861c6a1c56afd9032f57b1157",
       "environment": "eaa93e0752311530f72e5974c435d0be2aebeb29815b6a4dbd2f59ae17029da5",
       "editions": "747b4f1267913faec114400b3c6a53cfa16dd3dd9ec0a86a4d9c877419de19f3",
-      "forwarders": "ce7572f1f419a259a470fbe4bc3ff044de730c8282537f999bbf8436e57ac4f1",
+      "forwarders": "08c4ae149f128cb63be80196ead112b3465a40116d12bf9e10dee00fc1a805fc",
       "soar": "3d671ff5a70ab903d8aac1a9dd8d1f268b4ce2e1418627f09a69bb0d6d8b49c0"
     },
-    "recordCount": 1057,
+    "recordCount": 1064,
     "provenance": "Canonical content/datasets JSON in the public VersionCompass repository",
     "verificationPolicy": "Migration and delivery do not create verification dates",
     "phase": "content-model-and-database-delivery"
@@ -1078,10 +1078,10 @@
                 "changeType": "Maintenance target updated",
                 "actionLevel": "Required",
                 "from": "Splunk Enterprise 10.4.2",
-                "to": "Splunk Enterprise 10.4.5 was released October 30, 2026. Version 10.4.4 remains the October 21 advisory-specific floor.",
+                "to": "Splunk lists Enterprise 10.4.6 (build 9074c80013a8) in its download catalog as checked December 8, 2026. Version 10.4.4 remains the October 21 advisory-specific floor.",
                 "implication": "Version 10.4.2 can block tcpout forwarding pipelines when acknowledgements are enabled, and the October 21 advisories now identify 10.4.0 through 10.4.3 as affected. The earlier 10.4.3 operational floor is no longer a security-safe fallback.",
-                "action": "Validate Enterprise 10.4.5 against package, app and receiving requirements before choosing a target. Avoid 10.4.2 for acknowledged forwarding and complete the applicable October advisory actions.",
-                "source": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4#ariaid-title8"
+                "action": "Check for a newer applicable 10.4 patch and validate the exact Enterprise package, apps and receiving requirements before choosing a target. Avoid 10.4.2 for acknowledged forwarding and complete the applicable October advisory actions.",
+                "source": "https://www.splunk.com/en_us/download/previous-releases.html"
               },
               {
                 "component": "Python application runtime",
@@ -5628,7 +5628,7 @@
         }
       },
       "guidance": {
-        "reviewed": "2026-12-08",
+        "reviewed": "2026-12-09",
         "lifecycle": {
           "source": "https://www.splunk.com/en_us/legal/splunk-software-support-policy.html",
           "reviewed": "2026-10-01",
@@ -6103,6 +6103,46 @@
             "checked": "2026-12-06",
             "reviewed": "2026-12-06",
             "qualification": "Enterprise 10.6 family preparation context, not documentation of an exact pairing, migration outcome, or support edge."
+          },
+          "prep11aiPod10": {
+            "title": "Cisco AI POD for Splunk 1.0: version compatibility",
+            "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-pod/1.0/use-splunk-ai-capabilities-with-cisco-ai-pod-for-splunk",
+            "section": "Version compatibility",
+            "checked": "2026-12-08",
+            "reviewed": "2026-12-08",
+            "sourceDate": "2026-11-13"
+          },
+          "prep11aiTier100": {
+            "title": "Splunk AI tier 1.0.0: toolkit and assistant",
+            "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier",
+            "section": "AI Toolkit and AI Assistant feature limits",
+            "checked": "2026-12-08",
+            "reviewed": "2026-12-08",
+            "sourceDate": "2026-09-08"
+          },
+          "uf106FamilyAck": {
+            "title": "Splunk Universal Forwarder 10.6 acknowledgement issue and correction",
+            "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/known-issues-for-this-release/known-issues/splunk-enterprise-10.6.0-known-issues",
+            "section": "Important Universal Forwarder 10.6.0 acknowledgement warning",
+            "checked": "2026-12-07",
+            "reviewed": "2026-12-07",
+            "qualification": "Vendor release-family scope; no independent exact patch runtime test."
+          },
+          "ufOutputs10605": {
+            "title": "Universal Forwarder 10.6.0.5 outputs.conf default (Linux AMD64 build 86587d4e3b27)",
+            "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/outputs.conf",
+            "section": "Exact version header and [tcpout] useACK",
+            "checked": "2026-12-07",
+            "reviewed": "2026-12-07",
+            "qualification": "The published spec and checksum-verified Universal Forwarder archive agree for this setting. Installed configuration and forwarding behavior are not established."
+          },
+          "ufOutputs10611": {
+            "title": "Universal Forwarder 10.6.1.1 outputs.conf default (Linux AMD64 build b2ae2962645c)",
+            "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/outputs.conf",
+            "section": "Exact version header and [tcpout] useACK",
+            "checked": "2026-12-07",
+            "reviewed": "2026-12-07",
+            "qualification": "The published spec and checksum-verified Universal Forwarder archive agree for this setting. Installed configuration and forwarding behavior are not established."
           }
         },
         "preparation11": {
@@ -6246,7 +6286,9 @@
             "prep11migration",
             "prep11enterprise",
             "prep11platformnews",
-            "prep11ainews"
+            "prep11ainews",
+            "prep11aiPod10",
+            "prep11aiTier100"
           ],
           "monitoring": {
             "owner": "Version Release Watch",
@@ -6273,18 +6315,20 @@
             },
             {
               "id": "prep11-news-selfmanaged-ai",
-              "title": "Kubernetes-based architecture announced for Cisco AI POD for Splunk",
+              "title": "Cisco AI POD and AI tier have separate documented versions",
               "kind": "context",
-              "status": "Published announcement · adjacent product scope",
-              "sourceDate": "2026-09-15",
+              "status": "Current product manuals · adjacent product scope",
+              "sourceDate": "2026-11-13",
               "effectiveDate": null,
-              "verified": "2026-11-03",
-              "text": "Cisco’s announcement describes Kubernetes-based self-managed AI infrastructure for Splunk customers. It describes AI Assistant as available and Agent Launchpad as coming later in 2026.",
-              "qualification": "The statement is specific to self-managed AI and Cisco AI POD for Splunk. It does not establish an 11.x deployment model or confirm later delivery of the named planned feature.",
+              "verified": "2026-12-08",
+              "text": "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+              "qualification": "Cisco’s September 15, 2026 announcement described AI Assistant as available and Agent Launchpad as coming later in 2026. That was a forecast, not confirmation of delivery. These are separate self-managed product scopes. This does not establish an 11.x deployment model, a supported exact Enterprise build or upgrade path, or Agent Launchpad support on the AI POD.",
               "src": [
+                "prep11aiPod10",
+                "prep11aiTier100",
                 "prep11ainews"
               ],
-              "reviewStatus": "Exact September 15 newsroom section assessed November 3 after the earlier semantic Site Unavailable response. The announcement is adjacent self-managed AI context; no 11.x release or later Launchpad delivery is inferred."
+              "reviewStatus": "December 8 editorial review of two versioned manuals. The date above is the more recent manual update, not a release date. Cisco’s September 15 announcement and its historical access failures, including the earlier semantic Site Unavailable response and later HTTP 403, remain separate. This is not a scheduled Enterprise 11.x discovery review."
             }
           ]
         },
@@ -7108,6 +7152,26 @@
               "src": [
                 "exactEnterprise10625Server"
               ]
+            },
+            {
+              "id": "splunk:universal-forwarder:10.6.0.5",
+              "product": "splunk",
+              "component": "universal-forwarder",
+              "branch": "enterprise-10.6",
+              "version": "10.6.0.5",
+              "src": [
+                "ufOutputs10605"
+              ]
+            },
+            {
+              "id": "splunk:universal-forwarder:10.6.1.1",
+              "product": "splunk",
+              "component": "universal-forwarder",
+              "branch": "enterprise-10.6",
+              "version": "10.6.1.1",
+              "src": [
+                "ufOutputs10611"
+              ]
             }
           ],
           "entities": [
@@ -7175,6 +7239,14 @@
               "kind": "capability",
               "components": [
                 "enterprise"
+              ]
+            },
+            {
+              "id": "uf-useack-default",
+              "title": "Forwarder acknowledgement default",
+              "kind": "capability",
+              "components": [
+                "universal-forwarder"
               ]
             }
           ],
@@ -7738,6 +7810,62 @@
                   "reason": "The retrieved server.conf specification names this exact build and explicitly declares the setting’s default."
                 }
               ]
+            },
+            {
+              "id": "uf-useack-default-10.6.0.5",
+              "entity": "uf-useack-default",
+              "state": "disabled-by-default",
+              "scope": {
+                "product": "splunk",
+                "component": "universal-forwarder",
+                "branch": "enterprise-10.6",
+                "versions": [
+                  "10.6.0.5"
+                ]
+              },
+              "text": "The 10.6.0.5 Universal Forwarder specification defaults useACK to false.",
+              "qualification": "Check effective useACK before deployment. Separately, Splunk warns of possible pipeline blockage in UF 10.6.0 when useACK is enabled, and documents the correction at the UF 10.6.1 release line. Exact patch behavior and a direct upgrade path have not been verified.",
+              "assessments": [
+                {
+                  "id": "uf-useack-default-10.6.0.5-20261207",
+                  "date": "2026-12-07",
+                  "status": "supported",
+                  "src": [
+                    "ufOutputs10605",
+                    "uf106FamilyAck"
+                  ],
+                  "section": "[tcpout] useACK default; vendor family-level issue warning is separate",
+                  "reason": "The public exact version specification and checksum-verified packaged specification agree. This is not a runtime result."
+                }
+              ]
+            },
+            {
+              "id": "uf-useack-default-10.6.1.1",
+              "entity": "uf-useack-default",
+              "state": "disabled-by-default",
+              "scope": {
+                "product": "splunk",
+                "component": "universal-forwarder",
+                "branch": "enterprise-10.6",
+                "versions": [
+                  "10.6.1.1"
+                ]
+              },
+              "text": "The 10.6.1.1 Universal Forwarder specification defaults useACK to false.",
+              "qualification": "Check effective useACK before deployment. Separately, Splunk warns of possible pipeline blockage in UF 10.6.0 when useACK is enabled, and documents the correction at the UF 10.6.1 release line. Exact patch behavior and a direct upgrade path have not been verified.",
+              "assessments": [
+                {
+                  "id": "uf-useack-default-10.6.1.1-20261207",
+                  "date": "2026-12-07",
+                  "status": "supported",
+                  "src": [
+                    "ufOutputs10611",
+                    "uf106FamilyAck"
+                  ],
+                  "section": "[tcpout] useACK default; vendor family-level issue warning is separate",
+                  "reason": "The public exact version specification and checksum-verified packaged specification agree. This is not a runtime result."
+                }
+              ]
             }
           ],
           "events": [
@@ -7937,6 +8065,24 @@
               "release": "splunk:enterprise:10.6.2.5",
               "claims": [
                 "kvstore-startup-migration-10.6.2.5"
+              ],
+              "softwareChange": false
+            },
+            {
+              "id": "event-uf-useack-default-10.6.0.5",
+              "type": "assessment",
+              "release": "splunk:universal-forwarder:10.6.0.5",
+              "claims": [
+                "uf-useack-default-10.6.0.5"
+              ],
+              "softwareChange": false
+            },
+            {
+              "id": "event-uf-useack-default-10.6.1.1",
+              "type": "assessment",
+              "release": "splunk:universal-forwarder:10.6.1.1",
+              "claims": [
+                "uf-useack-default-10.6.1.1"
               ],
               "softwareChange": false
             }
@@ -11662,10 +11808,10 @@
           "section": "Important upgrade notice"
         },
         "maintenance": {
-          "title": "Splunk Enterprise 10.4 maintenance releases",
-          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4",
-          "reviewed": "2026-11-14",
-          "section": "What's new in 10.4.2, 10.4.3, 10.4.4 and 10.4.5"
+          "title": "Splunk Enterprise Previous Releases",
+          "url": "https://www.splunk.com/en_us/download/previous-releases.html",
+          "reviewed": "2026-12-08",
+          "section": "Splunk Enterprise 10.4.6 package, build 9074c80013a8"
         },
         "known": {
           "title": "UF 10.4 known issue directory",
@@ -13600,6 +13746,12 @@
         "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/install-and-upgrade-soar-on-premises/8.8.0/system-requirements/system-requirements-for-production-use"
       },
       {
+        "id": "source-276a7e846119a1153953",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/outputs.conf"
+      },
+      {
         "id": "source-27be2a998cc5478d31c0",
         "kind": "source",
         "dataset": "sources",
@@ -13840,6 +13992,12 @@
         "url": "https://lantern.splunk.com/Manage_Performance_and_Health/Selecting_the_best_cloud_migration_approach"
       },
       {
+        "id": "source-41ed7d9e059bf026a5c2",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier"
+      },
+      {
         "id": "source-420fc0d7f63e87fd374e",
         "kind": "source",
         "dataset": "sources",
@@ -13916,6 +14074,12 @@
         "kind": "source",
         "dataset": "sources",
         "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/server.conf"
+      },
+      {
+        "id": "source-5206842c4298562ae909",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://www.splunk.com/en_us/download/previous-releases.html"
       },
       {
         "id": "source-526872634a7c9994f8f3",
@@ -14152,12 +14316,6 @@
         "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/exposure-analytics/configure-entity-profile"
       },
       {
-        "id": "source-701556900afdbc388489",
-        "kind": "source",
-        "dataset": "sources",
-        "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4#ariaid-title8"
-      },
-      {
         "id": "source-7247589750eedb4ca861",
         "kind": "source",
         "dataset": "sources",
@@ -14324,6 +14482,12 @@
         "kind": "source",
         "dataset": "sources",
         "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.2/whats-new/welcome-to-splunk-enterprise-9.2"
+      },
+      {
+        "id": "source-83a92a29e9864721a065",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/outputs.conf"
       },
       {
         "id": "source-86c935dffc89e4341546",
@@ -14842,6 +15006,12 @@
         "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/whats-new/welcome-to-splunk-enterprise-9.4"
       },
       {
+        "id": "source-dba0ddac547d554591c3",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/known-issues-for-this-release/known-issues/splunk-enterprise-10.6.0-known-issues"
+      },
+      {
         "id": "source-dc0e2c38de6297132b39",
         "kind": "source",
         "dataset": "sources",
@@ -14984,6 +15154,12 @@
         "kind": "source",
         "dataset": "sources",
         "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/march-2025"
+      },
+      {
+        "id": "source-ef27950be416fb4a3e43",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-pod/1.0/use-splunk-ai-capabilities-with-cisco-ai-pod-for-splunk"
       },
       {
         "id": "source-f08b9b5cd4585bb4d10c",
@@ -18718,11 +18894,11 @@
         "scope": {},
         "evidence": [
           {
-            "sourceId": "source-813d73059717d55b8469",
-            "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4",
-            "section": "What's new in 10.4.2, 10.4.3, 10.4.4 and 10.4.5",
+            "sourceId": "source-5206842c4298562ae909",
+            "url": "https://www.splunk.com/en_us/download/previous-releases.html",
+            "section": "Splunk Enterprise 10.4.6 package, build 9074c80013a8",
             "sectionScope": "Recorded source section; claim-specific support is not inferred",
-            "sourceVerified": "2026-11-14",
+            "sourceVerified": "2026-12-08",
             "sourceChecked": null
           },
           {
@@ -21179,6 +21355,25 @@
         }
       },
       {
+        "id": "vc-430d40e10f2127d86c68",
+        "kind": "capability",
+        "dataset": "guidance",
+        "scope": {},
+        "evidence": [],
+        "verification": {
+          "date": null,
+          "outcome": "Claim verification not recorded"
+        },
+        "payload": {
+          "id": "uf-useack-default",
+          "title": "Forwarder acknowledgement default",
+          "kind": "capability",
+          "components": [
+            "universal-forwarder"
+          ]
+        }
+      },
+      {
         "id": "vc-43bc95aea8a7c73a1168",
         "kind": "feature",
         "dataset": "platform",
@@ -23265,7 +23460,9 @@
             "prep11migration",
             "prep11enterprise",
             "prep11platformnews",
-            "prep11ainews"
+            "prep11ainews",
+            "prep11aiPod10",
+            "prep11aiTier100"
           ],
           "monitoring": {
             "owner": "Version Release Watch",
@@ -23292,18 +23489,20 @@
             },
             {
               "id": "prep11-news-selfmanaged-ai",
-              "title": "Kubernetes-based architecture announced for Cisco AI POD for Splunk",
+              "title": "Cisco AI POD and AI tier have separate documented versions",
               "kind": "context",
-              "status": "Published announcement · adjacent product scope",
-              "sourceDate": "2026-09-15",
+              "status": "Current product manuals · adjacent product scope",
+              "sourceDate": "2026-11-13",
               "effectiveDate": null,
-              "verified": "2026-11-03",
-              "text": "Cisco’s announcement describes Kubernetes-based self-managed AI infrastructure for Splunk customers. It describes AI Assistant as available and Agent Launchpad as coming later in 2026.",
-              "qualification": "The statement is specific to self-managed AI and Cisco AI POD for Splunk. It does not establish an 11.x deployment model or confirm later delivery of the named planned feature.",
+              "verified": "2026-12-08",
+              "text": "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+              "qualification": "Cisco’s September 15, 2026 announcement described AI Assistant as available and Agent Launchpad as coming later in 2026. That was a forecast, not confirmation of delivery. These are separate self-managed product scopes. This does not establish an 11.x deployment model, a supported exact Enterprise build or upgrade path, or Agent Launchpad support on the AI POD.",
               "src": [
+                "prep11aiPod10",
+                "prep11aiTier100",
                 "prep11ainews"
               ],
-              "reviewStatus": "Exact September 15 newsroom section assessed November 3 after the earlier semantic Site Unavailable response. The announcement is adjacent self-managed AI context; no 11.x release or later Launchpad delivery is inferred."
+              "reviewStatus": "December 8 editorial review of two versioned manuals. The date above is the more recent manual update, not a release date. Cisco’s September 15 announcement and its historical access failures, including the earlier semantic Site Unavailable response and later HTTP 403, remain separate. This is not a scheduled Enterprise 11.x discovery review."
             }
           ]
         }
@@ -26761,6 +26960,25 @@
         ]
       },
       {
+        "id": "vc-72f5d949380d03683a73",
+        "kind": "capability",
+        "dataset": "platform",
+        "scope": {},
+        "evidence": [],
+        "verification": {
+          "date": null,
+          "outcome": "Claim verification not recorded"
+        },
+        "payload": {
+          "id": "uf-useack-default",
+          "title": "Forwarder acknowledgement default",
+          "kind": "capability",
+          "components": [
+            "universal-forwarder"
+          ]
+        }
+      },
+      {
         "id": "vc-73227fe6a2747ea2d1bd",
         "kind": "feature",
         "dataset": "platform",
@@ -29059,6 +29277,22 @@
         "scope": {},
         "evidence": [
           {
+            "sourceId": "source-ef27950be416fb4a3e43",
+            "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-pod/1.0/use-splunk-ai-capabilities-with-cisco-ai-pod-for-splunk",
+            "section": "Version compatibility",
+            "sectionScope": "Recorded source section; claim-specific support is not inferred",
+            "sourceVerified": "2026-12-08",
+            "sourceChecked": "2026-12-08"
+          },
+          {
+            "sourceId": "source-41ed7d9e059bf026a5c2",
+            "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier",
+            "section": "AI Toolkit and AI Assistant feature limits",
+            "sectionScope": "Recorded source section; claim-specific support is not inferred",
+            "sourceVerified": "2026-12-08",
+            "sourceChecked": "2026-12-08"
+          },
+          {
             "sourceId": "source-b38fee5af3f5e6c85261",
             "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-delivers-trusted-ai-at-scale-through-new-splunk-advancements.html",
             "section": "Self-managed Splunk AI, accelerated by NVIDIA",
@@ -29068,23 +29302,25 @@
           }
         ],
         "verification": {
-          "date": "2026-11-03",
+          "date": "2026-12-08",
           "outcome": "Recorded in original claim"
         },
         "payload": {
           "id": "prep11-news-selfmanaged-ai",
-          "title": "Kubernetes-based architecture announced for Cisco AI POD for Splunk",
+          "title": "Cisco AI POD and AI tier have separate documented versions",
           "kind": "context",
-          "status": "Published announcement · adjacent product scope",
-          "sourceDate": "2026-09-15",
+          "status": "Current product manuals · adjacent product scope",
+          "sourceDate": "2026-11-13",
           "effectiveDate": null,
-          "verified": "2026-11-03",
-          "text": "Cisco’s announcement describes Kubernetes-based self-managed AI infrastructure for Splunk customers. It describes AI Assistant as available and Agent Launchpad as coming later in 2026.",
-          "qualification": "The statement is specific to self-managed AI and Cisco AI POD for Splunk. It does not establish an 11.x deployment model or confirm later delivery of the named planned feature.",
+          "verified": "2026-12-08",
+          "text": "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+          "qualification": "Cisco’s September 15, 2026 announcement described AI Assistant as available and Agent Launchpad as coming later in 2026. That was a forecast, not confirmation of delivery. These are separate self-managed product scopes. This does not establish an 11.x deployment model, a supported exact Enterprise build or upgrade path, or Agent Launchpad support on the AI POD.",
           "src": [
+            "prep11aiPod10",
+            "prep11aiTier100",
             "prep11ainews"
           ],
-          "reviewStatus": "Exact September 15 newsroom section assessed November 3 after the earlier semantic Site Unavailable response. The announcement is adjacent self-managed AI context; no 11.x release or later Launchpad delivery is inferred."
+          "reviewStatus": "December 8 editorial review of two versioned manuals. The date above is the more recent manual update, not a release date. Cisco’s September 15 announcement and its historical access failures, including the earlier semantic Site Unavailable response and later HTTP 403, remain separate. This is not a scheduled Enterprise 11.x discovery review."
         }
       },
       {
@@ -35571,7 +35807,9 @@
             "prep11migration",
             "prep11enterprise",
             "prep11platformnews",
-            "prep11ainews"
+            "prep11ainews",
+            "prep11aiPod10",
+            "prep11aiTier100"
           ],
           "monitoring": {
             "owner": "Version Release Watch",
@@ -35598,18 +35836,20 @@
             },
             {
               "id": "prep11-news-selfmanaged-ai",
-              "title": "Kubernetes-based architecture announced for Cisco AI POD for Splunk",
+              "title": "Cisco AI POD and AI tier have separate documented versions",
               "kind": "context",
-              "status": "Published announcement · adjacent product scope",
-              "sourceDate": "2026-09-15",
+              "status": "Current product manuals · adjacent product scope",
+              "sourceDate": "2026-11-13",
               "effectiveDate": null,
-              "verified": "2026-11-03",
-              "text": "Cisco’s announcement describes Kubernetes-based self-managed AI infrastructure for Splunk customers. It describes AI Assistant as available and Agent Launchpad as coming later in 2026.",
-              "qualification": "The statement is specific to self-managed AI and Cisco AI POD for Splunk. It does not establish an 11.x deployment model or confirm later delivery of the named planned feature.",
+              "verified": "2026-12-08",
+              "text": "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+              "qualification": "Cisco’s September 15, 2026 announcement described AI Assistant as available and Agent Launchpad as coming later in 2026. That was a forecast, not confirmation of delivery. These are separate self-managed product scopes. This does not establish an 11.x deployment model, a supported exact Enterprise build or upgrade path, or Agent Launchpad support on the AI POD.",
               "src": [
+                "prep11aiPod10",
+                "prep11aiTier100",
                 "prep11ainews"
               ],
-              "reviewStatus": "Exact September 15 newsroom section assessed November 3 after the earlier semantic Site Unavailable response. The announcement is adjacent self-managed AI context; no 11.x release or later Launchpad delivery is inferred."
+              "reviewStatus": "December 8 editorial review of two versioned manuals. The date above is the more recent manual update, not a release date. Cisco’s September 15 announcement and its historical access failures, including the earlier semantic Site Unavailable response and later HTTP 403, remain separate. This is not a scheduled Enterprise 11.x discovery review."
             }
           ]
         }
@@ -40118,23 +40358,25 @@
         "scope": {},
         "evidence": [],
         "verification": {
-          "date": "2026-11-03",
+          "date": "2026-12-08",
           "outcome": "Recorded in original claim"
         },
         "payload": {
           "id": "prep11-news-selfmanaged-ai",
-          "title": "Kubernetes-based architecture announced for Cisco AI POD for Splunk",
+          "title": "Cisco AI POD and AI tier have separate documented versions",
           "kind": "context",
-          "status": "Published announcement · adjacent product scope",
-          "sourceDate": "2026-09-15",
+          "status": "Current product manuals · adjacent product scope",
+          "sourceDate": "2026-11-13",
           "effectiveDate": null,
-          "verified": "2026-11-03",
-          "text": "Cisco’s announcement describes Kubernetes-based self-managed AI infrastructure for Splunk customers. It describes AI Assistant as available and Agent Launchpad as coming later in 2026.",
-          "qualification": "The statement is specific to self-managed AI and Cisco AI POD for Splunk. It does not establish an 11.x deployment model or confirm later delivery of the named planned feature.",
+          "verified": "2026-12-08",
+          "text": "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+          "qualification": "Cisco’s September 15, 2026 announcement described AI Assistant as available and Agent Launchpad as coming later in 2026. That was a forecast, not confirmation of delivery. These are separate self-managed product scopes. This does not establish an 11.x deployment model, a supported exact Enterprise build or upgrade path, or Agent Launchpad support on the AI POD.",
           "src": [
+            "prep11aiPod10",
+            "prep11aiTier100",
             "prep11ainews"
           ],
-          "reviewStatus": "Exact September 15 newsroom section assessed November 3 after the earlier semantic Site Unavailable response. The announcement is adjacent self-managed AI context; no 11.x release or later Launchpad delivery is inferred."
+          "reviewStatus": "December 8 editorial review of two versioned manuals. The date above is the more recent manual update, not a release date. Cisco’s September 15 announcement and its historical access failures, including the earlier semantic Site Unavailable response and later HTTP 403, remain separate. This is not a scheduled Enterprise 11.x discovery review."
         }
       },
       {

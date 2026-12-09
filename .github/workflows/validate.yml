@@ -16,7 +16,7 @@ jobs:
       export-artifact-id: ${{ steps.export_upload.outputs.artifact-id }}
       export-artifact-digest: ${{ steps.export_upload.outputs.artifact-digest }}
     runs-on: ubuntu-24.04 # Playwright 1.56.1 rejects Ubuntu 26.04.
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,6 +64,7 @@ jobs:
           path: export-artifacts/
           if-no-files-found: error
           retention-days: 30
+          compression-level: 9
       - name: Retain affected route images for visual review
         if: always() && steps.exports.outcome != 'skipped' && steps.exports.outcome != ''
         uses: actions/upload-artifact@v4

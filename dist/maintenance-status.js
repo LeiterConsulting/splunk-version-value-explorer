@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-12-08T09:56:53.837309Z",
-      "lastSuccess": "2026-12-05T10:10:43.177976Z",
-      "outcome": "blocked",
-      "summary": "Seven Cloud Environment and regional AI sections passed public report checks. Supporting SOC admission remains open.",
+      "lastAttempt": "2026-12-09T10:03:59.629551Z",
+      "lastSuccess": "2026-12-09T10:09:51.578Z",
+      "outcome": "no-change",
+      "summary": "Seven primary sections passed source and public-report review without a product change. The supporting SOC Advisor review remains open.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -891,9 +891,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Seven Cloud Environment and regional AI sections passed public report checks. Supporting SOC admission remains open.",
           "scope": "Both public domains, reopened HTML and native PDF passed the primary reader questions. The supporting SOC response differs from the registered answer."
+        },
+        {
+          "at": "2026-12-09T10:03:59.629551Z",
+          "outcome": "running",
+          "summary": "Reviewing Cloud Environment and regional AI guidance against public sources.",
+          "scope": "FedRAMP, service regions, Classic and Victoria, premium services, and Platform, ES and Observability AI regions."
+        },
+        {
+          "at": "2026-12-09T10:09:51.578Z",
+          "outcome": "no-change",
+          "summary": "Seven primary sections passed source and public-report review without a product change. The supporting SOC Advisor review remains open.",
+          "scope": "Both public domains, reopened offline HTML and printed PDFs retained the regional, feature and authorization qualifications."
         }
       ],
-      "scope": "Both public domains, reopened HTML and native PDF passed the primary reader questions. The supporting SOC response differs from the registered answer."
+      "scope": "Both public domains, reopened offline HTML and printed PDFs retained the regional, feature and authorization qualifications."
     },
     {
       "id": "version-release-watch",
@@ -2922,10 +2934,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "version-guidance-audit",
       "name": "Version Guidance Audit",
-      "lastAttempt": "2026-12-08T11:25:44.853817Z",
+      "lastAttempt": "2026-12-09T11:15:09.068312Z",
       "lastSuccess": "2026-12-03T11:57:48.943Z",
       "outcome": "blocked",
-      "summary": "Daily integration retains owner evidence and open admission gaps.",
+      "summary": "Owner review histories are combined; Release and ES gaps remain explicit while candidate qualification is pending.",
       "history": [
         {
           "at": "2026-09-24T12:45:24.855849+00:00",
@@ -3291,9 +3303,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Daily integration retains owner evidence and open admission gaps.",
           "scope": "Tuesday handoff only; no independent source-review credit. Combined repository validation and export acceptance remain required."
+        },
+        {
+          "at": "2026-12-09T11:15:09.068312Z",
+          "outcome": "running",
+          "summary": "Reconciling the dated owner reviews and original export archives.",
+          "scope": "Daily repository handoff only; no independent Guidance source assessment."
+        },
+        {
+          "at": "2026-12-09T11:19:07.230Z",
+          "outcome": "blocked",
+          "summary": "Owner review histories are combined; Release and ES gaps remain explicit while candidate qualification is pending.",
+          "scope": "Daily repository integration preserves original source dates and issue-feed history. No independent Guidance source-review credit or Site delivery."
         }
       ],
-      "scope": "Tuesday handoff only; no independent source-review credit. Combined repository validation and export acceptance remain required."
+      "scope": "Daily repository integration preserves original source dates and issue-feed history. No independent Guidance source-review credit or Site delivery."
     }
   ]
 };
