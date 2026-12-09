@@ -5,7 +5,7 @@ from pagination import inspect as inspect_pagination
 pdf, directory, expected_file = map(pathlib.Path, sys.argv[1:])
 info = subprocess.check_output(['pdfinfo', str(pdf)], text=True)
 count = int(re.search(r'^Pages:\s+(\d+)', info, re.M)[1])
-page_render_dpi = 70
+page_render_dpi = 56
 subprocess.run(['pdftoppm', '-r', str(page_render_dpi), '-png', str(pdf), str(directory / 'page')], check=True)
 subprocess.run(['pdftotext', '-bbox', str(pdf), str(directory / 'bounds.html')], check=True)
 root = ET.parse(directory / 'bounds.html').getroot()
