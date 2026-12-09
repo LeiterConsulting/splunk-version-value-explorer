@@ -48,22 +48,22 @@ test('PR owner proof is mandatory on exact localhost preview; live drift is manu
 
 test('unresolved source failures block the PR render but preserve source diagnostics', () => {
   const source = "steps.sources.outcome == 'success'";
-  const stage = (name, last) => {
+  const stage = name => {
     const rest = owner.split('      - name: ' + name + '\n')[1];
     assert.ok(rest, name);
-    return rest.split(last)[0];
+    return rest.split(/^      - /m)[0];
   };
-  const preflight = stage('Retrieve registered public sources', '      - name: Install reader tools');
+  const preflight = stage('Retrieve registered public sources');
   assert.match(preflight, /id: sources/);
   assert.doesNotMatch(preflight, /continue-on-error/);
   assert.match(preflight, / > owner-review\/sources\.json/);
-  const preview = stage('Verify scoped exports on the exact PR preview', '      - name: Observe both public hosts and exports');
+  const preview = stage('Verify scoped exports on the exact PR preview');
   const condition = preview.split('\n').find(line => line.includes('if:'));
   assert.ok(condition.includes(" && " + source + " && "), 'source success must be a prerequisite to candidate render');
   assert.match(preview, /owner-reader\.mjs http:\/\/127\.0\.0\.1:4173/);
-  const issueRead = stage('Read Enterprise and SOAR issue rows', '      - name: Retain per-article source evidence');
+  const issueRead = stage('Read Enterprise and SOAR issue rows');
   assert.ok(!issueRead.includes(source), 'separate issue-source collection should survive other source failures');
-  const live = stage('Observe both public hosts and exports', '      - uses: actions/upload-artifact');
+  const live = stage('Observe both public hosts and exports');
   assert.ok(!live.includes(source), 'manual live diagnostics remain available after a source failure');
   assert.match(owner, /name: owner-review-\S+.*\n\s+path: owner-review\//);
 });
