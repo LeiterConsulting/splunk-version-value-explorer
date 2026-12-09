@@ -327,13 +327,13 @@ async function read(url) {
   return response.json();
 }
 async function main(args) {
-  let tasks, publisherEvidence, sitesEvidence, readerEvidence, reviewedBaselines;
-  const baselineIndex = args.indexOf('--reviewed-task-baselines');
-  if (baselineIndex >= 0) {
+  let tasks, publisherEvidence, sitesEvidence, readerEvidence;
+  const reviewedBaselines = [];
+  let baselineIndex;
+  while ((baselineIndex = args.indexOf('--reviewed-task-baselines')) >= 0) {
     const file = args[baselineIndex + 1];
-    if (!file || !fs.statSync(file).isFile() || fs.statSync(file).size > 65536) throw Error('--reviewed-task-baselines requires one bounded private JSON file');
-    reviewedBaselines = JSON.parse(fs.readFileSync(file));
-    if (!reviewedBaselines || typeof reviewedBaselines !== 'object' || Array.isArray(reviewedBaselines)) throw Error('Invalid reviewed configuration evidence envelope');
+    if (reviewedBaselines.length >= 4 || !file || !fs.statSync(file).isFile() || fs.statSync(file).size > 65536) throw Error('--reviewed-task-baselines accepts up to four bounded private JSON files');
+    reviewedBaselines.push(JSON.parse(fs.readFileSync(file)));
     args.splice(baselineIndex, 2);
   }
   const readerIndex = args.indexOf('--reader-evidence');
@@ -357,7 +357,7 @@ async function main(args) {
     if (!args[taskIndex + 1]) throw Error('--tasks requires a retained supported native snapshot');
     tasks = JSON.parse(fs.readFileSync(args[taskIndex + 1])); args.splice(taskIndex, 2);
   }
-  if (reviewedBaselines && !tasks) throw Error('--reviewed-task-baselines requires a supported native --tasks snapshot');
+  if (reviewedBaselines.length && !tasks) throw Error('--reviewed-task-baselines requires a supported native --tasks snapshot');
   const previousTasks = [];
   let priorIndex;
   while ((priorIndex = args.indexOf('--prior-owner-tasks')) >= 0) {
@@ -419,8 +419,15 @@ async function main(args) {
         reason:'effective-registry-amendment-unavailable' });
       return null;
     }
-    return inspect(snapshot, reviewedBaselines ? { ...observedContext,
-      ...require('./lib/reviewed-task-baselines.cjs').withReviewedBaselines(reviewedBaselines, { ...observedContext,
+    const {selectReviewedBaselines, withReviewedBaselines} = require('./lib/reviewed-task-baselines.cjs');
+    const baseline = selectReviewedBaselines(reviewedBaselines, observedContext.registry);
+    if (reviewedBaselines.length && !baseline) {
+      nativeLimitations.push({ observedAt:snapshot.observedAt, registryVersion:observedContext.registry.registryVersion,
+        reason:'effective-registry-reviewed-baseline-unavailable' });
+      return null;
+    }
+    return inspect(snapshot, baseline ? { ...observedContext,
+      ...withReviewedBaselines(baseline, { ...observedContext,
         observedAt:snapshot.observedAt, operational:require('./lib/operational-roles.cjs') }),
     } : observedContext);
   };
