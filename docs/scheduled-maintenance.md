@@ -8,6 +8,27 @@ The [automation operating procedure](automation-operations.md) supplies the actu
 preparation, exact-head validation, delivery-state, monitoring and recovery steps.
 It does not create or reschedule tasks.
 
+## Owner browser preflight
+
+At the beginning of an owner attempt, record the native task ID, run ID and
+full timestamp, then launch the required Linux reader tools before waiting on
+source collection. From the verified checkout, install the pinned reader
+dependencies as in the existing owner workflow, including
+`playwright install --with-deps --only-shell chromium` and Poppler. Run
+`node tools/export-verification/owner-preflight.mjs`. It checks the default
+headless shell, offline HTML and actual PDF text on a local fixture. A failed
+stage gives a concrete runner blocker; a pass grants **no section credit**.
+
+Do not select a full Chromium channel, switch off the sandbox to get a pass,
+or substitute an external browser screenshot. If the owner runner cannot launch
+the shell, preserve the failure and use the existing owner workflow for
+diagnosis. Keep the original attempt and any separate diagnosis distinct.
+Continue applicable source review and record deferrals explicitly. A prior
+attempt, a later retry with a changed native start, a manual workflow or a
+candidate export cannot supply missing same-attempt evidence. For real reader
+checks, use the Eastern date-effective registry and the instructions in
+[daily-surface-reviews.md](daily-surface-reviews.md).
+
 ## Review coverage and cadence
 
 The owner-authorized [Splunk 11.x preparation page](prep11.md) is covered by the existing Release Watch and Guidance Audit. Its public announcements, current preparation context and unconfirmed future requirements remain distinct. No additional schedule is created.

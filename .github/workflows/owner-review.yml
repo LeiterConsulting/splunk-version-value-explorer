@@ -45,20 +45,25 @@ jobs:
         run: |
           mkdir owner-review
           node tools/export-verification/owner-handoff.mjs "$OWNER" "$BASE" > owner-review/handoff.json
-      - name: Retrieve registered public sources
-        id: sources
-        if: steps.handoff.outputs.selected == 'true'
-        env:
-          OWNER: ${{ matrix.owner }}
-        run: node tools/export-verification/owner-sources.mjs "$OWNER" owner-review/handoff.json > owner-review/sources.json
       - name: Install reader tools
         id: install
         if: "!cancelled() && steps.handoff.outputs.selected == 'true'"
         run: |
           npm ci --prefix tools/export-verification --ignore-scripts --no-audit --no-fund
           sudo --preserve-env=GITHUB_ACTIONS node scripts/ci-ubuntu-transport.cjs --apply
-          bash scripts/ci-install-playwright.sh tools/export-verification/node_modules/.bin/playwright install --with-deps chromium
+          bash scripts/ci-install-playwright.sh tools/export-verification/node_modules/.bin/playwright install --with-deps --only-shell chromium
           sudo apt-get install -y poppler-utils
+      - name: Preflight Linux browser, offline HTML and PDF
+        id: reader_preflight
+        timeout-minutes: 1
+        if: "!cancelled() && steps.install.outcome == 'success'"
+        run: node tools/export-verification/owner-preflight.mjs > owner-review/reader-preflight.json
+      - name: Retrieve registered public sources
+        id: sources
+        if: "!cancelled() && steps.handoff.outputs.selected == 'true'"
+        env:
+          OWNER: ${{ matrix.owner }}
+        run: node tools/export-verification/owner-sources.mjs "$OWNER" owner-review/handoff.json > owner-review/sources.json
       - name: Read Enterprise and SOAR issue rows
         id: issues
         if: "!cancelled() && matrix.owner == 'version-release-watch' && steps.install.outcome == 'success'"
@@ -80,7 +85,7 @@ jobs:
       # Do not spend a PR render on a candidate the source step already rejected.
       # The source artifact, issue acquisition and manual live diagnosis still run.
       - name: Verify scoped exports on the exact PR preview
-        if: "!cancelled() && github.event_name == 'pull_request' && steps.sources.outcome == 'success' && steps.install.outcome == 'success'"
+        if: "!cancelled() && github.event_name == 'pull_request' && steps.sources.outcome == 'success' && steps.reader_preflight.outcome == 'success'"
         env:
           CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
@@ -104,7 +109,7 @@ jobs:
           done
           node tools/export-verification/owner-reader.mjs http://127.0.0.1:4173 owner-review/questions.json > owner-review/candidate-readers.json
       - name: Observe both public hosts and exports
-        if: "!cancelled() && github.event_name == 'workflow_dispatch' && steps.install.outcome == 'success'"
+        if: "!cancelled() && github.event_name == 'workflow_dispatch' && steps.reader_preflight.outcome == 'success'"
         continue-on-error: true
         env:
           OWNER: ${{ matrix.owner }}
