@@ -11,6 +11,11 @@ const {reviewFollowUps} = require('./lib/review-follow-ups.cjs');
 const repository = 'LeiterConsulting/splunk-version-value-explorer';
 const steward = require('./lib/operational-roles.cjs').roles.find(role => role.roleId === 'github-steward');
 const easternDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', dateStyle: 'short' });
+// Use the Eastern service day of each observation, including historical snapshots.
+export function registryForNativeObservation(registry, observedAt) {
+  if (compareInstants(observedAt,observedAt) !== 0) throw Error('Actual observed task snapshot required');
+  return registryForDay(registry,easternDate.format(new Date(observedAt)));
+}
 const publicHosts = ['https://versioncompass.com', 'https://www.versioncompass.com'];
 const deliveryChecks = ['database-health', 'live-manifest', 'bundle-integrity', 'bounded-record-query', 'read-only-api', 'bundled-fallback-assets'];
 const commitId = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
@@ -397,20 +402,30 @@ async function main(args) {
   }
   const siteDelivery = summarizeSiteDelivery(sitesEvidence, runs, { projectId, publication, now });
   const receipts = coverage.runs.map(result => ({ result, run: JSON.parse(fs.readFileSync(result.file)) }));
-  const executions = latestWatchReceipts(coverage.registryVersion, receipts, today);
   const registry = JSON.parse(fs.readFileSync('content/automation-coverage.json'));
+  const effectiveRegistry = registryForDay(registry,today);
+  const executions = latestWatchReceipts(effectiveRegistry.registryVersion, receipts, today);
   const context = {
     registry,
     ledger: JSON.parse(fs.readFileSync('content/automation-amendments.json')),
     runs: receipts.map(({ result: { coverageComplete, deliveryComplete, boundAttempt }, run }) => ({ ...run, coverageComplete, deliveryComplete, boundAttempt }))
   };
   const {inspect} = require('./lib/task-runtime.cjs');
-  const inspectAt = snapshot => inspect(snapshot, reviewedBaselines ? { ...context,
-    ...require('./lib/reviewed-task-baselines.cjs').withReviewedBaselines(reviewedBaselines, { ...context,
-      observedAt: snapshot.observedAt, operational: require('./lib/operational-roles.cjs') }),
-  } : context);
+  const nativeLimitations = [];
+  const inspectAt = snapshot => {
+    const observedContext = { ...context, registry:registryForNativeObservation(registry,snapshot.observedAt) };
+    if (!observedContext.ledger.amendments.some(amendment => amendment.registryVersion === observedContext.registry.registryVersion)) {
+      nativeLimitations.push({ observedAt:snapshot.observedAt, registryVersion:observedContext.registry.registryVersion,
+        reason:'effective-registry-amendment-unavailable' });
+      return null;
+    }
+    return inspect(snapshot, reviewedBaselines ? { ...observedContext,
+      ...require('./lib/reviewed-task-baselines.cjs').withReviewedBaselines(reviewedBaselines, { ...observedContext,
+        observedAt:snapshot.observedAt, operational:require('./lib/operational-roles.cjs') }),
+    } : observedContext);
+  };
   const runtime = tasks ? inspectAt(tasks) : null;
-  const daily = dailyReview(registry, receipts, today, runtime, previousTasks.map(inspectAt));
+  const daily = dailyReview(registry, receipts, today, runtime, previousTasks.map(inspectAt).filter(Boolean));
   const readerDelivery = summarizeReaderDelivery(readerEvidence, siteDelivery, daily, now);
   const selection = sitesEvidence?.steward, deployment = sitesEvidence?.deployment;
   const nativeSelectionMatches = selection?.taskId === steward.taskId && projectId &&
@@ -420,9 +435,9 @@ async function main(args) {
     sourceCommit, deployedAt:nativeSelectionMatches ? deployment.updated_at : null, selectedInventory, today, now,
   });
   const advisor = require('./advisor-maintenance.cjs').reviewDecisions(new Date(now).toISOString());
-  const readiness = watchReadiness(coverage.registryVersion, executions, runtime), operations = operationalReadiness(runtime);
+  const readiness = watchReadiness(effectiveRegistry.registryVersion, executions, runtime), operations = operationalReadiness(runtime);
   const followUps = reviewFollowUps({ main:head, registry, receipts, today, observedAt:new Date(now).toISOString() });
-  console.log(JSON.stringify({ evaluatedAt: new Date(now).toISOString(), repository, ...result, siteDelivery, selectedPackageReaderHealth, readerDelivery, readiness, operations, coverage: { activation: coverage.activation, daily, advisor, followUps,
+  console.log(JSON.stringify({ evaluatedAt: new Date(now).toISOString(), repository, ...result, siteDelivery, selectedPackageReaderHealth, readerDelivery, readiness, operations, nativeLimitations, coverage: { activation: coverage.activation, daily, advisor, followUps,
     currentSavedExecutions: executions, retainedHistory: coverage.runs.map(({ file, runId, watchId }) => ({ file, runId, watchId })),
     qualification: 'Latest retained saved execution per watch uses the recorded attempt start when present. Native attempts and result identities require separate reconciliation.' } }, null, 2));
   if ((registry.readerReview && today >= registry.readerReview.effectiveOn && (readerDelivery.status !== 'verified' || readerDelivery.scheduledVerifiedSections !== daily.registered)) || !advisor.total || advisor.current !== advisor.total || !daily.registered || daily.nativeReviewMatched !== daily.registered || result.validation.status !== 'success' || siteDelivery.status !== 'readback-matched' || readiness.status !== 'evidence-matched' || operations.status !== 'evidence-matched') process.exitCode = 1;
