@@ -2934,10 +2934,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "version-guidance-audit",
       "name": "Version Guidance Audit",
-      "lastAttempt": "2026-12-09T11:15:09.068312Z",
+      "lastAttempt": "2026-12-09T11:47:42.938061Z",
       "lastSuccess": "2026-12-03T11:57:48.943Z",
       "outcome": "blocked",
-      "summary": "Owner review histories are combined; Release and ES gaps remain explicit while candidate qualification is pending.",
+      "summary": "The combined owner package is held for corrected report qualification.",
       "history": [
         {
           "at": "2026-09-24T12:45:24.855849+00:00",
@@ -3315,9 +3315,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Owner review histories are combined; Release and ES gaps remain explicit while candidate qualification is pending.",
           "scope": "Daily repository integration preserves original source dates and issue-feed history. No independent Guidance source-review credit or Site delivery."
+        },
+        {
+          "at": "2026-12-09T11:47:42.938061Z",
+          "outcome": "running",
+          "summary": "Continuing qualification of the combined owner review package.",
+          "scope": "Daily GitHub handoff and selected public report checks; independent source audit is due Thursday."
+        },
+        {
+          "at": "2026-12-09T12:00:59.500Z",
+          "outcome": "blocked",
+          "summary": "The combined owner package is held for corrected report qualification.",
+          "scope": "Daily GitHub integration, retained issue history and reader citation checks. Independent source review remains due Thursday."
         }
       ],
-      "scope": "Daily repository integration preserves original source dates and issue-feed history. No independent Guidance source-review credit or Site delivery."
+      "scope": "Daily GitHub integration, retained issue history and reader citation checks. Independent source review remains due Thursday."
     }
   ]
 };

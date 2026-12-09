@@ -16,7 +16,8 @@ const head = git('rev-parse','HEAD');
 const read = file => JSON.parse(fs.readFileSync(file,'utf8'));
 const caps = registry.capabilities.filter(c => c.mandatory && c.primaryOwner === watchId);
 assert(caps.length,'Unknown primary owner');
-const templates = require('./owner-questions.json').filter(q => caps.some(c => c.id === q.capabilityId));
+const templates = require('./owner-questions.json').filter(q => caps.some(c => c.id === q.capabilityId))
+  .map(q => ({...q,registryVersion:registry.registryVersion}));
 let files = [];
 if (base) {
   assert(/^[a-f0-9]{40}$/.test(base),'Exact comparison commit required');
@@ -55,7 +56,7 @@ for (const file of files) {
   for (const row of run.coverage.filter(r => caps.some(c => c.id === r.capabilityId) && r.readerReview)) {
     for (const proof of [row.readerReview,...(row.additionalReaderReviews || [])]) {
       const {question,routeId,region,sourceId,claimIds,answer,reportAnswer} = proof;
-      receiptQuestions.push({recordedAt:run.recordedAt, question:{capabilityId:row.capabilityId,question,routeId,region,sourceId,claimIds,answer,reportAnswer}});
+      receiptQuestions.push({recordedAt:run.recordedAt, question:{capabilityId:row.capabilityId,question,routeId,region,sourceId,claimIds,answer,reportAnswer,registryVersion:run.registryVersion}});
     }
   }
 }

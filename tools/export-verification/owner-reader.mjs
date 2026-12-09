@@ -8,7 +8,9 @@ import {checkReaderReport} from './reader-report.mjs';
 
 const require = createRequire(import.meta.url);
 const routes = require('./routes.json');
-const registry = require('../../content/automation-coverage.json');
+const {ownerReaderRegistry, registeredReaderScope} = require('../../scripts/lib/owner-reader-scope.cjs');
+const currentRegistry = require('../../content/automation-coverage.json');
+const registry = ownerReaderRegistry(currentRegistry);
 const manifest = require('../../content/publication.json');
 const {coversRoute} = require('../../scripts/lib/reader-review.cjs');
 const [mode, argument, overrideFile] = process.argv.slice(2);
@@ -22,10 +24,12 @@ const section = id => {
 function ownerQuestions(watchId, file) {
   const caps = registry.capabilities.filter(cap => cap.mandatory && cap.primaryOwner === watchId);
   assert(caps.length, 'Unknown primary daily owner: ' + watchId);
-  const inputs = file ? JSON.parse(fs.readFileSync(file,'utf8')) : questions.filter(q => caps.some(c => c.id === q.capabilityId));
+  const inputs = file ? JSON.parse(fs.readFileSync(file,'utf8')) : questions
+    .filter(q => caps.some(c => c.id === q.capabilityId))
+    .map(q => ({...q,registryVersion:currentRegistry.registryVersion}));
   assert(Array.isArray(inputs) && inputs.length, 'Supply the owner questions');
   for (const q of inputs) {
-    const cap = section(q.capabilityId);
+    const {cap} = registeredReaderScope(registry, routes, q);
     assert(cap.primaryOwner === watchId, 'Question belongs to another owner: ' + cap.id);
     assert(q.question?.trim().length >= 12 && q.claimIds?.length &&
       q.claimIds.every(id => cap.claimFamilies.some(f => f.id === id && f.sourceIds.includes(q.sourceId))),
@@ -70,14 +74,12 @@ async function checkOrigin(target, inputs, expected = manifest) {
   assert(Array.isArray(inputs) && inputs.length,'Supply at least one scoped check');
   const groups = new Map();
   for (const proof of inputs) {
-    const cap = section(proof.capabilityId), route = routes.find(r => r.id === proof.routeId);
-    const source = cap.sources.find(s => s.id === proof.sourceId);
-    assert(source && coversRoute(cap,route),'Choose a registered source and route for '+cap.id);
+    const {cap, route, source, registryVersion} = registeredReaderScope(registry, routes, proof);
     assert(/^[#.][a-zA-Z][a-zA-Z0-9_-]*$/.test(proof.region),'Supply a scoped reader-visible region');
     assert(typeof proof.answer === 'string' && proof.answer.trim().length >= 12,'Supply the expected reader answer');
     if (proof.reportAnswer !== undefined) assert(typeof proof.reportAnswer === 'string' && proof.reportAnswer.trim().length >= 12,'Supply the expected report answer');
     if (!groups.has(route)) groups.set(route,[]);
-    groups.get(route).push({...proof,sourceUrl:source.url});
+    groups.get(route).push({...proof,registryVersion,sourceUrl:source.url});
   }
   const before = await checkManifest();
   if (expected) assert.deepEqual(before, expected, 'Origin must serve the selected checkout');
