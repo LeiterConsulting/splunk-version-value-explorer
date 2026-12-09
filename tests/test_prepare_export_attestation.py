@@ -18,8 +18,19 @@ class Tests(unittest.TestCase):
  def artifact(self):return dict(id=456,expired=False,name='export-evidence-'+'a'*40,digest='sha256:'+'b'*64,size_in_bytes=457692555,workflow_run=dict(id=123,head_sha='a'*40,head_branch='main',repository_id=1366223729,head_repository_id=1366223729))
  def test_artifact_binding(self):
   m.validate_artifact(self.artifact(),'a'*40,'123','456','b'*64)
-  for k,v in [('id',789),('expired',True),('digest','sha256:'+'c'*64),('size_in_bytes',3*1024**3)]:
+  for k,v in [('id',789),('expired',True),('digest','sha256:'+'c'*64),('size_in_bytes',3*1024**3),('size_in_bytes',True)]:
    with self.subTest(k=k),self.assertRaises(ValueError):m.validate_artifact({**self.artifact(),k:v},'a'*40,'123','456','b'*64)
+ def test_publisher_archive_budget(self):
+  from contextlib import redirect_stdout
+  from io import StringIO
+  for size,warn in [(448554971,False),(m.PUBLISHER_ZIP_WARN-1,False),(m.PUBLISHER_ZIP_WARN,True),(m.PUBLISHER_ZIP_LIMIT,True)]:
+   with self.subTest(size=size),redirect_stdout(StringIO()) as out:
+    m.check_publisher_zip_size(size)
+    self.assertIn(f'headroom: {m.PUBLISHER_ZIP_LIMIT-size} bytes',out.getvalue())
+    self.assertEqual('::warning::' in out.getvalue(),warn)
+  with redirect_stdout(StringIO()) as out,self.assertRaisesRegex(ValueError,'publisher-archive-budget'):
+   m.check_publisher_zip_size(539535724)
+  self.assertIn('headroom: -2664812 bytes',out.getvalue())
  def test_workflow_isolation(self):
   from pathlib import Path
   s=Path('.github/workflows/validate.yml').read_text();before,signer=s.split('  attest-export:')

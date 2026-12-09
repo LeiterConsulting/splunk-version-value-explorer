@@ -4,6 +4,8 @@ from attestation_zip import inspect,MAX_ZIP
 REPO='LeiterConsulting/splunk-version-value-explorer'
 BASE='https://api.github.com/repos/'+REPO
 WORKFLOW='.github/workflows/validate.yml'
+PUBLISHER_ZIP_LIMIT=512*1024**2
+PUBLISHER_ZIP_WARN=480*1024**2
 class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*args,**kwargs): return None
 def require(ok,reason):
@@ -21,8 +23,15 @@ def validate_run(r,sha,run):
  require(r.get('status')=='in_progress' and r.get('conclusion') is None,'run-state')
 def validate_artifact(a,sha,run,aid,digest):
  wr=a.get('workflow_run',{})
- require(str(a.get('id'))==aid and a.get('expired') is False and a.get('name')=='export-evidence-'+sha and a.get('digest')=='sha256:'+digest and isinstance(a.get('size_in_bytes'),int) and 0<a['size_in_bytes']<=MAX_ZIP,'artifact-metadata')
+ require(str(a.get('id'))==aid and a.get('expired') is False and a.get('name')=='export-evidence-'+sha and a.get('digest')=='sha256:'+digest and type(a.get('size_in_bytes')) is int and 0<a['size_in_bytes']<=MAX_ZIP,'artifact-metadata')
  require(str(wr.get('id'))==run and wr.get('head_sha')==sha and wr.get('head_branch')=='main' and wr.get('repository_id')==1366223729 and wr.get('head_repository_id')==1366223729,'artifact-run')
+def check_publisher_zip_size(size):
+ # Called only after identity and size validation. Emit only controlled text and integers.
+ margin=PUBLISHER_ZIP_LIMIT-size
+ print(f'Original export ZIP: {size} bytes; publisher limit: {PUBLISHER_ZIP_LIMIT} bytes; headroom: {margin} bytes.',flush=True)
+ require(margin>=0,'publisher-archive-budget')
+ if size>=PUBLISHER_ZIP_WARN:
+  print('::warning::Original export is near the publisher download limit.',flush=True)
 def storage_url(url):
  u=urllib.parse.urlsplit(url);h=u.hostname or ''
  return u.scheme=='https' and not u.username and not u.password and u.port in (None,443) and not u.fragment and any(h.endswith(s) for s in ('.blob.core.windows.net','.actions.githubusercontent.com','.githubusercontent.com'))
@@ -56,7 +65,7 @@ class Acquisition:
     if not b:break
     size+=len(b);require(size<=expected_size and size<=MAX_ZIP,'download-size');h.update(b);f.write(b)
   require(size==expected_size,'download-truncated');return h.hexdigest()
-PHASES=frozenset(('setup','context','checkout','run-binding','artifact-metadata','download','zip-inspection','final-run-recheck','write-predicate'))
+PHASES=frozenset(('setup','context','checkout','run-binding','artifact-metadata','publisher-archive-budget','download','zip-inspection','final-run-recheck','write-predicate'))
 def run_safely(prepare):
  phase='setup'
  def mark(value):
@@ -86,6 +95,8 @@ def main(mark):
  uploads=[s for s in job['steps'] if s.get('name')=='Retain candidate export evidence'];require(len(uploads)==1 and uploads[0].get('conclusion')=='success','upload-result')
  mark('artifact-metadata')
  meta=a.api('/actions/artifacts/'+aid);validate_artifact(meta,sha,run,aid,digest)
+ mark('publisher-archive-budget')
+ check_publisher_zip_size(meta['size_in_bytes'])
  directory=pathlib.Path(env['RUNNER_TEMP'])/'vc-export-attestation';directory.mkdir(mode=0o700,exist_ok=False)
  require(shutil.disk_usage(directory).free>meta['size_in_bytes']+256*1024*1024,'disk-budget')
  mark('download')
