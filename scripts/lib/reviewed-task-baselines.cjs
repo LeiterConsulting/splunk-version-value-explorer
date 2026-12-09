@@ -69,4 +69,17 @@ function withReviewedBaselines(evidence, { registry, ledger, operational, observ
   }
   return { ledger: nextLedger, operational: nextOperational };
 }
-module.exports = { withReviewedBaselines };
+// Select scope before applying it; a distant predecessor is never borrowed.
+function selectReviewedBaselines(evidence, registry) {
+  const candidates = new Map();
+  for (const value of evidence) {
+    assert(keys(value, ['schemaVersion', 'registryVersion', 'tasks']) &&
+      value.schemaVersion === 1 && /^\d+\.\d+\.\d+$/.test(value.registryVersion) &&
+      Array.isArray(value.tasks) && value.tasks.length && !candidates.has(value.registryVersion),
+      'Invalid or duplicate reviewed configuration evidence envelope');
+    candidates.set(value.registryVersion, value);
+  }
+  const previous = registry.readerReview?.registryTransition?.previousRegistryVersion;
+  return candidates.get(registry.registryVersion) ?? candidates.get(previous) ?? null;
+}
+module.exports = { withReviewedBaselines, selectReviewedBaselines };

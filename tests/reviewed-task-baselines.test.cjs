@@ -68,3 +68,14 @@ test('a declared predecessor contributes settings evidence only for an unchanged
  changed.ledger.amendments.at(-1).savedTasks[0].taskId='other';
  assert.throws(()=>withReviewedBaselines(evidence(),changed),/Invalid reviewed configuration evidence envelope/);
 });
+
+test('mixed-day review uses the exact version or its immediate predecessor only', () => {
+ const { selectReviewedBaselines: select } = require('../scripts/lib/reviewed-task-baselines.cjs');
+ const old=evidence(), next={...evidence(),registryVersion:'1.5.4'};
+ const reg=(registryVersion,previousRegistryVersion)=>({registryVersion,readerReview:{registryTransition:{previousRegistryVersion}}});
+ assert.equal(select([old,next],reg('1.5.3','1.5.2')),old);
+ assert.equal(select([old,next],reg('1.5.4','1.5.3')),next);
+ assert.equal(select([old],reg('1.5.4','1.5.3')),null);
+ assert.equal(select([next],reg('1.5.3','1.5.2')),null);
+ assert.throws(()=>select([old,old],reg('1.5.4','1.5.3')),/duplicate/);
+});
