@@ -35,3 +35,24 @@ test('workflow keeps full browser dependencies, renderer and export gates',()=>{
  assert(y.includes('node scripts/check-soak.cjs'));
  assert(y.indexOf('ci-ubuntu-transport.cjs --apply')<y.indexOf('playwright install --with-deps'));
 });
+test('Linux browser setup retries only an official package rollover and fails closed',()=>{
+ const cp=require('node:child_process'), os=require('node:os'), path=require('node:path');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'vc-ci-browser-'));
+ try {
+  fs.writeFileSync(path.join(dir,'sudo'),'#!/bin/sh\necho refresh >> "$EVENTS"\nexit "${REFRESH_RC:-0}"\n',{mode:0o755});
+  fs.writeFileSync(path.join(dir,'install'),'#!/bin/sh\necho install >> "$EVENTS"\ncase "$(grep -c install "$EVENTS")" in\n1) echo "$MESSAGE"; exit 100;;\n*) exit "${SECOND_RC:-0}";;\nesac\n',{mode:0o755});
+  const official='E: Failed to fetch https://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups.deb  404 Not Found';
+  for(const [message,refresh,second,status,expected] of [
+   [official,0,0,0,'install\nrefresh\ninstall\n'],
+   [official,0,42,42,'install\nrefresh\ninstall\n'],
+   [official,43,0,43,'install\nrefresh\n'],
+   [official.replace('security.ubuntu.com','example.com'),0,0,100,'install\n'],
+   ['Failed to install browsers: mount permission denied',0,0,100,'install\n']
+  ]){
+   const events=path.join(dir,'events');fs.writeFileSync(events,'');
+   const out=cp.spawnSync('bash',['scripts/ci-install-playwright.sh','install'],{env:{...process.env,PATH:dir+':'+process.env.PATH,EVENTS:events,MESSAGE:message,REFRESH_RC:String(refresh),SECOND_RC:String(second)},encoding:'utf8'});
+   assert.equal(out.status,status,out.stdout+out.stderr);
+   assert.equal(fs.readFileSync(events,'utf8'),expected);
+  }
+ } finally {fs.rmSync(dir,{recursive:true,force:true});}
+});
