@@ -281,3 +281,54 @@ test('latest saved receipt prefers exact attempt start within the same milliseco
   const later = row('later','2026-12-04T09:00:00.001002Z','2026-12-04T09:50:00Z');
   assert.equal(latestWatchReceipts('1.5.2',[later,early],'2026-12-04')[0].runId,'later');
 });
+
+test('daily coverage will not restore stale credit when a reused scheduler ID has a newer native observation', async () => {
+  const {dailyReview} = await import('../scripts/pipeline-status.mjs');
+  const date = '2026-12-07', release = 'version-release-watch', es = 'es-editions-watch';
+  const registry = {registryVersion:'1.5.3', capabilities:[
+    {id:'guide',title:'Guide',mandatory:true,primaryOwner:release},
+    {id:'editions',title:'Editions',mandatory:true,primaryOwner:es},
+  ]};
+  const originalStart = date+'T08:03:27.378761Z', retryStart = date+'T09:10:52.008412Z';
+  const taskId = 'fixture-release', schedulerRunId = 'fixture-reused-run';
+  function attempt({watchId=release, task=taskId, id=schedulerRunId, receiptId, section='guide', start, end, at}) {
+    const run = {runId:receiptId,watchId,kind:'saved-task-execution',registryVersion:'1.5.3',
+      execution:{taskId:task,schedulerRunId:id,startedAt:start,completedAt:end},recordedAt:end,
+      coverage:[{capabilityId:section,disposition:'assessed-no-change',assessedAt:at,
+        assessments:[{assessedAt:at,sourceIds:['vendor']}],
+        retrievals:[{sourceId:'vendor',outcome:'retrieved',retrievedAt:at}]}]};
+    const watch = {taskId:task,watchId,schedulerRunId:id,attempt:{startedAt:start,completedAt:end},
+      matchingReceiptIds:[receiptId],verifiedReviewReceiptIds:[receiptId],result:{status:'matched'}};
+    return {receipt:{run,result:{boundAttempt:true,file:receiptId+'.json'}},watch};
+  }
+  // The first native pass is a hypothetical retained observation. Monday's original
+  // receipt and later native start are based on the incident, not private task data.
+  const original = attempt({receiptId:'original-release',start:originalStart,
+    end:date+'T08:47:10Z',at:date+'T08:25:57.571Z'});
+  const editions = attempt({watchId:es,task:'fixture-es',id:'fixture-es-run',receiptId:'independent-es',
+    section:'editions',start:date+'T09:15:06.953680Z',end:date+'T09:37:35.874388Z',at:date+'T09:25:00Z'});
+  const misrouted = {...original.watch,attempt:{startedAt:retryStart,completedAt:date+'T09:37:37.852754Z'},
+    matchingReceiptIds:[],verifiedReviewReceiptIds:[],result:{status:'unverified',issues:['result-lacks-own-watch-identity']}};
+  const snap = (clock,...watches) => ({observedAt:date+'T'+clock+'Z',watches});
+  const prior = snap('08:55:00',original.watch);
+  const current = snap('09:45:00',misrouted,editions.watch);
+  const receipts = [original.receipt,editions.receipt];
+  assert.equal(dailyReview(registry,receipts,date,prior).nativeFreshSourceMatched,1);
+  const held = dailyReview(registry,receipts,date,current,[prior]);
+  assert.equal(held.reviewed,2,'preserve both source reviews as history');
+  assert.equal(held.nativeReviewMatched,1,'only the independent ES review may count');
+  assert.equal(held.sections[0].nativeFreshSourceMatched,false);
+  assert.equal(held.sections[0].history[0].nativeAttributionIssue,'latest-observation-does-not-confirm-retained-receipt');
+  assert.equal(held.sections[1].nativeFreshSourceMatched,true);
+  assert.equal(dailyReview(registry,receipts,date,prior,[current]).nativeReviewMatched,1,'observation order does not restore stale credit');
+  const alsoWrongSameStart = {...misrouted,attempt:original.watch.attempt};
+  assert.equal(dailyReview(registry,receipts,date,snap('09:45:00',alsoWrongSameStart),[prior]).nativeReviewMatched,0);
+  const sameTimeAsPrior = {...alsoWrongSameStart};
+  assert.equal(dailyReview(registry,receipts,date,prior,[snap('08:55:00',sameTimeAsPrior)]).nativeReviewMatched,0,'contradictory tied observations fail closed');
+  const distinctOccurrence = {...misrouted,schedulerRunId:'different-run'};
+  assert.equal(dailyReview(registry,receipts,date,snap('09:45:00',distinctOccurrence),[prior]).nativeReviewMatched,1,'distinct retries do not erase unrelated earned credit');
+  const repaired = attempt({receiptId:'rebound-release',start:retryStart,end:date+'T09:50:00Z',at:date+'T09:46:00Z'});
+  const recovery = dailyReview(registry,[...receipts,repaired.receipt],date,snap('09:55:00',repaired.watch,editions.watch),[prior,current]);
+  assert.equal(recovery.nativeFreshSourceMatched,2,'new exact-start Release evidence can recover');
+  assert.equal(recovery.sections[0].history.find(item=>item.runId==='original-release').matchesNativeAttempt,false);
+});
