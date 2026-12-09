@@ -134,3 +134,14 @@ test('operational role evidence is additive and cannot activate content coverage
   assert.equal(summarize(a, []).publisher.outcome.status, 'unavailable');
   assert.equal(summarize(a, []).claimedDelivered, false);
 });
+
+test('native observations use Eastern effective registry at the prospective transition boundary', async()=>{
+ const {registryForNativeObservation}=await import('../scripts/pipeline-status.mjs');
+ const registry=require('../content/automation-registries/1.5.4.json');
+ const transition=registry.readerReview?.registryTransition;
+ assert.ok(transition);
+ // This recorded December boundary is 05:00 UTC in New York (standard time).
+ assert.equal(registryForNativeObservation(registry,'2026-12-10T04:59:59.999999Z').registryVersion,transition.previousRegistryVersion);
+ assert.equal(registryForNativeObservation(registry,'2026-12-10T05:00:00.000000Z').registryVersion,registry.registryVersion);
+ assert.throws(()=>registryForNativeObservation(registry,null),/Actual observed task snapshot/);
+});
