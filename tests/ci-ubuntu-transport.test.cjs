@@ -56,3 +56,16 @@ test('Linux browser setup retries only an official package rollover and fails cl
   }
  } finally {fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+test('owner browser preflight gates reader evidence but not independent source retrieval or main exports', () => {
+  const fs = require('node:fs');
+  const {join} = require('node:path');
+  const workflows = join(__dirname, '..', '.github', 'workflows');
+  const owner = fs.readFileSync(join(workflows, 'owner-review.yml'), 'utf8');
+  const main = fs.readFileSync(join(workflows, 'validate.yml'), 'utf8');
+  assert.match(owner, /install --with-deps --only-shell chromium/);
+  assert.match(owner, /Preflight Linux browser[\s\S]*?Retrieve registered public sources\s+id: sources\s+if: "!cancelled\(\) && steps\.handoff\.outputs\.selected == 'true'"/);
+  assert.match(owner, /Verify scoped exports on the exact PR preview[\s\S]*?steps\.sources\.outcome == 'success' && steps\.reader_preflight\.outcome == 'success'/);
+  assert.match(owner, /Observe both public hosts and exports[\s\S]*?steps\.reader_preflight\.outcome == 'success'/);
+  assert.doesNotMatch(main, /owner-preflight/);
+});
