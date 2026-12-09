@@ -5,7 +5,8 @@ from pagination import inspect as inspect_pagination
 pdf, directory, expected_file = map(pathlib.Path, sys.argv[1:])
 info = subprocess.check_output(['pdfinfo', str(pdf)], text=True)
 count = int(re.search(r'^Pages:\s+(\d+)', info, re.M)[1])
-subprocess.run(['pdftoppm', '-r', '72', '-png', str(pdf), str(directory / 'page')], check=True)
+page_render_dpi = 70
+subprocess.run(['pdftoppm', '-r', str(page_render_dpi), '-png', str(pdf), str(directory / 'page')], check=True)
 subprocess.run(['pdftotext', '-bbox', str(pdf), str(directory / 'bounds.html')], check=True)
 root = ET.parse(directory / 'bounds.html').getroot()
 pages = root.findall('.//{*}page')
@@ -46,6 +47,7 @@ assert normalize(expected['revision']) in actual, 'Missing PDF content identity'
 for control in ['Save dated snapshot (.html)', 'Print / save PDF', 'Copy comparison link']:
     assert normalize(control) not in actual, f'Interactive control leaked into PDF: {control}'
 result = {'passed': True, 'pageCount': count, 'pages': results,
+          'pageRenderDpi': page_render_dpi,
           'pagination': pagination,
           'method': 'native Chromium print; Poppler renders every page; text bounds, nonblank pages and section completeness',
           'humanVisualReview': 'not-performed'}
