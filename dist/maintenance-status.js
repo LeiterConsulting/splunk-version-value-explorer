@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-12-05T10:10:43.049076Z",
-      "lastSuccess": "2026-12-05T10:10:43.177976Z",
+      "lastAttempt": "2026-12-09T10:03:59.629551Z",
+      "lastSuccess": "2026-12-09T10:09:51.578Z",
       "outcome": "no-change",
-      "summary": "Seven Cloud Environment and regional AI sections matched their public reports; the separate SOC decision still needs renewed evidence.",
+      "summary": "Seven primary sections passed source and public-report review without a product change. The supporting SOC Advisor review remains open.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -867,9 +867,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Seven Cloud Environment and regional AI sections matched their public reports; the separate SOC decision still needs renewed evidence.",
           "scope": "FedRAMP, experience controls, provider geography, premium services and Platform, ES and Observability regional AI. No change to product or lifecycle facts."
+        },
+        {
+          "at": "2026-12-09T10:03:59.629551Z",
+          "outcome": "running",
+          "summary": "Reviewing Cloud Environment and regional AI guidance against public sources.",
+          "scope": "FedRAMP, service regions, Classic and Victoria, premium services, and Platform, ES and Observability AI regions."
+        },
+        {
+          "at": "2026-12-09T10:09:51.578Z",
+          "outcome": "no-change",
+          "summary": "Seven primary sections passed source and public-report review without a product change. The supporting SOC Advisor review remains open.",
+          "scope": "Both public domains, reopened offline HTML and printed PDFs retained the regional, feature and authorization qualifications."
         }
       ],
-      "scope": "FedRAMP, experience controls, provider geography, premium services and Platform, ES and Observability regional AI. No change to product or lifecycle facts."
+      "scope": "Both public domains, reopened offline HTML and printed PDFs retained the regional, feature and authorization qualifications."
     },
     {
       "id": "version-release-watch",
