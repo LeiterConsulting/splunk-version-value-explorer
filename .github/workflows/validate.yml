@@ -64,6 +64,7 @@ jobs:
           path: export-artifacts/
           if-no-files-found: error
           retention-days: 30
+          compression-level: 9
       - name: Retain affected route images for visual review
         if: always() && steps.exports.outcome != 'skipped' && steps.exports.outcome != ''
         uses: actions/upload-artifact@v4
