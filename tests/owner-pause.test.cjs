@@ -40,3 +40,17 @@ test('only a strictly earlier review day and identical obligation can be superse
     assert.equal(obsoletePauseDuplicate(q,t,effective,current),false);
   assert.equal(obsoletePauseDuplicate(q,old,q,current),false);
 });
+test('a same-day replaced attempt drops only the identical unfulfilled obligation',async()=>{
+  const {obsoletePauseDuplicate,ownerPause}=await load();
+  const prior={bound:true,disposition:'deferred',watchId:owner,taskId:'task',runId:'shared',startedAt:'2026-12-06T08:05:00.000001Z'};
+  const old='2026-12-06T08:10:00Z';
+  const current={...good(),taskId:'task',runId:'shared',startedAt:'2026-12-06T08:18:00.000002Z'};
+  current.time=Date.parse(current.recordedAt);
+  const q={...template,region:'#advisor-result',sourceId:'agent',claimIds:['claim'],answer:'Original registered answer'};
+  const effective={...q,pause:ownerPause(q,current,now)};
+  assert.equal(obsoletePauseDuplicate(q,old,effective,current,prior),true);
+  for(const v of [{bound:false},{disposition:'changed'},{watchId:'another'},{taskId:'another'},{runId:'another'},{startedAt:current.startedAt},{startedAt:null}])
+    assert.equal(obsoletePauseDuplicate(q,old,effective,current,{...prior,...v}),false);
+  assert.equal(obsoletePauseDuplicate(q,old,effective,{...current,bound:false},prior),false);
+  assert.equal(obsoletePauseDuplicate({...q,answer:'Different answer'},old,effective,current,prior),false);
+});
