@@ -90,7 +90,7 @@ async function checkOrigin(target, inputs, expected = manifest) {
       const result = {routeId:route.id, sections:proofs.map(p => p.capabilityId), expectations:proofs};
       checks.push(result);
       try {
-        Object.assign(result,await checkReaderReport(browser,target,route,proofs,directory));
+        Object.assign(result,await checkReaderReport(browser,target,route,proofs,directory,before));
         result.status = 'passed';
       } catch (error) {
         result.status = 'failed';

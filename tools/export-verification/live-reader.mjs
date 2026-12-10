@@ -6,6 +6,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {chromium} from 'playwright';
+import {requireReaderPublication} from './reader-publication.mjs';
 import {checkReaderReport} from './reader-report.mjs';
 
 const require = createRequire(import.meta.url);
@@ -31,6 +32,7 @@ try {
       const about = await browser.newPage();
       try {
         await about.goto(host+'/?view=about');
+        result.aboutPublication = await requireReaderPublication(about,manifest);
         const details = about.locator('#daily-section-reviews');
         await details.locator('summary').click();
         assert((await details.locator('summary').innerText()).includes(receiptDate));
@@ -46,7 +48,7 @@ try {
       const check = {routeId,sections:selected.map(({capabilityId,proofId,receipt,checkedAt}) => ({capabilityId,proofId,receipt,checkedAt})),status:'failed'};
       result.checks.push(check);
       try {
-        Object.assign(check,await checkReaderReport(browser,host,route,selected,directory));
+        Object.assign(check,await checkReaderReport(browser,host,route,selected,directory,manifest));
         check.screen = check.offlineHtml = check.pdf = 'passed';
         check.status = 'passed';
         for (const proof of selected) if (!proof.candidateOnly && dayOf(proof.checkedAt) === date) current.add(proof.capabilityId);
