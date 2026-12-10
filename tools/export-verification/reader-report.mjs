@@ -4,11 +4,12 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
+import {requireReaderPublication} from './reader-publication.mjs';
 import {checkReaderSurface} from './reader-checks.mjs';
 import {validatePauseShape,verifyPause} from './owner-pause.mjs';
 import {configureAdvisorRoute} from './advisor.mjs';
 
-export async function checkReaderReport(browser, host, route, proofs, directory) {
+export async function checkReaderReport(browser, host, route, proofs, directory, manifest) {
   // A route may cite a specific product table in addition to its registered source.
   // Verify the same public references on screen and in both downloaded formats.
   const citations = proofs.flatMap(proof => {
@@ -22,7 +23,7 @@ export async function checkReaderReport(browser, host, route, proofs, directory)
   try {
     const page = await context.newPage();
     await page.goto(host+'/?'+route.query);
-    await page.waitForFunction(() => window.VersionCompassContent?.status !== 'loading' && typeof window.VersionCompassBuildSnapshot === 'function');
+    const readerPublication = await requireReaderPublication(page,manifest,{requireSnapshot:true});
     const pause = proofs.length === 1 ? proofs[0].pause : null;
     if (pause) {
       assert(new URL(host).hostname === '127.0.0.1' || new URL(host).hostname === 'localhost',
@@ -67,7 +68,7 @@ export async function checkReaderReport(browser, host, route, proofs, directory)
       assert(urls.includes(proof.sourceUrl),'Printed citation missing for ' + proof.capabilityId + ' on ' + route.id + ': ' + proof.sourceUrl);
     }
     const sha256 = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
-    return {checkedAt:new Date().toISOString(), htmlSha256:sha256(html), pdfSha256:sha256(pdf),
+    return {checkedAt:new Date().toISOString(), readerPublication, htmlSha256:sha256(html), pdfSha256:sha256(pdf),
       ...(paused ? {scopeOutcome:'verified-pause',sourceReviewCredit:false,receipt:pause.receipt} : {})};
   } finally {
     await context.close();

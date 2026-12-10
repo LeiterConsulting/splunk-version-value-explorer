@@ -27,6 +27,13 @@ During an owner run, monitor the scheduled task list, the owner's GitHub branch 
 
 After completion match the task, occurrence and precise start to the owner’s GitHub receipts. Read the result heading and follow its links. A link to an earlier review, another owner’s result, or a changed start needs independent reconciliation before granting credit. Keep the original evidence and count each verified section once. For multiple same-day occurrences, pass the latest native snapshot with `--tasks FILE` and earlier snapshots with repeated `--prior-owner-tasks FILE` arguments to `scripts/pipeline-status.mjs`. Each review uses its own occurrence clock. A later rerun can supplement earlier sections while the latest disposition stays visible. If the owner reassesses a section and defers it, the new finding reopens that section. The earlier pass stays in the history. Current coverage resumes when a subsequent verified assessment resolves the gap. Only the existing 09:00 steward can publish a qualified correction.
 
+A healthy manifest fetch does not, on its own, qualify the reader. Match the
+publication and engine actually loaded by each browser page to the checked
+manifest before verifying the visible answer or exporting it. Reject legacy
+fallback even when the old text and citation still look correct; record the
+browser failure and retain the prior verified evidence. This does not disable
+the public fallback for visitors or replace the existing export matrix.
+
 Use the dated saved configuration observed before each run, including when an owner tests twice in one day. The task API can identify whether the caller is inspecting its own task. If the recorded readback identifies that caller flag, the diagnostic can check the original full digest with only that flag restored. Schedule, prompt, environment, permissions and all other saved settings must still match.
 
 When official sources disagree, identify the exact scope of the disagreement and test what readers see. A claim that the public authorities disagree can be checked against both passages. Keep an unsupported availability or entitlement decision open and record the remaining question. Independent field verification uses the published revision even when an owner has deferred part of its source review.
