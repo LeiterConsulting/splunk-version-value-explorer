@@ -1982,10 +1982,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
-      "lastAttempt": "2026-12-10T08:56:42.343294Z",
+      "lastAttempt": "2026-12-10T10:23:07.585107Z",
       "lastSuccess": "2026-12-02T09:39:31.204792Z",
       "outcome": "blocked",
-      "summary": "Five sections passed current source and reader checks; the SOC Advisor state remains unresolved.",
+      "summary": "Five ES sections passed source and both-domain report checks without a fact change. SOC Advisor still requires review.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2939,9 +2939,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Five sections passed current source and reader checks; the SOC Advisor state remains unresolved.",
           "scope": "Edition licensing, history, deployment, workflows and ES AI capabilities completed; SOC Advisor retains the documented 8.6+ versus 8.7+ prerequisite conflict and reader-state mismatch."
+        },
+        {
+          "at": "2026-12-10T10:23:07.585107Z",
+          "outcome": "running",
+          "summary": "Reviewing edition, deployment, workflow and AI prerequisites against current public sources.",
+          "scope": "Six ES sections, with separate reader and source evidence."
+        },
+        {
+          "at": "2026-12-10T10:32:19.232Z",
+          "outcome": "blocked",
+          "summary": "Five ES sections passed source and both-domain report checks without a fact change. SOC Advisor still requires review.",
+          "scope": "Current visible answers and citations, reopened offline HTML and printed PDFs passed for the ES Editions and AI Availability questions. The SOC conflict answer was not reached."
         }
       ],
-      "scope": "Edition licensing, history, deployment, workflows and ES AI capabilities completed; SOC Advisor retains the documented 8.6+ versus 8.7+ prerequisite conflict and reader-state mismatch."
+      "scope": "Current visible answers and citations, reopened offline HTML and printed PDFs passed for the ES Editions and AI Availability questions. The SOC conflict answer was not reached."
     },
     {
       "id": "version-guidance-audit",
