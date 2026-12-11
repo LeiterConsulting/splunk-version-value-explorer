@@ -5,6 +5,24 @@ const {readerChecks} = require('./reader-review.cjs');
 const {sameAttemptStart} = require('./task-runtime.cjs');
 const hosts = ['https://versioncompass.com','https://www.versioncompass.com'];
 const hash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+const evidenceObject = value => !!value && typeof value === 'object' && !Array.isArray(value);
+const esLegacyKeys = ['checkedAt','checks','digest','execution','kind','origin','revision','runId','watchId'];
+
+function receiptView(value, run) {
+  if (!evidenceObject(value)) return null;
+  if (Object.hasOwn(value,'attempt') || Object.hasOwn(value,'ownerReaderResult')) {
+    if (Object.hasOwn(value,'execution') || Object.hasOwn(value,'checks')) return null;
+    return value;
+  }
+  // ES saved actual two-origin receipts in a flat shape. Only map the exact
+  // recorded envelope; the caller has already verified the unchanged bytes.
+  if (run.watchId !== 'es-editions-watch' || value.watchId !== run.watchId ||
+      value.kind !== 'saved-task-execution' || value.runId !== run.runId ||
+      !evidenceObject(value.execution) || !Array.isArray(value.checks) ||
+      Object.keys(value).length !== esLegacyKeys.length ||
+      !esLegacyKeys.every(key => Object.hasOwn(value,key))) return null;
+  return {attempt:value.execution, ownerReaderResult:value};
+}
 
 function artifact(root, filename, cache) {
   if (typeof filename !== 'string' || !/^docs\/audits\/[a-zA-Z0-9_-]+\.json$/.test(filename)) return null;
@@ -24,7 +42,7 @@ function artifact(root, filename, cache) {
 function matches(origin, proof, row, run, cap, record) {
   if (!record || record.sha !== origin.receiptSha256 || !hash(origin.htmlSha256) || !hash(origin.pdfSha256) ||
       !hash(origin.digest) || !/^content-[0-9a-f]+$/.test(origin.revision || '')) return false;
-  const {attempt,ownerReaderResult:report} = record.value || {};
+  const {attempt,ownerReaderResult:report} = receiptView(record.value,run) || {};
   if (!attempt?.schedulerRunId || attempt.schedulerRunId !== run.execution?.schedulerRunId || !attempt.taskId ||
       attempt.taskId !== run.execution.taskId || !sameAttemptStart(attempt.startedAt,run.execution.startedAt)) return false;
   if (report?.origin !== origin.origin || report.revision !== origin.revision || report.digest !== origin.digest) return false;

@@ -113,14 +113,15 @@ test('scheduled owner evidence binds the actual host receipts, attempt, selected
     htmlSha256:'a'.repeat(64),pdfSha256:'b'.repeat(64)};
   function save(host, suffix, changes={}) {
     const receipt = 'docs/audits/owner-'+suffix+'.json';
-    const data = {attempt,ownerReaderResult:{origin:host,revision,digest,checks:[check]},...changes};
+    const report = {origin:host,revision,digest,checks:[check]};
+    const data = typeof changes === 'function' ? changes(report) : {attempt,ownerReaderResult:report,...changes};
     const bytes = Buffer.from(JSON.stringify(data));
     fs.writeFileSync(path.join(root,receipt),bytes);
     return {origin:host,receipt,receiptSha256:createHash('sha256').update(bytes).digest('hex'),
       revision,digest,checkedAt,htmlSha256:check.htmlSha256,pdfSha256:check.pdfSha256};
   }
   const a = save('https://versioncompass.com','apex'), b = save('https://www.versioncompass.com','www');
-  const accepted = (refs,extra={}) => ownerReaderTimes(root,{execution:attempt,
+  const accepted = (refs,extra={},runIdentity={}) => ownerReaderTimes(root,{execution:attempt,...runIdentity,
     coverage:[{...row,publicOriginEvidence:refs,...extra}]},{capabilities:[cap]});
   assert.deepEqual(accepted([a,b]),{[cap.id]:[checkedAt,checkedAt]});
   assert.deepEqual(accepted([a,a]),{});
@@ -133,6 +134,30 @@ test('scheduled owner evidence binds the actual host receipts, attempt, selected
   assert.deepEqual(accepted([a,other]),{});
   const later = save(b.origin,'later',{ownerReaderResult:{origin:b.origin,revision:'content-def',digest,checks:[check]}});
   assert.deepEqual(accepted([a,{...later,revision:'content-def'}]),{});
+
+  const identity = {watchId:'es-editions-watch',runId:'fixture-es-run'};
+  const flat = (report, overrides={}) => ({...report,checkedAt,kind:'saved-task-execution',
+    execution:{...attempt,completedAt:null},...identity,...overrides});
+  const flatA = save(a.origin,'flat-apex',flat), flatB = save(b.origin,'flat-www',flat);
+  assert.deepEqual(accepted([flatA,flatB],{},identity),{[cap.id]:[checkedAt,checkedAt]});
+  assert.deepEqual(accepted([flatA,flatB],{},{...identity,watchId:'csp-fedramp-watch'}),{});
+  assert.deepEqual(accepted([flatA,flatA],{},identity),{});
+  assert.deepEqual(accepted([flatA,{...flatB,receiptSha256:'e'.repeat(64)}],{},identity),{});
+  for (const [i,mutation] of [
+    {runId:'different-receipt'},
+    {watchId:'csp-fedramp-watch'},
+    {kind:'implementation-review'},
+    {attempt},
+    {ownerReaderResult:{origin:b.origin,revision,digest,checks:[check]}},
+    {execution:{...attempt,startedAt:startedAt.replace('Z','.000001Z')}},
+    {checks:[{...check,pdfSha256:'d'.repeat(64)}]},
+    {checks:[{...check,expectations:[{...q,sourceUrl:'https://example.com/wrong'}]}]},
+    {checks:[{...check,status:'failed'}]},
+    {digest:'e'.repeat(64)}
+  ].entries()) {
+    const mutated = save(b.origin,'flat-rejected-'+i,report=>flat(report,mutation));
+    assert.deepEqual(accepted([flatA,mutated],{},identity),{},'Rejected exact input mutation '+i);
+  }
 });
 
 test('an independently assessed correction replaces stale assertions without completing the owner section', t => {
