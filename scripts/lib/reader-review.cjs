@@ -172,7 +172,14 @@ function inventory(root = process.cwd(), {readBytes = file => fs.readFileSync(pa
           validateProof(proof, row, cap, run, read('tools/export-verification/routes.json'), Date.parse(run.recordedAt));
         }
         const source = cap.sources.find(s => s.id === proof.sourceId);
-        if (!source) throw Error('Missing registered reader source for ' + cap.id);
+        // A registry transition can retire a source while immutable older
+        // receipts still retain their original assertion. Do not promote that
+        // historical assertion into the current inventory. A current-contract
+        // receipt with an unknown source remains an error.
+        if (!source) {
+          if (run.registryVersion !== registry.registryVersion) continue;
+          throw Error('Missing registered reader source for ' + cap.id);
+        }
         const assertion = {...proof, proofId:proofId(proof), capabilityId:cap.id, sourceUrl:source.url, receipt:file};
         for (const id of proof.claimIds) {
           const key = JSON.stringify([proof.routeId,id]);
