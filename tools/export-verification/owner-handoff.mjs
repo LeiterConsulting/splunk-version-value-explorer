@@ -47,16 +47,17 @@ for (const file of files) {
   const receipt = {file,blob:git('rev-parse',head+':'+file),kind:run.kind,sourceAuditBindsAttempt:bound};
   receipts.push(receipt);
   observations.push(...assessedSources(run,sourceAudits,caps,receipt));
+  const attempt = {bound, watchId, taskId:execution.taskId, runId:execution.schedulerRunId, startedAt:execution.startedAt};
   for (const row of run.coverage.filter(r => caps.some(c => c.id === r.capabilityId))) {
     const last = newest.get(row.capabilityId);
     const time = Date.parse(run.recordedAt);
-    if (!last || time > last.time) newest.set(row.capabilityId,{row,file,watchId,bound,recordedAt:run.recordedAt,time});
+    if (!last || time > last.time) newest.set(row.capabilityId,{row,file,...attempt,recordedAt:run.recordedAt,time});
     else if (time === last.time) newest.set(row.capabilityId,{time,bound:false});
   }
   for (const row of run.coverage.filter(r => caps.some(c => c.id === r.capabilityId) && r.readerReview)) {
     for (const proof of [row.readerReview,...(row.additionalReaderReviews || [])]) {
       const {question,routeId,region,sourceId,claimIds,answer,reportAnswer} = proof;
-      receiptQuestions.push({recordedAt:run.recordedAt, question:{capabilityId:row.capabilityId,question,routeId,region,sourceId,claimIds,answer,reportAnswer,registryVersion:run.registryVersion}});
+      receiptQuestions.push({recordedAt:run.recordedAt, attempt:{...attempt, disposition:row.disposition}, question:{capabilityId:row.capabilityId,question,routeId,region,sourceId,claimIds,answer,reportAnswer,registryVersion:run.registryVersion}});
     }
   }
 }
@@ -68,8 +69,8 @@ const registered = templates.map(question => {
   return pause ? {...question,pause} : question;
 });
 const selectedQuestions = [...registered,...receiptQuestions
-  .filter(({question,recordedAt}) => !registered.some(template =>
-    obsoletePauseDuplicate(question,recordedAt,template,newest.get(question.capabilityId))))
+  .filter(({question,recordedAt,attempt}) => !registered.some(template =>
+    obsoletePauseDuplicate(question,recordedAt,template,newest.get(question.capabilityId),attempt)))
   .map(({question}) => question)];
 fs.writeFileSync('owner-review/questions.json',JSON.stringify(selectedQuestions,null,2)+'\n');
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT,'selected='+(!base || !!receipts.length)+'\n');
