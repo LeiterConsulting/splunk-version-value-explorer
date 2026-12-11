@@ -1,0 +1,123 @@
+{
+  "watchId": "csp-fedramp-watch",
+  "kind": "saved-task-execution",
+  "runId": "2026-12-11-csp-fedramp-watch-4cd8a3d0",
+  "execution": {
+    "taskId": "6ab54b477dc88191873e8abb9c735bf7",
+    "schedulerRunId": "4cd8a3d0-708c-8333-9f76-02240b4b60f4",
+    "startedAt": "2026-12-11T09:58:19.313790Z",
+    "scheduledFor": "2026-12-11T10:00:00Z",
+    "completedAt": null
+  },
+  "assessedAt": "2026-12-11T10:01:05.729Z",
+  "scope": "cloud-environment.fedramp",
+  "reader": [
+    {
+      "file": "docs/audits/2026-12-11-csp-fedramp-watch-review-118338649257615-first-fedramp-apex.json",
+      "sha256": "5b9457f8bc4b200df5336b611f0948aa3577551bfa62078e1059ef3bc91886bf",
+      "origin": "https://versioncompass.com",
+      "revision": "content-6960342a752e4f0e5a223736"
+    },
+    {
+      "file": "docs/audits/2026-12-11-csp-fedramp-watch-review-118338649257615-first-fedramp-www.json",
+      "sha256": "fe2b86d1c311d4746d17a804652a39a9357c17e478b81a1a2ddd7361f5809596",
+      "origin": "https://www.versioncompass.com",
+      "revision": "content-6960342a752e4f0e5a223736"
+    }
+  ],
+  "sourceChecks": [
+    {
+      "url": "https://www.fedramp.gov/marketplace/products/F1607197917/",
+      "refs": [
+        {
+          "id": "moderate",
+          "dataset": "environment",
+          "url": "https://www.fedramp.gov/marketplace/products/F1607197917/",
+          "section": "Cloud Platform Moderate product and authorization attributes",
+          "capabilityId": "cloud-environment.fedramp"
+        }
+      ],
+      "attempts": [
+        {
+          "startedAt": "2026-12-11T09:59:22.143Z",
+          "retrievedAt": "2026-12-11T09:59:26.666Z",
+          "http": 200,
+          "finalUrl": "https://www.fedramp.gov/marketplace/products/F1607197917/",
+          "bytes": 48005,
+          "sha256": "e36c5f7580a88bf6fd2d2c7a787eb3a081f4b02502225ea29885fefdba1b569c",
+          "file": "24183874b123a88c"
+        }
+      ]
+    },
+    {
+      "url": "https://www.fedramp.gov/marketplace/products/FR2314156865/",
+      "refs": [
+        {
+          "id": "high",
+          "dataset": "environment",
+          "url": "https://www.fedramp.gov/marketplace/products/FR2314156865/",
+          "section": "Cloud Platform High product and authorization attributes",
+          "capabilityId": "cloud-environment.fedramp"
+        }
+      ],
+      "attempts": [
+        {
+          "startedAt": "2026-12-11T09:59:22.152Z",
+          "retrievedAt": "2026-12-11T09:59:26.784Z",
+          "http": 200,
+          "finalUrl": "https://www.fedramp.gov/marketplace/products/FR2314156865/",
+          "bytes": 45635,
+          "sha256": "f3b4a9b397dc785020f7e12b5b85b3f41b01db91aa783198f53e12fb17ba6b29",
+          "file": "040fbe9e458b16b5"
+        }
+      ]
+    },
+    {
+      "url": "https://www.splunk.com/en_us/blog/industries/edge-and-ingest-processors-with-spl2-and-splunk-ai-assistant-achieve-fedramp-high.html",
+      "refs": [
+        {
+          "id": "highAnnouncement20261019",
+          "dataset": "environment",
+          "url": "https://www.splunk.com/en_us/blog/industries/edge-and-ingest-processors-with-spl2-and-splunk-ai-assistant-achieve-fedramp-high.html",
+          "section": "Specifically named features and High scope",
+          "capabilityId": "cloud-environment.fedramp"
+        }
+      ],
+      "attempts": [
+        {
+          "startedAt": "2026-12-11T09:59:22.153Z",
+          "retrievedAt": "2026-12-11T09:59:27.068Z",
+          "http": 200,
+          "finalUrl": "https://www.splunk.com/en_us/blog/industries/edge-and-ingest-processors-with-spl2-and-splunk-ai-assistant-achieve-fedramp-high.html",
+          "bytes": 27002,
+          "sha256": "831a964278dbeddc2c5fbc01b54c5275706b7f8e3fe09d390466d879044b344e",
+          "file": "34916216f1f9405c"
+        }
+      ]
+    },
+    {
+      "url": "https://www.splunk.com/en_us/about-splunk/splunk-data-security-and-privacy/compliance-at-splunk.html",
+      "refs": [
+        {
+          "id": "compliance",
+          "dataset": "environment",
+          "url": "https://www.splunk.com/en_us/about-splunk/splunk-data-security-and-privacy/compliance-at-splunk.html",
+          "section": "FedRAMP scope by product and level",
+          "capabilityId": "cloud-environment.fedramp"
+        }
+      ],
+      "attempts": [
+        {
+          "startedAt": "2026-12-11T09:59:22.153Z",
+          "retrievedAt": "2026-12-11T09:59:27.086Z",
+          "http": 200,
+          "finalUrl": "https://www.splunk.com/en_us/about-splunk/splunk-data-security-and-privacy/compliance-at-splunk.html",
+          "bytes": 389521,
+          "sha256": "258c069575cfd5e4065977b22acbd26fdc4a6e968f726baa7e4a762a2ce4253b",
+          "file": "a5fc592e0297c201"
+        }
+      ]
+    }
+  ],
+  "assessment": "Exact Moderate and High packages are both certified and have empty certified_services arrays. The dated vendor table separately marks both processor rows and base Platform AI Assistant in Moderate and High; its SOAR Cloud row marks Moderate, while the High cell is blank and establishes no exclusion. October 19 names eligible GovCloud stacks and automatic onboarding for Edge Processor and the Ingest Essentials tier; feature authorization and actual rollout/eligibility are separate. Browser navigation to the vendor matrix timed out; inspected an offline visual reconstruction of retrieved table cells and original icon classes, preserving source legend and column order."
+}
