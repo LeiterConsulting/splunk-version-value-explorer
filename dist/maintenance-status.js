@@ -1982,10 +1982,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
-      "lastAttempt": "2026-12-08T09:04:17.954529Z",
+      "lastAttempt": "2026-12-10T08:56:42.343294Z",
       "lastSuccess": "2026-12-02T09:39:31.204792Z",
       "outcome": "blocked",
-      "summary": "Five ES sections passed source and public report checks. SOC guidance remains paused for dependency review.",
+      "summary": "Five sections passed current source and reader checks; the SOC Advisor state remains unresolved.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2927,9 +2927,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Five ES sections passed source and public report checks. SOC guidance remains paused for dependency review.",
           "scope": "Licensing, history, deployment, workflows and AI reports passed on both public domains, saved HTML and PDF; SOC and issue-feed follow-up remain open."
+        },
+        {
+          "at": "2026-12-10T08:56:42.343294Z",
+          "outcome": "running",
+          "summary": "Reviewing ES edition, deployment, workflow and AI guidance against current public sources and report outputs.",
+          "scope": "Six registered ES Editions, AI capability and SOC Advisor sections."
+        },
+        {
+          "at": "2026-12-10T09:12:00Z",
+          "outcome": "blocked",
+          "summary": "Five sections passed current source and reader checks; the SOC Advisor state remains unresolved.",
+          "scope": "Edition licensing, history, deployment, workflows and ES AI capabilities completed; SOC Advisor retains the documented 8.6+ versus 8.7+ prerequisite conflict and reader-state mismatch."
         }
       ],
-      "scope": "Licensing, history, deployment, workflows and AI reports passed on both public domains, saved HTML and PDF; SOC and issue-feed follow-up remain open."
+      "scope": "Edition licensing, history, deployment, workflows and ES AI capabilities completed; SOC Advisor retains the documented 8.6+ versus 8.7+ prerequisite conflict and reader-state mismatch."
     },
     {
       "id": "version-guidance-audit",
