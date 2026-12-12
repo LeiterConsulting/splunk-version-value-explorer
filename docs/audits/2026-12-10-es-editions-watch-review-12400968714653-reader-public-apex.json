@@ -1,0 +1,215 @@
+{
+  "watchId": "es-editions-watch",
+  "attempt": {
+    "taskId": "6ab2aa014df881918687cc1e30393ea9",
+    "schedulerRunId": "71d3b54f-f158-832f-a82e-0c9381cccbbd",
+    "scheduledFor": "2026-12-10T09:00:00Z",
+    "startedAt": "2026-12-10T10:23:07.585107Z",
+    "completedAt": null
+  },
+  "source": {
+    "revision": "content-6960342a752e4f0e5a223736",
+    "digest": "05d07085ea26fa93e7c50c7b620e9f79110f86cb512409f68fb2aeca65346997"
+  },
+  "ownerReaderResult": {
+    "origin": "https://versioncompass.com",
+    "revision": "content-6960342a752e4f0e5a223736",
+    "digest": "05d07085ea26fa93e7c50c7b620e9f79110f86cb512409f68fb2aeca65346997",
+    "checkedAt": "2026-12-10T10:28:43.644Z",
+    "checks": [
+      {
+        "routeId": "advisor-conflict",
+        "sections": [
+          "advisor.soc-workflow"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "advisor.soc-workflow",
+            "question": "Can I select the lower Cloud ES minimum when the aggregate and detailed workflow guides disagree?",
+            "routeId": "advisor-conflict",
+            "region": "#advisor-result",
+            "answer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+            "reportAnswer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+            "claimIds": [
+              "ai-es-soc"
+            ],
+            "sourceId": "aiEsAgents88",
+            "registryVersion": "1.5.4",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+          }
+        ],
+        "status": "failed",
+        "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'needs_review'\n- 'conflicting'\n"
+      },
+      {
+        "routeId": "ai-overview",
+        "sections": [
+          "ai.es-capabilities",
+          "ai.es-capabilities",
+          "ai.es-capabilities",
+          "ai.es-capabilities",
+          "ai.es-capabilities",
+          "ai.es-capabilities"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "ai.es-capabilities",
+            "question": "Does ES 8.8 GA make Threat Graph generally available for every edition and deployment?",
+            "routeId": "ai-overview",
+            "region": "#ai-es-threat-graph",
+            "answer": "Alpha feature · ES 8.8 release General Availability",
+            "reportAnswer": "Alpha feature · ES 8.8 release General Availability",
+            "claimIds": [
+              "ai-es-threat-graph"
+            ],
+            "sourceId": "aiEsAgents88",
+            "registryVersion": "1.5.4",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+          },
+          {
+            "capabilityId": "ai.es-capabilities",
+            "question": "What prerequisites does the current Alpha Threat Graph Detection guide document?",
+            "routeId": "ai-overview",
+            "region": "#ai-es-threat-graph",
+            "answer": "at least one intermediate finding and at least one finding",
+            "reportAnswer": "at least one intermediate finding and at least one finding",
+            "claimIds": [
+              "ai-es-threat-graph"
+            ],
+            "sourceId": "aiEsThreatGraph88",
+            "registryVersion": "1.5.4",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/surface-findings-based-on-risk-using-the-ai-threat-graph-detection-agent"
+          },
+          {
+            "capabilityId": "ai.es-capabilities",
+            "question": "Which edition and deployment paths apply to the ES Security AI Assistant?",
+            "routeId": "ai-overview",
+            "region": "#ai-es-assistant",
+            "sourceId": "aiEsEditions",
+            "answer": "Both editions list the Security AI Assistant on Cloud and on-premises with Cloud Connect; exact regional eligibility remains separately qualified.",
+            "claimIds": [
+              "ai-es-assistant"
+            ],
+            "registryVersion": "1.5.4",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions"
+          },
+          {
+            "capabilityId": "ai.es-capabilities",
+            "question": "What does the current Detection Builder task require for Cloud?",
+            "routeId": "ai-overview",
+            "region": "#ai-es-detection",
+            "sourceId": "aiEsAgents88",
+            "answer": "Cloud: Platform 10.1.x+ and ES 8.6+",
+            "claimIds": [
+              "ai-es-detection"
+            ],
+            "registryVersion": "1.5.4",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+          },
+          {
+            "capabilityId": "ai.es-capabilities",
+            "question": "What access is required for the SOP agent?",
+            "routeId": "ai-overview",
+            "region": "#ai-es-sop",
+            "sourceId": "aiEsAgents88",
+            "answer": "Response-template view and edit permissions.",
+            "claimIds": [
+              "ai-es-sop"
+            ],
+            "registryVersion": "1.5.4",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+          },
+          {
+            "capabilityId": "ai.es-capabilities",
+            "question": "Can Autonomous Response rerun or process later findings?",
+            "routeId": "ai-overview",
+            "region": "#ai-es-soc",
+            "sourceId": "aiEsSocTask88",
+            "answer": "In ES 8.8, the Response agent cannot rerun or process findings added after it has already processed the investigation.",
+            "claimIds": [
+              "ai-es-soc"
+            ],
+            "registryVersion": "1.5.4",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security"
+          }
+        ],
+        "checkedAt": "2026-12-10T10:28:32.283Z",
+        "htmlSha256": "8748d81a619ccf93649c4d74f393fa98d6ae8899e3bf5d7edebf66a2592afe67",
+        "pdfSha256": "4312981203242cfee4c1d86e1f7a60341270df596477f53ffbcafa23862d3224",
+        "status": "passed"
+      },
+      {
+        "routeId": "editions",
+        "sections": [
+          "es-editions.licensing",
+          "es-editions.history",
+          "es-editions.deployment",
+          "es-editions.workflows"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "es-editions.licensing",
+            "question": "Does buying ES increase ingest capacity, and how long are the edition trials?",
+            "routeId": "editions",
+            "region": "#note-licensing",
+            "answer": "ES is used with Splunk Enterprise or Cloud Platform and does not add ingestion capacity.",
+            "reportAnswer": "ES is used with Splunk Enterprise or Cloud Platform and does not add ingestion capacity.",
+            "claimIds": [
+              "es-editions.licensing"
+            ],
+            "sourceId": "licensing88",
+            "registryVersion": "1.5.4",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/licensing-for-splunk-enterprise-security"
+          },
+          {
+            "capabilityId": "es-editions.history",
+            "question": "What can an ES 8.8 operator automate with entity actions?",
+            "routeId": "editions",
+            "region": ".edition-highlights",
+            "answer": "Entity actions automate configured follow-up.",
+            "reportAnswer": "Entity actions automate configured follow-up.",
+            "claimIds": [
+              "es-editions.history"
+            ],
+            "sourceId": "rn88",
+            "registryVersion": "1.5.4",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security"
+          },
+          {
+            "capabilityId": "es-editions.deployment",
+            "question": "Does edition inclusion establish availability on every regional or regulated stack?",
+            "routeId": "editions",
+            "region": "#note-availability",
+            "answer": "A Cloud listing does not establish availability on every stack, cloud provider or regulated deployment.",
+            "reportAnswer": "A Cloud listing does not establish availability on every stack, cloud provider or regulated deployment.",
+            "claimIds": [
+              "es-editions.deployment"
+            ],
+            "sourceId": "regions88",
+            "registryVersion": "1.5.4",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability"
+          },
+          {
+            "capabilityId": "es-editions.workflows",
+            "question": "Does the current ES 8.8 Guided Response table include Cloud Connected CMP?",
+            "routeId": "editions",
+            "region": ".edition-row",
+            "answer": "The current 8.8 aggregate table lists both editions on Cloud and Cloud Connected CMP",
+            "reportAnswer": "The current 8.8 aggregate table lists both editions on Cloud and Cloud Connected CMP",
+            "claimIds": [
+              "es-editions.workflows"
+            ],
+            "sourceId": "agentic88",
+            "registryVersion": "1.5.4",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+          }
+        ],
+        "checkedAt": "2026-12-10T10:28:38.042Z",
+        "htmlSha256": "b4a857a45290dec981952b25dd7cc288a62fa3a0a027feab689bdfd81ad75a2a",
+        "pdfSha256": "efa19e02368ca03e809651db8e38489c5c5cb3bdfb5a53f8d37ca6fa39263016",
+        "status": "passed"
+      }
+    ]
+  },
+  "method": "Unmodified owner-reader questions and reader-report assertions; Playwright launch configured for this runner public HTTPS proxy. Initial default-launch failures retained separately."
+}

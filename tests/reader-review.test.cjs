@@ -41,6 +41,23 @@ test('a later blocked attempt preserves the previous source proof and historical
   assert.equal(result.sections[0].disposition,'prior-assessment');assert.equal(result.sections[0].reviewedOnDate,false);
   assert.equal(result.proofs[0].checkedAt,checkedAt);
 });
+test('a replaced source identifier in an older registry does not block the current reader proof', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(),'vc-reader-transition-'));
+  t.after(() => fs.rmSync(root,{recursive:true,force:true}));
+  fs.mkdirSync(path.join(root,'content')); fs.mkdirSync(path.join(root,'docs/audits'),{recursive:true});
+  const write = (file,data) => fs.writeFileSync(path.join(root,file),JSON.stringify(data));
+  const currentCap = {...cap,sources:[{...cap.sources[0],id:'current-source'}]};
+  const currentProof = {...proof,sourceId:'current-source',checkedAt:'2026-12-10T09:12:00Z'};
+  const currentRow = {...row,assessedAt:currentProof.checkedAt,readerReview:currentProof,
+    assessments:[{...row.assessments[0],assessedAt:currentProof.checkedAt,sourceIds:['current-source']}]};
+  write('content/automation-coverage.json',{registryVersion:'2.0.0',capabilities:[currentCap]});
+  write('docs/audits/old-coverage.json',{...run,registryVersion:'1.9.0',coverage:[row]});
+  write('docs/audits/current-coverage.json',{...run,registryVersion:'2.0.0',recordedAt:currentProof.checkedAt,
+    execution:{startedAt:'2026-12-10T09:00:00Z'},coverage:[currentRow]});
+  const result = inventory(root);
+  assert.equal(result.proofs.length,1);
+  assert.equal(result.proofs[0].sourceId,'current-source');
+});
 test('both actual public reports must match the same reviewed section and steward-selected SHA', async () => {
   const {summarizeReaderDelivery} = await import('../scripts/pipeline-status.mjs');
   const day = '2026-11-25', site = {status:'readback-matched',sourceCommit:'a'.repeat(40),publishedAt:'2026-11-25T14:01:00Z'};
