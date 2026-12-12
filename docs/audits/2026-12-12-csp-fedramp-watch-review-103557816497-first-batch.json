@@ -1,0 +1,75 @@
+{
+  "watchId": "csp-fedramp-watch",
+  "kind": "saved-task-execution",
+  "runId": "2026-12-12-csp-fedramp-watch-6a4e7036-103557816497",
+  "execution": {
+    "taskId": "6ab54b477dc88191873e8abb9c735bf7",
+    "schedulerRunId": "6a4e7036-eafc-8325-a45f-5d1feafdc05b",
+    "scheduledFor": "2026-12-12T10:00:00Z",
+    "startedAt": "2026-12-12T10:35:57.816497Z",
+    "completedAt": null
+  },
+  "recordedAt": "2026-12-12T10:41:51.433Z",
+  "section": "cloud-environment.fedramp",
+  "disposition": "deferred",
+  "assessment": "Fresh Marketplace Moderate and High records, the vendor compliance matrix and the October 19 announcement were assessed separately. The announcement limits automatic Edge/Ingest onboarding to eligible stacks and names SPL authoring/explanation for AI Assistant; it does not establish every feature, rollout or customer eligibility. Both public reader origins failed before visible answers, citations, offline HTML and PDFs could be verified.",
+  "readerReceipts": [
+    {
+      "origin": "https://versioncompass.com",
+      "file": "docs/audits/2026-12-12-csp-fedramp-watch-review-103557816497-reader-public-apex.json",
+      "sha256": "1315d768641b518b9b4051fa9684e8bd42a3d43e3660857c2477b922c3c52647",
+      "revision": "content-6960342a752e4f0e5a223736",
+      "digest": "05d07085ea26fa93e7c50c7b620e9f79110f86cb512409f68fb2aeca65346997",
+      "checkedAt": "2026-12-12T10:37:40.152Z",
+      "status": "failed",
+      "errors": [
+        {
+          "routeId": "cloud-fedramp-high",
+          "error": "page.goto: net::ERR_EMPTY_RESPONSE at https://versioncompass.com/?product=platform&platform=cloud&from=10.5.2605&to=10.6&csp=aws&region=us-gov-east-1&compliance=fr-h\nCall log:\n\u001b[2m  - navigating to \"https://versioncompass.com/?product=platform&platform=cloud&from=10.5.2605&to=10.6&csp=aws&region=us-gov-east-1&compliance=fr-h\", waiting until \"load\"\u001b[22m\n"
+        }
+      ]
+    },
+    {
+      "origin": "https://www.versioncompass.com",
+      "file": "docs/audits/2026-12-12-csp-fedramp-watch-review-103557816497-reader-public-www.json",
+      "sha256": "480b9b617696a8ce8be5c2791a352daeee8f34e383fd88d22f7465994ca93914",
+      "revision": "content-6960342a752e4f0e5a223736",
+      "digest": "05d07085ea26fa93e7c50c7b620e9f79110f86cb512409f68fb2aeca65346997",
+      "checkedAt": "2026-12-12T10:37:43.967Z",
+      "status": "failed",
+      "errors": [
+        {
+          "routeId": "cloud-fedramp-high",
+          "error": "page.goto: net::ERR_EMPTY_RESPONSE at https://www.versioncompass.com/?product=platform&platform=cloud&from=10.5.2605&to=10.6&csp=aws&region=us-gov-east-1&compliance=fr-h\nCall log:\n\u001b[2m  - navigating to \"https://www.versioncompass.com/?product=platform&platform=cloud&from=10.5.2605&to=10.6&csp=aws&region=us-gov-east-1&compliance=fr-h\", waiting until \"load\"\u001b[22m\n"
+        }
+      ]
+    }
+  ],
+  "retrievals": [
+    {
+      "sourceId": "moderate",
+      "outcome": "retrieved",
+      "retrievedAt": "2026-12-12T10:39:07.342Z",
+      "evidence": "https://www.fedramp.gov/marketplace/products/F1607197917/ | Cloud Platform Moderate product and authorization attributes | HTTP 200 | 48005 bytes | SHA-256 a26a206fbb721355742a4f5c33b2fea9f123678e2e50839cf4662be5cddd513f | normalized text SHA-256 7184fa3e3e8961d27e1b01395a6c406c264517d11b5370be82ecc1bdaf3f0e3c"
+    },
+    {
+      "sourceId": "high",
+      "outcome": "retrieved",
+      "retrievedAt": "2026-12-12T10:39:10.656Z",
+      "evidence": "https://www.fedramp.gov/marketplace/products/FR2314156865/ | Cloud Platform High product and authorization attributes | HTTP 200 | 45635 bytes | SHA-256 b88ac647601562cdf3d34570bbe88ce097b3c517434603c7e7ee638b13183c6e | normalized text SHA-256 ec195a947f878ae184e99053439fab1b9a16220aff2ab2c087a44dcc2cbe1924"
+    },
+    {
+      "sourceId": "compliance",
+      "outcome": "retrieved",
+      "retrievedAt": "2026-12-12T10:39:10.916Z",
+      "evidence": "https://www.splunk.com/en_us/about-splunk/splunk-data-security-and-privacy/compliance-at-splunk.html | FedRAMP scope by product and level | HTTP 200 | 389521 bytes | SHA-256 91d43be1b8b504efb29ed4c3c3dd8090a9c0bbb9b55531712b4a9852f26cd5ba | normalized text SHA-256 0543f6ec03fc7dc5f1f669304eb918b8b89951930c6b479cc873eb17dbd52fe4"
+    },
+    {
+      "sourceId": "highAnnouncement20261019",
+      "outcome": "retrieved",
+      "retrievedAt": "2026-12-12T10:39:14.594Z",
+      "evidence": "https://www.splunk.com/en_us/blog/industries/edge-and-ingest-processors-with-spl2-and-splunk-ai-assistant-achieve-fedramp-high.html | Specifically named features and High scope | HTTP 200 | 26583 bytes | SHA-256 416b637faebbbe3060350f9d6b7638f3dde12e9e9beeba94c991073614e1b598 | normalized text SHA-256 976096be519ad49194be203608a04a9afaefc890ee1f674636b844e3a7bed4be"
+    }
+  ],
+  "qualification": "The bounded first section completed official-source assessment but is deferred because both required public reader/export checks failed."
+}
