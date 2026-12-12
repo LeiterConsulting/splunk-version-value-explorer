@@ -158,6 +158,13 @@ function retainedForks(root, ledger) {
     return {row, built};
   });
 }
+// Only the mutable production index changes encoding. Immutable records,
+// snapshots and the synthetic example keep their original byte representation.
+function encodeProductionIndex(index) {
+  const bytes = JSON.stringify(index) + '\n';
+  assert(Buffer.byteLength(bytes) <= 2 * 1024 * 1024, 'Final issue feed index exceeds 2 MiB');
+  return bytes;
+}
 function sync(root = process.cwd(), check = false) {
   const source = 'content/issue-feed.json';
   const ledger = JSON.parse(fs.readFileSync(path.join(root, source)));
@@ -212,8 +219,8 @@ function sync(root = process.cwd(), check = false) {
         canonicalBase:row.baseCommit, publications:built.index.publications,
         qualification:'Original concurrent owner stream. Canonical continuation remains index.publications; original checkpoints and record bytes are retained.'
       }));
-      files.set('index.json', encode(index));
     }
+    if (destination === 'feeds/issues/v1') files.set('index.json', encodeProductionIndex(index));
     for (const directory of ['records', 'snapshots']) {
       const full = path.join(root, destination, directory);
       for (const name of fs.existsSync(full) ? fs.readdirSync(full) : []) assert(files.has(`${directory}/${name}`), 'Unexpected generated file: ' + path.join(destination, directory, name));
@@ -230,4 +237,4 @@ function sync(root = process.cwd(), check = false) {
   }
   return { files: count, publications: ledger.publications.length, findings: ledger.records.filter(r => r.kind === 'finding').length, assessments: ledger.records.filter(r => r.kind === 'assessment').length };
 }
-module.exports = { VERSION, outcomes, concernTypes, sha256, encode, key, validateRecord, validateLedger, build, reconcileFork, retainedForks, sync };
+module.exports = { VERSION, outcomes, concernTypes, sha256, encode, key, validateRecord, validateLedger, build, reconcileFork, retainedForks, encodeProductionIndex, sync };
