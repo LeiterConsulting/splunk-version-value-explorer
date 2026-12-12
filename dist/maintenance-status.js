@@ -2970,10 +2970,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "version-guidance-audit",
       "name": "Version Guidance Audit",
-      "lastAttempt": "2026-12-11T11:20:16.738144Z",
+      "lastAttempt": "2026-12-12T12:08:06.832362Z",
       "lastSuccess": "2026-12-03T11:57:48.943Z",
       "outcome": "blocked",
-      "summary": "Combined product review evidence is queued; five source sections and report qualification remain open.",
+      "summary": "Owner evidence is queued while source and public-report gaps remain open.",
       "history": [
         {
           "at": "2026-09-24T12:45:24.855849+00:00",
@@ -3387,9 +3387,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Combined product review evidence is queued; five source sections and report qualification remain open.",
           "scope": "Thirty-seven of forty-two owner sections assessed. Original archives checked; no independent source-review credit or Site publication."
+        },
+        {
+          "at": "2026-12-12T12:08:06.832362Z",
+          "outcome": "running",
+          "summary": "Reconciling the morning product reviews.",
+          "scope": "Daily GitHub handoff only; no independent source review."
+        },
+        {
+          "at": "2026-12-12T12:18:37.995845+00:00",
+          "outcome": "blocked",
+          "summary": "Owner evidence is queued while source and public-report gaps remain open.",
+          "scope": "Original export archives verified. Current report access failed on both public domains; Release review is missing and ES/CSP sections remain deferred."
         }
       ],
-      "scope": "Thirty-seven of forty-two owner sections assessed. Original archives checked; no independent source-review credit or Site publication."
+      "scope": "Original export archives verified. Current report access failed on both public domains; Release review is missing and ES/CSP sections remain deferred."
     }
   ]
 };
