@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-12-09T10:03:59.629551Z",
-      "lastSuccess": "2026-12-09T10:09:51.578Z",
+      "lastAttempt": "2026-12-13T10:04:31.004443Z",
+      "lastSuccess": "2026-12-13T10:12:29.648Z",
       "outcome": "no-change",
-      "summary": "Seven primary sections passed source and public-report review without a product change. The supporting SOC Advisor review remains open.",
+      "summary": "Reviewed seven Cloud Environment and AI regional sections, with no factual changes. Supporting ES SOC remains open.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -903,9 +903,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Seven primary sections passed source and public-report review without a product change. The supporting SOC Advisor review remains open.",
           "scope": "Both public domains, reopened offline HTML and printed PDFs retained the regional, feature and authorization qualifications."
+        },
+        {
+          "at": "2026-12-13T10:04:31.004443Z",
+          "outcome": "running",
+          "summary": "Cloud environment review started.",
+          "scope": "FedRAMP, Cloud provider and component scope, and regional AI availability."
+        },
+        {
+          "at": "2026-12-13T10:12:29.648Z",
+          "outcome": "no-change",
+          "summary": "Reviewed seven Cloud Environment and AI regional sections, with no factual changes. Supporting ES SOC remains open.",
+          "scope": "FedRAMP, Cloud regions, experience and premium services; Platform, ES and Observability AI regions. Verified registered reader answers and citations on both domains and in the offline HTML and printed PDF."
         }
       ],
-      "scope": "Both public domains, reopened offline HTML and printed PDFs retained the regional, feature and authorization qualifications."
+      "scope": "FedRAMP, Cloud regions, experience and premium services; Platform, ES and Observability AI regions. Verified registered reader answers and citations on both domains and in the offline HTML and printed PDF."
     },
     {
       "id": "version-release-watch",

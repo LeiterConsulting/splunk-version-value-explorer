@@ -172,10 +172,12 @@ function inventory(root = process.cwd(), {readBytes = file => fs.readFileSync(pa
           validateProof(proof, row, cap, run, read('tools/export-verification/routes.json'), Date.parse(run.recordedAt));
         }
         const source = cap.sources.find(s => s.id === proof.sourceId);
-        // A registry transition can retire a source while its immutable daily
-        // receipt remains in history. Keep that receipt, but do not project its
-        // old assertion into the active registry's reader inventory.
-        if (!source) continue;
+        // A registry transition may replace a source identifier while the
+        // immutable historical run still carries its original proof. That
+        // proof cannot satisfy the current inventory, but it must not prevent
+        // a newer current-contract proof from being selected.
+        if (!source && run.registryVersion && run.registryVersion !== registry.registryVersion) continue;
+        if (!source) throw Error('Missing registered reader source for ' + cap.id);
         const assertion = {...proof, proofId:proofId(proof), capabilityId:cap.id, sourceUrl:source.url, receipt:file};
         for (const id of proof.claimIds) {
           const key = JSON.stringify([proof.routeId,id]);
