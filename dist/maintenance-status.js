@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-12-09T10:03:59.629551Z",
-      "lastSuccess": "2026-12-09T10:09:51.578Z",
+      "lastAttempt": "2026-12-13T10:04:31.004443Z",
+      "lastSuccess": "2026-12-13T10:12:29.648Z",
       "outcome": "no-change",
-      "summary": "Seven primary sections passed source and public-report review without a product change. The supporting SOC Advisor review remains open.",
+      "summary": "Reviewed seven Cloud Environment and AI regional sections, with no factual changes. Supporting ES SOC remains open.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -903,9 +903,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Seven primary sections passed source and public-report review without a product change. The supporting SOC Advisor review remains open.",
           "scope": "Both public domains, reopened offline HTML and printed PDFs retained the regional, feature and authorization qualifications."
+        },
+        {
+          "at": "2026-12-13T10:04:31.004443Z",
+          "outcome": "running",
+          "summary": "Cloud environment review started.",
+          "scope": "FedRAMP, Cloud provider and component scope, and regional AI availability."
+        },
+        {
+          "at": "2026-12-13T10:12:29.648Z",
+          "outcome": "no-change",
+          "summary": "Reviewed seven Cloud Environment and AI regional sections, with no factual changes. Supporting ES SOC remains open.",
+          "scope": "FedRAMP, Cloud regions, experience and premium services; Platform, ES and Observability AI regions. Verified registered reader answers and citations on both domains and in the offline HTML and printed PDF."
         }
       ],
-      "scope": "Both public domains, reopened offline HTML and printed PDFs retained the regional, feature and authorization qualifications."
+      "scope": "FedRAMP, Cloud regions, experience and premium services; Platform, ES and Observability AI regions. Verified registered reader answers and citations on both domains and in the offline HTML and printed PDF."
     },
     {
       "id": "version-release-watch",
@@ -2934,10 +2946,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "version-guidance-audit",
       "name": "Version Guidance Audit",
-      "lastAttempt": "2026-12-09T11:47:42.938061Z",
+      "lastAttempt": "2026-12-13T12:43:50.972671Z",
       "lastSuccess": "2026-12-03T11:57:48.943Z",
       "outcome": "blocked",
-      "summary": "The combined owner package is held for corrected report qualification.",
+      "summary": "Prepared Release and CSP integration; ES source access remains blocked.",
       "history": [
         {
           "at": "2026-09-24T12:45:24.855849+00:00",
@@ -3327,9 +3339,69 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "The combined owner package is held for corrected report qualification.",
           "scope": "Daily GitHub integration, retained issue history and reader citation checks. Independent source review remains due Thursday."
+        },
+        {
+          "at": "2026-12-10T11:34:43.304286Z",
+          "outcome": "running",
+          "summary": "Owner handoff and bounded independent review.",
+          "scope": "Public owner receipts, original export archive, independent preparation and edition-source comparison."
+        },
+        {
+          "at": "2026-12-10T11:44:47.255Z",
+          "outcome": "blocked",
+          "summary": "Queued owner evidence and bounded independent review; edition scope and SOC Advisor remain open.",
+          "scope": "Public owner receipts, original export archive, independent preparation and edition-source comparison."
+        },
+        {
+          "at": "2026-12-11T11:20:16.738144Z",
+          "outcome": "running",
+          "summary": "Reconciling the morning product reviews.",
+          "scope": "Daily GitHub handoff only; no independent source review."
+        },
+        {
+          "at": "2026-12-11T11:33:45Z",
+          "outcome": "blocked",
+          "summary": "Combined product review evidence is queued; five source sections and report qualification remain open.",
+          "scope": "Thirty-seven of forty-two owner sections assessed. Original archives checked; no independent source-review credit or Site publication."
+        },
+        {
+          "at": "2026-12-12T12:08:06.832362Z",
+          "outcome": "running",
+          "summary": "Reconciling the morning product reviews.",
+          "scope": "Daily GitHub handoff only; no independent source review."
+        },
+        {
+          "at": "2026-12-12T12:18:37.995845+00:00",
+          "outcome": "blocked",
+          "summary": "Owner evidence is queued while source and public-report gaps remain open.",
+          "scope": "Original export archives verified. Current report access failed on both public domains; Release review is missing and ES/CSP sections remain deferred."
+        },
+        {
+          "at": "2026-12-13T12:11:06.035969Z",
+          "outcome": "running",
+          "summary": "Reconciling dated owner reviews and prior integration work.",
+          "scope": "Sunday GitHub handoff only; independent source review remains Monday and Thursday."
+        },
+        {
+          "at": "2026-12-13T12:24:06.710279+00:00",
+          "outcome": "blocked",
+          "summary": "Owner evidence reconciled for a held integration; public report checks remain partial.",
+          "scope": "Sunday handoff: seven CSP rows reviewed; Release and ES gaps retained. Original export archives verified; combined validation and public reports remain required."
+        },
+        {
+          "at": "2026-12-13T12:43:50.972671Z",
+          "outcome": "running",
+          "summary": "Reconciling the held owner batch and separate source-access gaps.",
+          "scope": "Sunday handoff only. Seven CSP reviews retained; Release deferrals and missing ES review remain explicit. Source review, repository qualification and live delivery remain separate."
+        },
+        {
+          "at": "2026-12-13T12:53:04.061288+00:00",
+          "outcome": "blocked",
+          "summary": "Prepared Release and CSP integration; ES source access remains blocked.",
+          "scope": "Sunday handoff only. Seven CSP reviews retained; Release deferrals and missing ES review remain explicit. Source review, repository qualification and live delivery remain separate."
         }
       ],
-      "scope": "Daily GitHub integration, retained issue history and reader citation checks. Independent source review remains due Thursday."
+      "scope": "Sunday handoff only. Seven CSP reviews retained; Release deferrals and missing ES review remain explicit. Source review, repository qualification and live delivery remain separate."
     }
   ]
 };

@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import {isDeepStrictEqual} from 'node:util';
+import taskRuntime from '../../scripts/lib/task-runtime.cjs';
+
+const {sameAttemptStart} = taskRuntime;
 
 // Only these versioned Advisor decisions have a fail-closed reader contract.
 // A pause is delivery evidence for this query, never fresh source coverage.
@@ -51,12 +54,20 @@ export async function verifyPause(page, pause) {
 }
 
 // A combined handoff can include yesterday's copy of the same registered
-// reader assertion. The newer bound deferral owns current availability, but
-// must not swallow a different claim, source, answer, or same-day obligation.
-export function obsoletePauseDuplicate(question, recordedAt, registered, latest) {
+// reader assertion. A reused scheduler ID can also carry an older, bound
+// deferred obligation. Neither case may swallow a distinct question,
+// completed review, or a different same-day run.
+export function obsoletePauseDuplicate(question, recordedAt, registered, latest, prior) {
   const old = Date.parse(recordedAt);
-  if (!latest || !Number.isFinite(old) || !(old < latest.time) ||
-      !(ET.format(new Date(old)) < ET.format(new Date(latest.time)))) return false;
+  if (!latest?.bound || !Number.isFinite(old) || !(old < latest.time)) return false;
+  const priorDay = ET.format(new Date(old)) < ET.format(new Date(latest.time));
+  const a = Date.parse(prior?.startedAt), b = Date.parse(latest.startedAt);
+  const retry = prior?.bound && prior.disposition === 'deferred' &&
+    prior.watchId === latest.watchId && prior.taskId && prior.taskId === latest.taskId &&
+    prior.runId && prior.runId === latest.runId &&
+    Number.isFinite(a) && Number.isFinite(b) && a < b && a <= old && b >= old && b <= latest.time &&
+    !sameAttemptStart(prior.startedAt,latest.startedAt);
+  if (!priorDay && !retry) return false;
   const shape = q => [
     q.capabilityId,q.routeId,q.region,q.question,q.sourceId,q.claimIds,q.answer,
     q.reportAnswer,q.additionalCitationUrls
