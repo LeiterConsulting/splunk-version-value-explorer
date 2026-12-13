@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-12-11T09:58:19.313790Z",
-      "lastSuccess": "2026-12-11T10:04:34.496Z",
+      "lastAttempt": "2026-12-13T10:04:31.004443Z",
+      "lastSuccess": "2026-12-13T10:12:29.648Z",
       "outcome": "no-change",
-      "summary": "Seven primary Cloud Environment and AI regional sections reviewed with no product fact change. Supporting SOC Advisor remains deferred.",
+      "summary": "Reviewed seven Cloud Environment and AI regional sections, with no factual changes. Supporting ES SOC remains open.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -241,7 +241,7 @@ window.VersionCompassMaintenance = {
         {
           "at": "2026-10-22T12:01:34.045497Z",
           "outcome": "changed",
-          "summary": "Corrected São Paulo Premier Attack Analyzer scope and unsupported regulated hybrid exclusion; resolved current SOAR service-date discrepancy.",
+          "summary": "Corrected S\u00e3o Paulo Premier Attack Analyzer scope and unsupported regulated hybrid exclusion; resolved current SOAR service-date discrepancy.",
           "scope": "20 exact official URLs, 13 bounded consequential claim groups; historical verification not exhaustive. Scope review complete; candidate validation and publication recorded separately."
         },
         {
@@ -915,9 +915,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Seven primary Cloud Environment and AI regional sections reviewed with no product fact change. Supporting SOC Advisor remains deferred.",
           "scope": "FedRAMP, Cloud regions, experience and premium services, plus Platform, ES and Observability AI regional evidence."
+        },
+        {
+          "at": "2026-12-13T10:04:31.004443Z",
+          "outcome": "running",
+          "summary": "Cloud environment review started.",
+          "scope": "FedRAMP, Cloud provider and component scope, and regional AI availability."
+        },
+        {
+          "at": "2026-12-13T10:12:29.648Z",
+          "outcome": "no-change",
+          "summary": "Reviewed seven Cloud Environment and AI regional sections, with no factual changes. Supporting ES SOC remains open.",
+          "scope": "FedRAMP, Cloud regions, experience and premium services; Platform, ES and Observability AI regions. Verified registered reader answers and citations on both domains and in the offline HTML and printed PDF."
         }
       ],
-      "scope": "FedRAMP, Cloud regions, experience and premium services, plus Platform, ES and Observability AI regional evidence."
+      "scope": "FedRAMP, Cloud regions, experience and premium services; Platform, ES and Observability AI regions. Verified registered reader answers and citations on both domains and in the offline HTML and printed PDF."
     },
     {
       "id": "version-release-watch",
@@ -2115,7 +2127,7 @@ window.VersionCompassMaintenance = {
         {
           "at": "2026-10-06T10:01:21.290Z",
           "outcome": "running",
-          "summary": "Checking the complete maintained ES Editions evidence inventory and exact ES–SOAR pairing records for material entitlement, prerequisite, compatibility, pricing or release-stage changes.",
+          "summary": "Checking the complete maintained ES Editions evidence inventory and exact ES\u2013SOAR pairing records for material entitlement, prerequisite, compatibility, pricing or release-stage changes.",
           "scope": "All 20 maintained ES Editions official sources plus exact App for SOAR 8.7.0, SOAR Export 8.7.0, SOAR On-premises 8.7.0 and SOAR Cloud 8.7.0 records; five unresolved evidence questions; bounded highest-consequence entitlement, prerequisite, pairing and release-stage claims; canonical/adapter/database parity and available route/export checks."
         },
         {
@@ -3223,7 +3235,7 @@ window.VersionCompassMaintenance = {
         {
           "at": "2026-11-27T11:25:15.714083Z",
           "outcome": "running",
-          "summary": "Reconciling the three morning owners’ GitHub evidence and validation.",
+          "summary": "Reconciling the three morning owners\u2019 GitHub evidence and validation.",
           "scope": "Daily GitHub handoff only. Independent source review follows the standing Monday and Thursday cadence."
         },
         {
@@ -3283,7 +3295,7 @@ window.VersionCompassMaintenance = {
         {
           "at": "2026-12-04T11:35:24.793448Z",
           "outcome": "running",
-          "summary": "Reconciling today’s owner reviews and report evidence.",
+          "summary": "Reconciling today\u2019s owner reviews and report evidence.",
           "scope": "Daily GitHub handoff only. Original owner authorship and issue histories retained; no independent Guidance source-review credit."
         },
         {
