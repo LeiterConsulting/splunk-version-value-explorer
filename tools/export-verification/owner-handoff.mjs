@@ -44,7 +44,9 @@ for (const file of files) {
     bound &&= audit.execution?.taskId === execution.taskId && audit.execution?.schedulerRunId === execution.schedulerRunId &&
       sameAttemptStart(audit.execution?.startedAt,execution.startedAt);
   }
-  const receipt = {file,blob:git('rev-parse',head+':'+file),kind:run.kind,sourceAuditBindsAttempt:bound};
+  const receipt = {file,blob:git('rev-parse',head+':'+file),kind:run.kind,sourceAuditBindsAttempt:bound,
+    sourceAudits, nativeAttempt:bound ? {watchId,taskId:execution.taskId,runId:execution.schedulerRunId,
+      startedAt:execution.startedAt} : null};
   receipts.push(receipt);
   observations.push(...assessedSources(run,sourceAudits,caps,receipt));
   const attempt = {bound, watchId, taskId:execution.taskId, runId:execution.schedulerRunId, startedAt:execution.startedAt};

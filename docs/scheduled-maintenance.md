@@ -29,6 +29,14 @@ candidate export cannot supply missing same-attempt evidence. For real reader
 checks, use the Eastern date-effective registry and the instructions in
 [daily-surface-reviews.md](daily-surface-reviews.md).
 
+A scoped owner pull request retains an early handoff artifact after validating
+its changed receipt and before installing browsers. Use its owner, PR head,
+source-audit blobs, scheduler run ID, and exact start to locate the right work
+if later browser steps fail. This checkpoint does not establish scheduler
+completion, a reader pass, or permission to publish. The final reader artifact
+and unchanged qualification gates remain required. Pull-request preview checks
+and an independently dispatched live-origin diagnostic are not interchangeable.
+
 ## Review coverage and cadence
 
 The owner-authorized [Splunk 11.x preparation page](prep11.md) is covered by the existing Release Watch and Guidance Audit. Its public announcements, current preparation context and unconfirmed future requirements remain distinct. No additional schedule is created.
