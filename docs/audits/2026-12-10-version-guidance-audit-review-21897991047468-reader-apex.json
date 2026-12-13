@@ -1,0 +1,83 @@
+{
+  "origin": "https://versioncompass.com",
+  "revision": "content-6960342a752e4f0e5a223736",
+  "digest": "05d07085ea26fa93e7c50c7b620e9f79110f86cb512409f68fb2aeca65346997",
+  "checkedAt": "2026-12-10T11:41:09.402Z",
+  "checks": [
+    {
+      "routeId": "prep11",
+      "sections": [
+        "prep11.context-versioning"
+      ],
+      "expectations": [
+        {
+          "capabilityId": "prep11.context-versioning",
+          "question": "How should integrations distinguish Enterprise from Cloud starting with 10.6?",
+          "routeId": "prep11",
+          "region": "#prep11-update-list",
+          "sourceId": "prep11platformnews",
+          "answer": "use supported product-identification methods",
+          "claimIds": [
+            "prep11-news-versioning"
+          ],
+          "registryVersion": "1.5.4",
+          "sourceUrl": "https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html"
+        }
+      ],
+      "checkedAt": "2026-12-10T11:40:51.080Z",
+      "htmlSha256": "1b394187ca3482696c5b36ed8fb954558b39c08f709b902ca6c6c300aea55145",
+      "pdfSha256": "9d3fe209b56d63db2cafd8e39dc3ef5f30efd8d0349fe2607f7ad86e8dc54954",
+      "status": "passed"
+    },
+    {
+      "routeId": "advisor-conflict",
+      "sections": [
+        "advisor.soc-workflow"
+      ],
+      "expectations": [
+        {
+          "capabilityId": "advisor.soc-workflow",
+          "question": "Can I select the lower Cloud ES minimum when the aggregate and detailed workflow guides disagree?",
+          "routeId": "advisor-conflict",
+          "region": "#advisor-result",
+          "answer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+          "reportAnswer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+          "claimIds": [
+            "ai-es-soc"
+          ],
+          "sourceId": "aiEsAgents88",
+          "registryVersion": "1.5.4",
+          "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+        }
+      ],
+      "status": "failed",
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'needs_review'\n- 'conflicting'\n"
+    },
+    {
+      "routeId": "editions",
+      "sections": [
+        "es-editions.licensing"
+      ],
+      "expectations": [
+        {
+          "capabilityId": "es-editions.licensing",
+          "question": "Does buying ES increase ingest capacity, and how long are the edition trials?",
+          "routeId": "editions",
+          "region": "#note-licensing",
+          "answer": "ES is used with Splunk Enterprise or Cloud Platform and does not add ingestion capacity.",
+          "reportAnswer": "ES is used with Splunk Enterprise or Cloud Platform and does not add ingestion capacity.",
+          "claimIds": [
+            "es-editions.licensing"
+          ],
+          "sourceId": "licensing88",
+          "registryVersion": "1.5.4",
+          "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/licensing-for-splunk-enterprise-security"
+        }
+      ],
+      "checkedAt": "2026-12-10T11:41:04.885Z",
+      "htmlSha256": "1e6f940781e3cc52cf323c3f7e2f9b4a0814f7e1220971d792eac3ff39346636",
+      "pdfSha256": "f7aae1bff1413698415e96bd9a117ae27b07d3c4429a29131c82c559420f248b",
+      "status": "passed"
+    }
+  ]
+}
