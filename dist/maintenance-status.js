@@ -241,7 +241,7 @@ window.VersionCompassMaintenance = {
         {
           "at": "2026-10-22T12:01:34.045497Z",
           "outcome": "changed",
-          "summary": "Corrected S\u00e3o Paulo Premier Attack Analyzer scope and unsupported regulated hybrid exclusion; resolved current SOAR service-date discrepancy.",
+          "summary": "Corrected São Paulo Premier Attack Analyzer scope and unsupported regulated hybrid exclusion; resolved current SOAR service-date discrepancy.",
           "scope": "20 exact official URLs, 13 bounded consequential claim groups; historical verification not exhaustive. Scope review complete; candidate validation and publication recorded separately."
         },
         {
@@ -2127,7 +2127,7 @@ window.VersionCompassMaintenance = {
         {
           "at": "2026-10-06T10:01:21.290Z",
           "outcome": "running",
-          "summary": "Checking the complete maintained ES Editions evidence inventory and exact ES\u2013SOAR pairing records for material entitlement, prerequisite, compatibility, pricing or release-stage changes.",
+          "summary": "Checking the complete maintained ES Editions evidence inventory and exact ES–SOAR pairing records for material entitlement, prerequisite, compatibility, pricing or release-stage changes.",
           "scope": "All 20 maintained ES Editions official sources plus exact App for SOAR 8.7.0, SOAR Export 8.7.0, SOAR On-premises 8.7.0 and SOAR Cloud 8.7.0 records; five unresolved evidence questions; bounded highest-consequence entitlement, prerequisite, pairing and release-stage claims; canonical/adapter/database parity and available route/export checks."
         },
         {
@@ -2982,10 +2982,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "version-guidance-audit",
       "name": "Version Guidance Audit",
-      "lastAttempt": "2026-12-12T12:08:06.832362Z",
+      "lastAttempt": "2026-12-13T12:11:06.035969Z",
       "lastSuccess": "2026-12-03T11:57:48.943Z",
       "outcome": "blocked",
-      "summary": "Owner evidence is queued while source and public-report gaps remain open.",
+      "summary": "Owner evidence reconciled for a held integration; public report checks remain partial.",
       "history": [
         {
           "at": "2026-09-24T12:45:24.855849+00:00",
@@ -3235,7 +3235,7 @@ window.VersionCompassMaintenance = {
         {
           "at": "2026-11-27T11:25:15.714083Z",
           "outcome": "running",
-          "summary": "Reconciling the three morning owners\u2019 GitHub evidence and validation.",
+          "summary": "Reconciling the three morning owners’ GitHub evidence and validation.",
           "scope": "Daily GitHub handoff only. Independent source review follows the standing Monday and Thursday cadence."
         },
         {
@@ -3295,7 +3295,7 @@ window.VersionCompassMaintenance = {
         {
           "at": "2026-12-04T11:35:24.793448Z",
           "outcome": "running",
-          "summary": "Reconciling today\u2019s owner reviews and report evidence.",
+          "summary": "Reconciling today’s owner reviews and report evidence.",
           "scope": "Daily GitHub handoff only. Original owner authorship and issue histories retained; no independent Guidance source-review credit."
         },
         {
@@ -3411,9 +3411,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Owner evidence is queued while source and public-report gaps remain open.",
           "scope": "Original export archives verified. Current report access failed on both public domains; Release review is missing and ES/CSP sections remain deferred."
+        },
+        {
+          "at": "2026-12-13T12:11:06.035969Z",
+          "outcome": "running",
+          "summary": "Reconciling dated owner reviews and prior integration work.",
+          "scope": "Sunday GitHub handoff only; independent source review remains Monday and Thursday."
+        },
+        {
+          "at": "2026-12-13T12:24:06.710279+00:00",
+          "outcome": "blocked",
+          "summary": "Owner evidence reconciled for a held integration; public report checks remain partial.",
+          "scope": "Sunday handoff: seven CSP rows reviewed; Release and ES gaps retained. Original export archives verified; combined validation and public reports remain required."
         }
       ],
-      "scope": "Original export archives verified. Current report access failed on both public domains; Release review is missing and ES/CSP sections remain deferred."
+      "scope": "Sunday handoff: seven CSP rows reviewed; Release and ES gaps retained. Original export archives verified; combined validation and public reports remain required."
     }
   ]
 };

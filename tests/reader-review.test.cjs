@@ -225,7 +225,7 @@ test('an unchanged older selected package can pass visitor checks without formal
   assert.equal(summarizeReaderDelivery(report,{status:'readback-matched',sourceCommit,publishedAt:'2026-11-25T14:00:00Z'},daily,now).status,'unverified');
 });
 
-test('historical proof keeps the citation mapped by its own receipt registry', () => {
+test('retired historical citation stays in its receipt without entering the active projection', () => {
   const current = {...cap, sources: [{id:'new-source',url:'https://example.org/current'}]};
   const documents = {
     'content/automation-coverage.json': {registryVersion:'1.5.4',capabilities:[current]},
@@ -234,6 +234,7 @@ test('historical proof keeps the citation mapped by its own receipt registry', (
   };
   const load = file => Buffer.from(JSON.stringify(documents[file]));
   const result = inventory('.', {readBytes:load,list:()=>['history-coverage.json']});
-  assert.equal(result.proofs[0].sourceUrl,cap.sources.find(s=>s.id===proof.sourceId).url);
-  assert.equal(result.proofs[0].checkedAt,checkedAt);
+  assert.equal(result.proofs.length,0);
+  assert.equal(documents['docs/audits/history-coverage.json'].coverage[0].readerReview.sourceId,proof.sourceId);
+  assert.equal(documents['docs/audits/history-coverage.json'].coverage[0].readerReview.checkedAt,checkedAt);
 });

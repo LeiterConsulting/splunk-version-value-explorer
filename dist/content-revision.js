@@ -1,1 +1,1 @@
-window.VersionCompassRevision = {"id":"vc-a7edbbe63222ad1c","publication":"2026-12-12"};
+window.VersionCompassRevision = {"id":"vc-947a8fdc06725bba","publication":"2026-12-13"};
