@@ -55,7 +55,7 @@
       "exact.kvstore-defaults",
       "exact.uf106-useack-default"
     ],
-    "qualification": "All 29 current primary rows received a fresh registered-source comparison. The saved prompt says 27, while current registry 1.5.4 contains 29. Current-occurrence reader proof is missing in this runner, so every row remains incomplete pending the owner workflow; semantic gaps remain separately explicit."
+    "qualification": "All 29 current primary rows received a fresh registered-source comparison. The saved prompt says 27, while registry 1.5.4 contains 29. The exact candidate passed its Chromium, reopened offline HTML and real PDF reader checks. Both admitted public hosts still show the December 9 publication, so every row remains incomplete for live delivery; Advisor semantic gaps remain separately explicit."
   },
   "baseline": {
     "mainCommit": "177e4c9f9f282b656029bd1463ccb22fff141f2e",
@@ -174,44 +174,99 @@
   },
   "issueTableReadback": {
     "file": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-issue-table-readback.json",
-    "status": "incomplete",
+    "status": "rows-read-with-publisher-contradiction",
     "publisherArticlesReached": 4,
-    "itemizedRowsObserved": 0,
-    "qualification": "The four required issue articles returned HTTP 200, but their initial HTML exposed no itemized issue rows. Browser extraction failed because this runner lacked working Playwright engines. Last-confirmed rows remain historical; Enterprise and SOAR are deferred."
+    "itemizedRowSetsObserved": 4,
+    "workflowArtifact": {
+      "workflowRunId": 49087152481,
+      "headCommit": "442ab18d34d61a314993a2facd60ea9f2ed4f1c8",
+      "artifactId": 16664852175,
+      "artifactName": "release-issue-tables-49087152481-1",
+      "artifactDigest": "sha256:43233d900a377342d04d0349b1e7902c43ebeb0a19255020e09eb981c1de2b55"
+    },
+    "qualification": "The local Chromium/WebKit attempts failed before launch after all four publisher articles returned substantive HTTP 200 bodies whose initial HTML omitted the itemized rows. The exact-head owner workflow then recovered all four required row sets through the public issue-data widgets with WebKit. Enterprise 10.6.2 confirms the useACK fix rows and SPL-313522; SOAR 8.8 confirms PSAAS-37235 and PSAAS-36070/36084. The SOAR fixed page still carries an 8.7.0 introduction beneath its 8.8.0 release heading, so that publisher contradiction remains explicit."
   },
   "readerEvidence": {
-    "status": "failed-current-occurrence",
-    "expectedRevision": "content-6960342a752e4f0e5a223736",
-    "samePublication": false,
+    "status": "candidate-passed-public-hosts-failed-visible-region",
+    "expectedLiveRevision": "content-6960342a752e4f0e5a223736",
+    "candidate": {
+      "workflowRunId": 49087152481,
+      "workflowName": "Verify owner sources and public reports",
+      "headCommit": "442ab18d34d61a314993a2facd60ea9f2ed4f1c8",
+      "baseCommit": "177e4c9f9f282b656029bd1463ccb22fff141f2e",
+      "artifactId": 16665051528,
+      "artifactName": "owner-review-version-release-watch-49087152481-1",
+      "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8",
+      "checkedAt": "2026-12-13T08:31:48.423Z",
+      "origin": "http://127.0.0.1:4173",
+      "revision": "content-42aa43448ea1bfdae24d7a34",
+      "digest": "05d07085ea26fa93e7c50c7b620e9f79110f86cb512409f68fb2aeca65346997",
+      "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+      "routeChecks": 25,
+      "passed": 25,
+      "preflight": {
+        "status": "passed",
+        "proof": "diagnostic-only",
+        "startedAt": "2026-12-13T08:28:13.337Z",
+        "completedAt": "2026-12-13T08:28:13.666Z",
+        "chromiumVersion": "141.0.7390.37",
+        "offlineHtml": true,
+        "pdfText": true
+      }
+    },
     "origins": [
       {
         "origin": "https://versioncompass.com",
         "path": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-        "sha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523"
+        "sha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
+        "status": "failed-visible-region",
+        "checkedAt": "2026-12-13T08:35:00.000Z",
+        "htmlSha256": null,
+        "pdfSha256": null
       },
       {
         "origin": "https://www.versioncompass.com",
         "path": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-        "sha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2"
+        "sha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
+        "status": "failed-visible-region",
+        "checkedAt": "2026-12-13T08:35:00.000Z",
+        "htmlSha256": null,
+        "pdfSha256": null
       }
     ],
-    "qualification": "Both public-origin attempts failed before navigation because the browser executable was unavailable. No offline HTML or real PDF was produced locally. Prior receipts are preserved but do not supply current-occurrence completion credit."
+    "qualification": "Both public origins were checked separately and each showed the admitted December 9 Enterprise report instead of the staged Observability November route. The exact candidate passed 25 Chromium route checks, independently reopened HTML and real PDF generation, with per-route hashes, but it is not live on either public host. No section receives public-host completion credit."
   },
   "observabilityNovember": {
-    "status": "source-assessed-reader-deferred",
+    "status": "source-and-candidate-assessed-live-deferred",
     "sourceUrl": "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier",
     "sourceRetrievedAt": "2026-12-13T08:04:25.674Z",
-    "qualification": "The host-based comparison was read in full. Both editions include unified metrics, events, logs and traces plus Observability Logs, AI-assisted troubleshooting and Agent Observability. Premier adds DB Monitoring, Secure Application, Synthetics, RUM/Session Replay, Business Journeys/DEA, Remediation Agent and AI Agent Evaluation. Minimum host orders are 60 Essentials and 30 Premier. The source says log migration is not required; it does not establish tenant enablement, realm availability or an instrumentation upgrade. The exact citation is the Splunk edition-comparison URL above. Current-occurrence #benefit-grid live/offline/PDF proof remains pending."
+    "qualification": "The host-based comparison was read in full. Both editions include unified metrics, events, logs and traces plus Observability Logs, AI-assisted troubleshooting and Agent Observability. Premier adds DB Monitoring, Secure Application, Synthetics, RUM/Session Replay, Business Journeys/DEA, Remediation Agent and AI Agent Evaluation. Minimum host orders are 60 Essentials and 30 Premier. The source says log migration is not required; it does not establish tenant enablement, realm availability or an instrumentation upgrade. The exact citation is the Splunk edition-comparison URL above. The exact candidate rendered #benefit-grid correctly in Chromium, reopened offline HTML and the real PDF; both admitted public hosts still lack that route, so live verification remains deferred.",
+    "candidateReadback": {
+      "routeId": "observability-november",
+      "checkedAt": "2026-12-13T08:31:44.946Z",
+      "revision": "content-42aa43448ea1bfdae24d7a34",
+      "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+      "htmlSha256": "4ec8fe3693026dc73c1baf7f1654a5eeed0d51f80fa30ab320cf75cd8425ef32",
+      "pdfSha256": "615492478ab09cec6c2e6b740cd47124cc4c19be95b5950a736460e3a9415219",
+      "status": "passed",
+      "visibleRegion": "#benefit-grid"
+    },
+    "publicReadback": {
+      "checkedAt": "2026-12-13T08:35:00.000Z",
+      "apex": "failed-visible-region",
+      "www": "failed-visible-region",
+      "qualification": "Both admitted live hosts fell back to Enterprise 9.4 → 10.4; the staged host-edition answer and exact edition-comparison citation are not yet live."
+    }
   },
   "releaseRecovery": {
-    "status": "partial",
-    "qualification": "The four previously open Release Guide paths were freshly assessed. Cloud and ES have itemized current rows in accessible official bodies. Enterprise and SOAR publisher articles were reachable but omitted required itemized rows; their historical issue evidence remains last-confirmed rather than refreshed. Patch applicability and Cloud quarterly issue scope were assessed separately, with no invented patch mapping or deployment scope."
+    "status": "source-complete-reader-deferred",
+    "qualification": "The four previously open Release Guide source paths were freshly assessed. Enterprise and SOAR itemized rows were recovered by the exact-head workflow after the publisher articles themselves exposed only limited initial HTML. Enterprise 10.6.2 issue rows now confirm the registered useACK and SPL-313522 evidence. SOAR 8.8 rows confirm the registered bridge and watchdog issues while preserving the 8.7.0 introduction contradiction. Cloud SPL-313801 remains separate from maintenance-patch applicability: no patch mapping or deployment scope was invented. Candidate HTML/PDF checks passed, while both public hosts still show the admitted December 9 publication."
   },
   "scopeOutcomes": [
     {
       "capabilityId": "prep11.discovery",
       "disposition": "deferred",
-      "qualification": "Fresh 10.6 release and platform channels still name 10.6. The Cisco AI POD article was denied to the direct runner (403), while the official indexed article exposed the Self-managed Splunk AI section and did not announce Enterprise 11.x. No qualifying version-specific 11.x release notice was found in the bounded official-channel search; this does not prove universal absence or future compatibility. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "Fresh 10.6 release and platform channels still name 10.6. The Cisco AI POD article was denied to the direct runner (403), while the official indexed article exposed the Self-managed Splunk AI section and did not announce Enterprise 11.x. No qualifying version-specific 11.x release notice was found in the bounded official-channel search; this does not prove universal absence or future compatibility. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:37.021Z",
       "assessedAt": "2026-12-13T08:03:00.000Z",
@@ -248,33 +303,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -289,14 +344,28 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Release introduction; upgrade and system-requirement links",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:27.109Z",
+        "status": "candidate-passed-public-live-missing"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "prep11",
+        "checkedAt": "2026-12-13T08:31:27.109Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "20c9fbca568ffdb595685768f237ee0a69e8debeec518e44bf7e9e57b54b9a8d",
+        "pdfSha256": "fbab739f1bcaf35f995e2ae06746b7d2bf283ba4561ac52db9fe602d134109b3",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "prep11.operator",
       "disposition": "deferred",
-      "qualification": "Help compatibility: SOK 3.2.0, Sep 24, Kubernetes 1.32–1.37, Enterprise 10.0.12–10.6.0. Project changelog: 3.2.0, Sep 8, K8s 1.32–1.36, and the named Enterprise 10.6.0 row. Both reference the revised queue-secret mechanism. Help gives upgrade order; no future tuple is endorsed. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "Help compatibility: SOK 3.2.0, Sep 24, Kubernetes 1.32–1.37, Enterprise 10.0.12–10.6.0. Project changelog: 3.2.0, Sep 8, K8s 1.32–1.36, and the named Enterprise 10.6.0 row. Both reference the revised queue-secret mechanism. Help gives upgrade order; no future tuple is endorsed. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:43.310Z",
       "assessedAt": "2026-12-13T08:03:15.000Z",
@@ -333,33 +402,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -374,14 +443,28 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "SOK to Splunk Enterprise version compatibility; Upgrade path guidance",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:27.109Z",
+        "status": "candidate-passed-public-live-missing"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "prep11",
+        "checkedAt": "2026-12-13T08:31:27.109Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "20c9fbca568ffdb595685768f237ee0a69e8debeec518e44bf7e9e57b54b9a8d",
+        "pdfSha256": "fbab739f1bcaf35f995e2ae06746b7d2bf283ba4561ac52db9fe602d134109b3",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "prep11.architecture",
       "disposition": "deferred",
-      "qualification": "The operator deployment and storage sections mandate production SmartStore, with local persistent storage for hot buckets and cache. Resilience and Scaling makes Kubernetes responsible for manager recovery rather than an active/standby manager pair. These are present Operator architecture and recovery statements, not future release requirements. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "The operator deployment and storage sections mandate production SmartStore, with local persistent storage for hot buckets and cache. Resilience and Scaling makes Kubernetes responsible for manager recovery rather than an active/standby manager pair. These are present Operator architecture and recovery statements, not future release requirements. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:43.483Z",
       "assessedAt": "2026-12-13T08:03:30.000Z",
@@ -411,33 +494,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -452,14 +535,28 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Deployment Options; Storage Considerations; Application Lifecycle Management / App Framework / Premium Apps; Resilience and Scaling",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:27.109Z",
+        "status": "candidate-passed-public-live-missing"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "prep11",
+        "checkedAt": "2026-12-13T08:31:27.109Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "20c9fbca568ffdb595685768f237ee0a69e8debeec518e44bf7e9e57b54b9a8d",
+        "pdfSha256": "fbab739f1bcaf35f995e2ae06746b7d2bf283ba4561ac52db9fe602d134109b3",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "prep11.app-delivery",
       "disposition": "deferred",
-      "qualification": "Application Lifecycle Management: the App Framework obtains app packages from external object storage and stages/deploys them by scope. It does not validate package contents or versions. The Premium Apps section gives separate ES package delivery to search and index tiers. Neither commits future premium app support. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "Application Lifecycle Management: the App Framework obtains app packages from external object storage and stages/deploys them by scope. It does not validate package contents or versions. The Premium Apps section gives separate ES package delivery to search and index tiers. Neither commits future premium app support. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:43.483Z",
       "assessedAt": "2026-12-13T08:03:45.000Z",
@@ -489,33 +586,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -530,14 +627,28 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Deployment Options; Storage Considerations; Application Lifecycle Management / App Framework / Premium Apps; Resilience and Scaling",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:27.109Z",
+        "status": "candidate-passed-public-live-missing"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "prep11",
+        "checkedAt": "2026-12-13T08:31:27.109Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "20c9fbca568ffdb595685768f237ee0a69e8debeec518e44bf7e9e57b54b9a8d",
+        "pdfSha256": "fbab739f1bcaf35f995e2ae06746b7d2bf283ba4561ac52db9fe602d134109b3",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "prep11.workload",
       "disposition": "deferred",
-      "qualification": "The versioned 10.6 modes table gives Advanced mode only with writable CPU and memory cgroup controllers and includes pools/categories and workload rules. Basic mode has admission rules only. The Kubernetes section documents allow_basic fallback and its false default. This is 10.6 behavior. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "The versioned 10.6 modes table gives Advanced mode only with writable CPU and memory cgroup controllers and includes pools/categories and workload rules. Basic mode has admission rules only. The Kubernetes section documents allow_basic fallback and its false default. This is 10.6 behavior. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:43.845Z",
       "assessedAt": "2026-12-13T08:04:00.000Z",
@@ -567,33 +678,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -608,14 +719,28 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Workload management modes",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:27.109Z",
+        "status": "candidate-passed-public-live-missing"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "prep11",
+        "checkedAt": "2026-12-13T08:31:27.109Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "20c9fbca568ffdb595685768f237ee0a69e8debeec518e44bf7e9e57b54b9a8d",
+        "pdfSha256": "fbab739f1bcaf35f995e2ae06746b7d2bf283ba4561ac52db9fe602d134109b3",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "prep11.cloud-option",
       "disposition": "deferred",
-      "qualification": "Lantern separately addresses staffed ownership and workforce planning, two-way communications, and transition of staff once the cloud service takes over infrastructure work. This is a migration readiness option and does not assert a region, service release, or customer entitlement. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "Lantern separately addresses staffed ownership and workforce planning, two-way communications, and transition of staff once the cloud service takes over infrastructure work. This is a migration readiness option and does not assert a region, service release, or customer entitlement. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:44.194Z",
       "assessedAt": "2026-12-13T08:04:15.000Z",
@@ -645,33 +770,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -686,14 +811,28 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Organizational readiness guide: staffing plan, communications plan and post-migration staffing transition plan",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:27.109Z",
+        "status": "candidate-passed-public-live-missing"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "prep11",
+        "checkedAt": "2026-12-13T08:31:27.109Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "20c9fbca568ffdb595685768f237ee0a69e8debeec518e44bf7e9e57b54b9a8d",
+        "pdfSha256": "fbab739f1bcaf35f995e2ae06746b7d2bf283ba4561ac52db9fe602d134109b3",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "prep11.context-versioning",
       "disposition": "deferred",
-      "qualification": "Keep Apps and Integrations Ready for Updated Versioning: starting with 10.6, use supported deployment product identification and check consumers that assume a particular version format; a version string alone no longer determines Cloud versus Enterprise. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "Keep Apps and Integrations Ready for Updated Versioning: starting with 10.6, use supported deployment product identification and check consumers that assume a particular version format; a version string alone no longer determines Cloud versus Enterprise. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:37.021Z",
       "assessedAt": "2026-12-13T08:04:30.000Z",
@@ -723,33 +862,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -764,14 +903,28 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Keep Apps and Integrations Ready for Updated Versioning",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:27.109Z",
+        "status": "candidate-passed-public-live-missing"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "prep11",
+        "checkedAt": "2026-12-13T08:31:27.109Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "20c9fbca568ffdb595685768f237ee0a69e8debeec518e44bf7e9e57b54b9a8d",
+        "pdfSha256": "fbab739f1bcaf35f995e2ae06746b7d2bf283ba4561ac52db9fe602d134109b3",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "prep11.context-ai",
       "disposition": "deferred",
-      "qualification": "The registered Cisco Newsroom article again returned HTTP 403 with the same Site Unavailable body. The current main registry's prospective December 10 Help replacements were both retrieved: the Cisco AI POD page names the supported self-managed stack and the AI Tier page keeps AI Toolkit and Assistant limits separate. This bounded comparison does not establish Enterprise 11.x requirements, universal availability, or delivery of planned features; the direct registered denial remains visible. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "The registered Cisco Newsroom article again returned HTTP 403 with the same Site Unavailable body. The current main registry's prospective December 10 Help replacements were both retrieved: the Cisco AI POD page names the supported self-managed stack and the AI Tier page keeps AI Toolkit and Assistant limits separate. This bounded comparison does not establish Enterprise 11.x requirements, universal availability, or delivery of planned features; the direct registered denial remains visible. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:47.761Z",
       "assessedAt": "2026-12-13T08:04:45.000Z",
@@ -808,33 +961,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -849,8 +1002,8 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Version compatibility",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:27.109Z",
+        "status": "candidate-passed-public-live-missing"
       },
       "additionalReaderReviews": [
         {
@@ -868,12 +1021,26 @@
           "checkedAt": "2026-12-13T08:02:31.000Z",
           "status": "failed-before-navigation-current-occurrence"
         }
-      ]
+      ],
+      "candidateReaderEvidence": {
+        "routeId": "prep11",
+        "checkedAt": "2026-12-13T08:31:27.109Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "20c9fbca568ffdb595685768f237ee0a69e8debeec518e44bf7e9e57b54b9a8d",
+        "pdfSha256": "fbab739f1bcaf35f995e2ae06746b7d2bf283ba4561ac52db9fe602d134109b3",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
+      }
     },
     {
       "capabilityId": "advisor.agent-mode",
       "disposition": "deferred",
-      "qualification": "All registered 2.3.6 installation, About, Agent Mode, Model Runtime, Cloud Connected and known-issue sections were read. The Agent Mode page describes Cloud Connected availability, while the Cloud Connected installation page says 2.2.0–2.3.6 are unsupported and points to 2.1.1 without Agent Mode. Model Runtime, region, admin enablement and inbound 8089/certificate prerequisites remain feature-specific. Product availability remains unresolved where the publisher is silent or contradictory. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "All registered 2.3.6 installation, About, Agent Mode, Model Runtime, Cloud Connected and known-issue sections were read. The Agent Mode page describes Cloud Connected availability, while the Cloud Connected installation page says 2.2.0–2.3.6 are unsupported and points to 2.1.1 without Agent Mode. Model Runtime, region, admin enablement and inbound 8089/certificate prerequisites remain feature-specific. Product availability remains unresolved where the publisher is silent or contradictory. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:49.641Z",
       "assessedAt": "2026-12-13T08:05:00.000Z",
@@ -938,40 +1105,54 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "advisor-agent-gap",
+        "checkedAt": "2026-12-13T08:31:27.478Z",
+        "status": "passed",
+        "scopeOutcome": "verified-pause",
+        "sourceReviewCredit": false,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "8ea2067e2319b1498023018d1d1cfa9fec74995bea35abdf5402e928b7dee63f",
+        "pdfSha256": "974e3f021c974a5cb1a5400d02cdd7519d0c080fb52a28e947aec68db9db17eb",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "advisor.itsi-versions",
       "disposition": "deferred",
-      "qualification": "The About page documents ITSI 5.0.0+, MCP 1.2.1+ and SAIA 2.2.0+. The installation page’s base-assistant region table includes Dublin, but it does not announce ITSI subagent rollout there. The three minimums do not prove a supported complete pairing or feature-region availability. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "The About page documents ITSI 5.0.0+, MCP 1.2.1+ and SAIA 2.2.0+. The installation page’s base-assistant region table includes Dublin, but it does not announce ITSI subagent rollout there. The three minimums do not prove a supported complete pairing or feature-region availability. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:48.537Z",
       "assessedAt": "2026-12-13T08:05:15.000Z",
@@ -1008,40 +1189,54 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "advisor-prerequisites",
+        "checkedAt": "2026-12-13T08:31:31.111Z",
+        "status": "passed",
+        "scopeOutcome": "verified-pause",
+        "sourceReviewCredit": false,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "e498f82c3acad7ba76b9026e8cefcd4b62c7309acb6487e20e9a010c405c1db8",
+        "pdfSha256": "1369bbd12c34f98623f6b9bd6e2acd00a7e5dad7b4921a281147e5589e3d64f7",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "exact.identity",
       "disposition": "deferred",
-      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:51.028Z",
       "assessedAt": "2026-12-13T08:05:45.000Z",
@@ -1104,33 +1299,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -1146,14 +1341,28 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "9.4 release headings; 9.4.3 filterType default and later documentation visibility",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:31.406Z",
+        "status": "candidate-passed-public-live-missing"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "exact-cross-line",
+        "checkedAt": "2026-12-13T08:31:31.406Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "d8fe3a1fb01736176af15f37715eaada62c3a557ae98400d1bcbe6773aeccdc0",
+        "pdfSha256": "695365c02b205f00aed0eecacac1e5a81bf8aa876029253d7212869a4bda8d20",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "exact.capabilities",
       "disposition": "deferred",
-      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:53.255Z",
       "assessedAt": "2026-12-13T08:06:00.000Z",
@@ -1251,33 +1460,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -1294,14 +1503,28 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "9.4 release headings; 9.4.3 filterType default and later documentation visibility",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:31.694Z",
+        "status": "candidate-passed-public-live-missing"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "exact-docs",
+        "checkedAt": "2026-12-13T08:31:31.694Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "ec8b4b309235d1df429da65a2b9ccd79c5120e379103d9c917c3d56d7ffd12b9",
+        "pdfSha256": "0df5864aa1fc99caaff9dbc273c015f4d09df21f5c0bb3ceb6ee34689594d160",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "exact.branch-security",
       "disposition": "deferred",
-      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:51.028Z",
       "assessedAt": "2026-12-13T08:06:15.000Z",
@@ -1361,33 +1584,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -1405,14 +1628,28 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Product Status; CVE-2026-76288 Description and Mitigations. Other CVEs are outside this pilot.",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:32.652Z",
+        "status": "candidate-passed-public-live-missing"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "exact-backport",
+        "checkedAt": "2026-12-13T08:31:32.652Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "88906944a530c5432e5f23120b11497985da9584a814208c414ba3c7aa4d4a30",
+        "pdfSha256": "97d4e65da88e59c855b196db3cb7f15635909365a1124dde747a8d7a38d62cf3",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "exact.uf-useack",
       "disposition": "deferred",
-      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:50.666Z",
       "assessedAt": "2026-12-13T08:06:30.000Z",
@@ -1452,33 +1689,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -1494,14 +1731,28 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Important: UF 10.4.2 warning; fixed in UF 10.4.3; receiver acknowledgements",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:32.932Z",
+        "status": "candidate-passed-public-live-missing"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "exact-uf",
+        "checkedAt": "2026-12-13T08:31:32.932Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "dae7a3b04eed8794878b9ff0a41522dadfae842f291326d09b479f12b1de2ac1",
+        "pdfSha256": "f5bff33e9315e49636f2e3fb2fe2e0c6e27da3c0ff3d7dcc329b3fe06581b8fd",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "exact.uncertainty-parity",
       "disposition": "deferred",
-      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:53.640Z",
       "assessedAt": "2026-12-13T08:06:45.000Z",
@@ -1558,33 +1809,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -1600,14 +1851,28 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Splunk has removed support for versions 1.0 and 1.1 of TLS; Enterprise component, all operating systems, introduced 10.4",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:33.239Z",
+        "status": "candidate-passed-public-live-missing"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "exact-conflict",
+        "checkedAt": "2026-12-13T08:31:33.239Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "5d1b87ba689f32bfbb66ceda73dc075901c877a153220d81d32a5f32ac7f5294",
+        "pdfSha256": "3613aa2063fc9bb3635f159776a6f546a51e03b569f3568972970c8f3ad32630",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "ai.discovery",
       "disposition": "deferred",
-      "qualification": "The registered SAIA About section separates SPL assistance from its ITSI subagent. The current ES 8.8 offerings table exposes Detection Builder, Threat Graph and other separately qualified agents; both previous agentic-capabilities URLs returned 404. The Observability Assistant Availability and Data sharing sections and the separate RCA article distinguish conversational access from alert-triggered investigation with metric and opt-in limits. The checked channels supply no new admission for the directory; neither the POD announcement nor base-assistant availability establishes rollout of an individual agent. The separately read 2.4 release table describes core SPL on supported High offerings and expressly excludes Agent Mode there. It does not unconditionally admit new customer capabilities. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "The registered SAIA About section separates SPL assistance from its ITSI subagent. The current ES 8.8 offerings table exposes Detection Builder, Threat Graph and other separately qualified agents; both previous agentic-capabilities URLs returned 404. The Observability Assistant Availability and Data sharing sections and the separate RCA article distinguish conversational access from alert-triggered investigation with metric and opt-in limits. The checked channels supply no new admission for the directory; neither the POD announcement nor base-assistant availability establishes rollout of an individual agent. The separately read 2.4 release table describes core SPL on supported High offerings and expressly excludes Agent Mode there. It does not unconditionally admit new customer capabilities. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:54.525Z",
       "assessedAt": "2026-12-13T08:07:00.000Z",
@@ -1658,33 +1923,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -1699,14 +1964,28 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage and Response, Malware/Phishing and SOP agents; agentic chat model note",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:33.556Z",
+        "status": "candidate-passed-public-live-missing"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "ai-overview",
+        "checkedAt": "2026-12-13T08:31:33.556Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "866ec420419498310f9f9ab9f719bea886afe49d35f7851911bc88aec434a447",
+        "pdfSha256": "088d8ac795c5d55a183d69dedd3b931a642bf474651d10aa4e8f2b30414b76d3",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "ai.saia-itsi",
       "disposition": "deferred",
-      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:49.641Z",
       "assessedAt": "2026-12-13T08:07:15.000Z",
@@ -1793,33 +2072,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -1836,14 +2115,28 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Requirements; features; ITSI subagent; where the assistant runs",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:33.842Z",
+        "status": "candidate-passed-public-live-missing"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "ai-itsi",
+        "checkedAt": "2026-12-13T08:31:33.842Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "e9859c48440733267d17b98f80bad1ae8ccebeeae3723311f5c3f569fb21b214",
+        "pdfSha256": "7e3507b2c9c11fdfeee392254105086fc1d68963dba2757a26187da0a3bc22fa",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "ai.observability-capabilities",
       "disposition": "deferred",
-      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:54.969Z",
       "assessedAt": "2026-12-13T08:07:30.000Z",
@@ -1904,33 +2197,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -1945,8 +2238,8 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Availability; supported realms and product areas; access; context limitations; data sharing and use",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:34.135Z",
+        "status": "candidate-passed-public-live-missing"
       },
       "additionalReaderReviews": [
         {
@@ -1964,12 +2257,26 @@
           "checkedAt": "2026-12-13T08:02:31.000Z",
           "status": "failed-before-navigation-current-occurrence"
         }
-      ]
+      ],
+      "candidateReaderEvidence": {
+        "routeId": "ai-observability-assistant",
+        "checkedAt": "2026-12-13T08:31:34.135Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "df438ded39bc03de1740f4a9673c82a47d47ea1db4fb27ae99fab923664df620",
+        "pdfSha256": "8dc048cabf089c98d5f5cda5c91ec82b41f741ba184709a894188ad578bbe7a1",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
+      }
     },
     {
       "capabilityId": "release-guide.enterprise",
       "disposition": "deferred",
-      "qualification": "The 10.6 release and upgrade headings were retrieved. The current download selector separately lists 10.6.2.5 build b07ce3b48d58 with Windows, Linux and macOS packages. The fixed and known issue articles were successfully reached, but their initial HTML omitted itemized 10.6.2 rows and browser extraction could not run. SPL-312665, SPL-312663, SPL-312664 and SPL-313522 remain last-confirmed historical evidence. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "The 10.6 release and upgrade headings were retrieved. The current download selector separately lists 10.6.2.5 build b07ce3b48d58 with Windows, Linux and macOS packages. The exact-head issue artifact recovered the 10.6.2 rows: SPL-312665/SPL-312663/SPL-312664 document the useACK pipeline blockage fix, and SPL-313522 documents the Windows Python/OpenSSL condition. The publisher article body was reachable but its initial HTML omitted these rows; the public issue-data widget supplied the itemized evidence. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:55.276Z",
       "assessedAt": "2026-12-13T08:07:45.000Z",
@@ -1992,13 +2299,13 @@
       "assessments": [
         {
           "claimId": "release-guide.enterprise",
-          "outcome": "unable-to-verify",
+          "outcome": "assessed-no-change",
           "sourceIds": [
             "enterprise106Notes",
             "enterprise106Upgrade"
           ],
-          "assessedAt": "2026-12-13T08:07:45.000Z",
-          "evidence": "The 10.6 release and upgrade headings were retrieved. The current download selector separately lists 10.6.2.5 build b07ce3b48d58 with Windows, Linux and macOS packages. The fixed and known issue articles were successfully reached, but their initial HTML omitted itemized 10.6.2 rows and browser extraction could not run. SPL-312665, SPL-312663, SPL-312664 and SPL-313522 remain last-confirmed historical evidence.",
+          "assessedAt": "2026-12-13T08:32:00.000Z",
+          "evidence": "The 10.6 release and upgrade headings were retrieved. The current download selector separately lists 10.6.2.5 build b07ce3b48d58 with Windows, Linux and macOS packages. The exact-head issue artifact recovered the 10.6.2 rows: SPL-312665/SPL-312663/SPL-312664 document the useACK pipeline blockage fix, and SPL-313522 documents the Windows Python/OpenSSL condition. The publisher article body was reachable but its initial HTML omitted these rows; the public issue-data widget supplied the itemized evidence. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
           "qualification": "Current release and lifecycle signals, supported upgrade steps, patch floors and changed technical requirements. Check applicability by branch and package."
         }
       ],
@@ -2006,40 +2313,54 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "enterprise",
+        "checkedAt": "2026-12-13T08:31:37.005Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "d6d293527a49733d5ab482406242ee8c636983eec69d94fcffbe6df3e92f674a",
+        "pdfSha256": "b9879b01bbe22b60581b187f687ce3de8f597c6c522afda3664f51de671c08ee",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "release-guide.cloud",
       "disposition": "deferred",
-      "qualification": "The current Service Details and release passages were read. The separate 10.8 issue body exposes SPL-313801 for configurations that change infrequently, missing full bundles and incomplete federated results with search-time field extractions. The maintenance-patch page does not map that issue to a patch or announce a deployment scope, so no such mapping is asserted. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "The current Service Details and release passages were read. The separate 10.8 issue body exposes SPL-313801 for configurations that change infrequently, missing full bundles and incomplete federated results with search-time field extractions. The maintenance-patch page does not map that issue to a patch or announce a deployment scope, so no such mapping is asserted. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:55.606Z",
       "assessedAt": "2026-12-13T08:08:00.000Z",
@@ -2076,33 +2397,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -2117,8 +2438,8 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Splunk Cloud Platform versions and feature availability",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:39.290Z",
+        "status": "candidate-passed-public-live-missing"
       },
       "additionalReaderReviews": [
         {
@@ -2158,12 +2479,26 @@
           "checkedAt": "2026-12-13T08:02:31.000Z",
           "status": "failed-before-navigation-current-occurrence"
         }
-      ]
+      ],
+      "candidateReaderEvidence": {
+        "routeId": "cloud-108-service-table",
+        "checkedAt": "2026-12-13T08:31:39.290Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "87ca8d503ceed968ec1b8c3aac6f1786814fe8055d38222de55db02bea7e3f50",
+        "pdfSha256": "ae3960733a6a1a84e5061a6fa689b9794ef96b05f2dd4c6c86ad704cec17e4b9",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
+      }
     },
     {
       "capabilityId": "release-guide.enterprise-to-cloud",
       "disposition": "deferred",
-      "qualification": "The migration overview, preparation and validation passages were read. SCMA Splunkbase __NEXT_DATA__ identifies current package 5.4.11 with Enterprise 9.1–10.6 compatibility. This package evidence supports running SCMA for readiness; it does not establish destination rollout, entitlement or an app pairing beyond the listed platform lines. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "The migration overview, preparation and validation passages were read. SCMA Splunkbase __NEXT_DATA__ identifies current package 5.4.11 with Enterprise 9.1–10.6 compatibility. This package evidence supports running SCMA for readiness; it does not establish destination rollout, entitlement or an app pairing beyond the listed platform lines. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:01:59.693Z",
       "assessedAt": "2026-12-13T08:08:15.000Z",
@@ -2214,33 +2549,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -2255,14 +2590,28 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Release history and Splunk Enterprise compatibility",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:39.863Z",
+        "status": "candidate-passed-public-live-missing"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "migration",
+        "checkedAt": "2026-12-13T08:31:39.863Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "8e6b34e2856c3ee7c70bb657bd5d50483625c882634d5bc89cfcd5c4f4ae04aa",
+        "pdfSha256": "4c833d076fcecf49bf6964d63393af56aab8580a991055ae45c4f10240b8ea38",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "release-guide.es",
       "disposition": "deferred",
-      "qualification": "The 8.8 release, compatibility and regional passages were read. The fixed-issues body exposes BLUERIDGE-26142, BLUERIDGE-26180 and ARI-619. The known-issues body currently exposes no itemized rows; the guide must preserve that unknown instead of inventing a limitation. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "The 8.8 release, compatibility and regional passages were read. The fixed-issues body exposes BLUERIDGE-26142, BLUERIDGE-26180 and ARI-619. The known-issues body currently exposes no itemized rows; the guide must preserve that unknown instead of inventing a limitation. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:02:04.265Z",
       "assessedAt": "2026-12-13T08:08:30.000Z",
@@ -2306,33 +2655,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -2347,8 +2696,8 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Enterprise Security compatibility rows",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:42.186Z",
+        "status": "candidate-passed-public-live-missing"
       },
       "additionalReaderReviews": [
         {
@@ -2387,12 +2736,26 @@
           "checkedAt": "2026-12-13T08:02:31.000Z",
           "status": "failed-before-navigation-current-occurrence"
         }
-      ]
+      ],
+      "candidateReaderEvidence": {
+        "routeId": "es-88-controlled-availability-enterprise",
+        "checkedAt": "2026-12-13T08:31:42.186Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "92da74c30cbe324abb0dbdf37e91d51ee2ba1136ea83b413d27b3441a952b70d",
+        "pdfSha256": "e0559b369af259a48bae0e8894984d7f08d8128afac3d483456c1f943d557f47",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
+      }
     },
     {
       "capabilityId": "release-guide.itsi",
       "disposition": "deferred",
-      "qualification": "Splunkbase __NEXT_DATA__ appDetails.releases identifies ITSI 5.0.3 and currently lists platform lines 10.4–10.8. The current Help matrix lists ITSI 5.0 at Enterprise 10.2.x without an exact 5.0.3 patch pairing. The November 25 broader Splunkbase capture remains historical; exact 10.2 pairing is unresolved. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "Splunkbase __NEXT_DATA__ appDetails.releases identifies ITSI 5.0.3 and currently lists platform lines 10.4–10.8. The current Help matrix lists ITSI 5.0 at Enterprise 10.2.x without an exact 5.0.3 patch pairing. The November 25 broader Splunkbase capture remains historical; exact 10.2 pairing is unresolved. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:02:04.685Z",
       "assessedAt": "2026-12-13T08:08:45.000Z",
@@ -2443,33 +2806,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -2488,8 +2851,8 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Release history and Enterprise compatibility",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:42.647Z",
+        "status": "candidate-passed-public-live-missing"
       },
       "additionalReaderReviews": [
         {
@@ -2510,12 +2873,26 @@
           "checkedAt": "2026-12-13T08:02:31.000Z",
           "status": "failed-before-navigation-current-occurrence"
         }
-      ]
+      ],
+      "candidateReaderEvidence": {
+        "routeId": "itsi-503-enterprise-102-scope",
+        "checkedAt": "2026-12-13T08:31:42.647Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "dce2842c98c926b92cf65faccad4e4b5b6d70a0686b742f3add703ccad6f31aa",
+        "pdfSha256": "11dc3de7f499a527b96ece7494941d7fb4cc0d9a1e721668aae0723a862e4e2d",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
+      }
     },
     {
       "capabilityId": "release-guide.observability",
       "disposition": "deferred",
-      "qualification": "The host-based comparison was read in full. Both editions include unified metrics, events, logs and traces plus Observability Logs, AI-assisted troubleshooting and Agent Observability. Premier adds DB Monitoring, Secure Application, Synthetics, RUM/Session Replay, Business Journeys/DEA, Remediation Agent and AI Agent Evaluation. Minimum host orders are 60 Essentials and 30 Premier. The source says log migration is not required; it does not establish tenant enablement, realm availability or an instrumentation upgrade. The exact citation is the Splunk edition-comparison URL above. Current-occurrence #benefit-grid live/offline/PDF proof remains pending. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "The host-based comparison was read in full. Both editions include unified metrics, events, logs and traces plus Observability Logs, AI-assisted troubleshooting and Agent Observability. Premier adds DB Monitoring, Secure Application, Synthetics, RUM/Session Replay, Business Journeys/DEA, Remediation Agent and AI Agent Evaluation. Minimum host orders are 60 Essentials and 30 Premier. The source says log migration is not required; it does not establish tenant enablement, realm availability or an instrumentation upgrade. The exact citation is the Splunk edition-comparison URL above. The exact candidate rendered #benefit-grid correctly in Chromium, reopened offline HTML and the real PDF; both admitted public hosts still lack that route, so live verification remains deferred. Both admitted public hosts still lack the staged route, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:02:08.245Z",
       "assessedAt": "2026-12-13T08:09:00.000Z",
@@ -2559,33 +2936,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -2600,8 +2977,8 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Collector installation, deployment and linked component releases",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:44.946Z",
+        "status": "candidate-passed-public-live-missing"
       },
       "additionalReaderReviews": [
         {
@@ -2641,12 +3018,26 @@
           "checkedAt": "2026-12-13T08:02:31.000Z",
           "status": "failed-before-navigation-current-occurrence"
         }
-      ]
+      ],
+      "candidateReaderEvidence": {
+        "routeId": "observability-november",
+        "checkedAt": "2026-12-13T08:31:44.946Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "4ec8fe3693026dc73c1baf7f1654a5eeed0d51f80fa30ab320cf75cd8425ef32",
+        "pdfSha256": "615492478ab09cec6c2e6b740cd47124cc4c19be95b5950a736460e3a9415219",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
+      }
     },
     {
       "capabilityId": "release-guide.soar",
       "disposition": "deferred",
-      "qualification": "SOAR Cloud 8.8, the on-premises path and requirements, App, Export and Broker evidence were read separately. Independent package versions do not establish pairings. The accessible 8.8 fixed article retains an 8.7.0 introduction, and neither known nor fixed initial HTML exposed required itemized rows; PSAAS-37235, PSAAS-36070 and PSAAS-36084 remain last-confirmed historical evidence. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "SOAR Cloud 8.8, the on-premises path and requirements, App, Export and Broker evidence were read separately. Independent package versions do not establish pairings. The exact-head issue artifact recovered Release 8.8.0 rows for PSAAS-37235 and PSAAS-36070/PSAAS-36084. The fixed page still carries an 8.7.0 introduction, so that contradiction remains visible; package availability and pairings remain limited to what each source asserts. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:02:09.001Z",
       "assessedAt": "2026-12-13T08:09:15.000Z",
@@ -2681,15 +3072,15 @@
       "assessments": [
         {
           "claimId": "release-guide.soar",
-          "outcome": "unable-to-verify",
+          "outcome": "assessed-no-change",
           "sourceIds": [
             "cloud88Ga",
             "on87",
             "path87",
             "cloud88Service"
           ],
-          "assessedAt": "2026-12-13T08:09:15.000Z",
-          "evidence": "SOAR Cloud 8.8, the on-premises path and requirements, App, Export and Broker evidence were read separately. Independent package versions do not establish pairings. The accessible 8.8 fixed article retains an 8.7.0 introduction, and neither known nor fixed initial HTML exposed required itemized rows; PSAAS-37235, PSAAS-36070 and PSAAS-36084 remain last-confirmed historical evidence.",
+          "assessedAt": "2026-12-13T08:32:30.000Z",
+          "evidence": "SOAR Cloud 8.8, the on-premises path and requirements, App, Export and Broker evidence were read separately. Independent package versions do not establish pairings. The exact-head issue artifact recovered Release 8.8.0 rows for PSAAS-37235 and PSAAS-36070/PSAAS-36084. The fixed page still carries an 8.7.0 introduction, so that contradiction remains visible; package availability and pairings remain limited to what each source asserts. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
           "qualification": "Cloud milestones and managed availability, separate on-premises upgrade path and requirements, package prerequisites and supported pairing."
         }
       ],
@@ -2697,40 +3088,54 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "soar-cloud-88",
+        "checkedAt": "2026-12-13T08:31:45.246Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "cd46a05d6ca3696cd38a395d281576bf1010bff72847f1282d65fc2f4f421628",
+        "pdfSha256": "ea996b745dfdc332631f56bff5a71d2dae0e03e544586ebe4b6a48a187dd6479",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "release-guide.universal-forwarder",
       "disposition": "deferred",
-      "qualification": "The 10.6 upgrade, OS, receiver, Cloud and acknowledgment sections were compared. The ordinary receiver matrix begins at 9.4.x for the current UF decision; the 10.4.2 useACK defect and 10.4.3 fix remain branch-specific. Cloud credential renewal remains a separate destination concern. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "The 10.6 upgrade, OS, receiver, Cloud and acknowledgment sections were compared. The ordinary receiver matrix begins at 9.4.x for the current UF decision; the 10.4.2 useACK defect and 10.4.3 fix remain branch-specific. Cloud credential renewal remains a separate destination concern. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:02:09.675Z",
       "assessedAt": "2026-12-13T08:09:30.000Z",
@@ -2788,33 +3193,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -2829,14 +3234,28 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Forwarder-to-indexer compatibility",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:45.509Z",
+        "status": "candidate-passed-public-live-missing"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "uf-receiver-93",
+        "checkedAt": "2026-12-13T08:31:45.509Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "35bdbf9f243ee0634830887e384dff87cf551b2cbf4d2443fe7c10cb00736153",
+        "pdfSha256": "4d5b939e569edb97845d0d6213d2b57f9221b18ff9f5fb6b6c09dd92f18802f2",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "release-guide.heavy-forwarder",
       "disposition": "deferred",
-      "qualification": "The Enterprise upgrade, OS, receiver, Cloud destination and KV-store sections were compared. A Heavy Forwarder follows Enterprise platform upgrade requirements; intermediate receiver compatibility and outbound Cloud compatibility are separate decisions. The cohosted KV-store change does not establish a universal Heavy Forwarder topology requirement. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "The Enterprise upgrade, OS, receiver, Cloud destination and KV-store sections were compared. A Heavy Forwarder follows Enterprise platform upgrade requirements; intermediate receiver compatibility and outbound Cloud compatibility are separate decisions. The cohosted KV-store change does not establish a universal Heavy Forwarder topology requirement. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:02:09.869Z",
       "assessedAt": "2026-12-13T08:09:45.000Z",
@@ -2894,33 +3313,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -2935,14 +3354,28 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Forwarding and receiver compatibility",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:45.808Z",
+        "status": "candidate-passed-public-live-missing"
+      },
+      "candidateReaderEvidence": {
+        "routeId": "hf-hybrid",
+        "checkedAt": "2026-12-13T08:31:45.808Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "b1700618b5ad53e361a60d45c052aa5d83903f10836ca557c6ece249a161d594",
+        "pdfSha256": "13835bea89132dec17129b4750e2fb73c0fd6599ed711f82f7372f6ef7d987fa",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
       }
     },
     {
       "capabilityId": "exact.kvstore-defaults",
       "disposition": "deferred",
-      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:02:10.829Z",
       "assessedAt": "2026-12-13T08:10:00.000Z",
@@ -3072,33 +3505,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -3113,8 +3546,8 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:32.014Z",
+        "status": "candidate-passed-public-live-missing"
       },
       "additionalReaderReviews": [
         {
@@ -3222,12 +3655,26 @@
           "checkedAt": "2026-12-13T08:02:31.000Z",
           "status": "failed-before-navigation-current-occurrence"
         }
-      ]
+      ],
+      "candidateReaderEvidence": {
+        "routeId": "exact-enterprise-kv-defaults",
+        "checkedAt": "2026-12-13T08:31:32.014Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "f9fc13e59b38ce3dd88a41c52f6b109363b357c6a086717acbec1f953673eaf0",
+        "pdfSha256": "615dffca6d1516c81496fa1eb86c2037c15057e3039e125d52fcf8031a38bc6c",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
+      }
     },
     {
       "capabilityId": "exact.uf106-useack-default",
       "disposition": "deferred",
-      "qualification": "The exact outputs.conf specifications identify versions 10.6.0.5 and 10.6.1.1 and each states useACK Default: false. The 10.6.0 family warning separately says useACK=true can block forwarding and directs UF users to 10.6.1 or higher. This does not imply an exact runtime, receiver pairing or supported upgrade path. Reader, offline HTML and PDF checks passed on both origins. Current-occurrence public live/offline/PDF reader evidence is not yet available, so this row is not complete.",
+      "qualification": "The exact outputs.conf specifications identify versions 10.6.0.5 and 10.6.1.1 and each states useACK Default: false. The 10.6.0 family warning separately says useACK=true can block forwarding and directs UF users to 10.6.1 or higher. This does not imply an exact runtime, receiver pairing or supported upgrade path. Reader, offline HTML and PDF checks passed on both origins. Exact-candidate Chromium, reopened offline HTML and real PDF evidence passed, but both admitted public hosts still lack the staged answer, so this row is not complete.",
       "discoveredAt": "2026-12-13T08:00:44.989Z",
       "retrievedAt": "2026-12-13T08:02:11.276Z",
       "assessedAt": "2026-12-13T08:10:15.000Z",
@@ -3281,33 +3728,33 @@
         {
           "origin": "https://versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
-          "receiptSha256": "a8011707b6dbef9c568f5968d432a132a93dec5007aa1ab4c0a5f14c69970523",
+          "receiptSha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         },
         {
           "origin": "https://www.versioncompass.com",
           "receipt": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
-          "receiptSha256": "79640bc899701ae6a6089f52ba976f603aaae86ace0806f5bdb4d19b5bef55f2",
+          "receiptSha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459",
           "revision": "content-6960342a752e4f0e5a223736",
-          "status": "failed-before-navigation",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
+          "status": "failed-visible-region",
+          "checkedAt": "2026-12-13T08:35:00.000Z",
           "htmlSha256": null,
           "pdfSha256": null
         }
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Inspect the source-bound owner workflow artifact and complete both-origin live, reopened offline HTML and real PDF checks for every registered reader assertion. Preserve semantic gaps and issue-row failures.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-13"
       },
       "incomplete": {
-        "reason": "Current-occurrence reader evidence is missing; semantic gaps remain separate where noted.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "version-release-watch",
-        "nextAction": "Use the existing owner workflow on this exact candidate, inspect both public origins/offline HTML/PDF and issue-table artifacts, then update only supported rows.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewBy": "2026-12-13"
       },
       "readerReview": {
@@ -3322,8 +3769,8 @@
         ],
         "registryVersion": "1.5.4",
         "sourceSection": "Exact version header and [tcpout] useACK",
-        "checkedAt": "2026-12-13T08:02:31.000Z",
-        "status": "failed-before-navigation-current-occurrence"
+        "checkedAt": "2026-12-13T08:31:48.415Z",
+        "status": "candidate-passed-public-live-missing"
       },
       "additionalReaderReviews": [
         {
@@ -3341,7 +3788,21 @@
           "checkedAt": "2026-12-13T08:02:31.000Z",
           "status": "failed-before-navigation-current-occurrence"
         }
-      ]
+      ],
+      "candidateReaderEvidence": {
+        "routeId": "exact-uf-106-default",
+        "checkedAt": "2026-12-13T08:31:48.415Z",
+        "status": "passed",
+        "scopeOutcome": null,
+        "sourceReviewCredit": true,
+        "revision": "content-42aa43448ea1bfdae24d7a34",
+        "engineRevision": "engine-77aa0dfcee0475a8bdc8",
+        "htmlSha256": "eb111896f71581722cf1fda67003fb7e33912ab673a8c06b6fc461ca7e1631a7",
+        "pdfSha256": "ebe07385d7bc66438d812fc21beb695aaa8d05428a9d7bcf74366b1865da2dfd",
+        "workflowRunId": 49087152481,
+        "artifactId": 16665051528,
+        "artifactDigest": "sha256:68ea7070df61b87fc583da1111ba74cc68d37d53a61f2e4f346f97573cf5ecb8"
+      }
     },
     {
       "capabilityId": "advisor.soc-workflow",
@@ -3423,7 +3884,7 @@
       ],
       "followUp": {
         "owner": "es-editions-watch",
-        "action": "Assess the supporting SOC evidence in the ES owner occurrence.",
+        "action": "Hand the exact candidate and artifacts to the 09:00 steward; after explicit release selection, verify both public origins at the visible region and retain the candidate HTML/PDF hashes.",
         "reviewBy": "2026-12-14"
       },
       "lastVerifiedEvidence": {
@@ -3434,9 +3895,9 @@
       "priorPublicOriginEvidence": [],
       "publicOriginEvidence": [],
       "incomplete": {
-        "reason": "Registered semantic evidence remains incomplete or contradictory; current public reader/export evidence is also pending.",
+        "reason": "Both admitted public hosts lack the staged answer. Candidate Chromium, reopened offline HTML and real PDF evidence passed; semantic gaps remain separate where noted.",
         "owner": "es-editions-watch",
-        "nextAction": "Preserve the explicit gap and reassess the named official section plus the current owner artifact.",
+        "nextAction": "The 09:00 steward must select and publish this exact candidate or a reconciled successor, then Guidance must rerun both-origin live reader checks without borrowing candidate proof.",
         "reviewDate": "2026-12-09"
       }
     }
@@ -3445,8 +3906,8 @@
     "schemaVersion": 1,
     "watchId": "version-release-watch",
     "status": "no-new-observations",
-    "recordedAt": "2026-12-13T08:13:51.250Z",
-    "reviewDigest": "e3b42e5babf2b26aa457c71a62f0bced4960ed700116671ce106f4ca841a8045",
+    "recordedAt": "2026-12-13T08:38:12.887Z",
+    "reviewDigest": "f289ac93ff1d7e969219bb33d71060a51b280a2ed914c0a2dfbf54797211f1cb",
     "publicationId": "vci-04eb44f975f9c46f6a710091b8f9b934060e35d387e237f79d15a838b2b8f097",
     "recordKeys": [],
     "notReassessedFindingIds": [
@@ -3515,9 +3976,9 @@
       "vci-uf-remote-upgrader-route-coverage"
     ],
     "deferredConcerns": [
-      "Current-occurrence live/offline/PDF reader proof is pending for all primary rows; Enterprise and SOAR itemized issue rows, two Advisor semantic decisions and ES-owned supporting SOC scope remain explicit gaps."
+      "Both admitted public hosts still show the December 9 publication; exact-candidate live verification is deferred to the 09:00 steward. Advisor Agent Mode and ITSI decisions and ES-owned supporting SOC scope remain explicit gaps."
     ],
-    "qualification": "Fresh official-source assessment preserved the documented disagreements, limitations, historical issue evidence and unknown package or deployment scope. No new supported issue-feed observation was made; both November 22 histories and the current public checkpoint remain unchanged."
+    "qualification": "Fresh official-source assessment and exact-head issue-table recovery preserved documented disagreements, limitations, historical issue evidence and unknown package or deployment scope. No new supported issue-feed observation was made; both November 22 histories and the current public checkpoint remain unchanged."
   },
   "publication": {
     "github": null,
