@@ -45,6 +45,17 @@ jobs:
         run: |
           mkdir owner-review
           node tools/export-verification/owner-handoff.mjs "$OWNER" "$BASE" > owner-review/handoff.json
+      # Retain provenance before browser installation, remote source loads and renders.
+      # This is a Git handoff, not evidence of a completed native attempt or a reader pass.
+      - name: Upload exact owner handoff checkpoint
+        continue-on-error: true
+        if: "!cancelled() && github.event_name == 'pull_request' && steps.handoff.outcome == 'success' && steps.handoff.outputs.selected == 'true'"
+        uses: actions/upload-artifact@v4
+        with:
+          name: owner-handoff-${{ matrix.owner }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: owner-review/handoff.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Install reader tools
         id: install
         if: "!cancelled() && steps.handoff.outputs.selected == 'true'"
