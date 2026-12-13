@@ -64,3 +64,12 @@ test('current AI product manuals do not relabel the historical Cisco source or i
  assert.equal(prior.coverage.find(c=>c.capabilityId==='prep11.context-ai').disposition,'blocked');
  assert.equal(prior.claimedComplete,false);
 });
+
+test('daily reader inventory keeps retired source assertions historical after the registry transition',()=>{
+ const {inventory}=require('../scripts/lib/reader-review.cjs');
+ const current=inventory();
+ const proofs=current.proofs.filter(proof=>proof.capabilityId==='prep11.context-ai');
+ assert(proofs.some(proof=>proof.sourceId==='prep11aiPod10'));
+ assert(proofs.some(proof=>proof.sourceId==='prep11aiTier100'));
+ assert(!proofs.some(proof=>proof.sourceId==='prep11ainews'));
+});
