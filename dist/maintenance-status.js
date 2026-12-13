@@ -6,10 +6,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "csp-fedramp-watch",
       "name": "CSP FedRAMP Watch",
-      "lastAttempt": "2026-12-09T10:03:59.629551Z",
-      "lastSuccess": "2026-12-09T10:09:51.578Z",
+      "lastAttempt": "2026-12-11T09:58:19.313790Z",
+      "lastSuccess": "2026-12-11T10:04:34.496Z",
       "outcome": "no-change",
-      "summary": "Seven primary sections passed source and public-report review without a product change. The supporting SOC Advisor review remains open.",
+      "summary": "Seven primary Cloud Environment and AI regional sections reviewed with no product fact change. Supporting SOC Advisor remains deferred.",
       "history": [
         {
           "at": "2026-09-25T11:19:20.913079+00:00",
@@ -903,9 +903,21 @@ window.VersionCompassMaintenance = {
           "outcome": "no-change",
           "summary": "Seven primary sections passed source and public-report review without a product change. The supporting SOC Advisor review remains open.",
           "scope": "Both public domains, reopened offline HTML and printed PDFs retained the regional, feature and authorization qualifications."
+        },
+        {
+          "at": "2026-12-11T09:58:19.313790Z",
+          "outcome": "running",
+          "summary": "Reviewing Cloud Environment and AI service regions.",
+          "scope": "FedRAMP, Cloud regions, experience and premium services, plus Platform, ES and Observability AI regional evidence."
+        },
+        {
+          "at": "2026-12-11T10:04:34.496Z",
+          "outcome": "no-change",
+          "summary": "Seven primary Cloud Environment and AI regional sections reviewed with no product fact change. Supporting SOC Advisor remains deferred.",
+          "scope": "FedRAMP, Cloud regions, experience and premium services, plus Platform, ES and Observability AI regional evidence."
         }
       ],
-      "scope": "Both public domains, reopened offline HTML and printed PDFs retained the regional, feature and authorization qualifications."
+      "scope": "FedRAMP, Cloud regions, experience and premium services, plus Platform, ES and Observability AI regional evidence."
     },
     {
       "id": "version-release-watch",
@@ -1982,10 +1994,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "es-editions-watch",
       "name": "ES Editions Watch",
-      "lastAttempt": "2026-12-08T09:04:17.954529Z",
+      "lastAttempt": "2026-12-10T10:23:07.585107Z",
       "lastSuccess": "2026-12-02T09:39:31.204792Z",
       "outcome": "blocked",
-      "summary": "Five ES sections passed source and public report checks. SOC guidance remains paused for dependency review.",
+      "summary": "Five ES sections passed source and both-domain report checks without a fact change. SOC Advisor still requires review.",
       "history": [
         {
           "at": "2026-09-25T10:03:41.288013+00:00",
@@ -2927,17 +2939,41 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Five ES sections passed source and public report checks. SOC guidance remains paused for dependency review.",
           "scope": "Licensing, history, deployment, workflows and AI reports passed on both public domains, saved HTML and PDF; SOC and issue-feed follow-up remain open."
+        },
+        {
+          "at": "2026-12-10T08:56:42.343294Z",
+          "outcome": "running",
+          "summary": "Reviewing ES edition, deployment, workflow and AI guidance against current public sources and report outputs.",
+          "scope": "Six registered ES Editions, AI capability and SOC Advisor sections."
+        },
+        {
+          "at": "2026-12-10T09:12:00Z",
+          "outcome": "blocked",
+          "summary": "Five sections passed current source and reader checks; the SOC Advisor state remains unresolved.",
+          "scope": "Edition licensing, history, deployment, workflows and ES AI capabilities completed; SOC Advisor retains the documented 8.6+ versus 8.7+ prerequisite conflict and reader-state mismatch."
+        },
+        {
+          "at": "2026-12-10T10:23:07.585107Z",
+          "outcome": "running",
+          "summary": "Reviewing edition, deployment, workflow and AI prerequisites against current public sources.",
+          "scope": "Six ES sections, with separate reader and source evidence."
+        },
+        {
+          "at": "2026-12-10T10:32:19.232Z",
+          "outcome": "blocked",
+          "summary": "Five ES sections passed source and both-domain report checks without a fact change. SOC Advisor still requires review.",
+          "scope": "Current visible answers and citations, reopened offline HTML and printed PDFs passed for the ES Editions and AI Availability questions. The SOC conflict answer was not reached."
         }
       ],
-      "scope": "Licensing, history, deployment, workflows and AI reports passed on both public domains, saved HTML and PDF; SOC and issue-feed follow-up remain open."
+      "scope": "Current visible answers and citations, reopened offline HTML and printed PDFs passed for the ES Editions and AI Availability questions. The SOC conflict answer was not reached."
     },
     {
       "id": "version-guidance-audit",
       "name": "Version Guidance Audit",
-      "lastAttempt": "2026-12-09T11:47:42.938061Z",
+      "lastAttempt": "2026-12-11T11:20:16.738144Z",
       "lastSuccess": "2026-12-03T11:57:48.943Z",
       "outcome": "blocked",
-      "summary": "The combined owner package is held for corrected report qualification.",
+      "summary": "Combined product review evidence is queued; five source sections and report qualification remain open.",
       "history": [
         {
           "at": "2026-09-24T12:45:24.855849+00:00",
@@ -3327,9 +3363,33 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "The combined owner package is held for corrected report qualification.",
           "scope": "Daily GitHub integration, retained issue history and reader citation checks. Independent source review remains due Thursday."
+        },
+        {
+          "at": "2026-12-10T11:34:43.304286Z",
+          "outcome": "running",
+          "summary": "Owner handoff and bounded independent review.",
+          "scope": "Public owner receipts, original export archive, independent preparation and edition-source comparison."
+        },
+        {
+          "at": "2026-12-10T11:44:47.255Z",
+          "outcome": "blocked",
+          "summary": "Queued owner evidence and bounded independent review; edition scope and SOC Advisor remain open.",
+          "scope": "Public owner receipts, original export archive, independent preparation and edition-source comparison."
+        },
+        {
+          "at": "2026-12-11T11:20:16.738144Z",
+          "outcome": "running",
+          "summary": "Reconciling the morning product reviews.",
+          "scope": "Daily GitHub handoff only; no independent source review."
+        },
+        {
+          "at": "2026-12-11T11:33:45Z",
+          "outcome": "blocked",
+          "summary": "Combined product review evidence is queued; five source sections and report qualification remain open.",
+          "scope": "Thirty-seven of forty-two owner sections assessed. Original archives checked; no independent source-review credit or Site publication."
         }
       ],
-      "scope": "Daily GitHub integration, retained issue history and reader citation checks. Independent source review remains due Thursday."
+      "scope": "Thirty-seven of forty-two owner sections assessed. Original archives checked; no independent source-review credit or Site publication."
     }
   ]
 };
