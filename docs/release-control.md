@@ -117,7 +117,7 @@ separate results.
 
 ### Public host cutover and rollback
 
-The checked-in transition list in `worker/public-host-routing.cjs` is empty.
+The candidate schedules a temporary 307 at 09:35 Eastern on December 15, 2026. Hold promotion if this exact package cannot be validated, signed, delivered and reconciled before the transition. Do not deploy a missed window; qualify a new UTC instant instead.
 The 09:00 Eastern steward remains the sole public publisher. A later authorized
 change can append a UTC instant and an exact status, first 307 for temporary
 routing and then 308 for permanent routing. Append a transition with JSON

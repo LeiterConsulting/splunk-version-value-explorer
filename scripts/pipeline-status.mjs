@@ -17,6 +17,7 @@ export function registryForNativeObservation(registry, observedAt) {
   return registryForDay(registry,easternDate.format(new Date(observedAt)));
 }
 const {fullHosts,redirectStatusAt,maxProbeAgeMs,releaseBinding,matchesRedirect} = require('./lib/public-host-evidence.cjs');
+const {sameHostPolicyWindow} = require('../worker/public-host-routing.cjs');
 const deliveryChecks = ['database-health', 'live-manifest', 'bundle-integrity', 'bounded-record-query', 'read-only-api', 'bundled-fallback-assets'];
 const commitId = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
 const validInstant = value => compareInstants(value,value) === 0;
@@ -271,7 +272,10 @@ export function summarizeSelectedPackageReaderHealth(report, { sourceCommit, dep
     list.push(proofKey(proof));
     expected.set(proof.routeId,list);
   }
-  const publicHosts = fullHosts(redirectStatusAt(checked,hostHistory));
+  const hostStatus = redirectStatusAt(checked,hostHistory);
+  const finished = Date.parse(report.completedAt ?? (hostStatus === null ? report.checkedAt : ''));
+  if (finished > now || !sameHostPolicyWindow(checked,finished,hostHistory)) return unknown('selected-package-reader-crossed-host-policy');
+  const publicHosts = fullHosts(hostStatus);
   if (!expected.size || !Array.isArray(report.hosts) || report.hosts.length !== publicHosts.length ||
       publicHosts.some(host => report.hosts.filter(row => row?.host === host).length !== 1)) {
     return unknown('selected-package-reader-inventory-unavailable');
@@ -315,8 +319,9 @@ export function summarizeReaderDelivery(report, site, daily, now = Date.now(), h
   const releaseMs = Date.parse(releaseTime);
   const status = redirectStatusAt(releaseMs,hostHistory);
   if (status !== redirectStatusAt(now,hostHistory)) return unknown('Host policy changed since release reconciliation');
+  const finished = Date.parse(report.completedAt ?? (status === null ? report.checkedAt : ''));
+  if (finished > now || !sameHostPolicyWindow(checked,finished,hostHistory)) return unknown('Reader check did not finish in a single host policy window');
   if (status !== null) {
-    const finished = Date.parse(report.completedAt ?? report.checkedAt);
     if (!site.redirectBinding || report.hosts.length !== 1 || !(finished >= checked && finished <= now) ||
         redirectStatusAt(checked,hostHistory) !== status ||
         !matchesRedirect(report.redirectEvidence,'reader',site.redirectBinding,status,Math.max(releaseMs,checked,now-maxProbeAgeMs),finished)) {

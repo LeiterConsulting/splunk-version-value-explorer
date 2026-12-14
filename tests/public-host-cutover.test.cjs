@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {wwwRedirect} = require('../worker/public-host-routing.cjs');
+const {wwwRedirect,sameHostPolicyWindow} = require('../worker/public-host-routing.cjs');
 const {apex,www,fullHosts,probePaths,redirectStatusAt,collectRedirect,releaseBinding} = require('../scripts/lib/public-host-evidence.cjs');
 const {roles} = require('../scripts/lib/operational-roles.cjs');
 
@@ -22,6 +22,17 @@ test('routing preserves literal URLs and methods through temporary, permanent an
   }
 });
 
+test('reader policies reject transitions in either direction, even if the final status matches', () => {
+  const history=[307,null,307,308].map((status,i)=>({at:new Date(1000*(i+1)).toISOString(),status}));
+  assert.equal(sameHostPolicyWindow(1000,1999,history),true);
+  assert.equal(sameHostPolicyWindow(0,1000,history),false);
+  assert.equal(sameHostPolicyWindow(0,2000,history),false);
+  assert.equal(sameHostPolicyWindow(1500,3001,history),false);
+  assert.equal(sameHostPolicyWindow(2900,3001,history),false);
+  assert.equal(sameHostPolicyWindow(3001,4000,history),false);
+  assert.equal(sameHostPolicyWindow(2000,1999,history),false);
+  assert.equal(sameHostPolicyWindow(2000,NaN,history),false);
+});
 test('both gates accept their own first-hop collector and reject missing, stale, mixed or misbound evidence', async t => {
   t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-11-29T17:00:00Z')});
   const {summarizeSiteDelivery,summarizeReaderDelivery} = await import('../scripts/pipeline-status.mjs');
@@ -59,13 +70,17 @@ test('both gates accept their own first-hop collector and reject missing, stale,
     const siteGate=e=>summarizeSiteDelivery(e,[run],options);
     const verified=siteGate(site);
     assert.equal(verified.status,'readback-matched');
-    const report={sha,date:day,receiptDate:day,checkedAt,registered:1,hosts:[readerHost],redirectEvidence:reader};
+    const report={sha,date:day,receiptDate:day,checkedAt,completedAt:checkedAt,registered:1,hosts:[readerHost],redirectEvidence:reader};
     const readerGate=r=>summarizeReaderDelivery(r,verified,daily,now,history);
     assert.equal(readerGate(report).scheduledVerifiedSections,1);
     const earlier = new Date(now-15000).toISOString();
     const inWindow = {...report, checkedAt:earlier, completedAt:checkedAt};
     assert.equal(readerGate(inWindow).scheduledVerifiedSections,1);
     assert.equal(readerGate({...inWindow,completedAt:earlier}).status,'unverified');
+    assert.equal(readerGate({...inWindow,completedAt:undefined}).status,'unverified');
+    const restoreSameStatus = [{at:publishedAt,status},{at:new Date(now-10000).toISOString(),status:null},{at:new Date(now-5000).toISOString(),status}];
+    assert.equal(summarizeReaderDelivery(inWindow,verified,daily,now,restoreSameStatus).status,'unverified');
+
     assert.equal(readerGate({...inWindow,completedAt:new Date(now+1000).toISOString()}).status,'unverified');
     const transitionInWindow = [{at:checkedAt,status}];
     assert.equal(summarizeReaderDelivery(inWindow,verified,daily,now,transitionInWindow).status,'unverified');
