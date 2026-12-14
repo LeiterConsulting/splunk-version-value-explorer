@@ -223,6 +223,12 @@ test('an unchanged older selected package can pass visitor checks without formal
   const reportHealth = data => summarizeSelectedPackageReaderHealth(data,{sourceCommit,deployedAt:'2026-11-25T14:00:00Z',selectedInventory:inventory,today,now});
   assert.equal(reportHealth(report).status,'passed');
   assert.equal(reportHealth(report).sameReviewDay,false);
+  const history=[{at:'2026-11-26T14:46:03Z',status:307},{at:'2026-11-26T14:46:04Z',status:null}];
+  const withPolicy=(data,hostHistory=history)=>summarizeSelectedPackageReaderHealth(data,{sourceCommit,deployedAt:'2026-11-25T14:00:00Z',selectedInventory:inventory,today,now,hostHistory});
+  assert.equal(withPolicy({...report,completedAt:'2026-11-26T14:46:02Z'}).status,'passed');
+  const across=withPolicy({...report,completedAt:'2026-11-26T14:46:05Z'});
+  assert.equal(across.reason,'selected-package-reader-crossed-host-policy');
+  assert.equal(withPolicy({...report,completedAt:'2026-11-26T16:00:00Z'}).status,'unverified');
   assert.equal(reportHealth({...report,sha:'b'.repeat(40)}).status,'unverified');
   assert.equal(reportHealth({...report,checkedAt:'2026-11-25T14:45:00Z'}).status,'unverified');
   assert.equal(reportHealth({...report,hosts:[report.hosts[0],report.hosts[0]]}).status,'unverified');

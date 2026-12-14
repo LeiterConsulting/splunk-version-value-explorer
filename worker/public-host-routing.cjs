@@ -1,6 +1,6 @@
 // Append a UTC transition only in a separately authorized cutover or rollback.
 // The same history ships in the Worker, the collectors and the diagnostic.
-const transitions = [];
+const transitions = [{ at: "2026-12-15T14:35:00.000Z", status: 307 }];
 const apex = 'https://versioncompass.com';
 const www = 'https://www.versioncompass.com';
 
@@ -18,6 +18,14 @@ function redirectStatusAt(time, history = transitions) {
   return status;
 }
 
+function sameHostPolicyWindow(start, finish, history = transitions) {
+  if (!Number.isFinite(start) || !Number.isFinite(finish) || finish < start) return false;
+  const initial = redirectStatusAt(start, history);
+  if (redirectStatusAt(finish, history) !== initial) return false;
+  // Even if the ending status happens to match, a check spanning a cutover
+  // and rollback did not observe one consistent app.
+  return !history.some(entry => start < Date.parse(entry.at) && Date.parse(entry.at) <= finish);
+}
 function wwwRedirect(request, status = redirectStatusAt(Date.now())) {
   if (status === null) return null;
   const url = new URL(request.url);
@@ -28,4 +36,4 @@ function wwwRedirect(request, status = redirectStatusAt(Date.now())) {
   }});
 }
 
-module.exports = {apex,www,redirectStatusAt,wwwRedirect};
+module.exports = {apex,www,redirectStatusAt,sameHostPolicyWindow,wwwRedirect};
