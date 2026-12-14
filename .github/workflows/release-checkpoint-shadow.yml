@@ -1,0 +1,101 @@
+name: Release checkpoint shadow
+on:
+  push:
+    branches: ['lab/release-checkpoint-shadow-20261214']
+    paths: ['.github/workflows/release-checkpoint-shadow.yml']
+permissions:
+  contents: read
+concurrency:
+  group: release-checkpoint-shadow-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Save a synthetic stale-attempt checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir shadow
+          node <<'JS'
+          const fs = require('node:fs');
+          const crypto = require('node:crypto');
+          const {sameAttemptStart} = require('./scripts/lib/task-runtime.cjs');
+          const assert = require('node:assert/strict');
+          const data = {schema:1, head:process.env.GITHUB_SHA, workflowRun:process.env.GITHUB_RUN_ID,
+            workflowAttempt:process.env.GITHUB_RUN_ATTEMPT, runner:process.env.RUNNER_NAME,
+            runId:'shadow-run-one', receiptStart:'2026-01-01T08:00:00.123456Z',
+            currentStart:'2026-01-01T08:00:00.123457Z', publicationAllowed:false};
+          assert(!sameAttemptStart(data.receiptStart,data.currentStart));
+          const payload = JSON.stringify(data);
+          const fd = fs.openSync('shadow/checkpoint.json','wx');
+          fs.writeFileSync(fd,JSON.stringify({payload,sha256:crypto.createHash('sha256').update(payload).digest('hex')}));
+          fs.fsyncSync(fd); fs.closeSync(fd);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-shadow-checkpoint-${{ github.run_id }}-${{ github.run_attempt }}
+          path: shadow/checkpoint.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Terminate the checkpoint worker process
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          bash -c 'kill -KILL "$$"'
+          status=$?
+          set -e
+          test "$status" = 137
+          exit 81
+  resume:
+    needs: checkpoint
+    if: ${{ !cancelled() && needs.checkpoint.result == 'failure' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-shadow-checkpoint-${{ github.run_id }}-${{ github.run_attempt }}
+          path: restored
+      - name: Check evidence on the fresh runner without publishing
+        shell: bash
+        run: |
+          node <<'JS'
+          const fs = require('node:fs');
+          const crypto = require('node:crypto');
+          const assert = require('node:assert/strict');
+          const {sameAttemptStart} = require('./scripts/lib/task-runtime.cjs');
+          const read = (value) => {
+            assert.equal(crypto.createHash('sha256').update(value.payload).digest('hex'),value.sha256);
+            const d = JSON.parse(value.payload);
+            assert.equal(d.head,process.env.GITHUB_SHA);
+            assert.equal(d.workflowRun,process.env.GITHUB_RUN_ID);
+            assert.equal(d.workflowAttempt,process.env.GITHUB_RUN_ATTEMPT);
+            assert.equal(d.publicationAllowed,false);
+            return d;
+          };
+          assert.throws(() => read(JSON.parse(fs.readFileSync('restored/missing.json'))));
+          const envelope = JSON.parse(fs.readFileSync('restored/checkpoint.json'));
+          assert.throws(() => read({...envelope,payload:envelope.payload+' '}));
+          const d = read(envelope);
+          assert.notEqual(d.runner,process.env.RUNNER_NAME);
+          assert(!sameAttemptStart(d.receiptStart,d.currentStart));
+          assert(sameAttemptStart(d.currentStart,d.currentStart));
+          fs.writeFileSync('shadow-result.json',JSON.stringify({checkpointRecovered:true,
+            distinctRunner:true,staleAttempt:'held',matchingControl:'provenance-only',
+            absentCheckpoint:'rejected',tamperedCheckpoint:'rejected',publicationAllowed:false}));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-shadow-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: shadow-result.json
+          if-no-files-found: error
+          retention-days: 3
