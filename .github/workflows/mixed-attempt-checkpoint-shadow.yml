@@ -1,0 +1,78 @@
+name: Mixed attempt checkpoint shadow
+on:
+  push:
+    branches: ['lab/release-checkpoint-shadow-20261214']
+    paths: ['.github/workflows/mixed-attempt-checkpoint-shadow.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  csp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      artifact-id: ${{ steps.checkpoint.outputs.artifact-id }}
+      artifact-digest: ${{ steps.checkpoint.outputs.artifact-digest }}
+    steps:
+      - name: Preserve the original synthetic CSP review
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          node -e 'const e=process.env; require("fs").writeFileSync("checkpoint.json",JSON.stringify({repo:e.GITHUB_REPOSITORY,workflow:e.GITHUB_WORKFLOW_REF,head:e.GITHUB_SHA,run:e.GITHUB_RUN_ID,producerAttempt:e.GITHUB_RUN_ATTEMPT,owner:"csp-fedramp-watch",reviewedAt:"2026-01-01T10:12:00.000001Z",publicationAllowed:false}))'
+      - id: checkpoint
+        uses: actions/upload-artifact@v4
+        with:
+          name: mixed-shadow-csp-${{ github.run_id }}-${{ github.run_attempt }}
+          path: checkpoint.json
+          if-no-files-found: error
+          retention-days: 3
+  release:
+    needs: csp
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Simulate the first Release attempt failing
+        if: github.run_attempt == 1
+        run: exit 81
+      - name: Adopt the exact prior sibling checkpoint without redating
+        if: github.run_attempt == 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECKPOINT_ID: ${{ needs.csp.outputs.artifact-id }}
+          CHECKPOINT_DIGEST: ${{ needs.csp.outputs.artifact-digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CHECKPOINT_ID" =~ ^[0-9]+$ ]]
+          [[ "$CHECKPOINT_DIGEST" =~ ^[0-9a-f]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$CHECKPOINT_ID/zip" > checkpoint.zip
+          echo "$CHECKPOINT_DIGEST  checkpoint.zip" | sha256sum -c
+          unzip -p checkpoint.zip checkpoint.json > checkpoint.json
+          node <<'JS'
+          const fs=require('node:fs'), a=require('node:assert/strict'), e=process.env;
+          const d=JSON.parse(fs.readFileSync('checkpoint.json'));
+          function decide(owner, row, explicit) {
+            if (row.owner!==owner || row.repo!==e.GITHUB_REPOSITORY || row.workflow!==e.GITHUB_WORKFLOW_REF ||
+              row.head!==e.GITHUB_SHA || row.run!==e.GITHUB_RUN_ID || row.publicationAllowed!==false) return 'hold';
+            if (row.producerAttempt===e.GITHUB_RUN_ATTEMPT) return 'current-provenance-only';
+            if (owner==='csp-fedramp-watch' && explicit && row.producerAttempt==='1') return 'adopt-original-date';
+            return 'hold';
+          }
+          a.equal(decide('version-release-watch',{...d,owner:'version-release-watch'},false),'hold');
+          a.equal(decide('csp-fedramp-watch',d,false),'hold');
+          a.equal(decide('csp-fedramp-watch',d,true),'adopt-original-date');
+          a.equal(d.reviewedAt,'2026-01-01T10:12:00.000001Z');
+          a.equal(decide('csp-fedramp-watch',{...d,head:'wrong'},true),'hold');
+          fs.writeFileSync('result.json',JSON.stringify({run:d.run,producerAttempt:d.producerAttempt,
+            adopterAttempt:e.GITHUB_RUN_ATTEMPT,reviewedAt:d.reviewedAt,artifactId:e.CHECKPOINT_ID,
+            digest:e.CHECKPOINT_DIGEST,staleRelease:'held',csp:'adopted-original',publicationAllowed:false}));
+          JS
+      - if: github.run_attempt == 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: mixed-shadow-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Reject unexpected later attempts
+        if: github.run_attempt > 2
+        run: exit 82
