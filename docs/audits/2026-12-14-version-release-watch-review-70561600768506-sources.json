@@ -23,19 +23,39 @@
   },
   "handoffObservation": null,
   "batch": {
-    "id": "bounded-ai-and-prep-source-assessment",
+    "id": "all-current-release-source-families-reader-held",
     "sections": [
-      "ai.discovery",
-      "prep11.app-delivery",
-      "prep11.architecture",
-      "prep11.cloud-option",
-      "prep11.context-ai",
-      "prep11.context-versioning",
       "prep11.discovery",
       "prep11.operator",
-      "prep11.workload"
+      "prep11.architecture",
+      "prep11.app-delivery",
+      "prep11.workload",
+      "prep11.cloud-option",
+      "prep11.context-versioning",
+      "prep11.context-ai",
+      "advisor.agent-mode",
+      "advisor.itsi-versions",
+      "exact.identity",
+      "exact.capabilities",
+      "exact.branch-security",
+      "exact.uf-useack",
+      "exact.uncertainty-parity",
+      "ai.discovery",
+      "ai.saia-itsi",
+      "ai.observability-capabilities",
+      "release-guide.enterprise",
+      "release-guide.cloud",
+      "release-guide.enterprise-to-cloud",
+      "release-guide.es",
+      "release-guide.itsi",
+      "release-guide.observability",
+      "release-guide.soar",
+      "release-guide.universal-forwarder",
+      "release-guide.heavy-forwarder",
+      "exact.kvstore-defaults",
+      "exact.uf106-useack-default"
     ],
-    "qualification": "First bounded batch assessed ai.discovery and the eight Prep 11.x rows from freshly retrieved source bodies; the remaining registered rows continue in this attempt."
+    "qualification": "All 29 current Release-primary rows and the supporting SOC row received fresh registered-source retrieval and scoped assessment. The saved prompt says 27; registry 1.5.4 requires 29 primary rows."
   },
   "baseline": {
     "mainCommit": "d24c391f6b482ccac9ba0e8e38918b11cca90f65",
@@ -54,17 +74,122 @@
       "completedAt": "2026-12-14T08:00:40.592Z"
     },
     "transportReceipt": "/tmp/release14/source-transport.json",
-    "bodyMetadata": "/tmp/release14/body-metadata.json"
+    "bodyMetadata": "/tmp/release14/body-metadata.json",
+    "supplements": {
+      "count": 9,
+      "substantive200": 9,
+      "checkedAt": "2026-12-14T08:17:58.196Z",
+      "sources": [
+        {
+          "id": "cloud108-issues",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.8/splunk-cloud-platform-release-notes/known-and-fixed-issues-for-splunk-cloud-platform",
+          "retrievedAt": "2026-12-14T08:17:34.312Z",
+          "http": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.8/splunk-cloud-platform-release-notes/known-and-fixed-issues-for-splunk-cloud-platform",
+          "bytes": 178236,
+          "sha256": "2454c01329f707e00486a2640c0bb8200f2b0584c9645f3f380cc90c094b4ec9",
+          "path": "/tmp/release14/supplements/cloud108-issues.html"
+        },
+        {
+          "id": "enterprise-download",
+          "url": "https://www.splunk.com/en_us/download/splunk-enterprise.html?locale=en_us",
+          "retrievedAt": "2026-12-14T08:17:34.328Z",
+          "http": 200,
+          "finalUrl": "https://www.splunk.com/en_us/download/splunk-enterprise.html?locale=en_us",
+          "bytes": 228878,
+          "sha256": "56892e2edb9fff23208cb3ef105409b73c77ea6a70d87315ed3da76771721430",
+          "path": "/tmp/release14/supplements/enterprise-download.html"
+        },
+        {
+          "id": "enterprise-fixed",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/fixed-issues/fixed-issues/splunk-enterprise-10.6.2-fixed-issues",
+          "retrievedAt": "2026-12-14T08:17:39.953Z",
+          "http": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/fixed-issues/fixed-issues/splunk-enterprise-10.6.2-fixed-issues",
+          "bytes": 139930,
+          "sha256": "34c3ba38f73986dd2cfd4180e2f278329de711f3ed7628f8fc58f792617793bd",
+          "path": "/tmp/release14/supplements/enterprise-fixed.html"
+        },
+        {
+          "id": "enterprise-known",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/known-issues-for-this-release/known-issues/splunk-enterprise-10.6.2-known-issues",
+          "retrievedAt": "2026-12-14T08:17:39.954Z",
+          "http": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/known-issues-for-this-release/known-issues/splunk-enterprise-10.6.2-known-issues",
+          "bytes": 151374,
+          "sha256": "3553929ba4ce809e9181099a270db5595afa03834cd305a5f1e61dd0ab704284",
+          "path": "/tmp/release14/supplements/enterprise-known.html"
+        },
+        {
+          "id": "es88-fixed",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/fixed-issues",
+          "retrievedAt": "2026-12-14T08:17:46.078Z",
+          "http": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/fixed-issues",
+          "bytes": 145287,
+          "sha256": "5df55a0324d45a5bb401f7e2a8c432659c333f5fe749622257fe190b699e9e4b",
+          "path": "/tmp/release14/supplements/es88-fixed.html"
+        },
+        {
+          "id": "es88-known",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/known-issues",
+          "retrievedAt": "2026-12-14T08:17:46.080Z",
+          "http": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/known-issues",
+          "bytes": 141614,
+          "sha256": "2c4602e547f384b1195b41368469f6913077fd95173ab26616655da30ed17122",
+          "path": "/tmp/release14/supplements/es88-known.html"
+        },
+        {
+          "id": "obs-editions",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier",
+          "retrievedAt": "2026-12-14T08:17:53.110Z",
+          "http": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier",
+          "bytes": 152420,
+          "sha256": "d25a8031e7f9e1b1bca93fe91d680f34144c1e956d02f459039383753a3d8991",
+          "path": "/tmp/release14/supplements/obs-editions.html"
+        },
+        {
+          "id": "soar88-fixed",
+          "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.8.0/splunk-soar-on-premises-release-notes/fixed-issues-for-splunk-soar-on-premises",
+          "retrievedAt": "2026-12-14T08:17:53.110Z",
+          "http": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.8.0/splunk-soar-on-premises-release-notes/fixed-issues-for-splunk-soar-on-premises",
+          "bytes": 137620,
+          "sha256": "d0785c38411111108f6a4cf519c9ba5c08dbf85c407874002e78d62867d19d24",
+          "path": "/tmp/release14/supplements/soar88-fixed.html"
+        },
+        {
+          "id": "soar88-known",
+          "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.8.0/splunk-soar-on-premises-release-notes/known-issues-for-splunk-soar-on-premises",
+          "retrievedAt": "2026-12-14T08:17:58.196Z",
+          "http": 200,
+          "finalUrl": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.8.0/splunk-soar-on-premises-release-notes/known-issues-for-splunk-soar-on-premises",
+          "bytes": 137608,
+          "sha256": "b7e36902270ec2eb12c6da35c80fa08ef266d5328bf4e6ea284d64c0956da173",
+          "path": "/tmp/release14/supplements/soar88-known.html"
+        }
+      ]
+    }
   },
   "issueTableReadback": {
     "file": "docs/audits/2026-12-14-version-release-watch-review-70561600768506-issue-table-readback.json",
-    "status": "current-occurrence-browser-incomplete",
+    "status": "owner-workflow-rows-read-local-failure-preserved",
     "publisherArticlesReached": 4,
-    "itemizedRowSetsObserved": 0,
-    "qualification": "All four exact publisher articles were retrieved as substantive HTTP 200 bodies, but local browser rows could not be rendered. This is an access/readback failure, not a documented product limitation. Last-confirmed itemized issue evidence is preserved separately and receives no fresh credit."
+    "itemizedRowSetsObserved": 4,
+    "qualification": "All four exact publisher articles returned substantive HTTP 200 bodies. Their initial HTML omitted itemized rows, and the local Chromium/WebKit attempts failed separately; both limitations remain visible. The source-bound owner workflow then read the public issue-data widgets for all four current articles. Enterprise fixed and known tables list the HTTPClientRequest certificate problem under SPL-318243 with different companion IDs. SOAR rows render under Release 8.8.0 while the fixed article introduction still names 8.7.0. Package/build availability and unannounced deployment scope remain unknown.",
+    "ownerWorkflow": {
+      "workflowRunId": 49245004678,
+      "head": "9b4e973c73df3ae8806be7982a5ab68af68d6e91",
+      "artifactId": 16732175730,
+      "artifactDigest": "sha256:578f6405754e1f5f6909272c97e120b4a272b7d37ea6d12386238eb17b790fef",
+      "checkedAt": "2026-12-14T08:36:22.269Z",
+      "status": "rows-read"
+    }
   },
   "readerEvidence": {
-    "status": "local-transport-failed-owner-workflow-pending",
+    "status": "live-observability-screen-passed-owner-offline-pdf-pending",
     "expectedLiveRevision": "content-26ae937cc5cd599b27e24759",
     "origins": [
       {
@@ -86,27 +211,108 @@
         "pdfSha256": null
       }
     ],
-    "qualification": "Both origins exposed the current manifest but Chromium received ERR_EMPTY_RESPONSE before the selected visible region. Reopened HTML and PDF evidence are not claimed; the source-bound owner workflow is pending."
+    "qualification": "The Observability November #benefit-grid answer and its exact official edition citation were rendered and checked separately on both public origins at revision content-26ae937cc5cd599b27e24759. The local owner-reader transport failures remain visible. Current-occurrence reopened HTML and real PDF evidence, and other registered reader routes, remain pending in the source-bound owner workflow.",
+    "cloudBrowserLive": [
+      {
+        "origin": "https://versioncompass.com",
+        "url": "https://versioncompass.com/?product=observability&platform=cloud&host=10.7&from=Oct+2026&to=Nov+2026&category=All&reviewed=2026-12-13&perspective=overview#benefit-grid",
+        "revision": "content-26ae937cc5cd599b27e24759",
+        "checkedAt": "2026-12-14T08:39:28.978Z",
+        "status": "passed-visible-region-and-citation",
+        "region": "#benefit-grid",
+        "citationUrl": "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier",
+        "htmlSha256": null,
+        "pdfSha256": null
+      },
+      {
+        "origin": "https://www.versioncompass.com",
+        "url": "https://www.versioncompass.com/?product=observability&platform=cloud&host=10.7&from=Oct+2026&to=Nov+2026&category=All&reviewed=2026-12-13&perspective=overview#benefit-grid",
+        "revision": "content-26ae937cc5cd599b27e24759",
+        "checkedAt": "2026-12-14T08:39:28.978Z",
+        "status": "passed-visible-region-and-citation",
+        "region": "#benefit-grid",
+        "citationUrl": "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier",
+        "htmlSha256": null,
+        "pdfSha256": null
+      }
+    ],
+    "ownerCandidateArtifact": {
+      "workflowRunId": 49245004678,
+      "head": "9b4e973c73df3ae8806be7982a5ab68af68d6e91",
+      "artifactId": 16730787522,
+      "artifactDigest": "sha256:d2ffbda434a662d49350b3bdc2e882b1327daf21ec3f82ee5421786554086b52",
+      "checkedAt": "2026-12-14T08:36:52.080Z",
+      "revision": "content-fc86cd24fbac29ab29d57934",
+      "digest": "7f34a43c5f3de5e1f04628dc0d9b76b9d06cfe233ac3d1e804b9f7de5dcd1603",
+      "routesPassed": 25,
+      "offlineHtml": true,
+      "realPdf": true,
+      "qualification": "Exact first-batch head owner artifact. The later candidate changes only occurrence audit receipts; report inputs are identical. It proves candidate HTML/PDF routes, not current public-origin saved downloads."
+    }
   },
   "observabilityNovember": {
-    "status": "fresh-source-assessed-reader-pending",
+    "status": "fresh-source-and-two-live-origins-assessed-offline-pdf-deferred",
     "sourceUrl": "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier",
-    "sourceRetrievedAt": "2026-12-14T08:06:53.935Z",
-    "sourceSha256": "2593a28f99cf5611c6cd3b08e4f039081ebddb942d22d80461b5bf0437828e66",
-    "qualification": "Fresh official table confirms both editions share unified metrics, events, logs and traces, Observability Logs, AI-assisted troubleshooting and Agent Observability. Premier adds Database Monitoring, Secure Application, Synthetic Monitoring, RUM and Digital Experience Analytics, Business Journeys, Remediation Agent and AI Agent Evaluation, with a higher Agent Observability span allowance. Minimums are 60 Essentials hosts and 30 Premier hosts. The table is silent on a particular tenant or realm; contract and service-region evidence remain separate. Current-occurrence #benefit-grid reader evidence is pending."
+    "sourceRetrievedAt": "2026-12-14T08:17:53.110Z",
+    "sourceSha256": "d25a8031e7f9e1b1bca93fe91d680f34144c1e956d02f459039383753a3d8991",
+    "qualification": "The November rolling-service headings, separate Collector installation page, realm/service description and full host-edition table were read. Both editions include unified telemetry, Observability Logs, AI-assisted troubleshooting and Agent Observability. Premier adds DB Monitoring, Secure Application, Synthetics, RUM/DEA, Business Journeys, Remediation Agent and AI Agent Evaluation, with higher Agent Observability spans. The table is silent on a particular tenant or realm; contract, realm and instrumentation deployment remain separate. The exact official citation is https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier. The #benefit-grid visible answer and exact edition citation passed separately on both live public origins at revision content-26ae937cc5cd599b27e24759. Current-occurrence reopened HTML and real PDF evidence remain pending. Both original complete public report receipts remain bound as historical evidence and do not substitute for the missing current offline/PDF checks.",
+    "originalPublicReceiptBindings": [
+      {
+        "origin": "https://versioncompass.com",
+        "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-apex.json",
+        "receiptSha256": "bf59b7a54fff4fa2a11bbd21114475f944e2c551af715398e7a3013b7ad1b84c",
+        "revision": "content-65805af35056e548b5dc542d",
+        "htmlSha256": "3841656090efb623cb93ff31a33bec4e78e0620ac3efb78391796438956d99a3",
+        "pdfSha256": "c96771da03fb3aa957876c4abe12910121e479f4f0d5c485965f8a4df9219c5b",
+        "status": "passed-historical-bound-to-occurrence"
+      },
+      {
+        "origin": "https://www.versioncompass.com",
+        "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-www.json",
+        "receiptSha256": "68fbc0967960a51e56e151bb2da18e336bcfd03679a57d3134402d8e67733a35",
+        "revision": "content-65805af35056e548b5dc542d",
+        "htmlSha256": "c9083c273bcdacf166b471e1441122062d7422ff6dc1ae4660f791ab1be8871e",
+        "pdfSha256": "8416f833102e34cdbdd6620a416528fac6818119f43dcc92d593f118f38e8e8e",
+        "status": "passed-historical-bound-to-occurrence"
+      }
+    ],
+    "currentOccurrenceLive": [
+      {
+        "origin": "https://versioncompass.com",
+        "url": "https://versioncompass.com/?product=observability&platform=cloud&host=10.7&from=Oct+2026&to=Nov+2026&category=All&reviewed=2026-12-13&perspective=overview#benefit-grid",
+        "revision": "content-26ae937cc5cd599b27e24759",
+        "checkedAt": "2026-12-14T08:39:28.978Z",
+        "status": "passed-visible-region-and-citation",
+        "region": "#benefit-grid",
+        "citationUrl": "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier",
+        "htmlSha256": null,
+        "pdfSha256": null
+      },
+      {
+        "origin": "https://www.versioncompass.com",
+        "url": "https://www.versioncompass.com/?product=observability&platform=cloud&host=10.7&from=Oct+2026&to=Nov+2026&category=All&reviewed=2026-12-13&perspective=overview#benefit-grid",
+        "revision": "content-26ae937cc5cd599b27e24759",
+        "checkedAt": "2026-12-14T08:39:28.978Z",
+        "status": "passed-visible-region-and-citation",
+        "region": "#benefit-grid",
+        "citationUrl": "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier",
+        "htmlSha256": null,
+        "pdfSha256": null
+      }
+    ]
   },
   "releaseRecovery": {
-    "status": "source-bodies-retrieved-issue-and-reader-gates-pending",
-    "qualification": "Fresh registered release and deployment passages were retained. Current issue rows and all reader surfaces remain pending; no patch mapping, package availability or deployment scope is inferred."
+    "status": "fresh-claims-and-itemized-rows-assessed-reader-gaps-explicit",
+    "qualification": "The four open Release Guide families were matched to current official headings. Cloud SPL-313801 is a documented limitation with a Support workaround and remains separate from maintenance-patch applicability. The initial Enterprise and SOAR article bodies omitted rows and local browser access failed; the owner workflow separately read all four public issue-data widgets. Enterprise issue IDs disagree across known/fixed tables. SOAR retains the 8.8 heading/8.7 introduction contradiction. Observability edition content is documented, while tenant, realm and instrumentation rollout remain unasserted. Unknown package/build and deployment scope are preserved."
   },
   "scopeOutcomes": [
     {
       "capabilityId": "prep11.discovery",
       "disposition": "deferred",
-      "qualification": "Fresh registered passages were independently compared with the canonical claim families in this occurrence. Local public-route Chromium reached the current manifest but failed transport before the visible reader region; current-occurrence live, reopened HTML and PDF evidence is therefore deferred to the owner workflow. Fresh 10.6 release and platform channels still name 10.6. The Cisco AI POD article was denied to the direct runner (403), while the official indexed article exposed the Self-managed Splunk AI section and did not announce Enterprise 11.x. No qualifying version-specific 11.x release notice was found in the bounded official-channel search; this does not prove universal absence or future compatibility.",
+      "qualification": "Fresh 10.6 release and platform channels still name 10.6. The Cisco AI POD article was denied to the direct runner (403), while the official indexed article exposed the Self-managed Splunk AI section and did not announce Enterprise 11.x. No qualifying version-specific 11.x release notice was found in the bounded official-channel search; this does not prove universal absence or future compatibility. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:00.431Z",
-      "assessedAt": "2026-12-14T08:08:00.000Z",
+      "assessedAt": "2026-12-14T08:19:00.000Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -131,7 +337,7 @@
             "prep11enterprise",
             "prep11platformnews"
           ],
-          "assessedAt": "2026-12-14T08:08:00.000Z",
+          "assessedAt": "2026-12-14T08:19:00.000Z",
           "evidence": "Fresh 10.6 release and platform channels still name 10.6. The Cisco AI POD article was denied to the direct runner (403), while the official indexed article exposed the Self-managed Splunk AI section and did not announce Enterprise 11.x. No qualifying version-specific 11.x release notice was found in the bounded official-channel search; this does not prove universal absence or future compatibility.",
           "qualification": "Release timing, stage, deployment, upgrade/pairing/security and Cloud questions; no universal absence inference."
         }
@@ -160,23 +366,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "prep11.operator",
       "disposition": "deferred",
-      "qualification": "Fresh registered passages were independently compared with the canonical claim families in this occurrence. Local public-route Chromium reached the current manifest but failed transport before the visible reader region; current-occurrence live, reopened HTML and PDF evidence is therefore deferred to the owner workflow. Help compatibility: SOK 3.2.0, Sep 24, Kubernetes 1.32–1.37, Enterprise 10.0.12–10.6.0. Project changelog: 3.2.0, Sep 8, K8s 1.32–1.36, and the named Enterprise 10.6.0 row. Both reference the revised queue-secret mechanism. Help gives upgrade order; no future tuple is endorsed.",
+      "qualification": "Help compatibility: SOK 3.2.0, Sep 24, Kubernetes 1.32–1.37, Enterprise 10.0.12–10.6.0. Project changelog: 3.2.0, Sep 8, K8s 1.32–1.36, and the named Enterprise 10.6.0 row. Both reference the revised queue-secret mechanism. Help gives upgrade order; no future tuple is endorsed. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:10.014Z",
-      "assessedAt": "2026-12-14T08:08:00.000Z",
+      "assessedAt": "2026-12-14T08:19:00.001Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -201,7 +407,7 @@
             "prep11operator",
             "prep11changelog"
           ],
-          "assessedAt": "2026-12-14T08:08:00.000Z",
+          "assessedAt": "2026-12-14T08:19:00.001Z",
           "evidence": "Help compatibility: SOK 3.2.0, Sep 24, Kubernetes 1.32–1.37, Enterprise 10.0.12–10.6.0. Project changelog: 3.2.0, Sep 8, K8s 1.32–1.36, and the named Enterprise 10.6.0 row. Both reference the revised queue-secret mechanism. Help gives upgrade order; no future tuple is endorsed.",
           "qualification": "Preserve both published scopes. Confirm the exact Kubernetes, Operator and Enterprise combination before using it; neither source certifies 11.x."
         }
@@ -230,23 +436,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "prep11.architecture",
       "disposition": "deferred",
-      "qualification": "Fresh registered passages were independently compared with the canonical claim families in this occurrence. Local public-route Chromium reached the current manifest but failed transport before the visible reader region; current-occurrence live, reopened HTML and PDF evidence is therefore deferred to the owner workflow. The operator deployment and storage sections mandate production SmartStore, with local persistent storage for hot buckets and cache. Resilience and Scaling makes Kubernetes responsible for manager recovery rather than an active/standby manager pair. These are present Operator architecture and recovery statements, not future release requirements.",
+      "qualification": "The operator deployment and storage sections mandate production SmartStore, with local persistent storage for hot buckets and cache. Resilience and Scaling makes Kubernetes responsible for manager recovery rather than an active/standby manager pair. These are present Operator architecture and recovery statements, not future release requirements. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:10.144Z",
-      "assessedAt": "2026-12-14T08:08:00.000Z",
+      "assessedAt": "2026-12-14T08:19:00.002Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -264,7 +470,7 @@
           "sourceIds": [
             "prep11architecture"
           ],
-          "assessedAt": "2026-12-14T08:08:00.000Z",
+          "assessedAt": "2026-12-14T08:19:00.002Z",
           "evidence": "The operator deployment and storage sections mandate production SmartStore, with local persistent storage for hot buckets and cache. Resilience and Scaling makes Kubernetes responsible for manager recovery rather than an active/standby manager pair. These are present Operator architecture and recovery statements, not future release requirements.",
           "qualification": "Current architecture guidance is preparation context. An 11.x topology, sizing or migration requirement is not established."
         }
@@ -293,23 +499,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "prep11.app-delivery",
       "disposition": "deferred",
-      "qualification": "Fresh registered passages were independently compared with the canonical claim families in this occurrence. Local public-route Chromium reached the current manifest but failed transport before the visible reader region; current-occurrence live, reopened HTML and PDF evidence is therefore deferred to the owner workflow. Application Lifecycle Management: the App Framework obtains app packages from external object storage and stages/deploys them by scope. It does not validate package contents or versions. The Premium Apps section gives separate ES package delivery to search and index tiers. Neither commits future premium app support.",
+      "qualification": "Application Lifecycle Management: the App Framework obtains app packages from external object storage and stages/deploys them by scope. It does not validate package contents or versions. The Premium Apps section gives separate ES package delivery to search and index tiers. Neither commits future premium app support. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:10.144Z",
-      "assessedAt": "2026-12-14T08:08:00.000Z",
+      "assessedAt": "2026-12-14T08:19:00.003Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -327,7 +533,7 @@
           "sourceIds": [
             "prep11architecture"
           ],
-          "assessedAt": "2026-12-14T08:08:00.000Z",
+          "assessedAt": "2026-12-14T08:19:00.003Z",
           "evidence": "Application Lifecycle Management: the App Framework obtains app packages from external object storage and stages/deploys them by scope. It does not validate package contents or versions. The Premium Apps section gives separate ES package delivery to search and index tiers. Neither commits future premium app support.",
           "qualification": "App installation and a container image do not prove ES, ITSI, SOAR or third-party compatibility with 11.x."
         }
@@ -356,23 +562,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "prep11.workload",
       "disposition": "deferred",
-      "qualification": "Fresh registered passages were independently compared with the canonical claim families in this occurrence. Local public-route Chromium reached the current manifest but failed transport before the visible reader region; current-occurrence live, reopened HTML and PDF evidence is therefore deferred to the owner workflow. The versioned 10.6 modes table gives Advanced mode only with writable CPU and memory cgroup controllers and includes pools/categories and workload rules. Basic mode has admission rules only. The Kubernetes section documents allow_basic fallback and its false default. This is 10.6 behavior.",
+      "qualification": "The versioned 10.6 modes table gives Advanced mode only with writable CPU and memory cgroup controllers and includes pools/categories and workload rules. Basic mode has admission rules only. The Kubernetes section documents allow_basic fallback and its false default. This is 10.6 behavior. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:10.657Z",
-      "assessedAt": "2026-12-14T08:08:00.000Z",
+      "assessedAt": "2026-12-14T08:19:00.004Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -390,7 +596,7 @@
           "sourceIds": [
             "prep11workload"
           ],
-          "assessedAt": "2026-12-14T08:08:00.000Z",
+          "assessedAt": "2026-12-14T08:19:00.004Z",
           "evidence": "The versioned 10.6 modes table gives Advanced mode only with writable CPU and memory cgroup controllers and includes pools/categories and workload rules. Basic mode has admission rules only. The Kubernetes section documents allow_basic fallback and its false default. This is 10.6 behavior.",
           "qualification": "Basic mode does not establish full workload-pool or placement-rule parity. This is current-release behavior, not an 11.x promise."
         }
@@ -419,23 +625,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "prep11.cloud-option",
       "disposition": "deferred",
-      "qualification": "Fresh registered passages were independently compared with the canonical claim families in this occurrence. Local public-route Chromium reached the current manifest but failed transport before the visible reader region; current-occurrence live, reopened HTML and PDF evidence is therefore deferred to the owner workflow. Lantern separately addresses staffed ownership and workforce planning, two-way communications, and transition of staff once the cloud service takes over infrastructure work. This is a migration readiness option and does not assert a region, service release, or customer entitlement.",
+      "qualification": "Lantern separately addresses staffed ownership and workforce planning, two-way communications, and transition of staff once the cloud service takes over infrastructure work. This is a migration readiness option and does not assert a region, service release, or customer entitlement. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:10.990Z",
-      "assessedAt": "2026-12-14T08:08:00.000Z",
+      "assessedAt": "2026-12-14T08:19:00.005Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -453,7 +659,7 @@
           "sourceIds": [
             "prep11migration"
           ],
-          "assessedAt": "2026-12-14T08:08:00.000Z",
+          "assessedAt": "2026-12-14T08:19:00.005Z",
           "evidence": "Lantern separately addresses staffed ownership and workforce planning, two-way communications, and transition of staff once the cloud service takes over infrastructure work. This is a migration readiness option and does not assert a region, service release, or customer entitlement.",
           "qualification": "Cloud is a separate migration program. Enterprise announcements do not establish Cloud rollout, entitlement or FedRAMP Moderate/High authorization."
         }
@@ -482,23 +688,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "prep11.context-versioning",
       "disposition": "deferred",
-      "qualification": "Fresh registered passages were independently compared with the canonical claim families in this occurrence. Local public-route Chromium reached the current manifest but failed transport before the visible reader region; current-occurrence live, reopened HTML and PDF evidence is therefore deferred to the owner workflow. Keep Apps and Integrations Ready for Updated Versioning: starting with 10.6, use supported deployment product identification and check consumers that assume a particular version format; a version string alone no longer determines Cloud versus Enterprise.",
+      "qualification": "Keep Apps and Integrations Ready for Updated Versioning: starting with 10.6, use supported deployment product identification and check consumers that assume a particular version format; a version string alone no longer determines Cloud versus Enterprise. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:00.431Z",
-      "assessedAt": "2026-12-14T08:08:00.000Z",
+      "assessedAt": "2026-12-14T08:19:00.006Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -516,7 +722,7 @@
           "sourceIds": [
             "prep11platformnews"
           ],
-          "assessedAt": "2026-12-14T08:08:00.000Z",
+          "assessedAt": "2026-12-14T08:19:00.006Z",
           "evidence": "Keep Apps and Integrations Ready for Updated Versioning: starting with 10.6, use supported deployment product identification and check consumers that assume a particular version format; a version string alone no longer determines Cloud versus Enterprise.",
           "qualification": "This is published 10.6 guidance and a useful preparation task. It does not announce an 11.x release or a migration path."
         }
@@ -545,23 +751,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "prep11.context-ai",
       "disposition": "deferred",
-      "qualification": "Fresh registered passages were independently compared with the canonical claim families in this occurrence. Local public-route Chromium reached the current manifest but failed transport before the visible reader region; current-occurrence live, reopened HTML and PDF evidence is therefore deferred to the owner workflow. The registered Cisco Newsroom article again returned HTTP 403 with the same Site Unavailable body. The current main registry's prospective December 10 Help replacements were both retrieved: the Cisco AI POD page names the supported self-managed stack and the AI Tier page keeps AI Toolkit and Assistant limits separate. This bounded comparison does not establish Enterprise 11.x requirements, universal availability, or delivery of planned features; the direct registered denial remains visible.",
+      "qualification": "The registered Cisco Newsroom article again returned HTTP 403 with the same Site Unavailable body. The current main registry's prospective December 10 Help replacements were both retrieved: the Cisco AI POD page names the supported self-managed stack and the AI Tier page keeps AI Toolkit and Assistant limits separate. This bounded comparison does not establish Enterprise 11.x requirements, universal availability, or delivery of planned features; the direct registered denial remains visible. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:15.131Z",
-      "assessedAt": "2026-12-14T08:08:00.000Z",
+      "assessedAt": "2026-12-14T08:19:00.007Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -586,7 +792,7 @@
             "prep11aiPod10",
             "prep11aiTier100"
           ],
-          "assessedAt": "2026-12-14T08:08:00.000Z",
+          "assessedAt": "2026-12-14T08:19:00.007Z",
           "evidence": "The registered Cisco Newsroom article again returned HTTP 403 with the same Site Unavailable body. The current main registry's prospective December 10 Help replacements were both retrieved: the Cisco AI POD page names the supported self-managed stack and the AI Tier page keeps AI Toolkit and Assistant limits separate. This bounded comparison does not establish Enterprise 11.x requirements, universal availability, or delivery of planned features; the direct registered denial remains visible.",
           "qualification": "Documented adjacent self-managed AI POD and AI tier product versions and feature limits, with no 11.x architecture, exact Enterprise build, or upgrade-path inference."
         }
@@ -615,13 +821,13 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "additionalReaderReviews": [
@@ -645,10 +851,10 @@
     {
       "capabilityId": "advisor.agent-mode",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "Feature-specific 2.3.6 Agent Mode and Model Runtime sections were read with Cloud Connected and SAIA-9918. The Cloud Connected guide and known issue say 2.2.0–2.3.6 do not support Cloud Connected and retain 2.1.1 as the workaround; the page only planned 2.4.0 for late November. A planned date is not current support evidence, so the installation/feature conflict remains unresolved. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:18.870Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.008Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -689,7 +895,23 @@
           "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues | SAIA-9918 Cloud Connected access and 2.1.1 workaround | HTTP 200 | 143787 bytes | SHA-256 9adeedcf1780658abeed08ba1a66f8c94c7a6207b196ea1b2ede11401295bd24"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "ai-saia-agent",
+          "outcome": "unable-to-verify",
+          "sourceIds": [
+            "aiSaiaInstall",
+            "aiSaiaAbout",
+            "aiSaiaAgentMode",
+            "aiSaiaModelRuntime",
+            "aiSaiaCloudConnected",
+            "aiSaiaKnownIssues"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.008Z",
+          "evidence": "Feature-specific 2.3.6 Agent Mode and Model Runtime sections were read with Cloud Connected and SAIA-9918. The Cloud Connected guide and known issue say 2.2.0–2.3.6 do not support Cloud Connected and retain 2.1.1 as the workaround; the page only planned 2.4.0 for late November. A planned date is not current support evidence, so the installation/feature conflict remains unresolved.",
+          "qualification": "Feature-specific Platform minimum, Cloud Connected app minimum, AWS AI service locations and Model Runtime requirements, with explicit routing and data-boundary uncertainty. Exclusions: Full app/Platform compatibility, tenant activation, entitlement and regulated authorization are not established. Current Cloud Connected exclusion/feature-guide disagreement and planned future support remain explicit; no positive Enterprise path from a minimum alone."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -714,23 +936,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "advisor.itsi-versions",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "The 2.3.6 About page names ITSI 5.0.0+ and MCP Server 1.2.1+ for the ITSI subagent, while the base installation table does not establish feature-specific rollout. The ITSI 5.0 dependency rows and package evidence do not establish a per-region subagent deployment. The decision remains unresolved. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:16.020Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.009Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -747,7 +969,19 @@
           "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers | FedRAMP deployments; supported regions; version compatibility | HTTP 200 | 183783 bytes | SHA-256 1db3f80835cd8c6fd4dc0d134ec6cc7eb413c62d8af6333fbb8d11e5b37e54c0"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "ai-itsi-subagent",
+          "outcome": "unable-to-verify",
+          "sourceIds": [
+            "aiSaiaAbout",
+            "aiSaiaInstall"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.009Z",
+          "evidence": "The 2.3.6 About page names ITSI 5.0.0+ and MCP Server 1.2.1+ for the ITSI subagent, while the base installation table does not establish feature-specific rollout. The ITSI 5.0 dependency rows and package evidence do not establish a per-region subagent deployment. The decision remains unresolved.",
+          "qualification": "Three documented version minimums, missing dependencies and the next pairing/enablement questions. Exclusions: Meeting the minimums does not establish a supported complete pairing or subagent-specific regional rollout."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -772,23 +1006,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "exact.identity",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:19.600Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.010Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -817,7 +1051,33 @@
           "evidence": "https://advisory.splunk.com/advisories/SVD-2026-1007 | Product Status; CVE-2026-76288 Description and Mitigations. Other CVEs are outside this pilot. | HTTP 200 | 46462 bytes | SHA-256 c0d93b514cc692d38e90880245d68d352cc312298081ed889feac3e062e2386b"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "exact-release-catalog",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exact94",
+            "exact104",
+            "exactUF"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.010Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Enterprise 9.4/10.4 and UF 10.4 named releases and distinct package identities."
+        },
+        {
+          "claimId": "exact-ordering-and-backport",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exact94",
+            "exact104",
+            "exactUF",
+            "exactSecurity"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.010Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Branch-local ordering and the named parallel remediation. Preserve unknown paths and separate release order from applicability and upgrade support."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -842,23 +1102,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "exact.capabilities",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "The current 10.4 upgrade topic was read at the heading for TLS removal introduced in 10.4 and compared with the 10.4 release table. filterType, HTML dashboard deprecation/removal, TLS 1.3 introduction and the documentation correction remain branch- and release-specific; no adjacent version inference was made. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:20.222Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.011Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -887,7 +1147,68 @@
           "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4 | 10.4 TLS 1.3 and legacy TLS availability; 10.4.2/10.4.3 UF warning; maintenance release headings | HTTP 200 | 193023 bytes | SHA-256 6474d9cc070d63238a984489a805c5d66a569267048f12d94080187d2362c94a"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "filter-before",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exact94"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.011Z",
+          "evidence": "The current 10.4 upgrade topic was read at the heading for TLS removal introduced in 10.4 and compared with the 10.4 release table. filterType, HTML dashboard deprecation/removal, TLS 1.3 introduction and the documentation correction remain branch- and release-specific; no adjacent version inference was made.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "filter-after",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exact94"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.011Z",
+          "evidence": "The current 10.4 upgrade topic was read at the heading for TLS removal introduced in 10.4 and compared with the 10.4 release table. filterType, HTML dashboard deprecation/removal, TLS 1.3 introduction and the documentation correction remain branch- and release-specific; no adjacent version inference was made.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "html-deprecated",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactDeprecated"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.011Z",
+          "evidence": "The current 10.4 upgrade topic was read at the heading for TLS removal introduced in 10.4 and compared with the 10.4 release table. filterType, HTML dashboard deprecation/removal, TLS 1.3 introduction and the documentation correction remain branch- and release-specific; no adjacent version inference was made.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "html-removed",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactRemoved"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.011Z",
+          "evidence": "The current 10.4 upgrade topic was read at the heading for TLS removal introduced in 10.4 and compared with the 10.4 release table. filterType, HTML dashboard deprecation/removal, TLS 1.3 introduction and the documentation correction remain branch- and release-specific; no adjacent version inference was made.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "tls13-introduced",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exact104"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.011Z",
+          "evidence": "The current 10.4 upgrade topic was read at the heading for TLS removal introduced in 10.4 and compared with the 10.4 release table. filterType, HTML dashboard deprecation/removal, TLS 1.3 introduction and the documentation correction remain branch- and release-specific; no adjacent version inference was made.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "filter-documentation-correction",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exact94"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.011Z",
+          "evidence": "The current 10.4 upgrade topic was read at the heading for TLS removal introduced in 10.4 and compared with the 10.4 release table. filterType, HTML dashboard deprecation/removal, TLS 1.3 introduction and the documentation correction remain branch- and release-specific; no adjacent version inference was made.",
+          "qualification": "Distinguish the 9.4.3 behavior change from the 9.4.8 documentation correction."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -912,23 +1233,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "exact.branch-security",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:19.600Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.012Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -939,7 +1260,48 @@
           "evidence": "https://advisory.splunk.com/advisories/SVD-2026-1007 | Product Status; CVE-2026-76288 Description and Mitigations. Other CVEs are outside this pilot. | HTTP 200 | 46462 bytes | SHA-256 c0d93b514cc692d38e90880245d68d352cc312298081ed889feac3e062e2386b"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "web-affected-9.4",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactSecurity"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.012Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "web-fixed-9.4",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactSecurity"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.012Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "web-affected-10.4",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactSecurity"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.012Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "web-fixed-10.4",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactSecurity"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.012Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -964,23 +1326,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "exact.uf-useack",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:19.457Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.013Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -991,7 +1353,28 @@
           "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues | Important: UF 10.4.2 warning; fixed in UF 10.4.3; receiver acknowledgements | HTTP 200 | 144817 bytes | SHA-256 30311c9c34cb3b6d83a42a5853f6f117444e1cf7a23188a4f4d2bac687628efa"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "uf-regressed",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactUF"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.013Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "uf-fixed",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactUF"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.013Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1016,23 +1399,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "exact.uncertainty-parity",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:20.553Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.014Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -1049,7 +1432,39 @@
           "evidence": "https://help.splunk.com/en/splunk-enterprise/administer/install-and-upgrade/10.4/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.4-read-this-first | Splunk has removed support for versions 1.0 and 1.1 of TLS; Enterprise component, all operating systems, introduced 10.4 | HTTP 200 | 219561 bytes | SHA-256 346668ef268d009aff5730a7248e5694b74e106e9b481a0401501fdc9161ba1d"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "tls-retained",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exact104"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.014Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "tls-removed",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactUpgrade"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.014Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Validate the exact component, branch and endpoint or range, stated conditions and linked event against the mapped sections."
+        },
+        {
+          "claimId": "exact-evidence-boundary",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exact104",
+            "exactUpgrade"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.014Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Retain the release/upgrade guide disagreement, unknown and historical evidence, and the evidence review window in screen, agent and export paths."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1074,23 +1489,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "ai.discovery",
       "disposition": "deferred",
-      "qualification": "Fresh registered passages were independently compared with the canonical claim families in this occurrence. Local public-route Chromium reached the current manifest but failed transport before the visible reader region; current-occurrence live, reopened HTML and PDF evidence is therefore deferred to the owner workflow. The registered SAIA About section separates SPL assistance from its ITSI subagent. The current ES 8.8 offerings table exposes Detection Builder, Threat Graph and other separately qualified agents; both previous agentic-capabilities URLs returned 404. The Observability Assistant Availability and Data sharing sections and the separate RCA article distinguish conversational access from alert-triggered investigation with metric and opt-in limits. The checked channels supply no new admission for the directory; neither the POD announcement nor base-assistant availability establishes rollout of an individual agent. The separately read 2.4 release table describes core SPL on supported High offerings and expressly excludes Agent Mode there. It does not unconditionally admit new customer capabilities.",
+      "qualification": "The registered SAIA About section separates SPL assistance from its ITSI subagent. The current ES 8.8 offerings table exposes Detection Builder, Threat Graph and other separately qualified agents; both previous agentic-capabilities URLs returned 404. The Observability Assistant Availability and Data sharing sections and the separate RCA article distinguish conversational access from alert-triggered investigation with metric and opt-in limits. The checked channels supply no new admission for the directory; neither the POD announcement nor base-assistant availability establishes rollout of an individual agent. The separately read 2.4 release table describes core SPL on supported High offerings and expressly excludes Agent Mode there. It does not unconditionally admit new customer capabilities. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:21.786Z",
-      "assessedAt": "2026-12-14T08:08:00.000Z",
+      "assessedAt": "2026-12-14T08:19:00.015Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -1129,7 +1544,7 @@
             "aiObsAssistant",
             "aiObsRca"
           ],
-          "assessedAt": "2026-12-14T08:08:00.000Z",
+          "assessedAt": "2026-12-14T08:19:00.015Z",
           "evidence": "The registered SAIA About section separates SPL assistance from its ITSI subagent. The current ES 8.8 offerings table exposes Detection Builder, Threat Graph and other separately qualified agents; both previous agentic-capabilities URLs returned 404. The Observability Assistant Availability and Data sharing sections and the separate RCA article distinguish conversational access from alert-triggered investigation with metric and opt-in limits. The checked channels supply no new admission for the directory; neither the POD announcement nor base-assistant availability establishes rollout of an individual agent. The separately read 2.4 release table describes core SPL on supported High offerings and expressly excludes Agent Mode there. It does not unconditionally admit new customer capabilities.",
           "qualification": "Search for new official release or capability documentation within the curated matrix and check discovery/rollout gaps. Record what was searched, even when no further evidence is found; coordinate ES and regional follow-up."
         }
@@ -1158,23 +1573,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "ai.saia-itsi",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "The named 2.3.6 About, installation, Agent Mode, Model Runtime, Cloud Connected and SAIA-9918 sections were read separately. Base SPL assistance, feature enablement and model runtime are distinct. Cloud Connected 2.2.0–2.3.6 remains unsupported in the cited pages, 2.1.1 is the documented workaround, and the late-November 2.4.0 statement is only a plan. ITSI requires its own 5.0.0+/MCP 1.2.1+ evidence; base regional coverage does not prove subagent rollout. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:18.870Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.016Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -1215,7 +1630,45 @@
           "evidence": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues | SAIA-9918 Cloud Connected access and 2.1.1 workaround | HTTP 200 | 143787 bytes | SHA-256 9adeedcf1780658abeed08ba1a66f8c94c7a6207b196ea1b2ede11401295bd24"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "ai-saia-spl",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaAbout",
+            "aiSaiaInstall"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.016Z",
+          "evidence": "The named 2.3.6 About, installation, Agent Mode, Model Runtime, Cloud Connected and SAIA-9918 sections were read separately. Base SPL assistance, feature enablement and model runtime are distinct. Cloud Connected 2.2.0–2.3.6 remains unsupported in the cited pages, 2.1.1 is the documented workaround, and the late-November 2.4.0 statement is only a plan. ITSI requires its own 5.0.0+/MCP 1.2.1+ evidence; base regional coverage does not prove subagent rollout.",
+          "qualification": "SPL assistance identity, stage, exact requirements and runtime."
+        },
+        {
+          "claimId": "ai-saia-agent",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaInstall",
+            "aiSaiaAbout",
+            "aiSaiaAgentMode",
+            "aiSaiaModelRuntime",
+            "aiSaiaCloudConnected",
+            "aiSaiaKnownIssues"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.016Z",
+          "evidence": "The named 2.3.6 About, installation, Agent Mode, Model Runtime, Cloud Connected and SAIA-9918 sections were read separately. Base SPL assistance, feature enablement and model runtime are distinct. Cloud Connected 2.2.0–2.3.6 remains unsupported in the cited pages, 2.1.1 is the documented workaround, and the late-November 2.4.0 statement is only a plan. ITSI requires its own 5.0.0+/MCP 1.2.1+ evidence; base regional coverage does not prove subagent rollout.",
+          "qualification": "Agent Mode and Model Runtime compatibility, enablement and version-bound issues; keep Cloud Connected compatibility and feature scope distinct."
+        },
+        {
+          "claimId": "ai-itsi-subagent",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaAbout",
+            "aiSaiaInstall"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.016Z",
+          "evidence": "The named 2.3.6 About, installation, Agent Mode, Model Runtime, Cloud Connected and SAIA-9918 sections were read separately. Base SPL assistance, feature enablement and model runtime are distinct. Cloud Connected 2.2.0–2.3.6 remains unsupported in the cited pages, 2.1.1 is the documented workaround, and the late-November 2.4.0 statement is only a plan. ITSI requires its own 5.0.0+/MCP 1.2.1+ evidence; base regional coverage does not prove subagent rollout.",
+          "qualification": "ITSI integration version floors, supported tooling and permission requirements. Subagent rollout requires its own evidence."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1240,23 +1693,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "ai.observability-capabilities",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:22.727Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.017Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -1285,7 +1738,31 @@
           "evidence": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/july-2026 | July 8 AI troubleshooting agent and remediation plan milestone | HTTP 200 | 169820 bytes | SHA-256 27e3a799950bf6f37e34484cfe2e2f7544b598fe43e36fc042340dd8bdd8dc8d"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "ai-observability-assistant",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiObsAssistant",
+            "aiObsServiceDetails"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.017Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Assistant identity, service coverage, access and runtime/data handling limits."
+        },
+        {
+          "claimId": "ai-observability-rca",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiObsRca",
+            "aiObsJulyRelease",
+            "aiObsServiceDetails"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.017Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "AI troubleshooting agent and remediation plans, release evidence, opt-in and supported investigation scope."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1310,13 +1787,13 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "additionalReaderReviews": [
@@ -1340,10 +1817,10 @@
     {
       "capabilityId": "release-guide.enterprise",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "The 10.6 release heading identifies 10.6.2 as the November maintenance release and the upgrade page gives supported path planning and premium-product sequencing. Initial article HTML omitted itemized rows and local browsers failed, but the owner workflow read current fixed/known public issue-data rows. Fixed and known tables both carry SPL-318243 with different companion IDs. No package/build mapping is inferred. Current-occurrence public live/offline/PDF evidence remains incomplete, so the section is deferred.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:23.059Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.018Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -1360,7 +1837,19 @@
           "evidence": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/how-to-upgrade-splunk-enterprise | Supported upgrade paths and upgrade planning | HTTP 200 | 178385 bytes | SHA-256 db515aba5bbdaedc919c6737cf0234cb0800c85b72d102a693aaa0e51e63eb64"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "release-guide.enterprise",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "enterprise106Notes",
+            "enterprise106Upgrade"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.018Z",
+          "evidence": "The 10.6.2 release and upgrade headings were matched. Current fixed/known itemized rows were read in the source-bound owner workflow: the HTTPClientRequest certificate problem appears under SPL-318243 with different fixed/known companion IDs. This documented conflict does not establish package/build availability.",
+          "qualification": "Current release and lifecycle signals, supported upgrade steps, patch floors and changed technical requirements. Check applicability by branch and package."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1385,23 +1874,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims and current itemized issue rows were assessed, but current-occurrence public live/offline/PDF evidence is incomplete; package/build or deployment gaps remain explicit.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "release-guide.cloud",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "The 10.7 release and Service Details sections were read. The separate 10.8 issue body directly documents SPL-313801 for infrequently changing configurations, missing full bundles and incomplete federated searches with search-time field extractions, with a Support workaround. The maintenance-patch topic is separate and does not map SPL-313801 to a patch or announce deployment scope, so neither is asserted. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:23.774Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.019Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -1418,7 +1907,19 @@
           "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Splunk Cloud Platform versions and feature availability | HTTP 200 | 509065 bytes | SHA-256 b69a10202b2018eb1f598b93c68866c2392e46bd32dfc55241b7cd9238008780"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "release-guide.cloud",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "cloud107Notes",
+            "service107"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.019Z",
+          "evidence": "The 10.7 release and Service Details sections were read. The separate 10.8 issue body directly documents SPL-313801 for infrequently changing configurations, missing full bundles and incomplete federated searches with search-time field extractions, with a Support workaround. The maintenance-patch topic is separate and does not map SPL-313801 to a patch or announce deployment scope, so neither is asserted.",
+          "qualification": "Cloud-managed release milestones, rollout qualifications, and changed capabilities or technical requirements in the guide."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1443,13 +1944,13 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "additionalReaderReviews": [
@@ -1495,10 +1996,10 @@
     {
       "capabilityId": "release-guide.enterprise-to-cloud",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "Fresh SCMA Splunkbase __NEXT_DATA__ identifies release 5.4.11 and versionCompatibility 9.1 through 10.6. The migration and checklist sources remain directional and require exact preflight and product-specific prerequisites; the package listing does not announce 10.7 or 10.8 support. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:29.583Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.020Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -1527,7 +2028,21 @@
           "evidence": "https://splunkbase.splunk.com/app/4974 | Release history and Splunk Enterprise compatibility | HTTP 200 | 236926 bytes | SHA-256 f31218e007253e9f9ae392315f995b9946c44d9e2d70d3cac01d6abd358dd931"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "release-guide.enterprise-to-cloud",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "migrationOverview",
+            "migrationPrepare",
+            "migrationValidate",
+            "scma"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.020Z",
+          "evidence": "Fresh SCMA Splunkbase __NEXT_DATA__ identifies release 5.4.11 and versionCompatibility 9.1 through 10.6. The migration and checklist sources remain directional and require exact preflight and product-specific prerequisites; the package listing does not announce 10.7 or 10.8 support.",
+          "qualification": "Assessment readiness and SCMA prerequisites, preparation, validation, and cutover/operating-model implications. Review destination milestones independently."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1552,23 +2067,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "release-guide.es",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "The 8.8 release, compatibility and regional passages were read. The fixed-issues body exposes BLUERIDGE-26142, BLUERIDGE-26180 and ARI-619. The known-issues body currently exposes no itemized rows; the guide must preserve that unknown instead of inventing a limitation. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:33.142Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.021Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -1591,7 +2106,20 @@
           "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Splunk Cloud Platform versions and feature availability | HTTP 200 | 509065 bytes | SHA-256 b69a10202b2018eb1f598b93c68866c2392e46bd32dfc55241b7cd9238008780"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "release-guide.es",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "rn88",
+            "esCompatibility",
+            "service107"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.021Z",
+          "evidence": "The 8.8 release, compatibility and regional passages were read. The fixed-issues body exposes BLUERIDGE-26142, BLUERIDGE-26180 and ARI-619. The known-issues body currently exposes no itemized rows; the guide must preserve that unknown instead of inventing a limitation.",
+          "qualification": "ES release stage, upgrade and host pairing, changed requirements, and Platform-managed Cloud scope. Keep edition entitlement in ES Editions."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1616,13 +2144,13 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "additionalReaderReviews": [
@@ -1667,10 +2195,10 @@
     {
       "capabilityId": "release-guide.itsi",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "Fresh Splunkbase __NEXT_DATA__ appDetails.releases identifies ITSI 5.0.3 and its versionCompatibility entries as 10.4, 10.5, 10.6, 10.7 and 10.8. The Help matrix uses ITSI 5.0 for Enterprise 10.2.x and separately scopes other rows; the related-app and managed Cloud tables do not establish an exact 10.2 maintenance-patch pairing. The earlier broader 10.2–10.8 package capture remains historical rather than current availability. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:35.210Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.022Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -1699,7 +2227,21 @@
           "evidence": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details | Splunk Cloud Platform versions and feature availability | HTTP 200 | 509065 bytes | SHA-256 b69a10202b2018eb1f598b93c68866c2392e46bd32dfc55241b7cd9238008780"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "release-guide.itsi",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "itsiPackage",
+            "itsiCompatibility",
+            "itsiRelatedApps",
+            "service107"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.022Z",
+          "evidence": "Fresh Splunkbase __NEXT_DATA__ appDetails.releases identifies ITSI 5.0.3 and its versionCompatibility entries as 10.4, 10.5, 10.6, 10.7 and 10.8. The Help matrix uses ITSI 5.0 for Enterprise 10.2.x and separately scopes other rows; the related-app and managed Cloud tables do not establish an exact 10.2 maintenance-patch pairing. The earlier broader 10.2–10.8 package capture remains historical rather than current availability.",
+          "qualification": "Current ITSI release, exact host and related-app pairing, changed technical requirements and managed Cloud scope."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1724,13 +2266,13 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "additionalReaderReviews": [
@@ -1757,12 +2299,12 @@
     {
       "capabilityId": "release-guide.observability",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "The November rolling-service headings, separate Collector installation page, realm/service description and full host-edition table were read. Both editions include unified telemetry, Observability Logs, AI-assisted troubleshooting and Agent Observability. Premier adds DB Monitoring, Secure Application, Synthetics, RUM/DEA, Business Journeys, Remediation Agent and AI Agent Evaluation, with higher Agent Observability spans. The table is silent on a particular tenant or realm; contract, realm and instrumentation deployment remain separate. The #benefit-grid answer and citation passed separately on both live public origins. Current-occurrence reopened offline HTML and real PDF verification is incomplete, so the section remains deferred.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:36.942Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.023Z",
       "publishedAt": null,
-      "liveVerifiedAt": null,
+      "liveVerifiedAt": "2026-12-14T08:39:28.978Z",
       "retrievals": [
         {
           "sourceId": "observabilityNotes",
@@ -1783,7 +2325,20 @@
           "evidence": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description | Available components, regions and realms | HTTP 200 | 237834 bytes | SHA-256 be3a0ea054039299ca99af7650e31a65df0fb9fbedae07afb0898e7c1ddba0a7"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "release-guide.observability",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "observabilityNotes",
+            "collectorDocs",
+            "o11y"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.023Z",
+          "evidence": "The November rolling-service headings, separate Collector installation page, realm/service description and full host-edition table were read. Both editions include unified telemetry, Observability Logs, AI-assisted troubleshooting and Agent Observability. Premier adds DB Monitoring, Secure Application, Synthetics, RUM/DEA, Business Journeys, Remediation Agent and AI Agent Evaluation, with higher Agent Observability spans. The table is silent on a particular tenant or realm; contract, realm and instrumentation deployment remain separate.",
+          "qualification": "Current rolling service changes and separately versioned Collector, instrumentation and deployment prerequisites. Keep realm and entitlement qualifications."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1808,13 +2363,13 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims and the #benefit-grid answer/citation passed on both live origins, but current-occurrence reopened HTML and real PDF evidence is incomplete.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "additionalReaderReviews": [
@@ -1834,8 +2389,8 @@
           ],
           "registryVersion": "1.5.4",
           "sourceSection": "Latest monthly release-note headings and component changes",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
-          "status": "failed-before-navigation-current-occurrence"
+          "checkedAt": "2026-12-14T08:39:28.978Z",
+          "status": "passed-two-live-origins-offline-pdf-pending"
         },
         {
           "capabilityId": "release-guide.observability",
@@ -1852,18 +2407,42 @@
           ],
           "registryVersion": "1.5.4",
           "sourceSection": "Latest monthly release-note headings and component changes",
-          "checkedAt": "2026-12-13T08:02:31.000Z",
-          "status": "failed-before-navigation-current-occurrence"
+          "checkedAt": "2026-12-14T08:39:28.978Z",
+          "status": "passed-two-live-origins-offline-pdf-pending"
+        }
+      ],
+      "currentOccurrenceLive": [
+        {
+          "origin": "https://versioncompass.com",
+          "url": "https://versioncompass.com/?product=observability&platform=cloud&host=10.7&from=Oct+2026&to=Nov+2026&category=All&reviewed=2026-12-13&perspective=overview#benefit-grid",
+          "revision": "content-26ae937cc5cd599b27e24759",
+          "checkedAt": "2026-12-14T08:39:28.978Z",
+          "status": "passed-visible-region-and-citation",
+          "region": "#benefit-grid",
+          "citationUrl": "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier",
+          "htmlSha256": null,
+          "pdfSha256": null
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "url": "https://www.versioncompass.com/?product=observability&platform=cloud&host=10.7&from=Oct+2026&to=Nov+2026&category=All&reviewed=2026-12-13&perspective=overview#benefit-grid",
+          "revision": "content-26ae937cc5cd599b27e24759",
+          "checkedAt": "2026-12-14T08:39:28.978Z",
+          "status": "passed-visible-region-and-citation",
+          "region": "#benefit-grid",
+          "citationUrl": "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier",
+          "htmlSha256": null,
+          "pdfSha256": null
         }
       ]
     },
     {
       "capabilityId": "release-guide.soar",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "Cloud pages name supported 8.8.0 service scope, while the on-premises release text still names 8.7.0 build 243 and Python 3.13 changes. The owner workflow read current known/fixed itemized rows under Release 8.8.0; the fixed article introduction still names 8.7.0. Upgrade bridges remain documented. An 8.8 on-premises package/build is not inferred. Current-occurrence public live/offline/PDF evidence remains incomplete, so the section is deferred.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:38.010Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.024Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -1892,7 +2471,21 @@
           "evidence": "https://help.splunk.com/en/splunk-soar/soar-cloud/soar-cloud-service-description/the-splunk-soar-service/splunk-soar-cloud-introduction | SOAR Cloud service availability and supported versions | HTTP 200 | 239727 bytes | SHA-256 d66d51b19cb16c5535e9fdc705fc636f20a87dd277b6d53b29a8df7fec6bd28d"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "release-guide.soar",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "cloud88Ga",
+            "on87",
+            "path87",
+            "cloud88Service"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.024Z",
+          "evidence": "Cloud 8.8 service scope, the on-premises 8.7.0 build 243/Python 3.13 text and upgrade bridges were separately assessed. Current itemized issue rows were read under Release 8.8.0, while the fixed article introduction still says 8.7.0. Package/build availability remains unknown.",
+          "qualification": "Cloud milestones and managed availability, separate on-premises upgrade path and requirements, package prerequisites and supported pairing."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1917,23 +2510,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims and current itemized issue rows were assessed, but current-occurrence public live/offline/PDF evidence is incomplete; package/build or deployment gaps remain explicit.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "release-guide.universal-forwarder",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "The 10.6 upgrade, OS, receiver, Cloud and acknowledgment sections were compared. The ordinary receiver matrix begins at 9.4.x for the current UF decision; the 10.4.2 useACK defect and 10.4.3 fix remain branch-specific. Cloud credential renewal remains a separate destination concern. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:38.700Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.025Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -1968,7 +2561,22 @@
           "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues | Universal Forwarder receiver acknowledgment warning and resolution | HTTP 200 | 144817 bytes | SHA-256 30311c9c34cb3b6d83a42a5853f6f117444e1cf7a23188a4f4d2bac687628efa"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "release-guide.universal-forwarder",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "upgrade106",
+            "receiver",
+            "os106",
+            "cloud107",
+            "ack"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.025Z",
+          "evidence": "The 10.6 upgrade, OS, receiver, Cloud and acknowledgment sections were compared. The ordinary receiver matrix begins at 9.4.x for the current UF decision; the 10.4.2 useACK defect and 10.4.3 fix remain branch-specific. Cloud credential renewal remains a separate destination concern.",
+          "qualification": "Exact forwarder release paths, receiver support, operating systems, Cloud renewal differences and acknowledgment applicability."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -1993,23 +2601,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "release-guide.heavy-forwarder",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "The Enterprise upgrade, OS, receiver, Cloud destination and KV-store sections were compared. A Heavy Forwarder follows Enterprise platform upgrade requirements; intermediate receiver compatibility and outbound Cloud compatibility are separate decisions. The cohosted KV-store change does not establish a universal Heavy Forwarder topology requirement. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:38.846Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.026Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -2044,7 +2652,22 @@
           "evidence": "https://help.splunk.com/en/data-management/splunk-enterprise-admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store | Co-hosted KV store migration requirements and scope | HTTP 200 | 174953 bytes | SHA-256 4ed19bf429dca8be713c785703fd1ed5902b5d84e5384eba8cdec162afac314e"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "release-guide.heavy-forwarder",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "enterprise106",
+            "os106",
+            "receiver",
+            "cloud107",
+            "kv106"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.026Z",
+          "evidence": "The Enterprise upgrade, OS, receiver, Cloud destination and KV-store sections were compared. A Heavy Forwarder follows Enterprise platform upgrade requirements; intermediate receiver compatibility and outbound Cloud compatibility are separate decisions. The cohosted KV-store change does not establish a universal Heavy Forwarder topology requirement.",
+          "qualification": "Enterprise-based Heavy Forwarder platform upgrades and supported OS/receivers, hybrid topology and changed runtime components."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -2069,23 +2692,23 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     },
     {
       "capabilityId": "exact.kvstore-defaults",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:39.792Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.027Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -2120,7 +2743,94 @@
           "evidence": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.2-configuration-file-reference/server.conf | Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup | HTTP 200 | 676488 bytes | SHA-256 571837c4e3f6fdb150152034714e065f3d660daf7aa9d21e9e872ac7580f2ea0"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "kvstore-default-type-10.4.4",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactEnterprise1044Server"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.027Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Reassess the exact Enterprise specification and migration preflight without inferring an installed backend, migration success, app pairing or supported upgrade edge."
+        },
+        {
+          "claimId": "kvstore-default-type-10.6.0.5",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactEnterprise10605Server",
+            "exactEnterprise106KVPreflight"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.027Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Reassess the exact Enterprise specification and migration preflight without inferring an installed backend, migration success, app pairing or supported upgrade edge."
+        },
+        {
+          "claimId": "kvstore-default-type-10.6.1.1",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactEnterprise10611Server",
+            "exactEnterprise106KVPreflight"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.027Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Reassess the exact Enterprise specification and migration preflight without inferring an installed backend, migration success, app pairing or supported upgrade edge."
+        },
+        {
+          "claimId": "kvstore-default-type-10.6.2.5",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactEnterprise10625Server",
+            "exactEnterprise106KVPreflight"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.027Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Reassess the exact Enterprise specification and migration preflight without inferring an installed backend, migration success, app pairing or supported upgrade edge."
+        },
+        {
+          "claimId": "kvstore-startup-migration-10.4.4",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactEnterprise1044Server"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.027Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Reassess the exact Enterprise specification and migration preflight without inferring an installed backend, migration success, app pairing or supported upgrade edge."
+        },
+        {
+          "claimId": "kvstore-startup-migration-10.6.0.5",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactEnterprise10605Server",
+            "exactEnterprise106KVPreflight"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.027Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Reassess the exact Enterprise specification and migration preflight without inferring an installed backend, migration success, app pairing or supported upgrade edge."
+        },
+        {
+          "claimId": "kvstore-startup-migration-10.6.1.1",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactEnterprise10611Server",
+            "exactEnterprise106KVPreflight"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.027Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Reassess the exact Enterprise specification and migration preflight without inferring an installed backend, migration success, app pairing or supported upgrade edge."
+        },
+        {
+          "claimId": "kvstore-startup-migration-10.6.2.5",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "exactEnterprise10625Server",
+            "exactEnterprise106KVPreflight"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.027Z",
+          "evidence": "Fresh registered source acquisition completed for this row; its claim-family assessment and owner reader result remain in the continuing batch for this occurrence.",
+          "qualification": "Reassess the exact Enterprise specification and migration preflight without inferring an installed backend, migration success, app pairing or supported upgrade edge."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -2145,13 +2855,13 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "additionalReaderReviews": [
@@ -2265,10 +2975,10 @@
     {
       "capabilityId": "exact.uf106-useack-default",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "The exact outputs.conf specifications identify versions 10.6.0.5 and 10.6.1.1 and each states useACK Default: false. The 10.6.0 family warning separately says useACK=true can block forwarding and directs UF users to 10.6.1 or higher. This does not imply an exact runtime, receiver pairing or supported upgrade path. Reader, offline HTML and PDF checks passed on both origins. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:40.592Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.028Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -2291,7 +3001,30 @@
           "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/known-issues-for-this-release/known-issues/splunk-enterprise-10.6.0-known-issues | Important Universal Forwarder 10.6.0 acknowledgement warning | HTTP 200 | 151473 bytes | SHA-256 e28038e02ae4f64ec794be484963bfc74eccf4d849b519b8f4924c441894e0d8"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "uf-useack-default-10.6.0.5",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "ufOutputs10605",
+            "uf106FamilyAck"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.028Z",
+          "evidence": "The exact outputs.conf specifications identify versions 10.6.0.5 and 10.6.1.1 and each states useACK Default: false. The 10.6.0 family warning separately says useACK=true can block forwarding and directs UF users to 10.6.1 or higher. This does not imply an exact runtime, receiver pairing or supported upgrade path. Reader, offline HTML and PDF checks passed on both origins.",
+          "qualification": "Verify the default in the exact UF specification. Keep vendor family issue context separate; no exact runtime or supported upgrade path is implied."
+        },
+        {
+          "claimId": "uf-useack-default-10.6.1.1",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "ufOutputs10611",
+            "uf106FamilyAck"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.028Z",
+          "evidence": "The exact outputs.conf specifications identify versions 10.6.0.5 and 10.6.1.1 and each states useACK Default: false. The 10.6.0 family warning separately says useACK=true can block forwarding and directs UF users to 10.6.1 or higher. This does not imply an exact runtime, receiver pairing or supported upgrade path. Reader, offline HTML and PDF checks passed on both origins.",
+          "qualification": "Verify the default in the exact UF specification. Keep vendor family issue context separate; no exact runtime or supported upgrade path is implied."
+        }
+      ],
       "publicOriginEvidence": [
         {
           "origin": "https://versioncompass.com",
@@ -2316,13 +3049,13 @@
       ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "additionalReaderReviews": [
@@ -2346,10 +3079,10 @@
     {
       "capabilityId": "advisor.soc-workflow",
       "disposition": "deferred",
-      "qualification": "Fresh registered source bodies were retained for this occurrence. This bounded first batch has not yet assigned semantic completion for this section; assessment and reader evidence continue on the same attempt.",
+      "qualification": "Supporting SOC admission remains owned by ES Editions Watch. This Release occurrence does not claim new SOC review credit; pairing, rollout, entitlement and authorization remain separate. Current-occurrence live-domain transport, reopened offline HTML and PDF verification is incomplete, so the section is deferred even where every registered source claim was assessed.",
       "discoveredAt": "2026-12-14T07:59:20.628Z",
       "retrievedAt": "2026-12-14T08:00:20.929Z",
-      "assessedAt": null,
+      "assessedAt": "2026-12-14T08:19:00.029Z",
       "publishedAt": null,
       "liveVerifiedAt": null,
       "retrievals": [
@@ -2360,16 +3093,70 @@
           "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security | Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage and Response, Malware/Phishing and SOP agents; agentic chat model note | HTTP 200 | 197534 bytes | SHA-256 f0b5f9f9b4658cd35f6563e8576905a2afc88c8482172d9a6c4e0efc1d2f179b"
         },
         {
+          "sourceId": "aiEsSocTask88",
+          "outcome": "failed",
+          "retrievedAt": "2026-12-08T08:15:30Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security | Cloud and CMP prerequisites; existing-finding and per-detection/per-tenant limits; frontier-model, connector, action and asset-role permissions | current body record unavailable"
+        },
+        {
+          "sourceId": "aiEsSocTask87",
+          "outcome": "failed",
+          "retrievedAt": "2026-12-08T08:15:30Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.7/ai-assistant-in-security-and-agentic-capabilities/setting-up-the-ai-soc-analyst-agentic-workflow-in-splunk-enterprise-security | Cloud prerequisites; existing-finding and per-detection/per-tenant limits; model, connector, action and asset-role permissions | current body record unavailable"
+        },
+        {
+          "sourceId": "aiEsRelease88",
+          "outcome": "failed",
+          "retrievedAt": "2026-12-08T08:15:30Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security | ES 8.8 Controlled Availability | current body record unavailable"
+        },
+        {
+          "sourceId": "aiEsTriageNote88",
+          "outcome": "failed",
+          "retrievedAt": "2026-12-08T08:15:30Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security | SOC analyst Triage/Response note; aggregate AI SOC Analyst availability row | current body record unavailable"
+        },
+        {
           "sourceId": "aiSaiaInstall",
           "outcome": "retrieved",
           "retrievedAt": "2026-12-14T08:00:15.520Z",
           "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers | FedRAMP deployments; supported regions; version compatibility | HTTP 200 | 183783 bytes | SHA-256 1db3f80835cd8c6fd4dc0d134ec6cc7eb413c62d8af6333fbb8d11e5b37e54c0"
+        },
+        {
+          "sourceId": "aiEsRegions88",
+          "outcome": "failed",
+          "retrievedAt": "2026-12-08T08:15:30Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability | Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility | current body record unavailable"
+        },
+        {
+          "sourceId": "aiEsEditions",
+          "outcome": "failed",
+          "retrievedAt": "2026-12-08T08:15:30Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions | Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings | current body record unavailable"
         }
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "claimId": "ai-es-soc",
+          "outcome": "unable-to-verify",
+          "sourceIds": [
+            "aiEsAgents88",
+            "aiEsSocTask88",
+            "aiEsSocTask87",
+            "aiEsRelease88",
+            "aiEsTriageNote88",
+            "aiSaiaInstall",
+            "aiEsRegions88",
+            "aiEsEditions"
+          ],
+          "assessedAt": "2026-12-14T08:19:00.029Z",
+          "evidence": "Fresh ES 8.8 passages preserve the Cloud 8.6+ versus 8.7+ disagreement, component stage and paired SOAR requirements. Supporting scope remains deferred to ES Editions Watch; no entitlement, regional rollout or customer authorization inference.",
+          "qualification": "Assessed deployment-specific prerequisites, the current Cloud version discrepancy and the corrected historical Triage wording. Exclusions: Exact SOAR pairing, agent-specific regional rollout, component entitlement and customer authorization remain separate."
+        }
+      ],
       "followUp": {
         "owner": "version-release-watch",
-        "action": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "action": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       },
       "lastVerifiedEvidence": {
@@ -2401,17 +3188,21 @@
         }
       ],
       "incomplete": {
-        "reason": "Current-occurrence public-route transport failed locally and the exact-head owner artifact is pending; completion requires every registered reader claim.",
+        "reason": "Fresh source claims were assessed, but current-occurrence live-domain/offline/PDF evidence is incomplete. Advisor and issue-row semantic gaps remain separately explicit where applicable.",
         "owner": "version-release-watch",
-        "nextAction": "Complete this attempt assessment and inspect the exact-head owner artifact for both public origins, reopened offline HTML and real PDF; preserve any source or issue-row gap.",
+        "nextAction": "Inspect the exact-head owner artifact and retry both public origins; complete only when every registered reader answer, citation, reopened HTML and real PDF is verified. Preserve source-specific semantic gaps and issue-row failures independently.",
         "reviewBy": "2026-12-14"
       }
     }
   ],
   "publication": {
-    "github": null,
+    "github": {
+      "pullRequest": "https://github.com/LeiterConsulting/splunk-version-value-explorer/pull/413",
+      "firstBatchHead": "9b4e973c73df3ae8806be7982a5ab68af68d6e91",
+      "firstBatchTree": "50702d7fc4ff345731f0a8c743d6d40270892027"
+    },
     "site": null,
-    "qualification": "First bounded candidate opens the source-bound owner workflow. This watch does not publish the Site."
+    "qualification": "Candidate remains held for exact-head owner artifact, final pre-push evidence and Guidance integration. This watch does not publish the Site."
   },
   "automationCoverage": {
     "runFile": "docs/audits/2026-12-14-version-release-watch-review-70561600768506-coverage.json"
@@ -2419,15 +3210,79 @@
   "issueFeed": {
     "schemaVersion": 1,
     "watchId": "version-release-watch",
-    "status": "blocked",
-    "recordedAt": "2026-12-14T08:09:24.876Z",
-    "reviewDigest": "00db4e62ae7783a47cca160e43d651cd22551343e8d72319a24e1fb5fa7fa1a0",
+    "status": "no-new-observations",
+    "recordedAt": "2026-12-14T08:43:26.034Z",
+    "reviewDigest": "63480f3f5511cf5f1dda46d85fbe4b7e091b2ed5a0fae72c280d3cbe5ee711c7",
     "publicationId": "vci-04eb44f975f9c46f6a710091b8f9b934060e35d387e237f79d15a838b2b8f097",
     "recordKeys": [],
-    "notReassessedFindingIds": [],
-    "deferredConcerns": [
-      "The bounded first batch is awaiting exact-head owner reader and rendered issue-table artifacts before feed assessment can finish."
+    "notReassessedFindingIds": [
+      "vci-acs-fedramp-high-victoria-conflict",
+      "vci-ai-report-source-directory",
+      "vci-app-for-soar-88-onprem-matrix-cell",
+      "vci-app-for-soar-es-pairing",
+      "vci-cloud-107-aws-israel-filter",
+      "vci-cloud-107-release-service-pairing",
+      "vci-cloud-s3-restricted-scope",
+      "vci-enterprise-104-legacy-tls-scope",
+      "vci-enterprise-106-legacy-tls-override-conflict",
+      "vci-enterprise-1062-httpclientrequest-issue-scope",
+      "vci-enterprise-kv-106-upgrade-bridge",
+      "vci-es-87-connector-builder-editions",
+      "vci-es-88-ai-regional-mapping-discrepancy",
+      "vci-es-88-ai-release-stage-copy",
+      "vci-es-88-cloud-connected-trial-entitlement-copy",
+      "vci-es-88-enterprise-106-maintenance-pairing-coverage",
+      "vci-es-88-guided-response-deployment-copy",
+      "vci-es-88-premier-uae-service-disruption",
+      "vci-es-88-response-agent-rerun-coverage",
+      "vci-es-88-response-deployment-column-conflict",
+      "vci-es-88-soc-source-locators",
+      "vci-es-88-sop-upload-format-scope",
+      "vci-es-88-threat-graph-minimum-event-copy",
+      "vci-es-88-triage-credit-revision-scope",
+      "vci-es-88-triage-editions",
+      "vci-es-activity-pricing-deployment-scope",
+      "vci-es-assistant-essentials-cmp-summary",
+      "vci-es-editions-ambiguous-link",
+      "vci-es-editions-taxii-pdf-heading-split",
+      "vci-es-guided-response-enhancement-scope",
+      "vci-es-malware-phishing-version-floor",
+      "vci-es-security-assistant-runtime-ap-routing",
+      "vci-es-security-assistant-runtime-default",
+      "vci-es-soc-analyst-version-floor",
+      "vci-es-taxii-protocol-version-scope",
+      "vci-fedramp-high-certified-services-display",
+      "vci-fedramp-moderate-certified-services-display",
+      "vci-forwarder-104-stale-maintenance-wording",
+      "vci-itsi-503-enterprise-102-patch-scope",
+      "vci-itsi-503-service-discovery-46607",
+      "vci-itsi-503-service-discovery-46608",
+      "vci-itsi-subagent-region",
+      "vci-o11y-database-monitoring-us2-conflict",
+      "vci-o11y-november-saas-milestone-coverage",
+      "vci-o11y-november-unmatched-pdf-heading-split",
+      "vci-o11y-secure-app-dotnet-dual-mode-realms",
+      "vci-observability-ai-us3-region-mapping",
+      "vci-observability-chat-history-scope",
+      "vci-observability-rca-custom-metric-scope",
+      "vci-saia-236-mcp-210-incompatibility",
+      "vci-saia-agent-runtime-processing-scope",
+      "vci-saia-cloud-connected-agent-mode-scope",
+      "vci-saia-dublin-base-service-listing",
+      "vci-saia-high-runtime-scope",
+      "vci-soar-broker-870245-maintenance-visibility",
+      "vci-soar-cloud-88-intermittent-blank-pdf",
+      "vci-soar-cloud-880-release-stage",
+      "vci-soar-cmp-88-fixed-issues-label",
+      "vci-soar-cmp-88-upgrade-example-destination",
+      "vci-soar-export-88-tested-pairing-scope",
+      "vci-sok-32-compatibility-scope",
+      "vci-svd-2026-1015-applicability",
+      "vci-uf-remote-upgrader-route-coverage"
     ],
-    "qualification": "No feed append is claimed in the first bounded batch. The current public checkpoint and both immutable November 22 histories remain unchanged while source and reader review continues."
+    "deferredConcerns": [
+      "Current live-domain, offline/PDF reader evidence and current Enterprise/SOAR itemized issue rows remain open. Advisor Agent Mode, ITSI and supporting SOC semantics remain unresolved."
+    ],
+    "qualification": "Fresh registered and supplemental source assessment reproduced documented limitations, conflicts and evidence gaps without a new supported feed revision. Both immutable November 22 histories and the current public checkpoint remain unchanged."
   }
 }
