@@ -16,7 +16,7 @@ export function registryForNativeObservation(registry, observedAt) {
   if (compareInstants(observedAt,observedAt) !== 0) throw Error('Actual observed task snapshot required');
   return registryForDay(registry,easternDate.format(new Date(observedAt)));
 }
-const publicHosts = ['https://versioncompass.com', 'https://www.versioncompass.com'];
+const {fullHosts,redirectStatusAt,maxProbeAgeMs,releaseBinding,matchesRedirect} = require('./lib/public-host-evidence.cjs');
 const deliveryChecks = ['database-health', 'live-manifest', 'bundle-integrity', 'bounded-record-query', 'read-only-api', 'bundled-fallback-assets'];
 const commitId = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
 const validInstant = value => compareInstants(value,value) === 0;
@@ -33,7 +33,7 @@ const incompleteValidationMetadata = (commit, run) => compatibleValidationIdenti
   (!mainValidation(commit,run) || !completeValidationMetadata(run));
 
 
-export function summarizeSiteDelivery(evidence, runs, { projectId, publication, now = Date.now() }) {
+export function summarizeSiteDelivery(evidence, runs, { projectId, publication, now = Date.now(), hostHistory }) {
   const unverified = reason => ({ status: 'unverified', reason });
   if (!evidence) return unverified('sites-evidence-unavailable');
   const { steward: receipt, deployment, publicChecks } = evidence;
@@ -60,7 +60,16 @@ export function summarizeSiteDelivery(evidence, runs, { projectId, publication, 
   }
   const matchesPublication = observed => observed?.revision === publication.revision &&
     observed.engineRevision === publication.engineRevision && observed.recordCount === publication.recordCount;
-  if (!Array.isArray(publicChecks) || !publicHosts.every(host => {
+  const latestMs = Date.parse(latest);
+  const status = redirectStatusAt(latestMs,hostHistory);
+  const binding = releaseBinding(receipt,projectId,publication);
+  if (status !== redirectStatusAt(now,hostHistory)) return unverified('host-policy-transition-needs-reconciliation');
+  if (status !== null) {
+    if (publicChecks?.length !== 1 || !matchesRedirect(evidence.redirectEvidence,'delivery',binding,status,latestMs,now)) {
+      return unverified('www-delivery-redirect-unverified');
+    }
+  } else if (evidence.redirectEvidence !== undefined) return unverified('unexpected-redirect-receipt');
+  if (!Array.isArray(publicChecks) || !fullHosts(status).every(host => {
     const reports = publicChecks.filter(report => report?.target === host);
     const [report] = reports;
     return reports.length === 1 && report.status === 'delivery-checks-passed' && report.expectedRevision === publication.revision &&
@@ -73,6 +82,7 @@ export function summarizeSiteDelivery(evidence, runs, { projectId, publication, 
       report.checks['bundle-integrity'].evidence?.digest === publication.digest;
   })) return unverified('public-delivery-readback-mismatch');
   return {
+    ...(status !== null ? {redirectBinding:binding} : {}),
     status: 'readback-matched', sourceCommit: receipt.sourceCommit, validationRunId: receipt.validationRunId,
     versionId: receipt.versionId, deploymentId: receipt.deploymentId, revision: publication.revision,
     publishedAt: receipt.publishedAt ?? null, reconciledAt: receipt.reconciledAt ?? null,
@@ -246,7 +256,7 @@ export function dailyReview(registry, receipts, day, runtime, previous = []) {
 }
 // Independent selected-package observation. This never grants formal Site binding
 // or today's delivered review credit; see summarizeReaderDelivery for those gates.
-export function summarizeSelectedPackageReaderHealth(report, { sourceCommit, deployedAt, selectedInventory, today, now = Date.now() }) {
+export function summarizeSelectedPackageReaderHealth(report, { sourceCommit, deployedAt, selectedInventory, today, now = Date.now(), hostHistory }) {
   const unknown = reason => ({status:'unverified', reason});
   if (!report || !commitId(sourceCommit) || !selectedInventory?.date || !validInstant(deployedAt)) return unknown('selected-package-reader-evidence-unavailable');
   const checked = Date.parse(report.checkedAt);
@@ -261,6 +271,7 @@ export function summarizeSelectedPackageReaderHealth(report, { sourceCommit, dep
     list.push(proofKey(proof));
     expected.set(proof.routeId,list);
   }
+  const publicHosts = fullHosts(redirectStatusAt(checked,hostHistory));
   if (!expected.size || !Array.isArray(report.hosts) || report.hosts.length !== publicHosts.length ||
       publicHosts.some(host => report.hosts.filter(row => row?.host === host).length !== 1)) {
     return unknown('selected-package-reader-inventory-unavailable');
@@ -292,7 +303,7 @@ export function summarizeSelectedPackageReaderHealth(report, { sourceCommit, dep
     sameReviewDay:selectedInventory.date === today, hosts,
     qualification:'Selected-package visitor observation only; not formal Site binding, current review delivery, or notification evidence.'};
 }
-export function summarizeReaderDelivery(report, site, daily, now = Date.now()) {
+export function summarizeReaderDelivery(report, site, daily, now = Date.now(), hostHistory) {
   const unknown = reason => ({status:'unverified', verifiedSections:null, reason});
   if (!report || site.status !== 'readback-matched') return unknown('Reader evidence or verified steward delivery unavailable');
   const checked = Date.parse(report.checkedAt);
@@ -301,7 +312,18 @@ export function summarizeReaderDelivery(report, site, daily, now = Date.now()) {
       !Number.isFinite(checked) || !(compareInstants(report.checkedAt,releaseTime) >= 0) ||
       !(compareInstants(report.checkedAt,new Date(now).toISOString()) <= 0) || easternDate.format(checked) !== daily.date ||
       report.registered !== daily.registered || !Array.isArray(report.hosts)) return unknown('Reader evidence differs from the selected release or review date');
-  const hosts = publicHosts.map(host => report.hosts.filter(row => row.host === host));
+  const releaseMs = Date.parse(releaseTime);
+  const status = redirectStatusAt(releaseMs,hostHistory);
+  if (status !== redirectStatusAt(now,hostHistory)) return unknown('Host policy changed since release reconciliation');
+  if (status !== null) {
+    const finished = Date.parse(report.completedAt ?? report.checkedAt);
+    if (!site.redirectBinding || report.hosts.length !== 1 || !(finished >= checked && finished <= now) ||
+        redirectStatusAt(checked,hostHistory) !== status ||
+        !matchesRedirect(report.redirectEvidence,'reader',site.redirectBinding,status,Math.max(releaseMs,checked,now-maxProbeAgeMs),finished)) {
+      return unknown('www-reader-redirect-unverified');
+    }
+  } else if (report.redirectEvidence !== undefined) return unknown('Unexpected redirect receipt');
+  const hosts = fullHosts(status).map(host => report.hosts.filter(row => row?.host === host));
   if (hosts.some(matches => matches.length !== 1 || !Array.isArray(matches[0].checks) || !Array.isArray(matches[0].issues))) return unknown('Missing or duplicate public host');
   function verifiedEntry(section, entry, scheduled = false) {
     if (entry.supersededBy || !entry.reviewedToday || !entry.readerChecks?.length) return false;
@@ -338,7 +360,7 @@ async function main(args) {
   }
   const readerIndex = args.indexOf('--reader-evidence');
   if (readerIndex >= 0) {
-    if (!args[readerIndex + 1]) throw Error('--reader-evidence requires the retained two-host live-reader result');
+    if (!args[readerIndex + 1]) throw Error('--reader-evidence requires the retained live-reader result');
     readerEvidence = JSON.parse(fs.readFileSync(args[readerIndex + 1]));
     args.splice(readerIndex,2);
   }

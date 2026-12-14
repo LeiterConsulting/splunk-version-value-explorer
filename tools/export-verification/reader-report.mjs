@@ -9,6 +9,21 @@ import {checkReaderSurface} from './reader-checks.mjs';
 import {validatePauseShape,verifyPause} from './owner-pause.mjs';
 import {configureAdvisorRoute} from './advisor.mjs';
 
+// Check the document response before the browser can follow a host redirect.
+export async function gotoReaderPage(page,url) {
+  const documentUrl = new URL(url);
+  documentUrl.hash = '';
+  await page.route(target => target.href === documentUrl.href,async route => {
+    const response = await route.fetch({maxRedirects:0}).catch(() => null);
+    if (!response) return route.abort();
+    try {
+      if (response.status() !== 200) return await route.abort();
+      await route.fulfill({response});
+    } finally { await response.dispose(); }
+  },{times:1});
+  await page.goto(url,{waitUntil:'domcontentloaded'});
+}
+
 export async function checkReaderReport(browser, host, route, proofs, directory, manifest) {
   // A route may cite a specific product table in addition to its registered source.
   // Verify the same public references on screen and in both downloaded formats.
@@ -22,7 +37,7 @@ export async function checkReaderReport(browser, host, route, proofs, directory,
   const offline = await browser.newContext({offline:true});
   try {
     const page = await context.newPage();
-    await page.goto(host+'/?'+route.query);
+    await gotoReaderPage(page,host+'/?'+route.query);
     const readerPublication = await requireReaderPublication(page,manifest,{requireSnapshot:true});
     const pause = proofs.length === 1 ? proofs[0].pause : null;
     if (pause) {
