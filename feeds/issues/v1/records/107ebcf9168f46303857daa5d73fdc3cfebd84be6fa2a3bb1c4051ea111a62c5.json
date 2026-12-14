@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "findingId": "vci-cloud-s3-restricted-scope",
+  "revision": 1,
+  "recordedAt": "2026-12-05T10:13:11.179Z",
+  "assessmentId": "vcia-csp-20261205-1c779d5d-4",
+  "assessedAt": "2026-12-05T10:03:26.673Z",
+  "originalAssessedAt": "2026-12-05T10:03:26.673987Z",
+  "outcome": "still-present",
+  "rationale": "The10.7 service table retains Moderate inclusion and High/IL5 exclusion for the older S3 federation scope, while the April8 change log names High for relevant10.3. The separate third-party federated search paragraph excludes Moderate; do not replace any scope with another.",
+  "reviewedScope": {
+    "products": [
+      "cloud-environment.experience"
+    ],
+    "versions": null,
+    "editions": null,
+    "deployments": null,
+    "regions": null,
+    "audiences": null,
+    "exclusions": [
+      "Scope stays with the named release and deployment. No tenant eligibility, unstated region, undocumented pairing or offering authorization is established."
+    ]
+  },
+  "comparedAssessmentIds": [
+    "vcia-csp-20261204-4e0bea0d-4"
+  ],
+  "remainingConcerns": [
+    "Review the exact documentation and unresolved applicability with CSP FedRAMP Watch on December 6. Prior issue evidence retains its original scope and time."
+  ],
+  "evidence": [
+    {
+      "evidenceId": "vcia-csp-20261205-1c779d5d-4-0",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details",
+      "section": "Classic and Victoria experience, availability and service controls",
+      "statement": "The10.7 service table retains Moderate inclusion and High/IL5 exclusion for the older S3 federation scope, while the April8 change log names High for relevant10.3. The separate third-party federated search paragraph excludes Moderate; do not replace any scope with another.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-12-05T10:00:59.506Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "524cbed4f97cfa38b62804c36b617f1ba548cef18f91bc09ccebba614dab9965",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    },
+    {
+      "evidenceId": "vcia-csp-20261205-1c779d5d-4-1",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-service-description-change-log#8-april-2026-0",
+      "section": "8 April 2026 > Available region and region differences; added High and DoD IL5 availability in both AWS GovCloud regions for relevant Cloud Platform 10.3 versions.",
+      "statement": "Exact supporting or contrasting vendor section examined during this review; see the source audit for release and deployment scope.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-12-05T10:01:06.469Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "686b4f1dc59c0196489dc83e7fab3eb11a4d4ca5f81f63208e61f4d09b5a6844",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/ae34fba8b1bddc59f2f1853b2651d80c65587d74/docs/audits/2026-12-05-csp-fedramp-watch-review-146229893129728-sources.json",
+      "pointer": "/issueObservations/3",
+      "originalLabel": "still-present"
+    }
+  ]
+}

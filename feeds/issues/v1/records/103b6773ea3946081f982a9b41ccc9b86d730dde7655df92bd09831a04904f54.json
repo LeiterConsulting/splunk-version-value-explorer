@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "findingId": "vci-cloud-s3-restricted-scope",
+  "revision": 1,
+  "recordedAt": "2026-12-03T10:10:15.525Z",
+  "assessmentId": "vcia-csp-20261203-bdbe21d4-4",
+  "assessedAt": "2026-12-03T10:06:54.550Z",
+  "originalAssessedAt": "2026-12-03T10:06:54.550081Z",
+  "outcome": "still-present",
+  "rationale": "The service table explicitly excludes High and IL5 for AWS S3 search in GovCloud East/West, while April 8 change log explicitly adds them for relevant 10.3 versions. Preserve the version boundary and the uncertainty for current supported topology.",
+  "reviewedScope": {
+    "products": [
+      "cloud-environment.experience"
+    ],
+    "versions": null,
+    "editions": null,
+    "deployments": null,
+    "regions": null,
+    "audiences": null,
+    "exclusions": [
+      "Scope stays with the named release and deployment. No tenant eligibility, unstated region, undocumented pairing or offering authorization is established."
+    ]
+  },
+  "comparedAssessmentIds": [
+    "vcia-csp-20261202-fccacafa-4"
+  ],
+  "remainingConcerns": [
+    "Review the exact documentation and unresolved applicability with CSP FedRAMP Watch on December 4. Prior issue evidence retains its original scope and time."
+  ],
+  "evidence": [
+    {
+      "evidenceId": "vcia-csp-20261203-bdbe21d4-4-0",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details",
+      "section": "Classic and Victoria experience, availability and service controls",
+      "statement": "The service table explicitly excludes High and IL5 for AWS S3 search in GovCloud East/West, while April 8 change log explicitly adds them for relevant 10.3 versions. Preserve the version boundary and the uncertainty for current supported topology.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-12-03T10:03:11.554Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "a09ec0f2bf1db13d5d6144006322ef72ffcb9316e8690077ee7c1c8a00996e38",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    },
+    {
+      "evidenceId": "vcia-csp-20261203-bdbe21d4-4-1",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-service-description-change-log#8-april-2026-0",
+      "section": "8 April 2026 > Available region and region differences; added High and DoD IL5 availability in both AWS GovCloud regions for relevant Cloud Platform 10.3 versions.",
+      "statement": "Exact supporting or contrasting vendor section examined during this review; see the source audit for release and deployment scope.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-12-03T10:03:22.200Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "ea251999301c6275f6e22a7624268caa4d63f1202a40e1676acb84a8834f5798",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/d1e5aebd896bb1c0a2aab4a6c5c6aa80d810c759/docs/audits/2026-12-03-csp-fedramp-watch-review-2210139477858-sources.json",
+      "pointer": "/issueObservations/3",
+      "originalLabel": "still-present"
+    }
+  ]
+}

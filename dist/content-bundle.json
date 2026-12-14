@@ -1,19 +1,19 @@
 {
   "manifest": {
     "schemaVersion": 1,
-    "revision": "content-62e87a73d1ebac933b86d9e8",
-    "digest": "38cd76e946e8788ff51c974394693f593e94e800da51738f2c32386474f6b357",
-    "engineRevision": "engine-d1ed55a526b0e09e590f",
+    "revision": "content-59d27c79a32987e1ff238203",
+    "digest": "7f34a43c5f3de5e1f04628dc0d9b76b9d06cfe233ac3d1e804b9f7de5dcd1603",
+    "engineRevision": "engine-5896dcf91fa1db835a39",
     "datasetHashes": {
-      "platform": "27499f8a5a3ca756abf447c12e876341a20a0ccc3cacf4852353dddbcd50b60b",
+      "platform": "0bce2ca309e16f6c4fb11b7d8af88cc11fca7f9d223677a58bdb215d0e0b8cd7",
       "products": "d1809aacf7c081e2a3569c98e8573e98d8b9327a87f210a704e206c27ec94d69",
-      "guidance": "243db758d2cc1e166b9ad17ec599430bc9176224ff9f6cfeeac203251d33d696",
+      "guidance": "bacc82ad04806aaf0ec6a709411281984161eb32d9c9e37295b41264d8e1f55e",
       "environment": "eaa93e0752311530f72e5974c435d0be2aebeb29815b6a4dbd2f59ae17029da5",
-      "editions": "bb12a1b0b6545ea59f0f3c370da2174dc16e8eb58c658cff19c37a37cc005bcc",
-      "forwarders": "ce7572f1f419a259a470fbe4bc3ff044de730c8282537f999bbf8436e57ac4f1",
+      "editions": "747b4f1267913faec114400b3c6a53cfa16dd3dd9ec0a86a4d9c877419de19f3",
+      "forwarders": "08c4ae149f128cb63be80196ead112b3465a40116d12bf9e10dee00fc1a805fc",
       "soar": "3d671ff5a70ab903d8aac1a9dd8d1f268b4ce2e1418627f09a69bb0d6d8b49c0"
     },
-    "recordCount": 1044,
+    "recordCount": 1064,
     "provenance": "Canonical content/datasets JSON in the public VersionCompass repository",
     "verificationPolicy": "Migration and delivery do not create verification dates",
     "phase": "content-model-and-database-delivery"
@@ -1078,10 +1078,10 @@
                 "changeType": "Maintenance target updated",
                 "actionLevel": "Required",
                 "from": "Splunk Enterprise 10.4.2",
-                "to": "Splunk Enterprise 10.4.5 was released October 30, 2026. Version 10.4.4 remains the October 21 advisory-specific floor.",
+                "to": "Splunk lists Enterprise 10.4.6 (build 9074c80013a8) in its download catalog as checked December 8, 2026. Version 10.4.4 remains the October 21 advisory-specific floor.",
                 "implication": "Version 10.4.2 can block tcpout forwarding pipelines when acknowledgements are enabled, and the October 21 advisories now identify 10.4.0 through 10.4.3 as affected. The earlier 10.4.3 operational floor is no longer a security-safe fallback.",
-                "action": "Validate Enterprise 10.4.5 against package, app and receiving requirements before choosing a target. Avoid 10.4.2 for acknowledged forwarding and complete the applicable October advisory actions.",
-                "source": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4#ariaid-title8"
+                "action": "Check for a newer applicable 10.4 patch and validate the exact Enterprise package, apps and receiving requirements before choosing a target. Avoid 10.4.2 for acknowledged forwarding and complete the applicable October advisory actions.",
+                "source": "https://www.splunk.com/en_us/download/previous-releases.html"
               },
               {
                 "component": "Python application runtime",
@@ -2071,6 +2071,18 @@
             ],
             "technicalChanges": [
               {
+                "component": "Cloud 10.6.3.0 maintenance patch",
+                "domain": "Managed-service maintenance",
+                "changeType": "Patch published",
+                "actionLevel": "Review",
+                "from": "Cloud 10.6.2.5 remains a separate maintenance build.",
+                "to": "Cloud 10.6.3.0 was published December 2, 2026.",
+                "implication": "Splunk lists preliminary counts of 26 High and 2 Medium security fixes. The exact maintenance row includes SPL-310603 for audit logging after search dispatch. Publication does not establish selected-stack rollout or customer-managed Enterprise or Forwarder applicability.",
+                "action": "Confirm the stack version and retest the affected workflow. Use published Splunk Product Security advisories for definitive security scope.",
+                "source": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.6.3.0-0",
+                "verified": "2026-12-04"
+              },
+              {
                 "component": "Legacy TLS protocols",
                 "domain": "Security & cryptography",
                 "changeType": "Removed",
@@ -2136,6 +2148,18 @@
                 "implication": "Deprecation is not removal, but continuing investment increases future migration work.",
                 "action": "Inventory affected dashboards and plan supported replacements while retaining current behavior until Splunk documents removal.",
                 "source": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/whats-new"
+              },
+              {
+                "component": "Cloud 10.6.2.5 maintenance patch",
+                "domain": "Managed-service maintenance",
+                "changeType": "Patch published",
+                "actionLevel": "Review",
+                "from": "Cloud 10.6.2.4 remains a separate maintenance build.",
+                "to": "Cloud 10.6.2.5 was published November 18, 2026.",
+                "implication": "Splunk lists preliminary counts of 2 High and 2 Medium security fixes. The exact maintenance row includes SPL-282838 for KV Store backup timeouts affecting restores. Publication does not establish selected-stack rollout or customer-managed Enterprise or Forwarder applicability.",
+                "action": "Confirm the stack version and retest the affected workflow. Use published Splunk Product Security advisories for definitive security scope.",
+                "source": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.6.2.5-0",
+                "verified": "2026-12-04"
               },
               {
                 "component": "Cloud 10.6.2.4 maintenance patch",
@@ -2306,6 +2330,18 @@
                 "source": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details"
               },
               {
+                "component": "Cloud 10.7.0.7 maintenance patch",
+                "domain": "Managed-service maintenance",
+                "changeType": "Patch published",
+                "actionLevel": "Review",
+                "from": "Cloud 10.7.0.6 remains a separate maintenance build.",
+                "to": "Cloud 10.7.0.7 was published November 24, 2026.",
+                "implication": "Splunk lists preliminary counts of 5 High and 3 Medium security fixes. The exact maintenance row includes SPL-320515 for interrupted streaming-replication crashes. Publication does not establish selected-stack rollout or customer-managed Enterprise or Forwarder applicability.",
+                "action": "Confirm the stack version and retest the affected workflow. Use published Splunk Product Security advisories for definitive security scope.",
+                "source": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.7.0.7-0",
+                "verified": "2026-12-04"
+              },
+              {
                 "component": "Cloud 10.7.0.6 maintenance patch",
                 "domain": "Managed-service maintenance",
                 "changeType": "Patch published",
@@ -2398,6 +2434,18 @@
               ]
             ],
             "technicalChanges": [
+              {
+                "component": "Cloud 10.8.0.2 maintenance patch",
+                "domain": "Managed-service maintenance",
+                "changeType": "Patch published",
+                "actionLevel": "Review",
+                "from": "The Cloud 10.8 quarterly release notes are separate from this patch.",
+                "to": "Cloud 10.8.0.2 was published November 25, 2026.",
+                "implication": "Splunk lists preliminary counts of 3 High and 3 Medium security fixes. The exact maintenance row includes SPL-320990 for private search macro owner URL encoding. Publication does not establish selected-stack rollout or customer-managed Enterprise or Forwarder applicability.",
+                "action": "Confirm the stack version and retest the affected workflow. Use published Splunk Product Security advisories for definitive security scope.",
+                "source": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.8.0.2-0",
+                "verified": "2026-12-04"
+              },
               {
                 "component": "10.8 release and managed service versions",
                 "domain": "Cloud operations",
@@ -5580,7 +5628,7 @@
         }
       },
       "guidance": {
-        "reviewed": "2026-11-29",
+        "reviewed": "2026-12-13",
         "lifecycle": {
           "source": "https://www.splunk.com/en_us/legal/splunk-software-support-policy.html",
           "reviewed": "2026-10-01",
@@ -6015,6 +6063,86 @@
             "scope": "Sydney inference uses Microsoft APAC Data Zone, which extends outside Australia. Storage at rest follows the Azure resource geography, with Microsoft’s documented exceptions and no guarantee of a specific Azure region.",
             "checked": "2026-11-26",
             "reviewed": "2026-11-26"
+          },
+          "exactEnterprise1044Server": {
+            "title": "Enterprise 10.4.4 server.conf specification",
+            "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.4/configuration-file-reference/10.4.4-configuration-file-reference/server.conf",
+            "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup",
+            "checked": "2026-12-06",
+            "reviewed": "2026-12-06",
+            "qualification": "Exact configuration defaults are not installed configuration, automatic eligibility, migration success, or an exact supported upgrade path."
+          },
+          "exactEnterprise10605Server": {
+            "title": "Enterprise 10.6.0.5 server.conf specification",
+            "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/server.conf",
+            "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup",
+            "checked": "2026-12-06",
+            "reviewed": "2026-12-06",
+            "qualification": "Exact configuration defaults are not installed configuration, automatic eligibility, migration success, or an exact supported upgrade path."
+          },
+          "exactEnterprise10611Server": {
+            "title": "Enterprise 10.6.1.1 server.conf specification",
+            "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/server.conf",
+            "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup",
+            "checked": "2026-12-06",
+            "reviewed": "2026-12-06",
+            "qualification": "Exact configuration defaults are not installed configuration, automatic eligibility, migration success, or an exact supported upgrade path."
+          },
+          "exactEnterprise10625Server": {
+            "title": "Enterprise 10.6.2.5 server.conf specification",
+            "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.2-configuration-file-reference/server.conf",
+            "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup",
+            "checked": "2026-12-06",
+            "reviewed": "2026-12-06",
+            "qualification": "Exact configuration defaults are not installed configuration, automatic eligibility, migration success, or an exact supported upgrade path."
+          },
+          "exactEnterprise106KVPreflight": {
+            "title": "Enterprise 10.6 cohosted KV Store migration prerequisites",
+            "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store",
+            "section": "Upgrade prerequisites, Operator exclusion, migration read-only behavior, and postponement",
+            "checked": "2026-12-06",
+            "reviewed": "2026-12-06",
+            "qualification": "Enterprise 10.6 family preparation context, not documentation of an exact pairing, migration outcome, or support edge."
+          },
+          "prep11aiPod10": {
+            "title": "Cisco AI POD for Splunk 1.0: version compatibility",
+            "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-pod/1.0/use-splunk-ai-capabilities-with-cisco-ai-pod-for-splunk",
+            "section": "Version compatibility",
+            "checked": "2026-12-08",
+            "reviewed": "2026-12-08",
+            "sourceDate": "2026-11-13"
+          },
+          "prep11aiTier100": {
+            "title": "Splunk AI tier 1.0.0: toolkit and assistant",
+            "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier",
+            "section": "AI Toolkit and AI Assistant feature limits",
+            "checked": "2026-12-08",
+            "reviewed": "2026-12-08",
+            "sourceDate": "2026-09-08"
+          },
+          "uf106FamilyAck": {
+            "title": "Splunk Universal Forwarder 10.6 acknowledgement issue and correction",
+            "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/known-issues-for-this-release/known-issues/splunk-enterprise-10.6.0-known-issues",
+            "section": "Important Universal Forwarder 10.6.0 acknowledgement warning",
+            "checked": "2026-12-07",
+            "reviewed": "2026-12-07",
+            "qualification": "Vendor release-family scope; no independent exact patch runtime test."
+          },
+          "ufOutputs10605": {
+            "title": "Universal Forwarder 10.6.0.5 outputs.conf default (Linux AMD64 build 86587d4e3b27)",
+            "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/outputs.conf",
+            "section": "Exact version header and [tcpout] useACK",
+            "checked": "2026-12-07",
+            "reviewed": "2026-12-07",
+            "qualification": "The published spec and checksum-verified Universal Forwarder archive agree for this setting. Installed configuration and forwarding behavior are not established."
+          },
+          "ufOutputs10611": {
+            "title": "Universal Forwarder 10.6.1.1 outputs.conf default (Linux AMD64 build b2ae2962645c)",
+            "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/outputs.conf",
+            "section": "Exact version header and [tcpout] useACK",
+            "checked": "2026-12-07",
+            "reviewed": "2026-12-07",
+            "qualification": "The published spec and checksum-verified Universal Forwarder archive agree for this setting. Installed configuration and forwarding behavior are not established."
           }
         },
         "preparation11": {
@@ -6158,7 +6286,9 @@
             "prep11migration",
             "prep11enterprise",
             "prep11platformnews",
-            "prep11ainews"
+            "prep11ainews",
+            "prep11aiPod10",
+            "prep11aiTier100"
           ],
           "monitoring": {
             "owner": "Version Release Watch",
@@ -6185,18 +6315,20 @@
             },
             {
               "id": "prep11-news-selfmanaged-ai",
-              "title": "Kubernetes-based architecture announced for Cisco AI POD for Splunk",
+              "title": "Cisco AI POD and AI tier have separate documented versions",
               "kind": "context",
-              "status": "Published announcement · adjacent product scope",
-              "sourceDate": "2026-09-15",
+              "status": "Current product manuals · adjacent product scope",
+              "sourceDate": "2026-11-13",
               "effectiveDate": null,
-              "verified": "2026-11-03",
-              "text": "Cisco’s announcement describes Kubernetes-based self-managed AI infrastructure for Splunk customers. It describes AI Assistant as available and Agent Launchpad as coming later in 2026.",
-              "qualification": "The statement is specific to self-managed AI and Cisco AI POD for Splunk. It does not establish an 11.x deployment model or confirm later delivery of the named planned feature.",
+              "verified": "2026-12-08",
+              "text": "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+              "qualification": "Cisco’s September 15, 2026 announcement described AI Assistant as available and Agent Launchpad as coming later in 2026. That was a forecast, not confirmation of delivery. These are separate self-managed product scopes. This does not establish an 11.x deployment model, a supported exact Enterprise build or upgrade path, or Agent Launchpad support on the AI POD.",
               "src": [
+                "prep11aiPod10",
+                "prep11aiTier100",
                 "prep11ainews"
               ],
-              "reviewStatus": "Exact September 15 newsroom section assessed November 3 after the earlier semantic Site Unavailable response. The announcement is adjacent self-managed AI context; no 11.x release or later Launchpad delivery is inferred."
+              "reviewStatus": "December 8 editorial review of two versioned manuals. The date above is the more recent manual update, not a release date. Cisco’s September 15 announcement and its historical access failures, including the earlier semantic Site Unavailable response and later HTTP 403, remain separate. This is not a scheduled Enterprise 11.x discovery review."
             }
           ]
         },
@@ -6506,7 +6638,7 @@
             },
             {
               "kind": "ai-capability",
-              "verified": "2026-11-20",
+              "verified": "2026-12-04",
               "id": "ai-es-assistant",
               "title": "ES · Security AI Assistant",
               "product": "es",
@@ -6527,13 +6659,13 @@
                 "enterprise"
               ],
               "requirements": [
-                "Essentials: Cloud only where available; Premier: Cloud or Cloud Connected CMP through Cloud Connect.",
+                "Both editions list the Security AI Assistant on Cloud and on-premises with Cloud Connect; exact regional eligibility remains separately qualified.",
                 "For the ES 8.8 agentic SOC path on CMP, the setup guide requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+.",
                 "The current SAIA 2.4.0 installer documents the Cloud Connect path and additionally requires a qualifying paid Enterprise license, fresh setup, outbound HTTPS to Splunk Cloud Services, STC/OAuth certificate configuration, named administrator capabilities, license-contact-domain email verification and a supported AWS commercial region.",
                 "Compatible licensed ES, supported feature region and account-team enablement remain separate."
               ],
               "runtime": "Security AI service; review configured model and data policies.",
-              "qualification": "The ES assistant is separate from the SAIA platform app. The current Cloud Connected agentic SOC setup and SAIA 2.4.0 installer now establish the versioned installation chain, but installation evidence does not broaden the edition-specific CMP qualification or establish regional rollout, feature entitlement, tenant enablement, SOAR pairing or customer authorization. The still-published 2.3.6 planned-release statement remains historical version scope.",
+              "qualification": "The current editions overview lists the Security AI Assistant for both Essentials and Premier on Cloud and on-premises with Cloud Connect. This corrects the earlier Essentials Cloud-only summary. The versioned ES setup and SAIA 2.4.0 installer establish the installation chain separately from feature region, license eligibility, enablement, model runtime, SOAR pairing and customer authorization. Exact Essentials CMP regional mappings remain unestablished in the retained regional policy pending CSP review. The 2.3.6 planned-release wording retains its historical version scope.",
               "condition": "Confirm exact edition, deployment path, supported region and account-team enablement.",
               "src": [
                 "aiEsRegions88",
@@ -6615,7 +6747,7 @@
             },
             {
               "kind": "ai-capability",
-              "verified": "2026-11-20",
+              "verified": "2026-12-03",
               "id": "ai-es-threat-graph",
               "title": "ES · AI Threat Graph Detection agent",
               "product": "es",
@@ -6635,11 +6767,13 @@
               ],
               "requirements": [
                 "ES 8.8+ on Cloud; contact a Splunk representative to enable the alpha agent.",
-                "Turn on at least one risk-based detection. The ES 8.8 guide says approximately one million events must be processed before any findings are created."
+                "The ES 8.8 task requires at least one intermediate finding and at least one finding, each with a populated risk_object field. One million events must baseline normal behavior before recommending findings.",
+                "At least 1,000 intermediate findings per day is recommended for optimal evaluation; evaluation can proceed at lower volumes.",
+                "Onboarding can take up to seven days, can generate findings during onboarding, and has no minimum waiting period."
               ],
               "runtime": "ES Cloud agentic service; test mode routes generated findings to a detection test queue.",
               "qualification": "Alpha status, ES 8.8 General Availability, Premier entitlement, regional availability and offering/customer authorization are separate facts.",
-              "condition": "Confirm Premier entitlement, representative enablement, exact service region, risk-based detection coverage and adequate event volume.",
+              "condition": "Confirm Premier entitlement, representative enablement, exact service region, findings with populated risk_object fields and adequate baseline event volume.",
               "src": [
                 "aiEsAgents88",
                 "aiEsThreatGraph88",
@@ -6843,7 +6977,7 @@
           "schemaVersion": 1,
           "id": "exact-release-pilot-v1",
           "reviewWindowDays": 30,
-          "boundary": "Bounded pilot: selected Splunk Enterprise 9.4 and 10.4 releases, plus the named Universal Forwarder 10.4 regression. This is not comprehensive release history, a security posture assessment, or a supported upgrade plan. Unlisted releases remain unassessed.",
+          "boundary": "Bounded pilot: selected Splunk Enterprise 9.4, 10.4 and 10.6 releases, plus the named Universal Forwarder 10.4 regression. This is not comprehensive release history, a security posture assessment, or a supported upgrade plan. Unlisted releases remain unassessed.",
           "branches": [
             {
               "id": "enterprise-9.4",
@@ -6852,6 +6986,10 @@
             {
               "id": "enterprise-10.4",
               "version": "10.4"
+            },
+            {
+              "id": "enterprise-10.6",
+              "version": "10.6"
             }
           ],
           "releases": [
@@ -6984,6 +7122,56 @@
               "src": [
                 "exactUF"
               ]
+            },
+            {
+              "id": "splunk:enterprise:10.6.0.5",
+              "product": "splunk",
+              "component": "enterprise",
+              "branch": "enterprise-10.6",
+              "version": "10.6.0.5",
+              "src": [
+                "exactEnterprise10605Server"
+              ]
+            },
+            {
+              "id": "splunk:enterprise:10.6.1.1",
+              "product": "splunk",
+              "component": "enterprise",
+              "branch": "enterprise-10.6",
+              "version": "10.6.1.1",
+              "src": [
+                "exactEnterprise10611Server"
+              ]
+            },
+            {
+              "id": "splunk:enterprise:10.6.2.5",
+              "product": "splunk",
+              "component": "enterprise",
+              "branch": "enterprise-10.6",
+              "version": "10.6.2.5",
+              "src": [
+                "exactEnterprise10625Server"
+              ]
+            },
+            {
+              "id": "splunk:universal-forwarder:10.6.0.5",
+              "product": "splunk",
+              "component": "universal-forwarder",
+              "branch": "enterprise-10.6",
+              "version": "10.6.0.5",
+              "src": [
+                "ufOutputs10605"
+              ]
+            },
+            {
+              "id": "splunk:universal-forwarder:10.6.1.1",
+              "product": "splunk",
+              "component": "universal-forwarder",
+              "branch": "enterprise-10.6",
+              "version": "10.6.1.1",
+              "src": [
+                "ufOutputs10611"
+              ]
             }
           ],
           "entities": [
@@ -7034,6 +7222,30 @@
               "kind": "issue",
               "components": [
                 "enterprise",
+                "universal-forwarder"
+              ]
+            },
+            {
+              "id": "kvstore-default-type",
+              "title": "KV Store backend default",
+              "kind": "capability",
+              "components": [
+                "enterprise"
+              ]
+            },
+            {
+              "id": "kvstore-startup-migration",
+              "title": "KV Store startup migration default",
+              "kind": "capability",
+              "components": [
+                "enterprise"
+              ]
+            },
+            {
+              "id": "uf-useack-default",
+              "title": "Forwarder acknowledgement default",
+              "kind": "capability",
+              "components": [
                 "universal-forwarder"
               ]
             }
@@ -7376,6 +7588,284 @@
                   "reason": "Public section assessed for this exact bounded scope; no inference to another component or branch."
                 }
               ]
+            },
+            {
+              "id": "kvstore-default-type-10.4.4",
+              "entity": "kvstore-default-type",
+              "state": "local",
+              "scope": {
+                "product": "splunk",
+                "component": "enterprise",
+                "branch": "enterprise-10.4",
+                "versions": [
+                  "10.4.4"
+                ]
+              },
+              "text": "The 10.4.4 specification documents defaultKVStoreType defaulting to local.",
+              "qualification": "The 10.4.4 default does not exclude other configured backends.",
+              "assessments": [
+                {
+                  "id": "kvstore-default-type-10.4.4-20261206",
+                  "date": "2026-12-06",
+                  "status": "supported",
+                  "src": [
+                    "exactEnterprise1044Server"
+                  ],
+                  "section": "[kvstore] / defaultKVStoreType",
+                  "reason": "The retrieved server.conf specification names this exact build and explicitly declares the setting’s default."
+                }
+              ]
+            },
+            {
+              "id": "kvstore-default-type-10.6.0.5",
+              "entity": "kvstore-default-type",
+              "state": "cohosted",
+              "scope": {
+                "product": "splunk",
+                "component": "enterprise",
+                "branch": "enterprise-10.6",
+                "versions": [
+                  "10.6.0.5"
+                ]
+              },
+              "text": "The 10.6.0.5 specification documents defaultKVStoreType defaulting to cohosted.",
+              "qualification": "Cohosted uses PostgreSQL. This is the documented default, not the backend already running on an upgraded instance. Operator-managed deployments are excluded from the documented cohosted migration.",
+              "assessments": [
+                {
+                  "id": "kvstore-default-type-10.6.0.5-20261206",
+                  "date": "2026-12-06",
+                  "status": "supported",
+                  "src": [
+                    "exactEnterprise10605Server",
+                    "exactEnterprise106KVPreflight"
+                  ],
+                  "section": "[kvstore] / defaultKVStoreType",
+                  "reason": "The retrieved server.conf specification names this exact build and explicitly declares the setting’s default."
+                }
+              ]
+            },
+            {
+              "id": "kvstore-default-type-10.6.1.1",
+              "entity": "kvstore-default-type",
+              "state": "cohosted",
+              "scope": {
+                "product": "splunk",
+                "component": "enterprise",
+                "branch": "enterprise-10.6",
+                "versions": [
+                  "10.6.1.1"
+                ]
+              },
+              "text": "The 10.6.1.1 specification documents defaultKVStoreType defaulting to cohosted.",
+              "qualification": "Cohosted uses PostgreSQL. This is the documented default, not the backend already running on an upgraded instance. Operator-managed deployments are excluded from the documented cohosted migration.",
+              "assessments": [
+                {
+                  "id": "kvstore-default-type-10.6.1.1-20261206",
+                  "date": "2026-12-06",
+                  "status": "supported",
+                  "src": [
+                    "exactEnterprise10611Server",
+                    "exactEnterprise106KVPreflight"
+                  ],
+                  "section": "[kvstore] / defaultKVStoreType",
+                  "reason": "The retrieved server.conf specification names this exact build and explicitly declares the setting’s default."
+                }
+              ]
+            },
+            {
+              "id": "kvstore-default-type-10.6.2.5",
+              "entity": "kvstore-default-type",
+              "state": "cohosted",
+              "scope": {
+                "product": "splunk",
+                "component": "enterprise",
+                "branch": "enterprise-10.6",
+                "versions": [
+                  "10.6.2.5"
+                ]
+              },
+              "text": "The 10.6.2.5 specification documents defaultKVStoreType defaulting to cohosted.",
+              "qualification": "Cohosted uses PostgreSQL. This is the documented default, not the backend already running on an upgraded instance. Operator-managed deployments are excluded from the documented cohosted migration.",
+              "assessments": [
+                {
+                  "id": "kvstore-default-type-10.6.2.5-20261206",
+                  "date": "2026-12-06",
+                  "status": "supported",
+                  "src": [
+                    "exactEnterprise10625Server",
+                    "exactEnterprise106KVPreflight"
+                  ],
+                  "section": "[kvstore] / defaultKVStoreType",
+                  "reason": "The retrieved server.conf specification names this exact build and explicitly declares the setting’s default."
+                }
+              ]
+            },
+            {
+              "id": "kvstore-startup-migration-10.4.4",
+              "entity": "kvstore-startup-migration",
+              "state": "automatic-migration-disabled",
+              "scope": {
+                "product": "splunk",
+                "component": "enterprise",
+                "branch": "enterprise-10.4",
+                "versions": [
+                  "10.4.4"
+                ]
+              },
+              "text": "The 10.4.4 specification documents postgresMigrateOnStartup defaulting to false.",
+              "qualification": "The default does not initiate PostgreSQL migration at startup.",
+              "assessments": [
+                {
+                  "id": "kvstore-startup-migration-10.4.4-20261206",
+                  "date": "2026-12-06",
+                  "status": "supported",
+                  "src": [
+                    "exactEnterprise1044Server"
+                  ],
+                  "section": "[kvstore] / postgresMigrateOnStartup",
+                  "reason": "The retrieved server.conf specification names this exact build and explicitly declares the setting’s default."
+                }
+              ]
+            },
+            {
+              "id": "kvstore-startup-migration-10.6.0.5",
+              "entity": "kvstore-startup-migration",
+              "state": "automatic-migration-enabled",
+              "scope": {
+                "product": "splunk",
+                "component": "enterprise",
+                "branch": "enterprise-10.6",
+                "versions": [
+                  "10.6.0.5"
+                ]
+              },
+              "text": "The 10.6.0.5 specification documents postgresMigrateOnStartup defaulting to true.",
+              "qualification": "The default requests migration at startup on eligible deployments, not immediate completion. Verify KV Store 7.0 or later, more than 50% free disk, and read-only maintenance impact before upgrading; verify product compatibility separately.",
+              "assessments": [
+                {
+                  "id": "kvstore-startup-migration-10.6.0.5-20261206",
+                  "date": "2026-12-06",
+                  "status": "supported",
+                  "src": [
+                    "exactEnterprise10605Server",
+                    "exactEnterprise106KVPreflight"
+                  ],
+                  "section": "[kvstore] / postgresMigrateOnStartup",
+                  "reason": "The retrieved server.conf specification names this exact build and explicitly declares the setting’s default."
+                }
+              ]
+            },
+            {
+              "id": "kvstore-startup-migration-10.6.1.1",
+              "entity": "kvstore-startup-migration",
+              "state": "automatic-migration-enabled",
+              "scope": {
+                "product": "splunk",
+                "component": "enterprise",
+                "branch": "enterprise-10.6",
+                "versions": [
+                  "10.6.1.1"
+                ]
+              },
+              "text": "The 10.6.1.1 specification documents postgresMigrateOnStartup defaulting to true.",
+              "qualification": "The default requests migration at startup on eligible deployments, not immediate completion. Verify KV Store 7.0 or later, more than 50% free disk, and read-only maintenance impact before upgrading; verify product compatibility separately.",
+              "assessments": [
+                {
+                  "id": "kvstore-startup-migration-10.6.1.1-20261206",
+                  "date": "2026-12-06",
+                  "status": "supported",
+                  "src": [
+                    "exactEnterprise10611Server",
+                    "exactEnterprise106KVPreflight"
+                  ],
+                  "section": "[kvstore] / postgresMigrateOnStartup",
+                  "reason": "The retrieved server.conf specification names this exact build and explicitly declares the setting’s default."
+                }
+              ]
+            },
+            {
+              "id": "kvstore-startup-migration-10.6.2.5",
+              "entity": "kvstore-startup-migration",
+              "state": "automatic-migration-enabled",
+              "scope": {
+                "product": "splunk",
+                "component": "enterprise",
+                "branch": "enterprise-10.6",
+                "versions": [
+                  "10.6.2.5"
+                ]
+              },
+              "text": "The 10.6.2.5 specification documents postgresMigrateOnStartup defaulting to true.",
+              "qualification": "The default requests migration at startup on eligible deployments, not immediate completion. Verify KV Store 7.0 or later, more than 50% free disk, and read-only maintenance impact before upgrading; verify product compatibility separately.",
+              "assessments": [
+                {
+                  "id": "kvstore-startup-migration-10.6.2.5-20261206",
+                  "date": "2026-12-06",
+                  "status": "supported",
+                  "src": [
+                    "exactEnterprise10625Server",
+                    "exactEnterprise106KVPreflight"
+                  ],
+                  "section": "[kvstore] / postgresMigrateOnStartup",
+                  "reason": "The retrieved server.conf specification names this exact build and explicitly declares the setting’s default."
+                }
+              ]
+            },
+            {
+              "id": "uf-useack-default-10.6.0.5",
+              "entity": "uf-useack-default",
+              "state": "disabled-by-default",
+              "scope": {
+                "product": "splunk",
+                "component": "universal-forwarder",
+                "branch": "enterprise-10.6",
+                "versions": [
+                  "10.6.0.5"
+                ]
+              },
+              "text": "The 10.6.0.5 Universal Forwarder specification defaults useACK to false.",
+              "qualification": "Check effective useACK before deployment. Separately, Splunk warns of possible pipeline blockage in UF 10.6.0 when useACK is enabled, and documents the correction at the UF 10.6.1 release line. Exact patch behavior and a direct upgrade path have not been verified.",
+              "assessments": [
+                {
+                  "id": "uf-useack-default-10.6.0.5-20261207",
+                  "date": "2026-12-07",
+                  "status": "supported",
+                  "src": [
+                    "ufOutputs10605",
+                    "uf106FamilyAck"
+                  ],
+                  "section": "[tcpout] useACK default; vendor family-level issue warning is separate",
+                  "reason": "The public exact version specification and checksum-verified packaged specification agree. This is not a runtime result."
+                }
+              ]
+            },
+            {
+              "id": "uf-useack-default-10.6.1.1",
+              "entity": "uf-useack-default",
+              "state": "disabled-by-default",
+              "scope": {
+                "product": "splunk",
+                "component": "universal-forwarder",
+                "branch": "enterprise-10.6",
+                "versions": [
+                  "10.6.1.1"
+                ]
+              },
+              "text": "The 10.6.1.1 Universal Forwarder specification defaults useACK to false.",
+              "qualification": "Check effective useACK before deployment. Separately, Splunk warns of possible pipeline blockage in UF 10.6.0 when useACK is enabled, and documents the correction at the UF 10.6.1 release line. Exact patch behavior and a direct upgrade path have not been verified.",
+              "assessments": [
+                {
+                  "id": "uf-useack-default-10.6.1.1-20261207",
+                  "date": "2026-12-07",
+                  "status": "supported",
+                  "src": [
+                    "ufOutputs10611",
+                    "uf106FamilyAck"
+                  ],
+                  "section": "[tcpout] useACK default; vendor family-level issue warning is separate",
+                  "reason": "The public exact version specification and checksum-verified packaged specification agree. This is not a runtime result."
+                }
+              ]
             }
           ],
           "events": [
@@ -7505,6 +7995,96 @@
                 "uf-fixed"
               ],
               "softwareChange": true
+            },
+            {
+              "id": "event-kvstore-default-type-10.4.4",
+              "type": "assessment",
+              "release": "splunk:enterprise:10.4.4",
+              "claims": [
+                "kvstore-default-type-10.4.4"
+              ],
+              "softwareChange": false
+            },
+            {
+              "id": "event-kvstore-default-type-10.6.0.5",
+              "type": "assessment",
+              "release": "splunk:enterprise:10.6.0.5",
+              "claims": [
+                "kvstore-default-type-10.6.0.5"
+              ],
+              "softwareChange": false
+            },
+            {
+              "id": "event-kvstore-default-type-10.6.1.1",
+              "type": "assessment",
+              "release": "splunk:enterprise:10.6.1.1",
+              "claims": [
+                "kvstore-default-type-10.6.1.1"
+              ],
+              "softwareChange": false
+            },
+            {
+              "id": "event-kvstore-default-type-10.6.2.5",
+              "type": "assessment",
+              "release": "splunk:enterprise:10.6.2.5",
+              "claims": [
+                "kvstore-default-type-10.6.2.5"
+              ],
+              "softwareChange": false
+            },
+            {
+              "id": "event-kvstore-startup-migration-10.4.4",
+              "type": "assessment",
+              "release": "splunk:enterprise:10.4.4",
+              "claims": [
+                "kvstore-startup-migration-10.4.4"
+              ],
+              "softwareChange": false
+            },
+            {
+              "id": "event-kvstore-startup-migration-10.6.0.5",
+              "type": "assessment",
+              "release": "splunk:enterprise:10.6.0.5",
+              "claims": [
+                "kvstore-startup-migration-10.6.0.5"
+              ],
+              "softwareChange": false
+            },
+            {
+              "id": "event-kvstore-startup-migration-10.6.1.1",
+              "type": "assessment",
+              "release": "splunk:enterprise:10.6.1.1",
+              "claims": [
+                "kvstore-startup-migration-10.6.1.1"
+              ],
+              "softwareChange": false
+            },
+            {
+              "id": "event-kvstore-startup-migration-10.6.2.5",
+              "type": "assessment",
+              "release": "splunk:enterprise:10.6.2.5",
+              "claims": [
+                "kvstore-startup-migration-10.6.2.5"
+              ],
+              "softwareChange": false
+            },
+            {
+              "id": "event-uf-useack-default-10.6.0.5",
+              "type": "assessment",
+              "release": "splunk:universal-forwarder:10.6.0.5",
+              "claims": [
+                "uf-useack-default-10.6.0.5"
+              ],
+              "softwareChange": false
+            },
+            {
+              "id": "event-uf-useack-default-10.6.1.1",
+              "type": "assessment",
+              "release": "splunk:universal-forwarder:10.6.1.1",
+              "claims": [
+                "uf-useack-default-10.6.1.1"
+              ],
+              "softwareChange": false
             }
           ],
           "relationships": [
@@ -7616,6 +8196,28 @@
               "to": "splunk:universal-forwarder:10.4.3",
               "src": [
                 "exactUF"
+              ],
+              "qualification": "Catalog ordering only; not evidence inheritance or a supported upgrade edge."
+            },
+            {
+              "id": "order-enterprise-10.6.1.1",
+              "type": "precedes",
+              "from": "splunk:enterprise:10.6.0.5",
+              "to": "splunk:enterprise:10.6.1.1",
+              "src": [
+                "exactEnterprise10605Server",
+                "exactEnterprise10611Server"
+              ],
+              "qualification": "Catalog ordering only; not evidence inheritance or a supported upgrade edge."
+            },
+            {
+              "id": "order-enterprise-10.6.2.5",
+              "type": "precedes",
+              "from": "splunk:enterprise:10.6.1.1",
+              "to": "splunk:enterprise:10.6.2.5",
+              "src": [
+                "exactEnterprise10611Server",
+                "exactEnterprise10625Server"
               ],
               "qualification": "Catalog ordering only; not evidence inheritance or a supported upgrade edge."
             }
@@ -10289,13 +10891,13 @@
           "lane": "AI",
           "ess": {
             "v": "part",
-            "n": "Cloud only, where available"
+            "n": "Cloud; on-prem via Cloud Connect, where available"
           },
           "prem": {
             "v": "yes",
             "n": "Cloud; on-prem via Cloud Connect"
           },
-          "flag": "The editions overview limits Essentials to Cloud, where available, and lists Premier access through Cloud Connect. The ES 8.8 setup and current SAIA 2.4.0 installation guides now document the Cloud Connected path: Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. SAIA 2.4.0 additionally requires a qualifying paid license, fresh setup, supported AWS commercial region, outbound HTTPS, STC/OAuth certificate setup, named administrator capabilities and license-contact-domain email verification. This establishes a documented installation path, not an Essentials on-premises entitlement, universal region, customer enablement or authorization. The still-published SAIA 2.3.6 page retains its earlier planned-release wording as historical version-specific guidance.",
+          "flag": "The current editions overview lists the Security AI Assistant for both editions on Cloud and on-premises with Cloud Connect. The ES 8.8 setup requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. SAIA 2.4.0 separately requires a qualifying paid license, fresh setup, supported AWS commercial region, outbound HTTPS, STC/OAuth certificate setup, named administrator capabilities and license-contact-domain email verification. Exact feature regions, customer entitlement, enablement and authorization still require their own evidence; the retained regional policy does not establish every Essentials CMP intersection. The earlier Cloud-only Essentials summary is superseded by the current overview; SAIA 2.3.6 retains its historical version scope.",
           "desc": "The assistant embedded in ES, distinct from the separately versioned Splunk AI Assistant platform app.",
           "src": [
             "editions",
@@ -10307,7 +10909,7 @@
             "cloudcx88",
             "saiaCloudConnect240"
           ],
-          "reviewed": "2026-11-20"
+          "reviewed": "2026-12-04"
         },
         {
           "id": "mcp",
@@ -10405,13 +11007,13 @@
             "n": "Alpha; Cloud only; representative-enabled"
           },
           "flag": "The agent is an alpha feature in ES 8.8 and requires Splunk representative enablement. Alpha status, ES 8.8 General Availability, edition entitlement, regional availability and customer authorization remain separate.",
-          "desc": "Surfaces hidden malicious activity by stitching intermediate findings into evidence chains. Turn on at least one risk-based detection. The exact 8.8 guide says approximately one million events must be processed before any findings are created. The aggregate table lists Premier, Cloud only and ES 8.8+.",
+          "desc": "Surfaces hidden malicious activity by stitching intermediate findings into evidence chains. The current 8.8 task requires at least one intermediate finding and at least one finding, each with a populated risk_object field, plus one million events to baseline normal behavior. At least 1,000 intermediate findings per day is recommended for optimal evaluation, but evaluation can proceed at lower volumes. Onboarding can take up to seven days, can generate findings during onboarding, and has no minimum waiting period. The aggregate table lists Premier, Cloud only and ES 8.8+.",
           "src": [
             "agentic88",
             "threatGraph88",
             "rn88"
           ],
-          "reviewed": "2026-11-20"
+          "reviewed": "2026-12-03"
         },
         {
           "id": "sop-agent",
@@ -11206,10 +11808,10 @@
           "section": "Important upgrade notice"
         },
         "maintenance": {
-          "title": "Splunk Enterprise 10.4 maintenance releases",
-          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4",
-          "reviewed": "2026-11-14",
-          "section": "What's new in 10.4.2, 10.4.3, 10.4.4 and 10.4.5"
+          "title": "Splunk Enterprise Previous Releases",
+          "url": "https://www.splunk.com/en_us/download/previous-releases.html",
+          "reviewed": "2026-12-08",
+          "section": "Splunk Enterprise 10.4.6 package, build 9074c80013a8"
         },
         "known": {
           "title": "UF 10.4 known issue directory",
@@ -13144,6 +13746,12 @@
         "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/install-and-upgrade-soar-on-premises/8.8.0/system-requirements/system-requirements-for-production-use"
       },
       {
+        "id": "source-276a7e846119a1153953",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/outputs.conf"
+      },
+      {
         "id": "source-27be2a998cc5478d31c0",
         "kind": "source",
         "dataset": "sources",
@@ -13384,6 +13992,12 @@
         "url": "https://lantern.splunk.com/Manage_Performance_and_Health/Selecting_the_best_cloud_migration_approach"
       },
       {
+        "id": "source-41ed7d9e059bf026a5c2",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier"
+      },
+      {
         "id": "source-420fc0d7f63e87fd374e",
         "kind": "source",
         "dataset": "sources",
@@ -13412,6 +14026,12 @@
         "kind": "source",
         "dataset": "sources",
         "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.7/splunk-enterprise-security-release-notes/splunk-enterprise-security-editions-cloud-capability-matrix"
+      },
+      {
+        "id": "source-44cde9c9d88c482cca01",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/server.conf"
       },
       {
         "id": "source-4549345d0b426246e3e7",
@@ -13448,6 +14068,18 @@
         "kind": "source",
         "dataset": "sources",
         "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.0/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security"
+      },
+      {
+        "id": "source-51dfc8be2aa84a048ec8",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/server.conf"
+      },
+      {
+        "id": "source-5206842c4298562ae909",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://www.splunk.com/en_us/download/previous-releases.html"
       },
       {
         "id": "source-526872634a7c9994f8f3",
@@ -13552,6 +14184,12 @@
         "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.8/information-about-the-service/splunk-cloud-platform-service-details"
       },
       {
+        "id": "source-614872064495e94ff712",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.6.2.5-0"
+      },
+      {
         "id": "source-617c72730ee0b4f2b380",
         "kind": "source",
         "dataset": "sources",
@@ -13630,6 +14268,12 @@
         "url": "https://docs.splunk.com/Documentation/Splunk/8.2.12/ReleaseNotes/MeetSplunk"
       },
       {
+        "id": "source-6d6fa71e1d315ee8b576",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.6.3.0-0"
+      },
+      {
         "id": "source-6dcc8be66edda48016f6",
         "kind": "source",
         "dataset": "sources",
@@ -13672,12 +14316,6 @@
         "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/exposure-analytics/configure-entity-profile"
       },
       {
-        "id": "source-701556900afdbc388489",
-        "kind": "source",
-        "dataset": "sources",
-        "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4#ariaid-title8"
-      },
-      {
         "id": "source-7247589750eedb4ca861",
         "kind": "source",
         "dataset": "sources",
@@ -13714,6 +14352,12 @@
         "url": "https://github.com/signalfx/splunk-otel-collector-chart/releases/tag/splunk-otel-collector-0.162.1"
       },
       {
+        "id": "source-78997a99d232cfdeb21a",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store"
+      },
+      {
         "id": "source-78ec4a09f4cb6da1e4a9",
         "kind": "source",
         "dataset": "sources",
@@ -13732,10 +14376,22 @@
         "url": "https://github.com/signalfx/splunk-otel-collector/releases/tag/v0.163.0"
       },
       {
+        "id": "source-7a738bba698501fd4d27",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.4/configuration-file-reference/10.4.4-configuration-file-reference/server.conf"
+      },
+      {
         "id": "source-7a86c8b596982be23427",
         "kind": "source",
         "dataset": "sources",
         "url": "https://www.splunk.com/en_us/blog/security/evolving-to-autonomous-defense-new-agentic-soc-capabilities.html"
+      },
+      {
+        "id": "source-7a92422e09aba3201255",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.8.0.2-0"
       },
       {
         "id": "source-7ab359928e993b57a01f",
@@ -13826,6 +14482,12 @@
         "kind": "source",
         "dataset": "sources",
         "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.2/whats-new/welcome-to-splunk-enterprise-9.2"
+      },
+      {
+        "id": "source-83a92a29e9864721a065",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/outputs.conf"
       },
       {
         "id": "source-86c935dffc89e4341546",
@@ -14024,6 +14686,12 @@
         "kind": "source",
         "dataset": "sources",
         "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/fixed-issues"
+      },
+      {
+        "id": "source-b0ecc9a0f0bc63d92246",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.7.0.7-0"
       },
       {
         "id": "source-b149817344821b10afd7",
@@ -14338,6 +15006,12 @@
         "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/whats-new/welcome-to-splunk-enterprise-9.4"
       },
       {
+        "id": "source-dba0ddac547d554591c3",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/known-issues-for-this-release/known-issues/splunk-enterprise-10.6.0-known-issues"
+      },
+      {
         "id": "source-dc0e2c38de6297132b39",
         "kind": "source",
         "dataset": "sources",
@@ -14470,10 +15144,22 @@
         "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.8.0/splunk-soar-on-premises-release-notes/known-issues-for-splunk-soar-on-premises"
       },
       {
+        "id": "source-eccd56c7a2caec8d929b",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.2-configuration-file-reference/server.conf"
+      },
+      {
         "id": "source-eeedaa850b3060cf12f6",
         "kind": "source",
         "dataset": "sources",
         "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/march-2025"
+      },
+      {
+        "id": "source-ef27950be416fb4a3e43",
+        "kind": "source",
+        "dataset": "sources",
+        "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-pod/1.0/use-splunk-ai-capabilities-with-cisco-ai-pod-for-splunk"
       },
       {
         "id": "source-f08b9b5cd4585bb4d10c",
@@ -14623,6 +15309,44 @@
           "Plan current forwarder packages",
           "Use the newly certified Universal Forwarder line after validating its distinct upgrade, OS, and receiver evidence."
         ]
+      },
+      {
+        "id": "vc-00f795d006c333370ab4",
+        "kind": "capability",
+        "dataset": "platform",
+        "scope": {},
+        "evidence": [],
+        "verification": {
+          "date": null,
+          "outcome": "Claim verification not recorded"
+        },
+        "payload": {
+          "id": "kvstore-startup-migration",
+          "title": "KV Store startup migration default",
+          "kind": "capability",
+          "components": [
+            "enterprise"
+          ]
+        }
+      },
+      {
+        "id": "vc-00fadee5edd794d23767",
+        "kind": "capability",
+        "dataset": "guidance",
+        "scope": {},
+        "evidence": [],
+        "verification": {
+          "date": null,
+          "outcome": "Claim verification not recorded"
+        },
+        "payload": {
+          "id": "kvstore-default-type",
+          "title": "KV Store backend default",
+          "kind": "capability",
+          "components": [
+            "enterprise"
+          ]
+        }
       },
       {
         "id": "vc-01628e575cb510e1b13e",
@@ -16146,13 +16870,13 @@
             "n": "Alpha; Cloud only; representative-enabled"
           },
           "flag": "The agent is an alpha feature in ES 8.8 and requires Splunk representative enablement. Alpha status, ES 8.8 General Availability, edition entitlement, regional availability and customer authorization remain separate.",
-          "desc": "Surfaces hidden malicious activity by stitching intermediate findings into evidence chains. Turn on at least one risk-based detection. The exact 8.8 guide says approximately one million events must be processed before any findings are created. The aggregate table lists Premier, Cloud only and ES 8.8+.",
+          "desc": "Surfaces hidden malicious activity by stitching intermediate findings into evidence chains. The current 8.8 task requires at least one intermediate finding and at least one finding, each with a populated risk_object field, plus one million events to baseline normal behavior. At least 1,000 intermediate findings per day is recommended for optimal evaluation, but evaluation can proceed at lower volumes. Onboarding can take up to seven days, can generate findings during onboarding, and has no minimum waiting period. The aggregate table lists Premier, Cloud only and ES 8.8+.",
           "src": [
             "agentic88",
             "threatGraph88",
             "rn88"
           ],
-          "reviewed": "2026-11-20"
+          "reviewed": "2026-12-03"
         }
       },
       {
@@ -16657,12 +17381,12 @@
         },
         "evidence": [],
         "verification": {
-          "date": "2026-11-20",
+          "date": "2026-12-03",
           "outcome": "Recorded in original claim"
         },
         "payload": {
           "kind": "ai-capability",
-          "verified": "2026-11-20",
+          "verified": "2026-12-03",
           "id": "ai-es-threat-graph",
           "title": "ES · AI Threat Graph Detection agent",
           "product": "es",
@@ -16682,11 +17406,13 @@
           ],
           "requirements": [
             "ES 8.8+ on Cloud; contact a Splunk representative to enable the alpha agent.",
-            "Turn on at least one risk-based detection. The ES 8.8 guide says approximately one million events must be processed before any findings are created."
+            "The ES 8.8 task requires at least one intermediate finding and at least one finding, each with a populated risk_object field. One million events must baseline normal behavior before recommending findings.",
+            "At least 1,000 intermediate findings per day is recommended for optimal evaluation; evaluation can proceed at lower volumes.",
+            "Onboarding can take up to seven days, can generate findings during onboarding, and has no minimum waiting period."
           ],
           "runtime": "ES Cloud agentic service; test mode routes generated findings to a detection test queue.",
           "qualification": "Alpha status, ES 8.8 General Availability, Premier entitlement, regional availability and offering/customer authorization are separate facts.",
-          "condition": "Confirm Premier entitlement, representative enablement, exact service region, risk-based detection coverage and adequate event volume.",
+          "condition": "Confirm Premier entitlement, representative enablement, exact service region, findings with populated risk_object fields and adequate baseline event volume.",
           "src": [
             "aiEsAgents88",
             "aiEsThreatGraph88",
@@ -16986,13 +17712,13 @@
           "lane": "AI",
           "ess": {
             "v": "part",
-            "n": "Cloud only, where available"
+            "n": "Cloud; on-prem via Cloud Connect, where available"
           },
           "prem": {
             "v": "yes",
             "n": "Cloud; on-prem via Cloud Connect"
           },
-          "flag": "The editions overview limits Essentials to Cloud, where available, and lists Premier access through Cloud Connect. The ES 8.8 setup and current SAIA 2.4.0 installation guides now document the Cloud Connected path: Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. SAIA 2.4.0 additionally requires a qualifying paid license, fresh setup, supported AWS commercial region, outbound HTTPS, STC/OAuth certificate setup, named administrator capabilities and license-contact-domain email verification. This establishes a documented installation path, not an Essentials on-premises entitlement, universal region, customer enablement or authorization. The still-published SAIA 2.3.6 page retains its earlier planned-release wording as historical version-specific guidance.",
+          "flag": "The current editions overview lists the Security AI Assistant for both editions on Cloud and on-premises with Cloud Connect. The ES 8.8 setup requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. SAIA 2.4.0 separately requires a qualifying paid license, fresh setup, supported AWS commercial region, outbound HTTPS, STC/OAuth certificate setup, named administrator capabilities and license-contact-domain email verification. Exact feature regions, customer entitlement, enablement and authorization still require their own evidence; the retained regional policy does not establish every Essentials CMP intersection. The earlier Cloud-only Essentials summary is superseded by the current overview; SAIA 2.3.6 retains its historical version scope.",
           "desc": "The assistant embedded in ES, distinct from the separately versioned Splunk AI Assistant platform app.",
           "src": [
             "editions",
@@ -17004,7 +17730,7 @@
             "cloudcx88",
             "saiaCloudConnect240"
           ],
-          "reviewed": "2026-11-20"
+          "reviewed": "2026-12-04"
         }
       },
       {
@@ -18168,11 +18894,11 @@
         "scope": {},
         "evidence": [
           {
-            "sourceId": "source-813d73059717d55b8469",
-            "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4",
-            "section": "What's new in 10.4.2, 10.4.3, 10.4.4 and 10.4.5",
+            "sourceId": "source-5206842c4298562ae909",
+            "url": "https://www.splunk.com/en_us/download/previous-releases.html",
+            "section": "Splunk Enterprise 10.4.6 package, build 9074c80013a8",
             "sectionScope": "Recorded source section; claim-specific support is not inferred",
-            "sourceVerified": "2026-11-14",
+            "sourceVerified": "2026-12-08",
             "sourceChecked": null
           },
           {
@@ -18678,12 +19404,12 @@
         },
         "evidence": [],
         "verification": {
-          "date": "2026-11-20",
+          "date": "2026-12-04",
           "outcome": "Recorded in original claim"
         },
         "payload": {
           "kind": "ai-capability",
-          "verified": "2026-11-20",
+          "verified": "2026-12-04",
           "id": "ai-es-assistant",
           "title": "ES · Security AI Assistant",
           "product": "es",
@@ -18704,13 +19430,13 @@
             "enterprise"
           ],
           "requirements": [
-            "Essentials: Cloud only where available; Premier: Cloud or Cloud Connected CMP through Cloud Connect.",
+            "Both editions list the Security AI Assistant on Cloud and on-premises with Cloud Connect; exact regional eligibility remains separately qualified.",
             "For the ES 8.8 agentic SOC path on CMP, the setup guide requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+.",
             "The current SAIA 2.4.0 installer documents the Cloud Connect path and additionally requires a qualifying paid Enterprise license, fresh setup, outbound HTTPS to Splunk Cloud Services, STC/OAuth certificate configuration, named administrator capabilities, license-contact-domain email verification and a supported AWS commercial region.",
             "Compatible licensed ES, supported feature region and account-team enablement remain separate."
           ],
           "runtime": "Security AI service; review configured model and data policies.",
-          "qualification": "The ES assistant is separate from the SAIA platform app. The current Cloud Connected agentic SOC setup and SAIA 2.4.0 installer now establish the versioned installation chain, but installation evidence does not broaden the edition-specific CMP qualification or establish regional rollout, feature entitlement, tenant enablement, SOAR pairing or customer authorization. The still-published 2.3.6 planned-release statement remains historical version scope.",
+          "qualification": "The current editions overview lists the Security AI Assistant for both Essentials and Premier on Cloud and on-premises with Cloud Connect. This corrects the earlier Essentials Cloud-only summary. The versioned ES setup and SAIA 2.4.0 installer establish the installation chain separately from feature region, license eligibility, enablement, model runtime, SOAR pairing and customer authorization. Exact Essentials CMP regional mappings remain unestablished in the retained regional policy pending CSP review. The 2.3.6 planned-release wording retains its historical version scope.",
           "condition": "Confirm exact edition, deployment path, supported region and account-team enablement.",
           "src": [
             "aiEsRegions88",
@@ -20629,6 +21355,25 @@
         }
       },
       {
+        "id": "vc-430d40e10f2127d86c68",
+        "kind": "capability",
+        "dataset": "guidance",
+        "scope": {},
+        "evidence": [],
+        "verification": {
+          "date": null,
+          "outcome": "Claim verification not recorded"
+        },
+        "payload": {
+          "id": "uf-useack-default",
+          "title": "Forwarder acknowledgement default",
+          "kind": "capability",
+          "components": [
+            "universal-forwarder"
+          ]
+        }
+      },
+      {
         "id": "vc-43bc95aea8a7c73a1168",
         "kind": "feature",
         "dataset": "platform",
@@ -21926,7 +22671,7 @@
             },
             {
               "kind": "ai-capability",
-              "verified": "2026-11-20",
+              "verified": "2026-12-04",
               "id": "ai-es-assistant",
               "title": "ES · Security AI Assistant",
               "product": "es",
@@ -21947,13 +22692,13 @@
                 "enterprise"
               ],
               "requirements": [
-                "Essentials: Cloud only where available; Premier: Cloud or Cloud Connected CMP through Cloud Connect.",
+                "Both editions list the Security AI Assistant on Cloud and on-premises with Cloud Connect; exact regional eligibility remains separately qualified.",
                 "For the ES 8.8 agentic SOC path on CMP, the setup guide requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+.",
                 "The current SAIA 2.4.0 installer documents the Cloud Connect path and additionally requires a qualifying paid Enterprise license, fresh setup, outbound HTTPS to Splunk Cloud Services, STC/OAuth certificate configuration, named administrator capabilities, license-contact-domain email verification and a supported AWS commercial region.",
                 "Compatible licensed ES, supported feature region and account-team enablement remain separate."
               ],
               "runtime": "Security AI service; review configured model and data policies.",
-              "qualification": "The ES assistant is separate from the SAIA platform app. The current Cloud Connected agentic SOC setup and SAIA 2.4.0 installer now establish the versioned installation chain, but installation evidence does not broaden the edition-specific CMP qualification or establish regional rollout, feature entitlement, tenant enablement, SOAR pairing or customer authorization. The still-published 2.3.6 planned-release statement remains historical version scope.",
+              "qualification": "The current editions overview lists the Security AI Assistant for both Essentials and Premier on Cloud and on-premises with Cloud Connect. This corrects the earlier Essentials Cloud-only summary. The versioned ES setup and SAIA 2.4.0 installer establish the installation chain separately from feature region, license eligibility, enablement, model runtime, SOAR pairing and customer authorization. Exact Essentials CMP regional mappings remain unestablished in the retained regional policy pending CSP review. The 2.3.6 planned-release wording retains its historical version scope.",
               "condition": "Confirm exact edition, deployment path, supported region and account-team enablement.",
               "src": [
                 "aiEsRegions88",
@@ -22035,7 +22780,7 @@
             },
             {
               "kind": "ai-capability",
-              "verified": "2026-11-20",
+              "verified": "2026-12-03",
               "id": "ai-es-threat-graph",
               "title": "ES · AI Threat Graph Detection agent",
               "product": "es",
@@ -22055,11 +22800,13 @@
               ],
               "requirements": [
                 "ES 8.8+ on Cloud; contact a Splunk representative to enable the alpha agent.",
-                "Turn on at least one risk-based detection. The ES 8.8 guide says approximately one million events must be processed before any findings are created."
+                "The ES 8.8 task requires at least one intermediate finding and at least one finding, each with a populated risk_object field. One million events must baseline normal behavior before recommending findings.",
+                "At least 1,000 intermediate findings per day is recommended for optimal evaluation; evaluation can proceed at lower volumes.",
+                "Onboarding can take up to seven days, can generate findings during onboarding, and has no minimum waiting period."
               ],
               "runtime": "ES Cloud agentic service; test mode routes generated findings to a detection test queue.",
               "qualification": "Alpha status, ES 8.8 General Availability, Premier entitlement, regional availability and offering/customer authorization are separate facts.",
-              "condition": "Confirm Premier entitlement, representative enablement, exact service region, risk-based detection coverage and adequate event volume.",
+              "condition": "Confirm Premier entitlement, representative enablement, exact service region, findings with populated risk_object fields and adequate baseline event volume.",
               "src": [
                 "aiEsAgents88",
                 "aiEsThreatGraph88",
@@ -22713,7 +23460,9 @@
             "prep11migration",
             "prep11enterprise",
             "prep11platformnews",
-            "prep11ainews"
+            "prep11ainews",
+            "prep11aiPod10",
+            "prep11aiTier100"
           ],
           "monitoring": {
             "owner": "Version Release Watch",
@@ -22740,18 +23489,20 @@
             },
             {
               "id": "prep11-news-selfmanaged-ai",
-              "title": "Kubernetes-based architecture announced for Cisco AI POD for Splunk",
+              "title": "Cisco AI POD and AI tier have separate documented versions",
               "kind": "context",
-              "status": "Published announcement · adjacent product scope",
-              "sourceDate": "2026-09-15",
+              "status": "Current product manuals · adjacent product scope",
+              "sourceDate": "2026-11-13",
               "effectiveDate": null,
-              "verified": "2026-11-03",
-              "text": "Cisco’s announcement describes Kubernetes-based self-managed AI infrastructure for Splunk customers. It describes AI Assistant as available and Agent Launchpad as coming later in 2026.",
-              "qualification": "The statement is specific to self-managed AI and Cisco AI POD for Splunk. It does not establish an 11.x deployment model or confirm later delivery of the named planned feature.",
+              "verified": "2026-12-08",
+              "text": "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+              "qualification": "Cisco’s September 15, 2026 announcement described AI Assistant as available and Agent Launchpad as coming later in 2026. That was a forecast, not confirmation of delivery. These are separate self-managed product scopes. This does not establish an 11.x deployment model, a supported exact Enterprise build or upgrade path, or Agent Launchpad support on the AI POD.",
               "src": [
+                "prep11aiPod10",
+                "prep11aiTier100",
                 "prep11ainews"
               ],
-              "reviewStatus": "Exact September 15 newsroom section assessed November 3 after the earlier semantic Site Unavailable response. The announcement is adjacent self-managed AI context; no 11.x release or later Launchpad delivery is inferred."
+              "reviewStatus": "December 8 editorial review of two versioned manuals. The date above is the more recent manual update, not a release date. Cisco’s September 15 announcement and its historical access failures, including the earlier semantic Site Unavailable response and later HTTP 403, remain separate. This is not a scheduled Enterprise 11.x discovery review."
             }
           ]
         }
@@ -26209,6 +26960,25 @@
         ]
       },
       {
+        "id": "vc-72f5d949380d03683a73",
+        "kind": "capability",
+        "dataset": "platform",
+        "scope": {},
+        "evidence": [],
+        "verification": {
+          "date": null,
+          "outcome": "Claim verification not recorded"
+        },
+        "payload": {
+          "id": "uf-useack-default",
+          "title": "Forwarder acknowledgement default",
+          "kind": "capability",
+          "components": [
+            "universal-forwarder"
+          ]
+        }
+      },
+      {
         "id": "vc-73227fe6a2747ea2d1bd",
         "kind": "feature",
         "dataset": "platform",
@@ -28507,6 +29277,22 @@
         "scope": {},
         "evidence": [
           {
+            "sourceId": "source-ef27950be416fb4a3e43",
+            "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-pod/1.0/use-splunk-ai-capabilities-with-cisco-ai-pod-for-splunk",
+            "section": "Version compatibility",
+            "sectionScope": "Recorded source section; claim-specific support is not inferred",
+            "sourceVerified": "2026-12-08",
+            "sourceChecked": "2026-12-08"
+          },
+          {
+            "sourceId": "source-41ed7d9e059bf026a5c2",
+            "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier",
+            "section": "AI Toolkit and AI Assistant feature limits",
+            "sectionScope": "Recorded source section; claim-specific support is not inferred",
+            "sourceVerified": "2026-12-08",
+            "sourceChecked": "2026-12-08"
+          },
+          {
             "sourceId": "source-b38fee5af3f5e6c85261",
             "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-delivers-trusted-ai-at-scale-through-new-splunk-advancements.html",
             "section": "Self-managed Splunk AI, accelerated by NVIDIA",
@@ -28516,23 +29302,25 @@
           }
         ],
         "verification": {
-          "date": "2026-11-03",
+          "date": "2026-12-08",
           "outcome": "Recorded in original claim"
         },
         "payload": {
           "id": "prep11-news-selfmanaged-ai",
-          "title": "Kubernetes-based architecture announced for Cisco AI POD for Splunk",
+          "title": "Cisco AI POD and AI tier have separate documented versions",
           "kind": "context",
-          "status": "Published announcement · adjacent product scope",
-          "sourceDate": "2026-09-15",
+          "status": "Current product manuals · adjacent product scope",
+          "sourceDate": "2026-11-13",
           "effectiveDate": null,
-          "verified": "2026-11-03",
-          "text": "Cisco’s announcement describes Kubernetes-based self-managed AI infrastructure for Splunk customers. It describes AI Assistant as available and Agent Launchpad as coming later in 2026.",
-          "qualification": "The statement is specific to self-managed AI and Cisco AI POD for Splunk. It does not establish an 11.x deployment model or confirm later delivery of the named planned feature.",
+          "verified": "2026-12-08",
+          "text": "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+          "qualification": "Cisco’s September 15, 2026 announcement described AI Assistant as available and Agent Launchpad as coming later in 2026. That was a forecast, not confirmation of delivery. These are separate self-managed product scopes. This does not establish an 11.x deployment model, a supported exact Enterprise build or upgrade path, or Agent Launchpad support on the AI POD.",
           "src": [
+            "prep11aiPod10",
+            "prep11aiTier100",
             "prep11ainews"
           ],
-          "reviewStatus": "Exact September 15 newsroom section assessed November 3 after the earlier semantic Site Unavailable response. The announcement is adjacent self-managed AI context; no 11.x release or later Launchpad delivery is inferred."
+          "reviewStatus": "December 8 editorial review of two versioned manuals. The date above is the more recent manual update, not a release date. Cisco’s September 15 announcement and its historical access failures, including the earlier semantic Site Unavailable response and later HTTP 403, remain separate. This is not a scheduled Enterprise 11.x discovery review."
         }
       },
       {
@@ -32797,6 +33585,25 @@
         }
       },
       {
+        "id": "vc-b457b0ea00363233f16f",
+        "kind": "capability",
+        "dataset": "guidance",
+        "scope": {},
+        "evidence": [],
+        "verification": {
+          "date": null,
+          "outcome": "Claim verification not recorded"
+        },
+        "payload": {
+          "id": "kvstore-startup-migration",
+          "title": "KV Store startup migration default",
+          "kind": "capability",
+          "components": [
+            "enterprise"
+          ]
+        }
+      },
+      {
         "id": "vc-b51adb396b4e42f82ffc",
         "kind": "requirement",
         "dataset": "platform",
@@ -33338,6 +34145,25 @@
           "https://help.splunk.com/en/splunk-observability-cloud/release-notes/september-2026",
           false
         ]
+      },
+      {
+        "id": "vc-bad9eb2cc1a8abf52e0e",
+        "kind": "capability",
+        "dataset": "platform",
+        "scope": {},
+        "evidence": [],
+        "verification": {
+          "date": null,
+          "outcome": "Claim verification not recorded"
+        },
+        "payload": {
+          "id": "kvstore-default-type",
+          "title": "KV Store backend default",
+          "kind": "capability",
+          "components": [
+            "enterprise"
+          ]
+        }
       },
       {
         "id": "vc-bb3216ab5b085c5a762b",
@@ -34981,7 +35807,9 @@
             "prep11migration",
             "prep11enterprise",
             "prep11platformnews",
-            "prep11ainews"
+            "prep11ainews",
+            "prep11aiPod10",
+            "prep11aiTier100"
           ],
           "monitoring": {
             "owner": "Version Release Watch",
@@ -35008,18 +35836,20 @@
             },
             {
               "id": "prep11-news-selfmanaged-ai",
-              "title": "Kubernetes-based architecture announced for Cisco AI POD for Splunk",
+              "title": "Cisco AI POD and AI tier have separate documented versions",
               "kind": "context",
-              "status": "Published announcement · adjacent product scope",
-              "sourceDate": "2026-09-15",
+              "status": "Current product manuals · adjacent product scope",
+              "sourceDate": "2026-11-13",
               "effectiveDate": null,
-              "verified": "2026-11-03",
-              "text": "Cisco’s announcement describes Kubernetes-based self-managed AI infrastructure for Splunk customers. It describes AI Assistant as available and Agent Launchpad as coming later in 2026.",
-              "qualification": "The statement is specific to self-managed AI and Cisco AI POD for Splunk. It does not establish an 11.x deployment model or confirm later delivery of the named planned feature.",
+              "verified": "2026-12-08",
+              "text": "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+              "qualification": "Cisco’s September 15, 2026 announcement described AI Assistant as available and Agent Launchpad as coming later in 2026. That was a forecast, not confirmation of delivery. These are separate self-managed product scopes. This does not establish an 11.x deployment model, a supported exact Enterprise build or upgrade path, or Agent Launchpad support on the AI POD.",
               "src": [
+                "prep11aiPod10",
+                "prep11aiTier100",
                 "prep11ainews"
               ],
-              "reviewStatus": "Exact September 15 newsroom section assessed November 3 after the earlier semantic Site Unavailable response. The announcement is adjacent self-managed AI context; no 11.x release or later Launchpad delivery is inferred."
+              "reviewStatus": "December 8 editorial review of two versioned manuals. The date above is the more recent manual update, not a release date. Cisco’s September 15 announcement and its historical access failures, including the earlier semantic Site Unavailable response and later HTTP 403, remain separate. This is not a scheduled Enterprise 11.x discovery review."
             }
           ]
         }
@@ -36152,12 +36982,12 @@
           }
         ],
         "verification": {
-          "date": "2026-11-20",
+          "date": "2026-12-03",
           "outcome": "Recorded in original claim"
         },
         "payload": {
           "kind": "ai-capability",
-          "verified": "2026-11-20",
+          "verified": "2026-12-03",
           "id": "ai-es-threat-graph",
           "title": "ES · AI Threat Graph Detection agent",
           "product": "es",
@@ -36177,11 +37007,13 @@
           ],
           "requirements": [
             "ES 8.8+ on Cloud; contact a Splunk representative to enable the alpha agent.",
-            "Turn on at least one risk-based detection. The ES 8.8 guide says approximately one million events must be processed before any findings are created."
+            "The ES 8.8 task requires at least one intermediate finding and at least one finding, each with a populated risk_object field. One million events must baseline normal behavior before recommending findings.",
+            "At least 1,000 intermediate findings per day is recommended for optimal evaluation; evaluation can proceed at lower volumes.",
+            "Onboarding can take up to seven days, can generate findings during onboarding, and has no minimum waiting period."
           ],
           "runtime": "ES Cloud agentic service; test mode routes generated findings to a detection test queue.",
           "qualification": "Alpha status, ES 8.8 General Availability, Premier entitlement, regional availability and offering/customer authorization are separate facts.",
-          "condition": "Confirm Premier entitlement, representative enablement, exact service region, risk-based detection coverage and adequate event volume.",
+          "condition": "Confirm Premier entitlement, representative enablement, exact service region, findings with populated risk_object fields and adequate baseline event volume.",
           "src": [
             "aiEsAgents88",
             "aiEsThreatGraph88",
@@ -37268,7 +38100,7 @@
             },
             {
               "kind": "ai-capability",
-              "verified": "2026-11-20",
+              "verified": "2026-12-04",
               "id": "ai-es-assistant",
               "title": "ES · Security AI Assistant",
               "product": "es",
@@ -37289,13 +38121,13 @@
                 "enterprise"
               ],
               "requirements": [
-                "Essentials: Cloud only where available; Premier: Cloud or Cloud Connected CMP through Cloud Connect.",
+                "Both editions list the Security AI Assistant on Cloud and on-premises with Cloud Connect; exact regional eligibility remains separately qualified.",
                 "For the ES 8.8 agentic SOC path on CMP, the setup guide requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+.",
                 "The current SAIA 2.4.0 installer documents the Cloud Connect path and additionally requires a qualifying paid Enterprise license, fresh setup, outbound HTTPS to Splunk Cloud Services, STC/OAuth certificate configuration, named administrator capabilities, license-contact-domain email verification and a supported AWS commercial region.",
                 "Compatible licensed ES, supported feature region and account-team enablement remain separate."
               ],
               "runtime": "Security AI service; review configured model and data policies.",
-              "qualification": "The ES assistant is separate from the SAIA platform app. The current Cloud Connected agentic SOC setup and SAIA 2.4.0 installer now establish the versioned installation chain, but installation evidence does not broaden the edition-specific CMP qualification or establish regional rollout, feature entitlement, tenant enablement, SOAR pairing or customer authorization. The still-published 2.3.6 planned-release statement remains historical version scope.",
+              "qualification": "The current editions overview lists the Security AI Assistant for both Essentials and Premier on Cloud and on-premises with Cloud Connect. This corrects the earlier Essentials Cloud-only summary. The versioned ES setup and SAIA 2.4.0 installer establish the installation chain separately from feature region, license eligibility, enablement, model runtime, SOAR pairing and customer authorization. Exact Essentials CMP regional mappings remain unestablished in the retained regional policy pending CSP review. The 2.3.6 planned-release wording retains its historical version scope.",
               "condition": "Confirm exact edition, deployment path, supported region and account-team enablement.",
               "src": [
                 "aiEsRegions88",
@@ -37377,7 +38209,7 @@
             },
             {
               "kind": "ai-capability",
-              "verified": "2026-11-20",
+              "verified": "2026-12-03",
               "id": "ai-es-threat-graph",
               "title": "ES · AI Threat Graph Detection agent",
               "product": "es",
@@ -37397,11 +38229,13 @@
               ],
               "requirements": [
                 "ES 8.8+ on Cloud; contact a Splunk representative to enable the alpha agent.",
-                "Turn on at least one risk-based detection. The ES 8.8 guide says approximately one million events must be processed before any findings are created."
+                "The ES 8.8 task requires at least one intermediate finding and at least one finding, each with a populated risk_object field. One million events must baseline normal behavior before recommending findings.",
+                "At least 1,000 intermediate findings per day is recommended for optimal evaluation; evaluation can proceed at lower volumes.",
+                "Onboarding can take up to seven days, can generate findings during onboarding, and has no minimum waiting period."
               ],
               "runtime": "ES Cloud agentic service; test mode routes generated findings to a detection test queue.",
               "qualification": "Alpha status, ES 8.8 General Availability, Premier entitlement, regional availability and offering/customer authorization are separate facts.",
-              "condition": "Confirm Premier entitlement, representative enablement, exact service region, risk-based detection coverage and adequate event volume.",
+              "condition": "Confirm Premier entitlement, representative enablement, exact service region, findings with populated risk_object fields and adequate baseline event volume.",
               "src": [
                 "aiEsAgents88",
                 "aiEsThreatGraph88",
@@ -39524,23 +40358,25 @@
         "scope": {},
         "evidence": [],
         "verification": {
-          "date": "2026-11-03",
+          "date": "2026-12-08",
           "outcome": "Recorded in original claim"
         },
         "payload": {
           "id": "prep11-news-selfmanaged-ai",
-          "title": "Kubernetes-based architecture announced for Cisco AI POD for Splunk",
+          "title": "Cisco AI POD and AI tier have separate documented versions",
           "kind": "context",
-          "status": "Published announcement · adjacent product scope",
-          "sourceDate": "2026-09-15",
+          "status": "Current product manuals · adjacent product scope",
+          "sourceDate": "2026-11-13",
           "effectiveDate": null,
-          "verified": "2026-11-03",
-          "text": "Cisco’s announcement describes Kubernetes-based self-managed AI infrastructure for Splunk customers. It describes AI Assistant as available and Agent Launchpad as coming later in 2026.",
-          "qualification": "The statement is specific to self-managed AI and Cisco AI POD for Splunk. It does not establish an 11.x deployment model or confirm later delivery of the named planned feature.",
+          "verified": "2026-12-08",
+          "text": "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+          "qualification": "Cisco’s September 15, 2026 announcement described AI Assistant as available and Agent Launchpad as coming later in 2026. That was a forecast, not confirmation of delivery. These are separate self-managed product scopes. This does not establish an 11.x deployment model, a supported exact Enterprise build or upgrade path, or Agent Launchpad support on the AI POD.",
           "src": [
+            "prep11aiPod10",
+            "prep11aiTier100",
             "prep11ainews"
           ],
-          "reviewStatus": "Exact September 15 newsroom section assessed November 3 after the earlier semantic Site Unavailable response. The announcement is adjacent self-managed AI context; no 11.x release or later Launchpad delivery is inferred."
+          "reviewStatus": "December 8 editorial review of two versioned manuals. The date above is the more recent manual update, not a release date. Cisco’s September 15 announcement and its historical access failures, including the earlier semantic Site Unavailable response and later HTTP 403, remain separate. This is not a scheduled Enterprise 11.x discovery review."
         }
       },
       {
@@ -40336,12 +41172,12 @@
           }
         ],
         "verification": {
-          "date": "2026-11-20",
+          "date": "2026-12-04",
           "outcome": "Recorded in original claim"
         },
         "payload": {
           "kind": "ai-capability",
-          "verified": "2026-11-20",
+          "verified": "2026-12-04",
           "id": "ai-es-assistant",
           "title": "ES · Security AI Assistant",
           "product": "es",
@@ -40362,13 +41198,13 @@
             "enterprise"
           ],
           "requirements": [
-            "Essentials: Cloud only where available; Premier: Cloud or Cloud Connected CMP through Cloud Connect.",
+            "Both editions list the Security AI Assistant on Cloud and on-premises with Cloud Connect; exact regional eligibility remains separately qualified.",
             "For the ES 8.8 agentic SOC path on CMP, the setup guide requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+.",
             "The current SAIA 2.4.0 installer documents the Cloud Connect path and additionally requires a qualifying paid Enterprise license, fresh setup, outbound HTTPS to Splunk Cloud Services, STC/OAuth certificate configuration, named administrator capabilities, license-contact-domain email verification and a supported AWS commercial region.",
             "Compatible licensed ES, supported feature region and account-team enablement remain separate."
           ],
           "runtime": "Security AI service; review configured model and data policies.",
-          "qualification": "The ES assistant is separate from the SAIA platform app. The current Cloud Connected agentic SOC setup and SAIA 2.4.0 installer now establish the versioned installation chain, but installation evidence does not broaden the edition-specific CMP qualification or establish regional rollout, feature entitlement, tenant enablement, SOAR pairing or customer authorization. The still-published 2.3.6 planned-release statement remains historical version scope.",
+          "qualification": "The current editions overview lists the Security AI Assistant for both Essentials and Premier on Cloud and on-premises with Cloud Connect. This corrects the earlier Essentials Cloud-only summary. The versioned ES setup and SAIA 2.4.0 installer establish the installation chain separately from feature region, license eligibility, enablement, model runtime, SOAR pairing and customer authorization. Exact Essentials CMP regional mappings remain unestablished in the retained regional policy pending CSP review. The 2.3.6 planned-release wording retains its historical version scope.",
           "condition": "Confirm exact edition, deployment path, supported region and account-team enablement.",
           "src": [
             "aiEsRegions88",

@@ -1,6 +1,7 @@
 // Locate exact changed owner receipts for this validation. Read Git blobs only through the checked-out PR head.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {obsoletePauseDuplicate,ownerPause} from './owner-pause.mjs';
 import {assessedSources} from './owner-source-evidence.mjs';
 import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
@@ -15,7 +16,8 @@ const head = git('rev-parse','HEAD');
 const read = file => JSON.parse(fs.readFileSync(file,'utf8'));
 const caps = registry.capabilities.filter(c => c.mandatory && c.primaryOwner === watchId);
 assert(caps.length,'Unknown primary owner');
-const templates = require('./owner-questions.json').filter(q => caps.some(c => c.id === q.capabilityId));
+const templates = require('./owner-questions.json').filter(q => caps.some(c => c.id === q.capabilityId))
+  .map(q => ({...q,registryVersion:registry.registryVersion}));
 let files = [];
 if (base) {
   assert(/^[a-f0-9]{40}$/.test(base),'Exact comparison commit required');
@@ -23,7 +25,7 @@ if (base) {
     .split('\n').filter(f => /^docs\/audits\/\d{4}-\d{2}-\d{2}-[a-z0-9-]+-coverage\.json$/.test(f));
 }
 const receipts = [], observations = [];
-const questions = [...templates];
+const receiptQuestions = [], newest = new Map();
 for (const file of files) {
   const run = read(file);
   if (run.watchId !== watchId) continue;
@@ -42,16 +44,35 @@ for (const file of files) {
     bound &&= audit.execution?.taskId === execution.taskId && audit.execution?.schedulerRunId === execution.schedulerRunId &&
       sameAttemptStart(audit.execution?.startedAt,execution.startedAt);
   }
-  const receipt = {file,blob:git('rev-parse',head+':'+file),kind:run.kind,sourceAuditBindsAttempt:bound};
+  const receipt = {file,blob:git('rev-parse',head+':'+file),kind:run.kind,sourceAuditBindsAttempt:bound,
+    sourceAudits, nativeAttempt:bound ? {watchId,taskId:execution.taskId,runId:execution.schedulerRunId,
+      startedAt:execution.startedAt} : null};
   receipts.push(receipt);
   observations.push(...assessedSources(run,sourceAudits,caps,receipt));
+  const attempt = {bound, watchId, taskId:execution.taskId, runId:execution.schedulerRunId, startedAt:execution.startedAt};
+  for (const row of run.coverage.filter(r => caps.some(c => c.id === r.capabilityId))) {
+    const last = newest.get(row.capabilityId);
+    const time = Date.parse(run.recordedAt);
+    if (!last || time > last.time) newest.set(row.capabilityId,{row,file,...attempt,recordedAt:run.recordedAt,time});
+    else if (time === last.time) newest.set(row.capabilityId,{time,bound:false});
+  }
   for (const row of run.coverage.filter(r => caps.some(c => c.id === r.capabilityId) && r.readerReview)) {
     for (const proof of [row.readerReview,...(row.additionalReaderReviews || [])]) {
       const {question,routeId,region,sourceId,claimIds,answer,reportAnswer} = proof;
-      questions.push({capabilityId:row.capabilityId,question,routeId,region,sourceId,claimIds,answer,reportAnswer});
+      receiptQuestions.push({recordedAt:run.recordedAt, attempt:{...attempt, disposition:row.disposition}, question:{capabilityId:row.capabilityId,question,routeId,region,sourceId,claimIds,answer,reportAnswer,registryVersion:run.registryVersion}});
     }
   }
 }
 console.log(JSON.stringify({watchId,head,base:base || null,receipts,assessedSources:observations},null,2));
-fs.writeFileSync('owner-review/questions.json',JSON.stringify(questions,null,2)+'\n');
+// Attach bounded alternatives only to registered templates, never to an
+// affirmative question from a completed source receipt.
+const registered = templates.map(question => {
+  const pause = ownerPause(question,newest.get(question.capabilityId));
+  return pause ? {...question,pause} : question;
+});
+const selectedQuestions = [...registered,...receiptQuestions
+  .filter(({question,recordedAt,attempt}) => !registered.some(template =>
+    obsoletePauseDuplicate(question,recordedAt,template,newest.get(question.capabilityId),attempt)))
+  .map(({question}) => question)];
+fs.writeFileSync('owner-review/questions.json',JSON.stringify(selectedQuestions,null,2)+'\n');
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT,'selected='+(!base || !!receipts.length)+'\n');

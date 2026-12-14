@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "findingId": "vci-cloud-107-aws-israel-filter",
+  "revision": 1,
+  "recordedAt": "2026-12-09T10:18:23.945Z",
+  "assessmentId": "vcia-csp-20261209-88065527220057-13",
+  "assessedAt": "2026-12-09T10:09:51.578Z",
+  "originalAssessedAt": "2026-12-09T10:09:51.578641Z",
+  "outcome": "addressed-in-reviewed-scope",
+  "rationale": "The 10.7 Available regions table has distinct AWS, Google Cloud and Azure columns. AWS Victoria includes Israel and both GovCloud regions for Moderate/High; AWS Classic names Stockholm and GovCloud IL5. Google Cloud lists Iowa, Frankfurt and Dammam for Victoria and London, Belgium, Singapore, Sydney and Montréal for Classic; Azure Victoria lists Phoenix, Virginia, London and Tokyo, with Classic N/A. November 6 change-log scope is relevant 10.7 (Israel for new Victoria stacks, High processors); no historic or universal feature inference. Direct AWS EC2 HTML and linked Markdown returned HTTP 403; the indexed official EC2 Service endpoints table shows il-central-1, us-gov-east-1, and us-gov-west-1. These corroborate only AWS endpoint geography; leave the previous direct-source date unchanged. The 10.8-labeled document still has 10.7 in its Supported versions table.",
+  "reviewedScope": {
+    "products": [
+      "cloud-environment.regions"
+    ],
+    "versions": null,
+    "editions": null,
+    "deployments": null,
+    "regions": null,
+    "audiences": null,
+    "exclusions": [
+      "Scope stays with the named release and deployment. No tenant eligibility, unstated region, undocumented pairing or offering authorization is established."
+    ]
+  },
+  "comparedAssessmentIds": [
+    "vcia-csp-20261206-2393104a-15"
+  ],
+  "remainingConcerns": [
+    "Recheck the applicable report and primary source when the underlying guidance or release changes."
+  ],
+  "evidence": [
+    {
+      "evidenceId": "vcia-csp-20261209-88065527220057-13-0",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details",
+      "section": "Available regions and region differences",
+      "statement": "The 10.7 Available regions table has distinct AWS, Google Cloud and Azure columns. AWS Victoria includes Israel and both GovCloud regions for Moderate/High; AWS Classic names Stockholm and GovCloud IL5. Google Cloud lists Iowa, Frankfurt and Dammam for Victoria and London, Belgium, Singapore, Sydney and Montréal for Classic; Azure Victoria lists Phoenix, Virginia, London and Tokyo, with Classic N/A. November 6 change-log scope is relevant 10.7 (Israel for new Victoria stacks, High processors); no historic or universal feature inference. Direct AWS EC2 HTML and linked Markdown returned HTTP 403; the indexed official EC2 Service endpoints table shows il-central-1, us-gov-east-1, and us-gov-west-1. These corroborate only AWS endpoint geography; leave the previous direct-source date unchanged. The 10.8-labeled document still has 10.7 in its Supported versions table.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-12-09T10:05:19.912Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "5c3e1ebe50b55440e3ecabfed911c84b6fd1d6a0b8f2bcf4067856df704e422b",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    },
+    {
+      "evidenceId": "vcia-csp-20261209-88065527220057-13-1",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-service-description-change-log",
+      "section": "Dated provider and region changes",
+      "statement": "Exact supporting or contrasting vendor section examined during this review; see the source audit for release and deployment scope.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-12-09T10:05:26.147Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "e618b57d30118cc362500bb4983d840b540ff9726bb3bffe31770f97443900ce",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/9fbd9c6d9762e5155356b592346b410463317225/docs/audits/2026-12-09-csp-fedramp-watch-review-88065527220057-sources.json",
+      "pointer": "/issueObservations/12",
+      "originalLabel": "addressed-in-reviewed-scope"
+    }
+  ]
+}

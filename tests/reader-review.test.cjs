@@ -41,6 +41,23 @@ test('a later blocked attempt preserves the previous source proof and historical
   assert.equal(result.sections[0].disposition,'prior-assessment');assert.equal(result.sections[0].reviewedOnDate,false);
   assert.equal(result.proofs[0].checkedAt,checkedAt);
 });
+test('a replaced source identifier in an older registry does not block the current reader proof', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(),'vc-reader-transition-'));
+  t.after(() => fs.rmSync(root,{recursive:true,force:true}));
+  fs.mkdirSync(path.join(root,'content')); fs.mkdirSync(path.join(root,'docs/audits'),{recursive:true});
+  const write = (file,data) => fs.writeFileSync(path.join(root,file),JSON.stringify(data));
+  const currentCap = {...cap,sources:[{...cap.sources[0],id:'current-source'}]};
+  const currentProof = {...proof,sourceId:'current-source',checkedAt:'2026-12-10T09:12:00Z'};
+  const currentRow = {...row,assessedAt:currentProof.checkedAt,readerReview:currentProof,
+    assessments:[{...row.assessments[0],assessedAt:currentProof.checkedAt,sourceIds:['current-source']}]};
+  write('content/automation-coverage.json',{registryVersion:'2.0.0',capabilities:[currentCap]});
+  write('docs/audits/old-coverage.json',{...run,registryVersion:'1.9.0',coverage:[row]});
+  write('docs/audits/current-coverage.json',{...run,registryVersion:'2.0.0',recordedAt:currentProof.checkedAt,
+    execution:{startedAt:'2026-12-10T09:00:00Z'},coverage:[currentRow]});
+  const result = inventory(root);
+  assert.equal(result.proofs.length,1);
+  assert.equal(result.proofs[0].sourceId,'current-source');
+});
 test('both actual public reports must match the same reviewed section and steward-selected SHA', async () => {
   const {summarizeReaderDelivery} = await import('../scripts/pipeline-status.mjs');
   const day = '2026-11-25', site = {status:'readback-matched',sourceCommit:'a'.repeat(40),publishedAt:'2026-11-25T14:01:00Z'};
@@ -113,14 +130,15 @@ test('scheduled owner evidence binds the actual host receipts, attempt, selected
     htmlSha256:'a'.repeat(64),pdfSha256:'b'.repeat(64)};
   function save(host, suffix, changes={}) {
     const receipt = 'docs/audits/owner-'+suffix+'.json';
-    const data = {attempt,ownerReaderResult:{origin:host,revision,digest,checks:[check]},...changes};
+    const report = {origin:host,revision,digest,checks:[check]};
+    const data = typeof changes === 'function' ? changes(report) : {attempt,ownerReaderResult:report,...changes};
     const bytes = Buffer.from(JSON.stringify(data));
     fs.writeFileSync(path.join(root,receipt),bytes);
     return {origin:host,receipt,receiptSha256:createHash('sha256').update(bytes).digest('hex'),
       revision,digest,checkedAt,htmlSha256:check.htmlSha256,pdfSha256:check.pdfSha256};
   }
   const a = save('https://versioncompass.com','apex'), b = save('https://www.versioncompass.com','www');
-  const accepted = (refs,extra={}) => ownerReaderTimes(root,{execution:attempt,
+  const accepted = (refs,extra={},runIdentity={}) => ownerReaderTimes(root,{execution:attempt,...runIdentity,
     coverage:[{...row,publicOriginEvidence:refs,...extra}]},{capabilities:[cap]});
   assert.deepEqual(accepted([a,b]),{[cap.id]:[checkedAt,checkedAt]});
   assert.deepEqual(accepted([a,a]),{});
@@ -145,4 +163,90 @@ test('scheduled owner evidence binds the actual host receipts, attempt, selected
   assert.deepEqual(accepted([a,other]),{});
   const later = save(b.origin,'later',{ownerReaderResult:{origin:b.origin,revision:'content-def',digest,checks:[check]}});
   assert.deepEqual(accepted([a,{...later,revision:'content-def'}]),{});
+
+  const identity = {watchId:'es-editions-watch',runId:'fixture-es-run'};
+  const flat = (report, overrides={}) => ({...report,checkedAt,kind:'saved-task-execution',
+    execution:{...attempt,completedAt:null},...identity,...overrides});
+  const flatA = save(a.origin,'flat-apex',flat), flatB = save(b.origin,'flat-www',flat);
+  assert.deepEqual(accepted([flatA,flatB],{},identity),{[cap.id]:[checkedAt,checkedAt]});
+  assert.deepEqual(accepted([flatA,flatB],{},{...identity,watchId:'csp-fedramp-watch'}),{});
+  assert.deepEqual(accepted([flatA,flatA],{},identity),{});
+  assert.deepEqual(accepted([flatA,{...flatB,receiptSha256:'e'.repeat(64)}],{},identity),{});
+  for (const [i,mutation] of [
+    {runId:'different-receipt'},
+    {watchId:'csp-fedramp-watch'},
+    {kind:'implementation-review'},
+    {attempt},
+    {ownerReaderResult:{origin:b.origin,revision,digest,checks:[check]}},
+    {execution:{...attempt,startedAt:startedAt.replace('Z','.000001Z')}},
+    {checks:[{...check,pdfSha256:'d'.repeat(64)}]},
+    {checks:[{...check,expectations:[{...q,sourceUrl:'https://example.com/wrong'}]}]},
+    {checks:[{...check,status:'failed'}]},
+    {digest:'e'.repeat(64)}
+  ].entries()) {
+    const mutated = save(b.origin,'flat-rejected-'+i,report=>flat(report,mutation));
+    assert.deepEqual(accepted([flatA,mutated],{},identity),{},'Rejected exact input mutation '+i);
+  }
+});
+
+test('an independently assessed correction replaces stale assertions without completing the owner section', t => {
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'vc-independent-reader-'));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  fs.mkdirSync(path.join(root,'content')); fs.mkdirSync(path.join(root,'docs/audits'),{recursive:true});
+  const write=(name,data)=>fs.writeFileSync(path.join(root,name),JSON.stringify(data));
+  write('content/automation-coverage.json',{capabilities:[cap]});
+  fs.mkdirSync(path.join(root,'tools/export-verification'),{recursive:true});
+  write('tools/export-verification/routes.json',routes);
+  write('docs/audits/owner-coverage.json',{...run,coverage:[{...row,disposition:'deferred',readerReview:null,assessedAt:null,assessments:[]}]});
+  const correction={...row,disposition:'deferred',assessedAt:'2026-11-25T10:12:00Z',readerReview:{...proof,answer:'A freshly supported corrected reader answer',checkedAt:'2026-11-25T10:12:00Z'}};
+  write('docs/audits/independent-coverage.json',{...run,watchId:'version-guidance-audit',recordedAt:'2026-11-25T10:15:00Z',execution:{startedAt:'2026-11-25T10:00:00Z'},coverage:[correction]});
+  let result=inventory(root);
+  assert.equal(result.sections[0].disposition,'deferred'); assert.equal(result.sections[0].reviewedOnDate,false);
+  assert.equal(result.proofs[0].answer,correction.readerReview.answer);
+  correction.assessments=[{...row.assessments[0],outcome:'unable-to-verify'}];
+  write('docs/audits/independent-coverage.json',{...run,watchId:'version-guidance-audit',recordedAt:'2026-11-25T10:15:00Z',execution:{startedAt:'2026-11-25T10:00:00Z'},coverage:[correction]});
+  assert.equal(inventory(root).proofs.length,0);
+});
+
+test('an unchanged older selected package can pass visitor checks without formal Site or current-day credit', async () => {
+  const {summarizeReaderDelivery,summarizeSelectedPackageReaderHealth} = await import('../scripts/pipeline-status.mjs');
+  const today = '2026-11-26', date = '2026-11-25', sourceCommit = 'a'.repeat(40),
+    now = Date.parse('2026-11-26T15:00:00Z'), receipt = 'docs/audits/example.json';
+  const routeId = proof.routeId, item = {capabilityId:cap.id,proofId:proofId(proof),receipt,checkedAt};
+  const check = {routeId,status:'passed',screen:'passed',offlineHtml:'passed',pdf:'passed',
+    htmlSha256:'a'.repeat(64),pdfSha256:'b'.repeat(64),checkedAt:'2026-11-26T14:46:02Z',sections:[item]};
+  const report = {sha:sourceCommit,date,receiptDate:date,checkedAt:'2026-11-26T14:46:01Z',registered:1,
+    hosts:['https://versioncompass.com','https://www.versioncompass.com'].map(host => ({
+      host,checks:[structuredClone(check)],issues:['Incomplete daily coverage'],
+    }))};
+  const inventory = {date,sections:[{id:cap.id}],proofs:[{routeId,...item}]};
+  const reportHealth = data => summarizeSelectedPackageReaderHealth(data,{sourceCommit,deployedAt:'2026-11-25T14:00:00Z',selectedInventory:inventory,today,now});
+  assert.equal(reportHealth(report).status,'passed');
+  assert.equal(reportHealth(report).sameReviewDay,false);
+  assert.equal(reportHealth({...report,sha:'b'.repeat(40)}).status,'unverified');
+  assert.equal(reportHealth({...report,checkedAt:'2026-11-25T14:45:00Z'}).status,'unverified');
+  assert.equal(reportHealth({...report,hosts:[report.hosts[0],report.hosts[0]]}).status,'unverified');
+  const partial = structuredClone(report);
+  partial.hosts[1].checks[0].sections[0].proofId = 'other-proof';
+  assert.equal(reportHealth(partial).status,'incomplete');
+  const failed = structuredClone(report);
+  failed.hosts[1].issues = ['Published manifest differs from the selected commit'];
+  assert.equal(reportHealth(failed).status,'incomplete');
+  const daily = {date:today,registered:1,sections:[]};
+  assert.equal(summarizeReaderDelivery(report,{status:'unverified',sourceCommit},daily,now).status,'unverified');
+  assert.equal(summarizeReaderDelivery(report,{status:'readback-matched',sourceCommit,publishedAt:'2026-11-25T14:00:00Z'},daily,now).status,'unverified');
+});
+
+test('retired historical citation stays in its receipt without entering the active projection', () => {
+  const current = {...cap, sources: [{id:'new-source',url:'https://example.org/current'}]};
+  const documents = {
+    'content/automation-coverage.json': {registryVersion:'1.5.4',capabilities:[current]},
+    'content/automation-registries/1.5.3.json': {registryVersion:'1.5.3',capabilities:[cap]},
+    'docs/audits/history-coverage.json': {...run,registryVersion:'1.5.3'}
+  };
+  const load = file => Buffer.from(JSON.stringify(documents[file]));
+  const result = inventory('.', {readBytes:load,list:()=>['history-coverage.json']});
+  assert.equal(result.proofs.length,0);
+  assert.equal(documents['docs/audits/history-coverage.json'].coverage[0].readerReview.sourceId,proof.sourceId);
+  assert.equal(documents['docs/audits/history-coverage.json'].coverage[0].readerReview.checkedAt,checkedAt);
 });

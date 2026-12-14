@@ -74,6 +74,29 @@ async function productLabelFit(page) {
       });
     }));
 }
+async function replayLegacyProductLabel(page) {
+  const css = '.product-options strong,.product-options small{min-width:auto!important;max-width:none!important;overflow-wrap:normal!important}.product-options strong{white-space:normal!important}.product-options small{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}';
+  async function legacyViolations() {
+    const legacy = await page.addStyleTag({content:css});
+    try { return await productLabelFit(page); }
+    finally { await legacy.evaluate(el=>el.remove()); }
+  }
+  let mode = 'actual-tile-width', violations = await legacyViolations();
+  if (!violations.length) {
+    // Fonts can make the old subtitle fit at this viewport. Keep the actual
+    // text and padding, and reproduce the same defect at a bounded tile width.
+    mode = 'bounded-tile-width';
+    const narrow = await page.addStyleTag({content:'.product-options label:has(input[value="es"]) > span{inline-size:6rem!important}'});
+    try {
+      assert.equal((await productLabelFit(page)).length,0,'Current label wraps inside the bounded tile');
+      violations = await legacyViolations();
+      assert(violations.some(({text})=>text==='Enterprise Security'),'Bounded legacy ES label did not cross its padded tile');
+    } finally { await narrow.evaluate(el=>el.remove()); }
+  }
+  assert(violations.length>0,'Legacy label fixture did not reproduce the actual padded-tile defect');
+  assert.equal((await productLabelFit(page)).length,0,'Label layout did not recover after fixture');
+  return {outcome:'reproduced',mode,violations};
+}
 async function keyboardReach(page, locator) {
   // Exercise actual browser Tab navigation, rather than DOM focus simulation.
   // Comparison reports can legitimately contain more than 180 cited links.
@@ -383,14 +406,7 @@ try {
       }
     }
     if(route.id==='enterprise-102-security-notice') {
-      // Replay the exact pre-repair sizing/nowrap declarations in real Chromium.
-      // This is a rendered negative fixture, not a source-code string assertion.
-      const legacy=await page.addStyleTag({content:'.product-options strong,.product-options small{min-width:auto!important;max-width:none!important;overflow-wrap:normal!important}.product-options strong{white-space:normal!important}.product-options small{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}'});
-      const before=await productLabelFit(page);
-      await legacy.evaluate(el=>el.remove());
-      assert(before.length>0,'Legacy label fixture did not reproduce the actual padded-tile defect');
-      assert.equal((await productLabelFit(page)).length,0,'Label layout did not recover after fixture');
-      entry.productLabels.legacyReplay={outcome:'reproduced',violations:before};
+      entry.productLabels.legacyReplay=await replayLegacyProductLabel(page);
     }
     const narrow = await checkLayout(page);
     if(narrow.scroll > narrow.width + 3 || narrow.overflow.length) {
@@ -548,7 +564,7 @@ try {
       }
       if (['uf-security-notice', 'hf-hybrid'].includes(route.id)) {
         expected.requiredText=['SVD-2026-1101','10.6.1, 10.4.5, 10.2.9, 10.0.12 and 9.4.17','CVE-level applicability, component exposure, and receiver compatibility require separate evidence.'];
-        if(route.id==='uf-security-notice')expected.requiredText.push('Enterprise 10.4.5, released October 30, 2026','Enterprise 10.4.4 remains the October 21 advisory-specific fixed floor.');
+        if(route.id==='uf-security-notice')expected.requiredText.push('Enterprise 10.4.6 (build 9074c80013a8)','Enterprise 10.4.4 remains the October 21 advisory-specific fixed floor.');
         const notice = page.locator('.forwarder-actions').getByText('November 18 advisory advance notice', {exact:false}).first();
         assert(await notice.isVisible(), 'Missing advance notice on the selected Forwarder page');
       }
@@ -560,7 +576,7 @@ try {
       if (exposureUpgrade) {
         (expected.requiredText ??= []).push('Exposure Analytics for assets and users','Entity profile rules and Entity actions');
       }
-      if(route.id==='enterprise') expected.requiredText=['Splunk Enterprise 10.4.5 was released October 30, 2026.','Version 10.4.4 remains the October 21 advisory-specific floor.'];
+      if(route.id==='enterprise') expected.requiredText=['Splunk lists Enterprise 10.4.6 (build 9074c80013a8) in its download catalog as checked December 8, 2026.','Version 10.4.4 remains the October 21 advisory-specific floor.'];
       if(route.id==='enterprise') expected.paginationPairs=[{heading:'Recommended action',following:'Match the exact package identifier to its release'}];
       if(route.id==='observability-october') expected.paginationPairs=[
         {heading:'Kubernetes persistent-volume metric defaults',following:'Chart 0.162.1 does not explicitly enable these five metrics'},

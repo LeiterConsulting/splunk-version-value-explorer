@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "finding",
+  "synthetic": false,
+  "findingId": "vci-es-assistant-essentials-cmp-summary",
+  "revision": 1,
+  "recordedAt": "2026-12-04T09:17:17.787Z",
+  "title": "ES Assistant Essentials CMP summary disagrees with current editions overview",
+  "concernType": "suspected-error",
+  "problem": "Current official edition definitions list the Security AI Assistant on Cloud and on-premises with Cloud Connect for both editions. The original bound public reports still present Essentials Cloud-only. A narrow candidate replaces the stale summary while preserving installation,regional,entitlement and enablement qualifications; live correction and exact candidate exports are pending.",
+  "scope": {
+    "products": [
+      "Splunk Enterprise Security"
+    ],
+    "versions": [
+      "ES8.8 current editions overview and exact setup prerequisites"
+    ],
+    "editions": [
+      "Essentials",
+      "Premier"
+    ],
+    "deployments": [
+      "Cloud",
+      "Cloud Connected CMP"
+    ],
+    "regions": null,
+    "audiences": null,
+    "exclusions": [
+      "No product authorization, individual entitlement, unlisted pairing or release activation is inferred."
+    ]
+  },
+  "impact": {
+    "customerScenario": "Does Essentials include Security AI Assistant through Cloud Connect?",
+    "consequence": "A stale Cloud-only label can incorrectly imply exclusion; exact regional eligibility remains separate.",
+    "level": "unknown"
+  },
+  "confidence": {
+    "level": "not-rated",
+    "rationale": "Direct current official overview,compatibility and setup passages compared with immutable original both-origin reader receipts."
+  },
+  "claimIds": [
+    "ai-es-assistant",
+    "es-editions.licensing"
+  ],
+  "lifecycle": {
+    "disposition": "active",
+    "reason": "Correction staged; exact candidate and corrected live reader evidence remain required."
+  },
+  "relationships": {
+    "related": [],
+    "mergedInto": [],
+    "supersedes": [],
+    "supersededBy": []
+  },
+  "evidence": [
+    {
+      "evidenceId": "es-dec04-assistant-0",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions",
+      "section": "Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings",
+      "statement": "Current official edition definitions list the Security AI Assistant on Cloud and on-premises with Cloud Connect for both editions. The original bound public reports still present Essentials Cloud-only. A narrow candidate replaces the stale summary while preserving installation,regional,entitlement and enablement qualifications; live correction and exact candidate exports are pending.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-12-04T09:08:12.694Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "c45c7f7e235eb699cb8489b15a873584575bb4cb37de990ab11b76e93346ffc0",
+        "qualification": "Current direct public response bytes; source truth assessed separately."
+      }
+    },
+    {
+      "evidenceId": "es-dec04-assistant-1",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability",
+      "section": "Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility",
+      "statement": "Separate exact compatibility and installation qualifications remain applicable.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-12-04T09:08:12.569Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "ac635c5abbf1fe64cba8904e0471ffd0a24678209408db2673a598ad06fab79d",
+        "qualification": "Current direct public response bytes; source truth assessed separately."
+      }
+    },
+    {
+      "evidenceId": "es-dec04-assistant-2",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/set-up-splunk-cloud-connect-to-use-the-agentic-soc",
+      "section": "Platform, ES, Cloud Connect and Splunk AI Assistant floors; installation, service activation and token certificate setup",
+      "statement": "Separate exact compatibility and installation qualifications remain applicable.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-12-04T09:08:20.787Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "27adf30123b345eedbac2bc8fc4e81e0a3ec4cebdb20fe109455cfc2a49ae0a2",
+        "qualification": "Current direct public response bytes; source truth assessed separately."
+      }
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/b345da30b916d406372621c1e6215c6098e3b9e0/docs/audits/2026-12-04-es-editions-watch-review-172723925935952-sources.json",
+      "pointer": "/newFinding",
+      "originalLabel": "partially-addressed"
+    }
+  ]
+}

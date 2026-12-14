@@ -3,10 +3,20 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
 import {chromium} from 'playwright';
+const require = createRequire(import.meta.url);
+const {inventory} = require('../../scripts/lib/reader-review.cjs');
+const {registryForDay} = require('../../scripts/lib/automation-coverage.cjs');
 export async function verifyNavigation(browser, output, base='http://127.0.0.1:4173') {
   fs.mkdirSync(output,{recursive:true});
   const result={outcome:'passed',cases:[],screenshots:[]};
+  // The candidate may enroll work prospectively. Assert the full registry for
+  // the receipt date shown to readers, rather than crediting future sections.
+  const {date:reviewDate} = inventory();
+  assert.match(reviewDate, /^\d{4}-\d{2}-\d{2}$/, 'No dated owner reviews for About');
+  const registry = JSON.parse(fs.readFileSync('content/automation-coverage.json'));
+  const expected = registryForDay(registry, reviewDate).capabilities.filter(cap => cap.mandatory);
   for(const theme of ['default','cisco']) for(const width of [390,768,1220]) {
     const id=theme+'-'+width, context=await browser.newContext({viewport:{width,height:900},acceptDownloads:true,reducedMotion:'reduce'});
     const page=await context.newPage(), errors=[];page.on('pageerror',error=>errors.push(error.message));
@@ -44,7 +54,7 @@ export async function verifyNavigation(browser, output, base='http://127.0.0.1:4
       await page.locator('[data-destination="about"]').click();await page.locator('#about-title').waitFor();await fit('About');
       const reviews = page.locator('#daily-section-reviews');
       await reviews.locator('summary').click();
-      const expected = JSON.parse(fs.readFileSync('content/automation-coverage.json')).capabilities.filter(cap => cap.mandatory);
+      assert.match(await reviews.locator('summary').innerText(), new RegExp('^Section reviews for '+reviewDate+' · '));
       assert.equal(await reviews.locator('li').count(), expected.length, 'About omits a registered section');
       for (const cap of expected) assert.equal(await reviews.getByText(cap.title, {exact:true}).count(),1);
       assert(await reviews.locator('a[href*="/docs/audits/"]').count() > 0);

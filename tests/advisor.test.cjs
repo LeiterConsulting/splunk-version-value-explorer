@@ -53,6 +53,29 @@ test('new ES SOC evidence is not backdated into the older deterministic Advisor 
 test('CMP also fails closed while the refreshed SOC assessment is outside the fixture date',()=>{const a=model().VersionCompassAdvisor,r=evaluate(a,{goal:'soc-workflow',deployment:'enterprise',compliance:'commercial',edition:'premier',platformVersion:'10.4',esVersion:'8.8',cloudConnectVersion:'2.0',access:'yes'},'2026-11-05T18:00:00Z');assert.equal(r.status,'needs_review');assert.equal(r.record,null);assert.equal(r.sources.length,0);assert.equal(r.authorization,'not_established');});
 test('changed evidence fails closed without displaying the changed claim as assessed',()=>{const w=model(),a=w.VersionCompassAdvisor;w.SPLUNK_DATA.guidance.aiAvailability.capabilities.find(row=>row.id==='ai-itsi-subagent').requirements[0]='Unreviewed change';const r=evaluate(a,itsi);assert.equal(r.status,'needs_review');assert.equal(r.record,null);assert.equal(r.sources.length,0);assert(!a.report(r).includes('Unreviewed change'));assert.equal(evaluate(a,agent).status,'version_gap');});
 test('date freshness is separate from identity; overdue and future-dated reviews do not support a path',()=>{const a=model().VersionCompassAdvisor;assert.equal(a.admission('agent-mode').ok,true);assert.equal(a.review('agent-mode',NOW).status,'recorded');assert.equal(evaluate(a,agent,'2026-11-10T12:00:00Z').status,'needs_review');assert.equal(a.review('agent-mode','2026-10-01T12:00:00Z').status,'undated');const due=a.review('agent-mode',NOW).due;assert.equal(a.review('agent-mode',due+'T12:00:00Z').status,'recorded');assert.equal(a.review('agent-mode',new Date(Date.parse(due+'T12:00:00Z')+86400000)).status,'overdue');});
+test('paused screen and printable briefs name the decision, due date and decision-specific verification without old claims',()=>{
+ const a=model().VersionCompassAdvisor, cases=[
+  [agent,/Model Runtime policy/,/released 2.4.0 Enterprise path/],
+  [{goal:'soc-workflow',deployment:'cloud'},/Verify component access and any SOAR pairing/,/corrected historical Triage wording/]
+ ];
+ for(const [state,next,oldClaim] of cases){
+  const due=a.review(state.goal,NOW).due,now=new Date(Date.parse(due+'T12:00:00Z')+86400000);
+  const r=evaluate(a,state,now);assert.equal(r.status,'needs_review');assert.equal(r.review.status,'overdue');
+  assert.equal(r.title,a.definition(state.goal).title+' is paused');
+  for(const html of [a.resultHTML(r),a.report(r)]){
+   assert(html.includes(due));assert.match(html,next);assert.match(html,/does not mean the feature is unsupported or unavailable/);
+   assert.match(html,/User facts were not assessed/);assert.doesNotMatch(html,oldClaim);assert.doesNotMatch(html,/advisor-citation/);
+  }
+  assert.equal(r.handoff,undefined);assert.equal(r.established.length,0);assert.equal(r.sources.length,0);
+ }
+});
+test('missing or changed assessments retain distinct pause reasons and do not show an invented due date',()=>{
+ const w=model(),a=w.VersionCompassAdvisor, undated=evaluate(a,agent,'2026-10-01T12:00:00Z');
+ assert.match(undated.summary,/undated or later/);assert.equal(undated.review.due,null);assert.doesNotMatch(a.report(undated),/Advisor review due by/);
+ w.SPLUNK_DATA.guidance.aiAvailability.agentModeRegions.push('azure-ai-us-east');
+ const changed=evaluate(a,agent);assert.equal(changed.review.status,'changed');assert.match(changed.summary,/missing or no longer matches/);
+ assert.equal(changed.review.due,null);assert.doesNotMatch(a.report(changed),/Advisor review due by/);assert.equal(changed.sources.length,0);
+});
 test('current SOC briefs expose component-specific conflicts and all supporting citations',()=>{
  const a=model().VersionCompassAdvisor, cloud={goal:'soc-workflow',deployment:'cloud',compliance:'commercial',platformVersion:'10.4',edition:'premier',access:'yes'};
  for(const esVersion of ['8.8','8.6','8.5']){

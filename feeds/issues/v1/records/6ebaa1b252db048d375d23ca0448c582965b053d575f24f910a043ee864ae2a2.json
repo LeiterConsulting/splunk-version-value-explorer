@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "assessmentId": "vcia-guidance-20261203-itsi-subagent-region",
+  "findingId": "vci-itsi-subagent-region",
+  "revision": 1,
+  "recordedAt": "2026-12-03T12:02:03.849Z",
+  "assessedAt": "2026-12-03T11:52:08.176Z",
+  "reviewedScope": {
+    "products": [
+      "Splunk IT Service Intelligence",
+      "Splunk AI Assistant",
+      "Splunk MCP Server"
+    ],
+    "versions": [
+      "ITSI 5.0+",
+      "SAIA 2.2+",
+      "MCP Server 1.2.1+"
+    ],
+    "editions": null,
+    "deployments": [
+      "Cloud regional availability not established"
+    ],
+    "regions": null,
+    "audiences": [
+      "Customers evaluating ITSI subagent regional availability"
+    ],
+    "exclusions": [
+      "No tenant availability, entitlement, authorization or deployment suitability is established."
+    ]
+  },
+  "outcome": "still-present",
+  "rationale": "The About source names ITSI5.0+, MCP1.2.1+ and Assistant2.2+ for six ITSI tools. These minimums do not certify a complete pairing or ITSI-specific Dublin rollout; the independently read SAIA-10157 excludes2.3.6/MCP2.1.0. Installer base regions and minimums do not resolve feature rollout.",
+  "remainingConcerns": [
+    "The documented conflict or feature-specific uncertainty remains; no tenant rollout, entitlement or authorization is inferred."
+  ],
+  "comparedAssessmentIds": [
+    "vcia-csp-20261203-bdbe21d4-7"
+  ],
+  "evidence": [
+    {
+      "evidenceId": "guidance-aisaiaabout-0",
+      "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant",
+      "section": "Requirements; features; ITSI subagent; where the assistant runs",
+      "statement": "The About source names ITSI5.0+, MCP1.2.1+ and Assistant2.2+ for six ITSI tools. These minimums do not certify a complete pairing or ITSI-specific Dublin rollout; the independently read SAIA-10157 excludes2.3.6/MCP2.1.0. Installer base regions and minimums do not resolve feature rollout.",
+      "role": "observed",
+      "excerpt": null,
+      "sourceCheckedAt": "2026-12-03T11:44:32.271Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "131d59c180507b83b53768d287564b79353e017211a7e428d64338aa4a7208c4",
+        "qualification": "Exact public retrieval bytes from this occurrence."
+      }
+    },
+    {
+      "evidenceId": "guidance-aisaiainstall-1",
+      "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+      "section": "FedRAMP deployments; supported regions; version compatibility",
+      "statement": "The About source names ITSI5.0+, MCP1.2.1+ and Assistant2.2+ for six ITSI tools. These minimums do not certify a complete pairing or ITSI-specific Dublin rollout; the independently read SAIA-10157 excludes2.3.6/MCP2.1.0. Installer base regions and minimums do not resolve feature rollout.",
+      "role": "challenging",
+      "excerpt": null,
+      "sourceCheckedAt": "2026-12-03T11:45:10.017Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "a2f22fd08e4e87f108779501f4c042391be84e2e2954c4e84b364359852ccd31",
+        "qualification": "Exact public retrieval bytes from this occurrence."
+      }
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "originalLabel": "assessed-no-change",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/8bfd327dd945af12710fa16e555f8ab1fb193659/docs/audits/2026-12-03-version-guidance-audit-sources.json",
+      "pointer": "/claimChecks/9"
+    }
+  ]
+}

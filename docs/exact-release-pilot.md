@@ -4,8 +4,8 @@ Draft, November 2, 2026. Owner authorized building and validating this pilot;
 merge and deployment still require publication approval. No scheduled operational
 coverage is claimed. Existing release-line URLs and tool semantics are unchanged.
 
-The additive `/?view=exact-releases` view compares selected Enterprise 9.4 and
-10.4 releases. Its separate Universal Forwarder component selector covers only
+The additive `/?view=exact-releases` view compares selected Enterprise 9.4,
+10.4 and 10.6 releases. Its separate Universal Forwarder component selector covers only
 the named 10.4 useAck regression. Exact identity is product + component + full
 three/four-component version. An unlisted patch is rejected, never rounded.
 The catalog is intentionally incomplete, not a replacement release catalog,
@@ -59,6 +59,16 @@ list of individually evidenced supported edges. The real seed has no assessed
 exact upgrade edges, and consistently reports the route unknown. Synthetic unit
 fixtures demonstrate regression-then-fix along an evidenced route without adding
 those edges to customer data. No pairwise comparison facts are independently stored.
+
+The comparison starts with an **At a glance** summary derived from these same
+endpoint snapshots. A documented difference requires two resolved endpoint
+states; conflicts, uncertainty and missing scope do not count as changes or as
+matching states. Matching states apply only to one named topic. Cited differences
+retain the original claim qualifications and an overdue-evidence notice, if
+applicable. Unresolved topics remain in the detailed view. An unlisted build
+still receives no exact answer; the component's existing broader guide is
+offered separately for planning context, with no silent substitution.
+
 
 ## Assessed evidence and limits
 
@@ -122,3 +132,31 @@ verify a real execution for each affected owner before activating coverage.
 Keep exact release selection optional. Expand one branch or claim family only
 after demonstrating useful decisions and affordable maintenance. Defer broader
 CVE/SBOM coverage, arbitrary versions and automatic upgrade-path construction.
+
+### Enterprise 10.6 bounded intake, December 6
+
+Three exact Enterprise nodes were added: 10.6.0.5, 10.6.1.1 and 10.6.2.5.
+The vendor’s Linux x86-64 tarball checksum records identify the builds
+[86587d4e3b27](https://download.splunk.com/products/splunk/releases/10.6.0.5/linux/splunk-10.6.0.5-86587d4e3b27-linux-amd64.tgz.sha512),
+[b2ae2962645c](https://download.splunk.com/products/splunk/releases/10.6.1.1/linux/splunk-10.6.1.1-b2ae2962645c-linux-amd64.tgz.sha512) and
+[b07ce3b48d58](https://download.splunk.com/products/splunk/releases/10.6.2.5/linux/splunk-10.6.2.5-b07ce3b48d58-linux-amd64.tgz.sha512).
+The spec headers independently identify exactly the same versions. No binary
+hash was measured and no exact package publication date was established.
+
+On all three 10.6 nodes the exact specs document the same two defaults:
+`defaultKVStoreType=cohosted` and `postgresMigrateOnStartup=true`.
+The 10.4.4 spec documents `local` and `false`, respectively. An eligible
+deployment still needs the linked preflight before migrating. An installed
+configuration, successful migration, ITSI compatibility, and a direct
+exact upgrade path are not inferred. The 10.6.2.5 spec's added guidance on
+legacy status fields is documentation, not proof older builds used those
+fields differently. These claims are eligible as cited inputs for a separately
+reviewed Advisor or 11.x Prep answer; this cohort does not renew any admission.
+
+The versioned 1.5.3 review contract assigns the eight endpoint claims to Release
+Watch and independent Guidance review in one separate section. The transition
+begins on December 7 Eastern. Earlier attempts are still evaluated against the
+immutable contract in force on their actual start day; those receipts do not
+qualify the new section. Existing scopes, dates, schedules and the sole steward
+are unchanged. The contract amendment stays pending until real saved-task
+readback and first executions are independently verified.

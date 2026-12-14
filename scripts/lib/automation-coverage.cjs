@@ -40,6 +40,19 @@ function validateRegistry(registry, root = process.cwd(), historical = false) {
     assert(contract.schemaVersion === 1 && /^\d{4}-\d{2}-\d{2}$/.test(contract.effectiveOn) &&
       /^\d+\.\d+\.\d+$/.test(contract.previousRegistryVersion), 'Invalid reader-review contract');
     if (contract.recoveryVersions) assert(strings(contract.recoveryVersions) && contract.recoveryVersions.every(v => /^\d+\.\d+\.\d+$/.test(v) && v !== registry.registryVersion && fs.existsSync(path.join(root, 'content/automation-registries', v + '.json'))), 'Invalid historical recovery registry');
+    const transition = contract.registryTransition;
+    if (transition) {
+      assert(/^\d{4}-\d{2}-\d{2}$/.test(transition.effectiveOn) &&
+        dayOf(transition.effectiveOn + 'T17:00:00Z') === transition.effectiveOn &&
+        transition.effectiveOn > contract.effectiveOn &&
+        /^\d+\.\d+\.\d+$/.test(transition.previousRegistryVersion) &&
+        transition.previousRegistryVersion !== registry.registryVersion,
+        'Invalid registry transition');
+      const previous = resolveRegistry(transition.previousRegistryVersion, registry, root);
+      assert(previous.registryVersion === transition.previousRegistryVersion &&
+        (!previous.readerReview?.registryTransition || previous.readerReview.registryTransition.effectiveOn < transition.effectiveOn),
+        'Invalid predecessor registry');
+    }
     readerRoutes = read(root, 'tools/export-verification/routes.json');
   }
   const advisorGoals = read(root, 'content/advisor-goals.json').goals;
@@ -90,12 +103,28 @@ function resolveRegistry(version, registry, root) {
   assert(/^\d+\.\d+\.\d+$/.test(version || ''), 'Invalid retained registry version');
   return version === registry.registryVersion ? registry : read(root, 'content/automation-registries/' + version + '.json');
 }
+// A later coverage-schema revision must not relabel, erase or reject an
+// authentic occurrence from a prior contract window.
+function registryForDay(registry, day, root = process.cwd()) {
+  const seen = new Set();
+  while (registry.readerReview?.registryTransition && day < registry.readerReview.registryTransition.effectiveOn) {
+    const version = registry.readerReview.registryTransition.previousRegistryVersion;
+    assert(!seen.has(version) && version !== registry.registryVersion, 'Cyclic registry transition');
+    seen.add(version);
+    registry = resolveRegistry(version, registry, root);
+    assert(registry.registryVersion === version, 'Registry transition version mismatch');
+  }
+  return registry;
+}
 function validateRun(run, registry, root = process.cwd(), now = Date.now()) {
   const activeVersion = registry.registryVersion;
-  const readerContract = registry.readerReview;
-  if (readerContract && run.kind === 'saved-task-execution' && timestamp(run.execution?.startedAt || run.recordedAt) &&
-      dayOf(run.execution?.startedAt || run.recordedAt) >= readerContract.effectiveOn && run.registryVersion !== activeVersion) {
-    throw Error('New scheduled assessments require the current reader-review contract');
+  const started = run.execution?.startedAt || run.recordedAt;
+  if (run.kind === 'saved-task-execution' && timestamp(started)) {
+    const day = dayOf(started), effective = registryForDay(registry, day, root);
+    const readerContract = effective.readerReview;
+    if (readerContract && day >= readerContract.effectiveOn && run.registryVersion !== effective.registryVersion) {
+      throw Error('New scheduled assessments require the current reader-review contract');
+    }
   }
   registry = resolveRegistry(run.registryVersion, registry, root);
   validateRegistry(registry, root, registry.registryVersion !== activeVersion);
@@ -329,4 +358,4 @@ function check(root = process.cwd()) {
   }
   return { registryVersion: registry.registryVersion, activation: registry.activation, runs: results };
 }
-module.exports = { receiptPaths, preserveReceiptIdentity, bindSchedulerAttempt, editorialReplay, statuses, clocks, pointer, mappedSource, reviewDigest, resolveRegistry, validateRegistry, validateRun, validateAmendments, validateBoundExecution, validateTaskOwner, check };
+module.exports = { receiptPaths, preserveReceiptIdentity, bindSchedulerAttempt, editorialReplay, statuses, clocks, pointer, mappedSource, reviewDigest, resolveRegistry, registryForDay, validateRegistry, validateRun, validateAmendments, validateBoundExecution, validateTaskOwner, check };

@@ -1010,10 +1010,10 @@ window.SPLUNK_DATA = {
             "changeType": "Maintenance target updated",
             "actionLevel": "Required",
             "from": "Splunk Enterprise 10.4.2",
-            "to": "Splunk Enterprise 10.4.5 was released October 30, 2026. Version 10.4.4 remains the October 21 advisory-specific floor.",
+            "to": "Splunk lists Enterprise 10.4.6 (build 9074c80013a8) in its download catalog as checked December 8, 2026. Version 10.4.4 remains the October 21 advisory-specific floor.",
             "implication": "Version 10.4.2 can block tcpout forwarding pipelines when acknowledgements are enabled, and the October 21 advisories now identify 10.4.0 through 10.4.3 as affected. The earlier 10.4.3 operational floor is no longer a security-safe fallback.",
-            "action": "Validate Enterprise 10.4.5 against package, app and receiving requirements before choosing a target. Avoid 10.4.2 for acknowledged forwarding and complete the applicable October advisory actions.",
-            "source": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4#ariaid-title8"
+            "action": "Check for a newer applicable 10.4 patch and validate the exact Enterprise package, apps and receiving requirements before choosing a target. Avoid 10.4.2 for acknowledged forwarding and complete the applicable October advisory actions.",
+            "source": "https://www.splunk.com/en_us/download/previous-releases.html"
           },
           {
             "component": "Python application runtime",
@@ -2003,6 +2003,18 @@ window.SPLUNK_DATA = {
         ],
         "technicalChanges": [
           {
+            "component": "Cloud 10.6.3.0 maintenance patch",
+            "domain": "Managed-service maintenance",
+            "changeType": "Patch published",
+            "actionLevel": "Review",
+            "from": "Cloud 10.6.2.5 remains a separate maintenance build.",
+            "to": "Cloud 10.6.3.0 was published December 2, 2026.",
+            "implication": "Splunk lists preliminary counts of 26 High and 2 Medium security fixes. The exact maintenance row includes SPL-310603 for audit logging after search dispatch. Publication does not establish selected-stack rollout or customer-managed Enterprise or Forwarder applicability.",
+            "action": "Confirm the stack version and retest the affected workflow. Use published Splunk Product Security advisories for definitive security scope.",
+            "source": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.6.3.0-0",
+            "verified": "2026-12-04"
+          },
+          {
             "component": "Legacy TLS protocols",
             "domain": "Security & cryptography",
             "changeType": "Removed",
@@ -2068,6 +2080,18 @@ window.SPLUNK_DATA = {
             "implication": "Deprecation is not removal, but continuing investment increases future migration work.",
             "action": "Inventory affected dashboards and plan supported replacements while retaining current behavior until Splunk documents removal.",
             "source": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/whats-new"
+          },
+          {
+            "component": "Cloud 10.6.2.5 maintenance patch",
+            "domain": "Managed-service maintenance",
+            "changeType": "Patch published",
+            "actionLevel": "Review",
+            "from": "Cloud 10.6.2.4 remains a separate maintenance build.",
+            "to": "Cloud 10.6.2.5 was published November 18, 2026.",
+            "implication": "Splunk lists preliminary counts of 2 High and 2 Medium security fixes. The exact maintenance row includes SPL-282838 for KV Store backup timeouts affecting restores. Publication does not establish selected-stack rollout or customer-managed Enterprise or Forwarder applicability.",
+            "action": "Confirm the stack version and retest the affected workflow. Use published Splunk Product Security advisories for definitive security scope.",
+            "source": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.6.2.5-0",
+            "verified": "2026-12-04"
           },
           {
             "component": "Cloud 10.6.2.4 maintenance patch",
@@ -2238,6 +2262,18 @@ window.SPLUNK_DATA = {
             "source": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details"
           },
           {
+            "component": "Cloud 10.7.0.7 maintenance patch",
+            "domain": "Managed-service maintenance",
+            "changeType": "Patch published",
+            "actionLevel": "Review",
+            "from": "Cloud 10.7.0.6 remains a separate maintenance build.",
+            "to": "Cloud 10.7.0.7 was published November 24, 2026.",
+            "implication": "Splunk lists preliminary counts of 5 High and 3 Medium security fixes. The exact maintenance row includes SPL-320515 for interrupted streaming-replication crashes. Publication does not establish selected-stack rollout or customer-managed Enterprise or Forwarder applicability.",
+            "action": "Confirm the stack version and retest the affected workflow. Use published Splunk Product Security advisories for definitive security scope.",
+            "source": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.7.0.7-0",
+            "verified": "2026-12-04"
+          },
+          {
             "component": "Cloud 10.7.0.6 maintenance patch",
             "domain": "Managed-service maintenance",
             "changeType": "Patch published",
@@ -2330,6 +2366,18 @@ window.SPLUNK_DATA = {
           ]
         ],
         "technicalChanges": [
+          {
+            "component": "Cloud 10.8.0.2 maintenance patch",
+            "domain": "Managed-service maintenance",
+            "changeType": "Patch published",
+            "actionLevel": "Review",
+            "from": "The Cloud 10.8 quarterly release notes are separate from this patch.",
+            "to": "Cloud 10.8.0.2 was published November 25, 2026.",
+            "implication": "Splunk lists preliminary counts of 3 High and 3 Medium security fixes. The exact maintenance row includes SPL-320990 for private search macro owner URL encoding. Publication does not establish selected-stack rollout or customer-managed Enterprise or Forwarder applicability.",
+            "action": "Confirm the stack version and retest the affected workflow. Use published Splunk Product Security advisories for definitive security scope.",
+            "source": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.8.0.2-0",
+            "verified": "2026-12-04"
+          },
           {
             "component": "10.8 release and managed service versions",
             "domain": "Cloud operations",

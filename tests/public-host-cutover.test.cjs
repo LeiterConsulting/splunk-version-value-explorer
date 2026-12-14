@@ -62,6 +62,13 @@ test('both gates accept their own first-hop collector and reject missing, stale,
     const report={sha,date:day,receiptDate:day,checkedAt,registered:1,hosts:[readerHost],redirectEvidence:reader};
     const readerGate=r=>summarizeReaderDelivery(r,verified,daily,now,history);
     assert.equal(readerGate(report).scheduledVerifiedSections,1);
+    const earlier = new Date(now-15000).toISOString();
+    const inWindow = {...report, checkedAt:earlier, completedAt:checkedAt};
+    assert.equal(readerGate(inWindow).scheduledVerifiedSections,1);
+    assert.equal(readerGate({...inWindow,completedAt:earlier}).status,'unverified');
+    assert.equal(readerGate({...inWindow,completedAt:new Date(now+1000).toISOString()}).status,'unverified');
+    const transitionInWindow = [{at:checkedAt,status}];
+    assert.equal(summarizeReaderDelivery(inWindow,verified,daily,now,transitionInWindow).status,'unverified');
     const faults=[
       r=>delete r.redirectEvidence, r=>r.redirectEvidence.probes.pop(), r=>r.redirectEvidence.probes[1]=r.redirectEvidence.probes[0],
       (r,p)=>p.status=200, (r,p)=>p.status=status===307?308:307, (r,p)=>p.location=apex+'/',

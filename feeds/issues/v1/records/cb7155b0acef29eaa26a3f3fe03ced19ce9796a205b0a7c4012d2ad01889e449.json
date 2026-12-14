@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "findingId": "vci-o11y-database-monitoring-us2-conflict",
+  "revision": 1,
+  "recordedAt": "2026-12-09T10:18:23.945Z",
+  "assessmentId": "vcia-csp-20261209-88065527220057-5",
+  "assessedAt": "2026-12-09T10:08:31.425Z",
+  "originalAssessedAt": "2026-12-09T10:08:31.425011Z",
+  "outcome": "still-present",
+  "rationale": "Cloud Service Details subscriptions and premium versions are separate from general rollout. The ES 8.8 source distinguishes Premier integrated pairing from other SOAR pairing, exact provider symmetry, ES 8.8 private/public CA hybrid versus earlier public CA only, and IL5 hybrid exclusion. The independent SOAR service description names Moderate, FIPS 140-3 modules, managed playbook differences and no native-data migration from on-premises; no SOAR High conclusion. Observability maps us2 to GCP Oregon while Database Monitoring includes us2 in the US column and says None in the Google Cloud column; applicability stays unresolved.",
+  "reviewedScope": {
+    "products": [
+      "cloud-environment.product-services"
+    ],
+    "versions": null,
+    "editions": null,
+    "deployments": null,
+    "regions": null,
+    "audiences": null,
+    "exclusions": [
+      "Scope stays with the named release and deployment. No tenant eligibility, unstated region, undocumented pairing or offering authorization is established."
+    ]
+  },
+  "comparedAssessmentIds": [
+    "vcia-csp-20261206-2393104a-5"
+  ],
+  "remainingConcerns": [
+    "Review the exact documentation and unresolved applicability with CSP FedRAMP Watch on December 10. Prior issue evidence retains its original scope and time."
+  ],
+  "evidence": [
+    {
+      "evidenceId": "vcia-csp-20261209-88065527220057-5-0",
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description#realm-to-region-equivalence-0",
+      "section": "Realm-to-region equivalence",
+      "statement": "Cloud Service Details subscriptions and premium versions are separate from general rollout. The ES 8.8 source distinguishes Premier integrated pairing from other SOAR pairing, exact provider symmetry, ES 8.8 private/public CA hybrid versus earlier public CA only, and IL5 hybrid exclusion. The independent SOAR service description names Moderate, FIPS 140-3 modules, managed playbook differences and no native-data migration from on-premises; no SOAR High conclusion. Observability maps us2 to GCP Oregon while Database Monitoring includes us2 in the US column and says None in the Google Cloud column; applicability stays unresolved.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-12-09T10:05:32.463Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "dc2b2c387067ca3dbac559fa49d69317b8f19203e7f701d41030a719409f45f5",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    },
+    {
+      "evidenceId": "vcia-csp-20261209-88065527220057-5-1",
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description#available-components-per-region-or-realm-0",
+      "section": "Available components per region or realm",
+      "statement": "Exact supporting or contrasting vendor section examined during this review; see the source audit for release and deployment scope.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-12-09T10:05:32.500Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "bb7c704cae3ba378f4647d78cbcb799ad71cece62d171defa59ddb5c8c86d089",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/9fbd9c6d9762e5155356b592346b410463317225/docs/audits/2026-12-09-csp-fedramp-watch-review-88065527220057-sources.json",
+      "pointer": "/issueObservations/4",
+      "originalLabel": "still-present"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "findingId": "vci-cloud-s3-restricted-scope",
+  "revision": 1,
+  "recordedAt": "2026-12-01T10:07:56.176Z",
+  "assessmentId": "vcia-csp-20261201-34224766417669-4",
+  "assessedAt": "2026-12-01T10:06:22.162Z",
+  "originalAssessedAt": "2026-12-01T10:06:22.162107Z",
+  "outcome": "still-present",
+  "rationale": "The service table excludes High and IL5 for Federated Search for Amazon S3 in both GovCloud locations, while the dated change log records their addition for relevant 10.3 versions. Keep the release-specific disagreement and AWS optional add-on scope.",
+  "reviewedScope": {
+    "products": [
+      "cloud-environment.experience"
+    ],
+    "versions": null,
+    "editions": null,
+    "deployments": null,
+    "regions": null,
+    "audiences": null,
+    "exclusions": [
+      "Scope stays with the named release and deployment. No tenant eligibility, unstated region, undocumented pairing or offering authorization is established."
+    ]
+  },
+  "comparedAssessmentIds": [
+    "vcia-csp-20261130-70530907819742-4"
+  ],
+  "remainingConcerns": [
+    "Review the exact documentation and unresolved applicability with CSP FedRAMP Watch on December 2. Prior issue evidence retains its original scope and time."
+  ],
+  "evidence": [
+    {
+      "evidenceId": "vcia-csp-20261201-34224766417669-4-0",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details",
+      "section": "Classic and Victoria experience, availability and service controls",
+      "statement": "The service table excludes High and IL5 for Federated Search for Amazon S3 in both GovCloud locations, while the dated change log records their addition for relevant 10.3 versions. Keep the release-specific disagreement and AWS optional add-on scope.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-12-01T10:06:22.162Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "unavailable",
+        "value": null,
+        "qualification": "Exact publisher-indexed article sections were substantively read. The direct retrieval failure is retained in the pinned audit; the direct document digest is unavailable."
+      },
+      "qualification": "Exact publisher-indexed article sections were substantively read. The direct retrieval failure is retained in the pinned audit; the direct document digest is unavailable."
+    },
+    {
+      "evidenceId": "vcia-csp-20261201-34224766417669-4-1",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-service-description-change-log#8-april-2026-0",
+      "section": "8 April 2026 > Available region and region differences; added High and DoD IL5 availability in both AWS GovCloud regions for relevant Cloud Platform 10.3 versions.",
+      "statement": "Exact supporting or contrasting vendor section examined during this review; see the source audit for release and deployment scope.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-12-01T10:01:49.776Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "4fcee0e6532692b49515a4bb96f1d2b2d0fc85c25294aebadd1d4abe9a1472ec",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/5252691a6bfab7f6e4d23d4e6a5de0ab7d5fc0cb/docs/audits/2026-12-01-csp-fedramp-watch-review-34224766417669-sources.json",
+      "pointer": "/issueObservations/3",
+      "originalLabel": "still-present"
+    }
+  ]
+}

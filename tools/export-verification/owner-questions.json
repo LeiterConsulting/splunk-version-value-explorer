@@ -78,11 +78,22 @@
   },
   {
     "capabilityId": "prep11.context-ai",
-    "question": "Did the September Cisco AI POD announcement define the Enterprise 11.x architecture?",
+    "question": "Which Enterprise and AI component versions does the Cisco AI POD 1.0 manual document?",
     "routeId": "prep11",
     "region": "#prep11-update-list",
-    "sourceId": "prep11ainews",
-    "answer": "AI Assistant as available and Agent Launchpad as coming later in 2026.",
+    "sourceId": "prep11aiPod10",
+    "answer": "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0.",
+    "claimIds": [
+      "prep11-news-selfmanaged-ai"
+    ]
+  },
+  {
+    "capabilityId": "prep11.context-ai",
+    "question": "Does Splunk AI tier 1.0.0 document the AI Toolkit Agent Launchpad?",
+    "routeId": "prep11",
+    "region": "#prep11-update-list",
+    "sourceId": "prep11aiTier100",
+    "answer": "AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
     "claimIds": [
       "prep11-news-selfmanaged-ai"
     ]
@@ -144,6 +155,94 @@
       "filter-before",
       "filter-after",
       "filter-documentation-correction"
+    ]
+  },
+  {
+    "capabilityId": "exact.kvstore-defaults",
+    "question": "Which defaultKVStoreType default does the versioned Splunk Enterprise 10.4.4 specification document?",
+    "routeId": "exact-enterprise-kv-defaults",
+    "region": "#exact-results",
+    "sourceId": "exactEnterprise1044Server",
+    "answer": "The 10.4.4 specification documents defaultKVStoreType defaulting to local.",
+    "claimIds": [
+      "kvstore-default-type-10.4.4"
+    ]
+  },
+  {
+    "capabilityId": "exact.kvstore-defaults",
+    "question": "Which defaultKVStoreType default does the versioned Splunk Enterprise 10.6.0.5 specification document?",
+    "routeId": "exact-enterprise-kv-106-match",
+    "region": "#exact-results",
+    "sourceId": "exactEnterprise10605Server",
+    "answer": "The 10.6.0.5 specification documents defaultKVStoreType defaulting to cohosted.",
+    "claimIds": [
+      "kvstore-default-type-10.6.0.5"
+    ]
+  },
+  {
+    "capabilityId": "exact.kvstore-defaults",
+    "question": "Which defaultKVStoreType default does the versioned Splunk Enterprise 10.6.1.1 specification document?",
+    "routeId": "exact-enterprise-kv-106-match",
+    "region": "#exact-results",
+    "sourceId": "exactEnterprise10611Server",
+    "answer": "The 10.6.1.1 specification documents defaultKVStoreType defaulting to cohosted.",
+    "claimIds": [
+      "kvstore-default-type-10.6.1.1"
+    ]
+  },
+  {
+    "capabilityId": "exact.kvstore-defaults",
+    "question": "Which defaultKVStoreType default does the versioned Splunk Enterprise 10.6.2.5 specification document?",
+    "routeId": "exact-enterprise-kv-defaults",
+    "region": "#exact-results",
+    "sourceId": "exactEnterprise10625Server",
+    "answer": "The 10.6.2.5 specification documents defaultKVStoreType defaulting to cohosted.",
+    "claimIds": [
+      "kvstore-default-type-10.6.2.5"
+    ]
+  },
+  {
+    "capabilityId": "exact.kvstore-defaults",
+    "question": "Which postgresMigrateOnStartup default does the versioned Splunk Enterprise 10.4.4 specification document?",
+    "routeId": "exact-enterprise-kv-defaults",
+    "region": "#exact-results",
+    "sourceId": "exactEnterprise1044Server",
+    "answer": "The 10.4.4 specification documents postgresMigrateOnStartup defaulting to false.",
+    "claimIds": [
+      "kvstore-startup-migration-10.4.4"
+    ]
+  },
+  {
+    "capabilityId": "exact.kvstore-defaults",
+    "question": "Which postgresMigrateOnStartup default does the versioned Splunk Enterprise 10.6.0.5 specification document?",
+    "routeId": "exact-enterprise-kv-106-match",
+    "region": "#exact-results",
+    "sourceId": "exactEnterprise10605Server",
+    "answer": "The 10.6.0.5 specification documents postgresMigrateOnStartup defaulting to true.",
+    "claimIds": [
+      "kvstore-startup-migration-10.6.0.5"
+    ]
+  },
+  {
+    "capabilityId": "exact.kvstore-defaults",
+    "question": "Which postgresMigrateOnStartup default does the versioned Splunk Enterprise 10.6.1.1 specification document?",
+    "routeId": "exact-enterprise-kv-106-match",
+    "region": "#exact-results",
+    "sourceId": "exactEnterprise10611Server",
+    "answer": "The 10.6.1.1 specification documents postgresMigrateOnStartup defaulting to true.",
+    "claimIds": [
+      "kvstore-startup-migration-10.6.1.1"
+    ]
+  },
+  {
+    "capabilityId": "exact.kvstore-defaults",
+    "question": "Which postgresMigrateOnStartup default does the versioned Splunk Enterprise 10.6.2.5 specification document?",
+    "routeId": "exact-enterprise-kv-defaults",
+    "region": "#exact-results",
+    "sourceId": "exactEnterprise10625Server",
+    "answer": "The 10.6.2.5 specification documents postgresMigrateOnStartup defaulting to true.",
+    "claimIds": [
+      "kvstore-startup-migration-10.6.2.5"
     ]
   },
   {
@@ -225,8 +324,8 @@
     "question": "What prerequisites does the current Alpha Threat Graph Detection guide document?",
     "routeId": "ai-overview",
     "region": "#ai-es-threat-graph",
-    "answer": "Turn on at least one risk-based detection",
-    "reportAnswer": "Turn on at least one risk-based detection",
+    "answer": "at least one intermediate finding and at least one finding",
+    "reportAnswer": "at least one intermediate finding and at least one finding",
     "claimIds": [
       "ai-es-threat-graph"
     ],
@@ -727,7 +826,7 @@
     "routeId": "ai-overview",
     "region": "#ai-es-assistant",
     "sourceId": "aiEsEditions",
-    "answer": "Essentials: Cloud only where available; Premier: Cloud or Cloud Connected CMP through Cloud Connect.",
+    "answer": "Both editions list the Security AI Assistant on Cloud and on-premises with Cloud Connect; exact regional eligibility remains separately qualified.",
     "claimIds": [
       "ai-es-assistant"
     ]
@@ -818,6 +917,42 @@
     ],
     "additionalCitationUrls": [
       "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues"
+    ]
+  },
+  {
+    "capabilityId": "ai.regional-es",
+    "question": "Does the current editions overview establish Essentials Cloud Connect service in Calgary?",
+    "routeId": "ai-es-essentials-connected-calgary",
+    "region": "#ai-es-assistant",
+    "sourceId": "aiEsEditions",
+    "answer": "The editions overview lists Security AI Assistant with Cloud Connect for Essentials, but the regional table does not establish this edition and region combination.",
+    "claimIds": [
+      "es-essentials-ai-regions"
+    ],
+    "additionalCitationUrls": [
+      "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability"
+    ]
+  },
+  {
+    "capabilityId": "exact.uf106-useack-default",
+    "question": "What acknowledgement default does Universal Forwarder 10.6.0.5 document?",
+    "routeId": "exact-uf-106-default",
+    "region": "#exact-results",
+    "sourceId": "ufOutputs10605",
+    "answer": "The 10.6.0.5 Universal Forwarder specification defaults useACK to false.",
+    "claimIds": [
+      "uf-useack-default-10.6.0.5"
+    ]
+  },
+  {
+    "capabilityId": "exact.uf106-useack-default",
+    "question": "What acknowledgement default does Universal Forwarder 10.6.1.1 document?",
+    "routeId": "exact-uf-106-default",
+    "region": "#exact-results",
+    "sourceId": "ufOutputs10611",
+    "answer": "The 10.6.1.1 Universal Forwarder specification defaults useACK to false.",
+    "claimIds": [
+      "uf-useack-default-10.6.1.1"
     ]
   }
 ]

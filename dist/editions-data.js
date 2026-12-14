@@ -458,13 +458,13 @@ window.VersionCompassEditions = {
       "lane": "AI",
       "ess": {
         "v": "part",
-        "n": "Cloud only, where available"
+        "n": "Cloud; on-prem via Cloud Connect, where available"
       },
       "prem": {
         "v": "yes",
         "n": "Cloud; on-prem via Cloud Connect"
       },
-      "flag": "The editions overview limits Essentials to Cloud, where available, and lists Premier access through Cloud Connect. The ES 8.8 setup and current SAIA 2.4.0 installation guides now document the Cloud Connected path: Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. SAIA 2.4.0 additionally requires a qualifying paid license, fresh setup, supported AWS commercial region, outbound HTTPS, STC/OAuth certificate setup, named administrator capabilities and license-contact-domain email verification. This establishes a documented installation path, not an Essentials on-premises entitlement, universal region, customer enablement or authorization. The still-published SAIA 2.3.6 page retains its earlier planned-release wording as historical version-specific guidance.",
+      "flag": "The current editions overview lists the Security AI Assistant for both editions on Cloud and on-premises with Cloud Connect. The ES 8.8 setup requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. SAIA 2.4.0 separately requires a qualifying paid license, fresh setup, supported AWS commercial region, outbound HTTPS, STC/OAuth certificate setup, named administrator capabilities and license-contact-domain email verification. Exact feature regions, customer entitlement, enablement and authorization still require their own evidence; the retained regional policy does not establish every Essentials CMP intersection. The earlier Cloud-only Essentials summary is superseded by the current overview; SAIA 2.3.6 retains its historical version scope.",
       "desc": "The assistant embedded in ES, distinct from the separately versioned Splunk AI Assistant platform app.",
       "src": [
         "editions",
@@ -476,7 +476,7 @@ window.VersionCompassEditions = {
         "cloudcx88",
         "saiaCloudConnect240"
       ],
-      "reviewed": "2026-11-20"
+      "reviewed": "2026-12-04"
     },
     {
       "id": "mcp",
@@ -574,13 +574,13 @@ window.VersionCompassEditions = {
         "n": "Alpha; Cloud only; representative-enabled"
       },
       "flag": "The agent is an alpha feature in ES 8.8 and requires Splunk representative enablement. Alpha status, ES 8.8 General Availability, edition entitlement, regional availability and customer authorization remain separate.",
-      "desc": "Surfaces hidden malicious activity by stitching intermediate findings into evidence chains. Turn on at least one risk-based detection. The exact 8.8 guide says approximately one million events must be processed before any findings are created. The aggregate table lists Premier, Cloud only and ES 8.8+.",
+      "desc": "Surfaces hidden malicious activity by stitching intermediate findings into evidence chains. The current 8.8 task requires at least one intermediate finding and at least one finding, each with a populated risk_object field, plus one million events to baseline normal behavior. At least 1,000 intermediate findings per day is recommended for optimal evaluation, but evaluation can proceed at lower volumes. Onboarding can take up to seven days, can generate findings during onboarding, and has no minimum waiting period. The aggregate table lists Premier, Cloud only and ES 8.8+.",
       "src": [
         "agentic88",
         "threatGraph88",
         "rn88"
       ],
-      "reviewed": "2026-11-20"
+      "reviewed": "2026-12-03"
     },
     {
       "id": "sop-agent",

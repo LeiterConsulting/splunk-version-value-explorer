@@ -189,3 +189,13 @@ test('shared print footer and Cisco environment evidence use route-neutral reada
  assert.match(cisco,/\.theme-cisco \.edition-report \.env-record a[^}]*color:#8bb9ff!important/);
  assert.match(cisco,/\.theme-cisco \.edition-report \.env-evidence[^}]*color:#bac7df!important/);
 });
+
+test('Essentials CMP keeps its regional result unknown after edition overview clarification',()=>{
+ const a=model();
+ const r=assess(a,'ai-es-assistant',{region:'ca-west-1',edition:'essentials',deployment:'enterprise'});
+ assert.equal(r.availability,'not_established');
+ assert.equal(r.authorization,'not_established');
+ assert.match(r.detail,/overview lists Security AI Assistant with Cloud Connect for Essentials/);
+ assert.match(r.detail,/does not establish this edition and region combination/);
+ assert(r.src.includes('aiEsEditions')&&r.src.includes('aiEsRegions88'));
+});

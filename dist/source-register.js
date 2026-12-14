@@ -2320,7 +2320,7 @@ window.VersionCompassSources = {
         "Shared guidance"
       ],
       "references": [
-        "release.cloud.releasesData.10.6.technicalChanges.2.source",
+        "release.cloud.releasesData.10.6.technicalChanges.3.source",
         "release.cloud.releasesData.10.6.requirements.3.3",
         "environment.sources.service.url",
         "content-updates.js",
@@ -2730,7 +2730,7 @@ window.VersionCompassSources = {
         "Release guide"
       ],
       "references": [
-        "release.cloud.releasesData.10.8.technicalChanges.0.source",
+        "release.cloud.releasesData.10.8.technicalChanges.1.source",
         "release.cloud.releasesData.10.8.requirements.0.3"
       ],
       "reviews": [],
@@ -3020,7 +3020,7 @@ window.VersionCompassSources = {
         "release.cloud.releasesData.10.4.2604.requirements.4.3",
         "release.cloud.releasesData.10.5.2605.technicalChanges.5.source",
         "release.cloud.releasesData.10.5.2605.requirements.3.3",
-        "release.cloud.releasesData.10.6.technicalChanges.4.source",
+        "release.cloud.releasesData.10.6.technicalChanges.5.source",
         "release.cloud.releasesData.10.6.requirements.6.3",
         "content-updates.js"
       ],
@@ -3149,7 +3149,7 @@ window.VersionCompassSources = {
         "Shared guidance"
       ],
       "references": [
-        "release.cloud.releasesData.10.6.technicalChanges.7.source",
+        "release.cloud.releasesData.10.6.technicalChanges.9.source",
         "content-updates.js"
       ],
       "reviews": [],
@@ -3177,7 +3177,7 @@ window.VersionCompassSources = {
         "Shared guidance"
       ],
       "references": [
-        "release.cloud.releasesData.10.6.technicalChanges.6.source",
+        "release.cloud.releasesData.10.6.technicalChanges.8.source",
         "content-updates.js"
       ],
       "reviews": [],
@@ -3198,6 +3198,58 @@ window.VersionCompassSources = {
       ]
     },
     {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.6.2.5-0",
+      "title": "splunk cloud platform maintenance patch release information",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.cloud.releasesData.10.6.technicalChanges.7.source"
+      ],
+      "reviews": [],
+      "usage": "In use",
+      "reviewed": null,
+      "status": "Review date unknown",
+      "firstRecorded": "2026-12-04",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.6.3.0-0",
+      "title": "splunk cloud platform maintenance patch release information",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.cloud.releasesData.10.6.technicalChanges.0.source"
+      ],
+      "reviews": [],
+      "usage": "In use",
+      "reviewed": null,
+      "status": "Review date unknown",
+      "firstRecorded": "2026-12-04",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
       "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.7.0.5-0",
       "title": "splunk cloud platform maintenance patch release information",
       "areas": [
@@ -3205,7 +3257,7 @@ window.VersionCompassSources = {
         "Shared guidance"
       ],
       "references": [
-        "release.cloud.releasesData.10.7.technicalChanges.6.source",
+        "release.cloud.releasesData.10.7.technicalChanges.7.source",
         "content-updates.js"
       ],
       "reviews": [],
@@ -3233,7 +3285,7 @@ window.VersionCompassSources = {
         "Shared guidance"
       ],
       "references": [
-        "release.cloud.releasesData.10.7.technicalChanges.5.source",
+        "release.cloud.releasesData.10.7.technicalChanges.6.source",
         "content-updates.js"
       ],
       "reviews": [],
@@ -3254,6 +3306,58 @@ window.VersionCompassSources = {
       ]
     },
     {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.7.0.7-0",
+      "title": "splunk cloud platform maintenance patch release information",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.cloud.releasesData.10.7.technicalChanges.5.source"
+      ],
+      "reviews": [],
+      "usage": "In use",
+      "reviewed": null,
+      "status": "Review date unknown",
+      "firstRecorded": "2026-12-04",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information#10.8.0.2-0",
+      "title": "splunk cloud platform maintenance patch release information",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.cloud.releasesData.10.8.technicalChanges.0.source"
+      ],
+      "reviews": [],
+      "usage": "In use",
+      "reviewed": null,
+      "status": "Review date unknown",
+      "firstRecorded": "2026-12-04",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
       "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.6/splunk-cloud-platform-release-notes/whats-new",
       "title": "whats new",
       "areas": [
@@ -3262,10 +3366,10 @@ window.VersionCompassSources = {
       ],
       "references": [
         "release.cloud.releasesData.10.6.source",
-        "release.cloud.releasesData.10.6.technicalChanges.0.source",
         "release.cloud.releasesData.10.6.technicalChanges.1.source",
-        "release.cloud.releasesData.10.6.technicalChanges.3.source",
-        "release.cloud.releasesData.10.6.technicalChanges.5.source",
+        "release.cloud.releasesData.10.6.technicalChanges.2.source",
+        "release.cloud.releasesData.10.6.technicalChanges.4.source",
+        "release.cloud.releasesData.10.6.technicalChanges.6.source",
         "release.cloud.releasesData.10.6.requirements.0.3",
         "release.cloud.releasesData.10.6.requirements.2.3",
         "release.cloud.releasesData.10.6.requirements.4.3",
@@ -3365,7 +3469,7 @@ window.VersionCompassSources = {
         "Shared guidance"
       ],
       "references": [
-        "release.cloud.releasesData.10.8.technicalChanges.2.source",
+        "release.cloud.releasesData.10.8.technicalChanges.3.source",
         "content-updates.js"
       ],
       "reviews": [],
@@ -4672,11 +4776,13 @@ window.VersionCompassSources = {
       "title": "ES 8.8 AI Threat Graph Detection agent",
       "areas": [
         "Release guide",
-        "ES editions"
+        "ES editions",
+        "Shared guidance"
       ],
       "references": [
         "release.guidance.sources.aiEsThreatGraph88.url",
         "editions.sources.threatGraph88.u",
+        "content-updates.js",
         "guidance: guidance.aiAvailability",
         "guidance: guidance.aiAvailability.capabilities.6",
         "editions: editions.capabilities.10"
@@ -5043,11 +5149,13 @@ window.VersionCompassSources = {
       "title": "ES editions overview",
       "areas": [
         "Release guide",
-        "ES editions"
+        "ES editions",
+        "Shared guidance"
       ],
       "references": [
         "release.guidance.sources.aiEsEditions.url",
         "editions.sources.editions.u",
+        "content-updates.js",
         "guidance: guidance.aiAvailability",
         "guidance: guidance.aiAvailability.capabilities.3",
         "editions: editions.capabilities.0",
@@ -6106,15 +6214,91 @@ window.VersionCompassSources = {
       ]
     },
     {
-      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store",
-      "title": "upgrade to a cohosted kv store",
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.4/configuration-file-reference/10.4.4-configuration-file-reference/server.conf",
+      "title": "Enterprise 10.4.4 server.conf specification",
       "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.guidance.sources.exactEnterprise1044Server.url",
+        "guidance: guidance.exactReleases.claims.13.assessments.0",
+        "guidance: guidance.exactReleases.claims.17.assessments.0"
+      ],
+      "reviews": [
+        "2026-12-06"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.exactReleases.claims.13.assessments.0",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.17.assessments.0",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-06",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-06",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-06",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store",
+      "title": "Enterprise 10.6 cohosted KV Store migration prerequisites",
+      "areas": [
+        "Release guide",
         "Shared guidance"
       ],
       "references": [
-        "content-updates.js"
+        "release.guidance.sources.exactEnterprise106KVPreflight.url",
+        "content-updates.js",
+        "guidance: guidance.exactReleases.claims.14.assessments.0",
+        "guidance: guidance.exactReleases.claims.15.assessments.0",
+        "guidance: guidance.exactReleases.claims.16.assessments.0",
+        "guidance: guidance.exactReleases.claims.18.assessments.0",
+        "guidance: guidance.exactReleases.claims.19.assessments.0",
+        "guidance: guidance.exactReleases.claims.20.assessments.0"
       ],
-      "reviews": [],
+      "reviews": [
+        "2026-12-06"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.exactReleases.claims.14.assessments.0",
+          "section": "Upgrade prerequisites, Operator exclusion, migration read-only behavior, and postponement"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.15.assessments.0",
+          "section": "Upgrade prerequisites, Operator exclusion, migration read-only behavior, and postponement"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.16.assessments.0",
+          "section": "Upgrade prerequisites, Operator exclusion, migration read-only behavior, and postponement"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.18.assessments.0",
+          "section": "Upgrade prerequisites, Operator exclusion, migration read-only behavior, and postponement"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.19.assessments.0",
+          "section": "Upgrade prerequisites, Operator exclusion, migration read-only behavior, and postponement"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.20.assessments.0",
+          "section": "Upgrade prerequisites, Operator exclusion, migration read-only behavior, and postponement"
+        }
+      ],
       "usage": "In use",
       "reviewed": "2026-10-01",
       "status": "Reviewed",
@@ -6127,6 +6311,241 @@ window.VersionCompassSources = {
       "events": [
         {
           "date": "2026-10-01",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/outputs.conf",
+      "title": "Universal Forwarder 10.6.0.5 outputs.conf default (Linux AMD64 build 86587d4e3b27)",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.guidance.sources.ufOutputs10605.url",
+        "guidance: guidance.exactReleases.releases.16",
+        "guidance: guidance.exactReleases.claims.21.assessments.0"
+      ],
+      "reviews": [
+        "2026-12-07"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.exactReleases.releases.16",
+          "section": "Exact version header and [tcpout] useACK"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.21.assessments.0",
+          "section": "Exact version header and [tcpout] useACK"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-07",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-08",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-08",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/server.conf",
+      "title": "Enterprise 10.6.0.5 server.conf specification",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.guidance.sources.exactEnterprise10605Server.url",
+        "guidance: guidance.exactReleases.releases.13",
+        "guidance: guidance.exactReleases.claims.14.assessments.0",
+        "guidance: guidance.exactReleases.claims.18.assessments.0",
+        "guidance: guidance.exactReleases.relationships.11"
+      ],
+      "reviews": [
+        "2026-12-06"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.exactReleases.releases.13",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.14.assessments.0",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.18.assessments.0",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.relationships.11",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-06",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-06",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-06",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/outputs.conf",
+      "title": "Universal Forwarder 10.6.1.1 outputs.conf default (Linux AMD64 build b2ae2962645c)",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.guidance.sources.ufOutputs10611.url",
+        "guidance: guidance.exactReleases.releases.17",
+        "guidance: guidance.exactReleases.claims.22.assessments.0"
+      ],
+      "reviews": [
+        "2026-12-07"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.exactReleases.releases.17",
+          "section": "Exact version header and [tcpout] useACK"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.22.assessments.0",
+          "section": "Exact version header and [tcpout] useACK"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-07",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-08",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-08",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/server.conf",
+      "title": "Enterprise 10.6.1.1 server.conf specification",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.guidance.sources.exactEnterprise10611Server.url",
+        "guidance: guidance.exactReleases.releases.14",
+        "guidance: guidance.exactReleases.claims.15.assessments.0",
+        "guidance: guidance.exactReleases.claims.19.assessments.0",
+        "guidance: guidance.exactReleases.relationships.11",
+        "guidance: guidance.exactReleases.relationships.12"
+      ],
+      "reviews": [
+        "2026-12-06"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.exactReleases.releases.14",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.15.assessments.0",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.19.assessments.0",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.relationships.11",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.relationships.12",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-06",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-06",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-06",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.2-configuration-file-reference/server.conf",
+      "title": "Enterprise 10.6.2.5 server.conf specification",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.guidance.sources.exactEnterprise10625Server.url",
+        "guidance: guidance.exactReleases.releases.15",
+        "guidance: guidance.exactReleases.claims.16.assessments.0",
+        "guidance: guidance.exactReleases.claims.20.assessments.0",
+        "guidance: guidance.exactReleases.relationships.12"
+      ],
+      "reviews": [
+        "2026-12-06"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.exactReleases.releases.15",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.16.assessments.0",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.20.assessments.0",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.relationships.12",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-06",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-06",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-06",
           "event": "First recorded in source register; earlier usage date not established"
         }
       ]
@@ -6958,6 +7377,76 @@ window.VersionCompassSources = {
       ]
     },
     {
+      "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-pod/1.0/use-splunk-ai-capabilities-with-cisco-ai-pod-for-splunk",
+      "title": "Cisco AI POD for Splunk 1.0: version compatibility",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.guidance.sources.prep11aiPod10.url",
+        "guidance: guidance.preparation11.contextUpdates.1"
+      ],
+      "reviews": [
+        "2026-12-08"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.preparation11.contextUpdates.1",
+          "section": "Version compatibility"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-08",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-08",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-08",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier",
+      "title": "Splunk AI tier 1.0.0: toolkit and assistant",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.guidance.sources.prep11aiTier100.url",
+        "guidance: guidance.preparation11.contextUpdates.1"
+      ],
+      "reviews": [
+        "2026-12-08"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.preparation11.contextUpdates.1",
+          "section": "AI Toolkit and AI Assistant feature limits"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-08",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-08",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-08",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
       "url": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.0/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.0-read-this-first",
       "title": "Universal Forwarder upgrade to 10.0",
       "areas": [
@@ -7455,15 +7944,14 @@ window.VersionCompassSources = {
       "title": "welcome to splunk enterprise 10.4",
       "areas": [
         "Release guide",
-        "Splunk Forwarders",
-        "Shared guidance"
+        "Shared guidance",
+        "Splunk Forwarders"
       ],
       "references": [
         "release.enterprise.releasesData.10.4.source",
         "release.enterprise.releasesData.10.4.technicalChanges.5.source",
         "release.enterprise.releasesData.10.4.technicalChanges.9.source",
         "release.guidance.sources.exact104.url",
-        "forwarders.sources.maintenance.url",
         "content-updates.js",
         "guidance: guidance.exactReleases.releases.6",
         "guidance: guidance.exactReleases.releases.7",
@@ -7476,13 +7964,11 @@ window.VersionCompassSources = {
         "guidance: guidance.exactReleases.relationships.7",
         "guidance: guidance.exactReleases.relationships.8",
         "guidance: guidance.exactReleases.relationships.9",
-        "forwarders: forwarders.claimSources.maintenance.10.4",
         "forwarders: borrowed.technical.hf.10.4.python-application-runtime",
         "forwarders: borrowed.technical.hf.10.4.kv-store-database-engine"
       ],
       "reviews": [
-        "2026-11-02",
-        "2026-11-14"
+        "2026-11-02"
       ],
       "claimReferences": [
         {
@@ -7528,10 +8014,6 @@ window.VersionCompassSources = {
         {
           "path": "guidance: guidance.exactReleases.relationships.9",
           "section": "10.4 TLS 1.3 and legacy TLS availability; 10.4.2/10.4.3 UF warning; maintenance release headings"
-        },
-        {
-          "path": "forwarders: forwarders.claimSources.maintenance.10.4",
-          "section": "What's new in 10.4.2, 10.4.3, 10.4.4 and 10.4.5"
         },
         {
           "path": "forwarders: borrowed.technical.hf.10.4.python-application-runtime",
@@ -7592,7 +8074,7 @@ window.VersionCompassSources = {
         "release.enterprise.releasesData.10.4.technicalChanges.4.source"
       ],
       "reviews": [],
-      "usage": "In use",
+      "usage": "Retired",
       "reviewed": null,
       "status": "Review date unknown",
       "firstRecorded": "2026-11-14",
@@ -7605,6 +8087,10 @@ window.VersionCompassSources = {
         {
           "date": "2026-11-14",
           "event": "First recorded in source register; earlier usage date not established"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "No longer cited in the maintained datasets"
         }
       ]
     },
@@ -7682,6 +8168,46 @@ window.VersionCompassSources = {
       "events": [
         {
           "date": "2026-11-24",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/known-issues-for-this-release/known-issues/splunk-enterprise-10.6.0-known-issues",
+      "title": "Splunk Universal Forwarder 10.6 acknowledgement issue and correction",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.guidance.sources.uf106FamilyAck.url",
+        "guidance: guidance.exactReleases.claims.21.assessments.0",
+        "guidance: guidance.exactReleases.claims.22.assessments.0"
+      ],
+      "reviews": [
+        "2026-12-07"
+      ],
+      "claimReferences": [
+        {
+          "path": "guidance: guidance.exactReleases.claims.21.assessments.0",
+          "section": "Important Universal Forwarder 10.6.0 acknowledgement warning"
+        },
+        {
+          "path": "guidance: guidance.exactReleases.claims.22.assessments.0",
+          "section": "Important Universal Forwarder 10.6.0 acknowledgement warning"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-07",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-08",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-08",
           "event": "First recorded in source register; earlier usage date not established"
         }
       ]
@@ -11337,7 +11863,7 @@ window.VersionCompassSources = {
         "Release guide"
       ],
       "references": [
-        "release.cloud.releasesData.10.8.technicalChanges.1.source"
+        "release.cloud.releasesData.10.8.technicalChanges.2.source"
       ],
       "reviews": [],
       "usage": "In use",
@@ -11626,14 +12152,14 @@ window.VersionCompassSources = {
       ],
       "reviews": [],
       "usage": "In use",
-      "reviewed": "2026-11-24",
+      "reviewed": "2026-12-01",
       "status": "Reviewed",
       "firstRecorded": "2026-11-08",
       "firstUsed": null,
       "outdatedAsOf": null,
       "reason": "Splunkbase compatibility is kept separate from exact customer-managed patch pairing and Splunk-managed Cloud availability.",
       "section": "Public appDetails.releases entry for 5.0.3; versionCompatibility",
-      "verificationScope": "The exact 5.0.3 package entry lists platform lines 10.2, 10.3, 10.4, 10.5, 10.6, 10.7 and 10.8. The November 8 review recorded 10.2–10.7. The date the 10.8 listing was added is unknown. Exact customer-managed patch pairing, managed stack rollout and authorization remain separate.",
+      "verificationScope": "On December 1, the ITSI 5.0.3 package entry listed platform lines 10.4, 10.5, 10.6, 10.7 and 10.8. The November 25 capture also listed 10.2 and 10.3, and the November 8 review recorded 10.2–10.7. The date of the listing change is unknown. Confirm exact customer-managed patch pairing, managed stack rollout and authorization separately.",
       "events": [
         {
           "date": "2026-11-08",
@@ -11642,6 +12168,10 @@ window.VersionCompassSources = {
         {
           "date": "2026-11-24",
           "event": "Review status updated: Reviewed · 2026-11-24"
+        },
+        {
+          "date": "2026-12-01",
+          "event": "Review status updated: Reviewed · 2026-12-01"
         }
       ]
     },
@@ -12250,6 +12780,43 @@ window.VersionCompassSources = {
       "events": [
         {
           "date": "2026-11-24",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://www.splunk.com/en_us/download/previous-releases.html",
+      "title": "previous releases.html",
+      "areas": [
+        "Release guide",
+        "Splunk Forwarders"
+      ],
+      "references": [
+        "release.enterprise.releasesData.10.4.technicalChanges.4.source",
+        "forwarders.sources.maintenance.url",
+        "forwarders: forwarders.claimSources.maintenance.10.4"
+      ],
+      "reviews": [
+        "2026-12-08"
+      ],
+      "claimReferences": [
+        {
+          "path": "forwarders: forwarders.claimSources.maintenance.10.4",
+          "section": "Splunk Enterprise 10.4.6 package, build 9074c80013a8"
+        }
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-08",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-08",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-08",
           "event": "First recorded in source register; earlier usage date not established"
         }
       ]

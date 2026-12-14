@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "findingId": "vci-es-soc-analyst-version-floor",
+  "revision": 1,
+  "recordedAt": "2026-12-03T12:38:37.052Z",
+  "assessmentId": "vcia-csp-20261203-bdbe21d4-12",
+  "assessedAt": "2026-12-03T10:06:54.550Z",
+  "originalAssessedAt": "2026-12-03T10:06:54.550303Z",
+  "outcome": "still-present",
+  "rationale": "The aggregate Cloud floor is ES 8.6+; current task and historical prerequisites say 8.7+. Independently reviewed as supporting scope, behind the pending ES append.",
+  "reviewedScope": {
+    "products": [
+      "advisor.soc-workflow"
+    ],
+    "versions": null,
+    "editions": null,
+    "deployments": null,
+    "regions": null,
+    "audiences": null,
+    "exclusions": [
+      "Scope stays with the named release and deployment. No tenant eligibility, unstated region, undocumented pairing or offering authorization is established."
+    ]
+  },
+  "comparedAssessmentIds": [
+    "vcia-es-20261203-5fa13d79-7"
+  ],
+  "remainingConcerns": [
+    "The version-floor discrepancy remains unresolved. Review the exact offering and task prerequisites with ES Editions Watch and CSP FedRAMP Watch by December 4. This delayed feed integration adds no fresh source review, tenant pairing or Site delivery."
+  ],
+  "evidence": [
+    {
+      "evidenceId": "vcia-csp-20261203-bdbe21d4-12-0",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+      "section": "Agent and component edition notes; compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, AI SOC Analyst, Malware/Phishing and SOP agents; agentic chat model note",
+      "statement": "The aggregate Cloud floor is ES 8.6+; current task and historical prerequisites say 8.7+. Independently reviewed as supporting scope, behind the pending ES append.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-12-03T10:04:46.461Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "89d7d86c8bfd34fd30978242ad3957f84fa9cfd43deb57d5d4b6188863661e5b",
+        "qualification": "Original CSP December 3 source retrieval; append clock is separate from original assessment."
+      }
+    },
+    {
+      "evidenceId": "vcia-csp-20261203-bdbe21d4-12-1",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.7/ai-assistant-in-security-and-agentic-capabilities/setting-up-the-ai-soc-analyst-agentic-workflow-in-splunk-enterprise-security",
+      "section": "Cloud prerequisites; existing-finding and per-detection/per-tenant limits; model, connector, action and asset-role permissions",
+      "statement": "The historical ES 8.7 task documents a Cloud ES 8.7+ prerequisite; preserve that historical scope.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-12-03T10:04:50.399Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "b1afc71f62f9928c79f8e1cfa08c20e16e56cf67ebb0f78c897d87d429154353",
+        "qualification": "Original CSP December 3 source retrieval; append clock is separate from original assessment."
+      }
+    },
+    {
+      "evidenceId": "vcia-csp-20261203-bdbe21d4-12-2",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security",
+      "section": "Cloud and CMP prerequisites; existing-finding and per-detection/per-tenant limits; frontier-model, connector, action and asset-role permissions",
+      "statement": "The current ES 8.8 task documents a Cloud ES 8.7+ prerequisite; the aggregate 8.6+ floor remains in conflict.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-12-03T10:04:46.665Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "847245378b637bb6dc9cbca975a587846d4a759cb8a303db6fe733cf2c0316f1",
+        "qualification": "Original CSP December 3 source retrieval; append clock is separate from original assessment."
+      }
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/d1e5aebd896bb1c0a2aab4a6c5c6aa80d810c759/docs/audits/2026-12-03-csp-fedramp-watch-review-2210139477858-sources.json",
+      "pointer": "/issueObservations/11",
+      "originalLabel": "still-present"
+    }
+  ]
+}

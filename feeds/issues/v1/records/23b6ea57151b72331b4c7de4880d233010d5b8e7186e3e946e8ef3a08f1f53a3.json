@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0.0",
+  "synthetic": false,
+  "findingId": "vci-soar-cloud-88-intermittent-blank-pdf",
+  "revision": 1,
+  "kind": "finding",
+  "recordedAt": "2026-11-30T08:14:15.699Z",
+  "title": "SOAR Cloud 8.8 report can print a blank body",
+  "concernType": "suspected-error",
+  "problem": "The November 30 apex SOAR Cloud 8.8 query produced a one-page PDF containing only the footer. The paired www report passed. A November 24 review observed the printed-answer failure on www. The recurrence is scoped to these verified observations.",
+  "scope": {
+    "products": [
+      "VersionCompass SOAR Cloud release report"
+    ],
+    "versions": [
+      "content-e96a4c0be4c76109ea283ebc"
+    ],
+    "editions": null,
+    "deployments": [
+      "Native Chromium PDF on both public domains, with failures on separate dates"
+    ],
+    "regions": null,
+    "audiences": null,
+    "exclusions": [
+      "Root cause and failure rate are unverified. No conclusion about Splunk SOAR availability follows."
+    ]
+  },
+  "scopeComparison": "The same November 30 content revision produced a complete PDF on www and a footer-only PDF on the apex in one artifact. The November 24 event was a separate dated observation.",
+  "impact": {
+    "customerScenario": "Save the SOAR Cloud 8.8 comparison as a printed PDF.",
+    "consequence": "The affected PDF omits the release answer and citation.",
+    "level": "unknown"
+  },
+  "confidence": {
+    "level": "high",
+    "rationale": "The original failed PDF was retained and inspected and the paired www result passed. The frequency and root cause remain open."
+  },
+  "claimIds": [
+    "release-guide.soar"
+  ],
+  "evidence": [
+    {
+      "evidenceId": "release-20261130-soar-cloud-blank-pdf",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/actions/runs/46378213065/artifacts/15357162923",
+      "section": "failed-reports/versioncompass.com/soar-cloud-88.pdf",
+      "statement": "The original native PDF is a one-page file with the footer and no report body.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-11-30T08:08:37.548Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "07a33974887d93d9752234a4f526fca9165d2b86d7a16f612c4476693d3af18a",
+        "qualification": "SHA-256 of the retained actual native PDF."
+      },
+      "qualification": "One failed render at the recorded public revision. The paired host passed."
+    },
+    {
+      "evidenceId": "release-20261124-soar-cloud-pdf",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/pull/300",
+      "section": "November 24 evening review, final-head public reader artifact",
+      "statement": "The prior scoped review recorded the missing printed answer on the www route.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-11-30",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "unavailable",
+        "value": null,
+        "qualification": "The historical PR remains a locator. The baseline failure and actual November 30 PDF are separately retained."
+      }
+    },
+    {
+      "evidenceId": "release-20261130-soar-cloud-www-pdf",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/actions/runs/46378213065/artifacts/15357162923",
+      "section": "readers.json, www SOAR Cloud 8.8 route",
+      "statement": "The paired www result passed on screen, in the reopened HTML and in the native PDF at the same content revision.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-11-30T08:05:59.419Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "018a637fc40427ca664f636202cb4a61d9df30b74f133160b53f7f4daf122228",
+        "qualification": "SHA-256 of the passing printed report as retained in the owner check."
+      }
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/26894792c826d84a33c6c98ebd9d52219d3598d3/docs/audits/2026-11-30-version-release-watch-review-58556494033816-sources.json",
+      "pointer": "/ownerReaderArtifact/0/releaseRouteFailures/0",
+      "originalLabel": "blank-public-pdf"
+    }
+  ],
+  "lifecycle": {
+    "disposition": "active",
+    "reason": "Version Release Watch will reproduce the registered question on both public domains and assess print readiness by December 1. The 09:00 Eastern steward selects any validated release."
+  },
+  "relationships": {
+    "related": [],
+    "supersedes": [],
+    "supersededBy": [],
+    "mergedInto": []
+  }
+}

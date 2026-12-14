@@ -1,0 +1,851 @@
+{
+  "attempt": {
+    "taskId": "6aa953b3525c81918e61d1584274573e",
+    "schedulerRunId": "dc2b1fc2-24b4-8332-ba47-d0d78bcb4a32",
+    "scheduledFor": "2026-12-03T11:15:00Z",
+    "startedAt": "2026-12-03T11:33:38.156997Z",
+    "completedAt": null
+  },
+  "ownerReaderResult": {
+    "origin": "https://www.versioncompass.com",
+    "revision": "content-57418a2d911c81a785d494ba",
+    "digest": "a8c3df1dd67fe41f3bd2d767c2ffedd05e292859446ea9709c655d05e0b28e41",
+    "checkedAt": "2026-12-03T11:56:55.604Z",
+    "checks": [
+      {
+        "routeId": "prep11",
+        "sections": [
+          "prep11.discovery",
+          "prep11.operator",
+          "prep11.architecture",
+          "prep11.app-delivery",
+          "prep11.workload",
+          "prep11.cloud-option",
+          "prep11.context-versioning",
+          "prep11.context-ai"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "prep11.discovery",
+            "question": "Does this guide establish an official Enterprise 11.x release date or upgrade path?",
+            "routeId": "prep11",
+            "region": ".prep11-status",
+            "sourceId": "prep11enterprise",
+            "answer": "Release timing, deployment requirements and migration paths remain unconfirmed here.",
+            "claimIds": [
+              "prep11.release-scope"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6"
+          },
+          {
+            "capabilityId": "prep11.operator",
+            "question": "What exact Enterprise and Kubernetes versions does the 3.2.0 matrix list, and do the sources agree?",
+            "routeId": "prep11",
+            "region": "#prep11-operator-baseline",
+            "sourceId": "prep11operator",
+            "answer": "The 3.2 help matrix lists Kubernetes 1.32–1.37 and Enterprise 10.0.12–10.6.0.",
+            "claimIds": [
+              "prep11-operator-baseline"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/splunk-operator-for-kubernetes-guide/3.2/splunk-operator-for-kubernetes-overview/splunk-operator-compatibility-matrix"
+          },
+          {
+            "capabilityId": "prep11.architecture",
+            "question": "Can I treat a distributed non-clustered layout as resilient in a current Operator deployment?",
+            "routeId": "prep11",
+            "region": "#prep11-architecture-baseline",
+            "sourceId": "prep11architecture",
+            "answer": "It discourages distributed non-clustered deployments",
+            "claimIds": [
+              "prep11-architecture-baseline"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes"
+          },
+          {
+            "capabilityId": "prep11.app-delivery",
+            "question": "Does deploying an app through the Operator establish 11.x premium-app compatibility?",
+            "routeId": "prep11",
+            "region": "#prep11-app-delivery",
+            "sourceId": "prep11architecture",
+            "answer": "separate considerations for premium apps",
+            "claimIds": [
+              "prep11-app-delivery"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes"
+          },
+          {
+            "capabilityId": "prep11.workload",
+            "question": "Can I use workload pools and placement rules in Basic mode on Enterprise 10.6 Kubernetes?",
+            "routeId": "prep11",
+            "region": "#prep11-workload-baseline",
+            "sourceId": "prep11workload",
+            "answer": "Basic mode supports admission rules only.",
+            "claimIds": [
+              "prep11-workload-baseline"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/administer/manage-workloads/10.6/use-workload-management-on-kubernetes"
+          },
+          {
+            "capabilityId": "prep11.cloud-option",
+            "question": "Which operating-model plans should I prepare if I consider a managed Cloud migration?",
+            "routeId": "prep11",
+            "region": "#prep11-cloud-option",
+            "sourceId": "prep11migration",
+            "answer": "Cloud is a separate migration program.",
+            "claimIds": [
+              "prep11-cloud-option"
+            ],
+            "sourceUrl": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Readiness"
+          },
+          {
+            "capabilityId": "prep11.context-versioning",
+            "question": "How should integrations distinguish Enterprise from Cloud starting with 10.6?",
+            "routeId": "prep11",
+            "region": "#prep11-update-list",
+            "sourceId": "prep11platformnews",
+            "answer": "use supported product-identification methods",
+            "claimIds": [
+              "prep11-news-versioning"
+            ],
+            "sourceUrl": "https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html"
+          },
+          {
+            "capabilityId": "prep11.context-ai",
+            "question": "Did the September Cisco AI POD announcement define the Enterprise 11.x architecture?",
+            "routeId": "prep11",
+            "region": "#prep11-update-list",
+            "sourceId": "prep11ainews",
+            "answer": "AI Assistant as available and Agent Launchpad as coming later in 2026.",
+            "claimIds": [
+              "prep11-news-selfmanaged-ai"
+            ],
+            "sourceUrl": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-delivers-trusted-ai-at-scale-through-new-splunk-advancements.html"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:52:57.331Z",
+        "htmlSha256": "6b3dceed82977497038486a99e2f53b9a9e8b8005e970e59fe6694d4f37a4f33",
+        "pdfSha256": "c584413f247bf9c7133b9e9a839d06e7ec93ed178906a99536914c18ed752411",
+        "status": "passed"
+      },
+      {
+        "routeId": "advisor-agent-gap",
+        "sections": [
+          "advisor.agent-mode"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "advisor.agent-mode",
+            "question": "What must the administrator confirm before enabling Agent Mode?",
+            "routeId": "advisor-agent-gap",
+            "region": ".advisor-brief-section",
+            "sourceId": "aiSaiaModelRuntime",
+            "answer": "Model Runtime and administrator enablement still need confirmation.",
+            "claimIds": [
+              "ai-saia-agent"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:53:10.141Z",
+        "htmlSha256": "8fa8af2c7829d8498d954dc7499f8f8d79732319564f8cbc1d27e9e0656b1b6d",
+        "pdfSha256": "c97ddc81c74dc369286b273aceb8d0a6ff6d2a98467486fd06a988579b50c299",
+        "status": "passed"
+      },
+      {
+        "routeId": "advisor-prerequisites",
+        "sections": [
+          "advisor.itsi-versions"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "advisor.itsi-versions",
+            "question": "Does the base assistant service region establish ITSI subagent availability?",
+            "routeId": "advisor-prerequisites",
+            "region": ".advisor-brief-section",
+            "sourceId": "aiSaiaInstall",
+            "answer": "A listed base-assistant service region cannot establish ITSI subagent availability.",
+            "claimIds": [
+              "ai-itsi-subagent"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:53:24.876Z",
+        "htmlSha256": "289fafdc5f6324edb14456b71ea110ab4d456f2339a70831b636ccd0ea32e1d9",
+        "pdfSha256": "46bbc5d97c176b546c8ebd0a7285ce4a142b372e18d121be2e1f4282187951d2",
+        "status": "passed"
+      },
+      {
+        "routeId": "exact-cross-line",
+        "sections": [
+          "exact.identity"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "exact.identity",
+            "question": "Does ordering Enterprise 9.4.16 before 10.4.3 establish applicability or a supported upgrade?",
+            "routeId": "exact-cross-line",
+            "region": "#exact-results",
+            "sourceId": "exact94",
+            "answer": "No applicability was inferred from release ordering.",
+            "claimIds": [
+              "exact-release-catalog",
+              "exact-ordering-and-backport"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/whats-new/welcome-to-splunk-enterprise-9.4"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:53:33.239Z",
+        "htmlSha256": "a10380a96d1231a15f4eaafb71cf47a645d70633dc30e7ab0df15965e3dd0b18",
+        "pdfSha256": "3d6c6d729c9f2a01765745995765d107866294d317fddb895cd3fead6c289f12",
+        "status": "passed"
+      },
+      {
+        "routeId": "exact-docs",
+        "sections": [
+          "exact.capabilities"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "exact.capabilities",
+            "question": "When does an unset deployment-app filter default change, and does the later documentation correction change that date?",
+            "routeId": "exact-docs",
+            "region": "#exact-results",
+            "sourceId": "exact94",
+            "answer": "The implicit app-level filterType default changes to whitelist in 9.4.3 when it is not set.",
+            "claimIds": [
+              "filter-before",
+              "filter-after",
+              "filter-documentation-correction"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/whats-new/welcome-to-splunk-enterprise-9.4"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:53:41.677Z",
+        "htmlSha256": "6d0cb85ba775e67d8cbee4e501a3b09705f84465065dad007d8f67fd0208803d",
+        "pdfSha256": "310495e245ed40ec2e5572f12c8bec6f1d02b2bd5f45204ae1f9a515ea868845",
+        "status": "passed"
+      },
+      {
+        "routeId": "exact-backport",
+        "sections": [
+          "exact.branch-security"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "exact.branch-security",
+            "question": "Which patch remediates the named Splunk Web advisory on each Enterprise branch?",
+            "routeId": "exact-backport",
+            "region": "#exact-results",
+            "sourceId": "exactSecurity",
+            "answer": "The advisory lists this exact branch release as fixed for the assessed CVE.",
+            "claimIds": [
+              "web-affected-9.4",
+              "web-fixed-9.4",
+              "web-affected-10.4",
+              "web-fixed-10.4"
+            ],
+            "sourceUrl": "https://advisory.splunk.com/advisories/SVD-2026-1007"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:53:54.803Z",
+        "htmlSha256": "b2639a03a81601d39f9872514352059816b4ff9aaf884ed6a4387825a4df76ba",
+        "pdfSha256": "fa57065bbab6ac248d7ead79157e39464d71dbb8fa5ffbd1a9229e5fe0fa6e2e",
+        "status": "passed"
+      },
+      {
+        "routeId": "exact-uf",
+        "sections": [
+          "exact.uf-useack"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "exact.uf-useack",
+            "question": "When does UF 10.4.2 forwarding stall, and which patch fixes it?",
+            "routeId": "exact-uf",
+            "region": "#exact-results",
+            "sourceId": "exactUF",
+            "answer": "UF 10.4.2 forwarding can stall with useACK enabled on a receiving heavy forwarder or indexer.",
+            "claimIds": [
+              "uf-regressed",
+              "uf-fixed"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:54:03.111Z",
+        "htmlSha256": "3b57f8e2a1e82d0d6300ef9753bedca4fd0783a7bc9eb84e459ab309717ff2c3",
+        "pdfSha256": "0734531bab7c4ac8bfa6d56b2b8e84132e10a8d25cc654d052f42ce5071cc52f",
+        "status": "passed"
+      },
+      {
+        "routeId": "exact-conflict",
+        "sections": [
+          "exact.uncertainty-parity"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "exact.uncertainty-parity",
+            "question": "Can I rely on TLS 1.0 or 1.1 after upgrading Enterprise to 10.4?",
+            "routeId": "exact-conflict",
+            "region": "#exact-results",
+            "sourceId": "exactUpgrade",
+            "answer": "The upgrade guide says TLS 1.0/1.1 support is completely removed in 10.4.",
+            "claimIds": [
+              "tls-removed",
+              "exact-evidence-boundary"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/administer/install-and-upgrade/10.4/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.4-read-this-first"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:54:14.802Z",
+        "htmlSha256": "8ec852e5ae99b7dfa7f7d6dd12687fa30c54928d32824c1a5ad8d553d18a1d2a",
+        "pdfSha256": "d1f728584e52a42e9da970ea1a500bb8afbe270740724b14ce37826c9f1db435",
+        "status": "passed"
+      },
+      {
+        "routeId": "ai-overview",
+        "sections": [
+          "ai.discovery"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "ai.discovery",
+            "question": "Which official ES 8.8 AI capability is Controlled Availability, and are all operation and availability questions answered?",
+            "routeId": "ai-overview",
+            "region": "#ai-es-soc",
+            "sourceId": "aiEsAgents88",
+            "answer": "Autonomous Response Controlled Availability",
+            "claimIds": [
+              "ai-availability-backlog"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:54:22.398Z",
+        "htmlSha256": "57953b49404b5643da8c358ed06ba2e1b6a91a9946ca804f2479d2ad5d0b6653",
+        "pdfSha256": "bf3e4c089a6d0af7fe69f9807ba917d4e870db810498cc20712a628f3ea91c31",
+        "status": "passed"
+      },
+      {
+        "routeId": "ai-itsi",
+        "sections": [
+          "ai.saia-itsi"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "ai.saia-itsi",
+            "question": "What exact versions do I need for the ITSI subagent, and does the SAIA Cloud Connected installer establish Agent Mode readiness?",
+            "routeId": "ai-itsi",
+            "region": "#ai-itsi-subagent",
+            "sourceId": "aiSaiaAbout",
+            "answer": "ITSI 5.0.0+, SAIA 2.2.0+, Splunk MCP Server 1.2.1+.",
+            "claimIds": [
+              "ai-saia-spl",
+              "ai-saia-agent",
+              "ai-itsi-subagent"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:54:30.411Z",
+        "htmlSha256": "7ac9e50df798b24a9bdd0d4c4416822225390faf24e7e3baae1352f7980ef7a1",
+        "pdfSha256": "7c8e985b935d94067ba542c0d92250dca7038f1c2cc9e2c8232a39b05c104d25",
+        "status": "passed"
+      },
+      {
+        "routeId": "ai-observability-assistant",
+        "sections": [
+          "ai.observability-capabilities"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "ai.observability-capabilities",
+            "question": "Can I assume every AI Assistant thread can be resumed, or that any custom metric can trigger troubleshooting?",
+            "routeId": "ai-observability-assistant",
+            "region": "#ai-observability-assistant",
+            "sourceId": "aiObsAssistant",
+            "answer": "resumable threads and PDF download",
+            "claimIds": [
+              "ai-observability-assistant"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:54:37.909Z",
+        "htmlSha256": "8f93bbc252c0ac7eaba058438999bbdd0be7f3572b5557400c6cc9f2658bb90a",
+        "pdfSha256": "881cf913415aec515e6f1e4fd731485de65aa45cc4c416abc7d47953fcbed966",
+        "status": "passed"
+      },
+      {
+        "routeId": "ai-observability-rca",
+        "sections": [
+          "ai.observability-capabilities"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "ai.observability-capabilities",
+            "question": "Can I assume every AI Assistant thread can be resumed, or that any custom metric can trigger troubleshooting?",
+            "routeId": "ai-observability-rca",
+            "region": "#ai-observability-rca",
+            "answer": "custom metrics can contribute useful evidence",
+            "sourceId": "aiObsRca",
+            "claimIds": [
+              "ai-observability-rca"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:54:51.549Z",
+        "htmlSha256": "2c3c059fada7135034f7a6a1b77e822aefd771b95127638b9a26aad0d3391722",
+        "pdfSha256": "8f04174c8846eb6fd391d16b856be00a7068b4fb929b1396ed1f5f5830fc9bd6",
+        "status": "passed"
+      },
+      {
+        "routeId": "enterprise",
+        "sections": [
+          "release-guide.enterprise",
+          "release-guide.enterprise",
+          "release-guide.enterprise",
+          "release-guide.enterprise"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "release-guide.enterprise",
+            "question": "What changes for inventory tools that parse Enterprise version identifiers?",
+            "routeId": "enterprise",
+            "region": ".benefit-card",
+            "sourceId": "enterprise106Notes",
+            "answer": "Accommodate the new four-segment version format in inventory, automation, and policy logic.",
+            "claimIds": [
+              "release-guide.enterprise"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6"
+          },
+          {
+            "capabilityId": "release-guide.enterprise",
+            "question": "What exact Enterprise maintenance package and build are listed in the public download selector?",
+            "routeId": "enterprise",
+            "region": "#readiness-list",
+            "sourceId": "enterprise106Notes",
+            "answer": "the Enterprise download page lists 10.6.2.5 build b07ce3b48d58",
+            "claimIds": [
+              "release-guide.enterprise"
+            ],
+            "additionalCitationUrls": [
+              "https://www.splunk.com/en_us/download/splunk-enterprise.html?locale=en_us"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6"
+          },
+          {
+            "capabilityId": "release-guide.enterprise",
+            "question": "Which documented Enterprise 10.6.2 forwarding issue is in the last-confirmed evidence?",
+            "routeId": "enterprise",
+            "region": "#technical-content",
+            "sourceId": "enterprise106Notes",
+            "answer": "Splunk lists SPL-312665, SPL-312663 and SPL-312664 together in the 10.6.2 fixed-issues table.",
+            "claimIds": [
+              "release-guide.enterprise"
+            ],
+            "additionalCitationUrls": [
+              "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/fixed-issues/fixed-issues/splunk-enterprise-10.6.2-fixed-issues"
+            ],
+            "issueTable": {
+              "id": "enterprise-fixed",
+              "release": "10.6.2",
+              "widget": "JIRA:SPL-10.6.2.x-changelog"
+            },
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6"
+          },
+          {
+            "capabilityId": "release-guide.enterprise",
+            "question": "Which Windows Python issue is listed in the guide’s last-confirmed release evidence?",
+            "routeId": "enterprise",
+            "region": "#technical-content",
+            "sourceId": "enterprise106Notes",
+            "answer": "Splunk lists SPL-313522 for an ASN.1 decoding error with OpenSSL 3 on Windows.",
+            "claimIds": [
+              "release-guide.enterprise"
+            ],
+            "additionalCitationUrls": [
+              "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/known-issues-for-this-release/known-issues/splunk-enterprise-10.6.2-known-issues"
+            ],
+            "issueTable": {
+              "id": "enterprise-known",
+              "release": "10.6.2",
+              "widget": "JIRA:SPL-10.6.2.x-knownissues"
+            },
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:55:09.627Z",
+        "htmlSha256": "347d7c8513131b772d60715dbd8d8f7b32b9af54161550ef19bcb45a6e527e2c",
+        "pdfSha256": "4da124cd0c161414217ba272383ba992d964a0ff54d61ace0c9c1f8fd485d693",
+        "status": "passed"
+      },
+      {
+        "routeId": "cloud-108-service-table",
+        "sections": [
+          "release-guide.cloud",
+          "release-guide.cloud",
+          "release-guide.cloud"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "release-guide.cloud",
+            "question": "Does the Cloud 10.8 milestone mean my stack already runs 10.8 and ES 8.8?",
+            "routeId": "cloud-108-service-table",
+            "region": "#technical-content",
+            "sourceId": "service107",
+            "answer": "Service Details lists Cloud Platform 10.7 with ES 8.7 and ITSI 5.0.",
+            "claimIds": [
+              "release-guide.cloud"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details"
+          },
+          {
+            "capabilityId": "release-guide.cloud",
+            "question": "Which quarterly Cloud issue can affect federated searches, and what does the guide tell affected customers to do?",
+            "routeId": "cloud-108-service-table",
+            "region": "#technical-content",
+            "sourceId": "service107",
+            "additionalCitationUrls": [
+              "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.8/splunk-cloud-platform-release-notes/known-and-fixed-issues-for-splunk-cloud-platform"
+            ],
+            "answer": "SPL-313801 documents a missing full knowledge bundle on some deployments.",
+            "reportAnswer": "Contact Splunk Support with SPL-313801 if the documented conditions match.",
+            "claimIds": [
+              "release-guide.cloud"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details"
+          },
+          {
+            "capabilityId": "release-guide.cloud",
+            "question": "Which search condition applies to the quarterly Cloud issue?",
+            "routeId": "cloud-108-service-table",
+            "region": "#technical-content",
+            "sourceId": "service107",
+            "answer": "Federated searches of third-party data that depend on search-time field extractions can fail or return incomplete results.",
+            "claimIds": [
+              "release-guide.cloud"
+            ],
+            "additionalCitationUrls": [
+              "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.8/splunk-cloud-platform-release-notes/known-and-fixed-issues-for-splunk-cloud-platform"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:55:24.978Z",
+        "htmlSha256": "c00021d0e4bdf06edbe5fc2d417942b3e535224413cd4f3380fb0bbd51725273",
+        "pdfSha256": "b4ebf634fdc9911d410c73fe3fa0dca6527c8e675e4fd9002f33d5eecae7d155",
+        "status": "passed"
+      },
+      {
+        "routeId": "migration",
+        "sections": [
+          "release-guide.enterprise-to-cloud"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "release-guide.enterprise-to-cloud",
+            "question": "What does the guide ask me to do with SCMA when planning a migration?",
+            "routeId": "migration",
+            "region": "#readiness-list",
+            "sourceId": "scma",
+            "answer": "Run the Cloud Migration Assessment App",
+            "claimIds": [
+              "release-guide.enterprise-to-cloud"
+            ],
+            "sourceUrl": "https://splunkbase.splunk.com/app/4974"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:55:36.505Z",
+        "htmlSha256": "292de5c6b91143c0fd7c3a5f3edd9a40a86c58ebb07acdb947982c29b1a5f0d7",
+        "pdfSha256": "16eaf9b821e6567b3f0b4694a9f9bf45d44f6685254498e8e8b92fca5bf2f3b7",
+        "status": "passed"
+      },
+      {
+        "routeId": "es-88-controlled-availability-enterprise",
+        "sections": [
+          "release-guide.es",
+          "release-guide.es",
+          "release-guide.es"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "release-guide.es",
+            "question": "Does Enterprise 10.6.1.1 list ES 8.8.x, and can the generic 10.6 selector establish that pairing?",
+            "routeId": "es-88-controlled-availability-enterprise",
+            "region": "#breaking-list",
+            "sourceId": "esCompatibility",
+            "answer": "Its exact Enterprise 10.6.1.1 row lists 8.8.x",
+            "claimIds": [
+              "release-guide.es"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix"
+          },
+          {
+            "capabilityId": "release-guide.es",
+            "question": "Which exact 8.8.0 fixes does the published ES guide list?",
+            "routeId": "es-88-controlled-availability-enterprise",
+            "region": "#readiness-list",
+            "sourceId": "rn88",
+            "answer": "Splunk lists BLUERIDGE-26142 for adding a search to a response plan task and ARI-619 for the world-map watermark in Entity Analysis.",
+            "claimIds": [
+              "release-guide.es"
+            ],
+            "additionalCitationUrls": [
+              "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/fixed-issues"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security"
+          },
+          {
+            "capabilityId": "release-guide.es",
+            "question": "What does the guide say about the itemized ES 8.8.0 known-issue coverage?",
+            "routeId": "es-88-controlled-availability-enterprise",
+            "region": "#breaking-list",
+            "sourceId": "rn88",
+            "answer": "The public article yielded no itemized known issues on November 24. Issue coverage remains unknown.",
+            "claimIds": [
+              "release-guide.es"
+            ],
+            "additionalCitationUrls": [
+              "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/known-issues"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:55:53.630Z",
+        "htmlSha256": "69e3298680bec32872c24010a6068ae4e19038b37f403daa4c6f6a65e90eba91",
+        "pdfSha256": "6028cd6dd0000650ccecf5313c6147fcc037c9d0905f18f001be8391d7c64219",
+        "status": "passed"
+      },
+      {
+        "routeId": "itsi-503-enterprise-102-scope",
+        "sections": [
+          "release-guide.itsi",
+          "release-guide.itsi"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "release-guide.itsi",
+            "question": "Which platform lines does Splunkbase list for ITSI 5.0.3, and is an exact 10.2 pairing established?",
+            "routeId": "itsi-503-enterprise-102-scope",
+            "region": "#readiness-list",
+            "sourceId": "itsiPackage",
+            "answer": "Splunkbase currently lists platform lines 10.4, 10.5, 10.6, 10.7 and 10.8 for the ITSI 5.0.3 package.",
+            "claimIds": [
+              "release-guide.itsi"
+            ],
+            "reportAnswer": "Splunkbase currently lists platform lines 10.4, 10.5, 10.6, 10.7 and 10.8 for the ITSI 5.0.3 package. The November 25 capture of this same package recorded the broader listing: “Splunkbase lists platform lines 10.2, 10.3, 10.4, 10.5, 10.6, 10.7 and 10.8 for the 5.0.3 package.” Splunk Help lists ITSI 5.0 on Enterprise 10.2.x without a patch range. Confirm the exact pairing and the managed Cloud stack separately.",
+            "additionalCitationUrls": [
+              "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix"
+            ],
+            "sourceUrl": "https://splunkbase.splunk.com/app/1841"
+          },
+          {
+            "capabilityId": "release-guide.itsi",
+            "question": "What does the opening assessment say about the exact ITSI 5.0.3 pairing on Enterprise 10.2?",
+            "routeId": "itsi-503-enterprise-102-scope",
+            "region": "#compatibility-gate",
+            "sourceId": "itsiPackage",
+            "answer": "Splunkbase currently lists platform lines 10.4, 10.5, 10.6, 10.7 and 10.8 for the ITSI 5.0.3 package. The November 25 capture also listed 10.2 and 10.3. Splunk Help lists ITSI 5.0 for Enterprise 10.2.x without an explicit 5.0.x range. Confirm the exact app and Enterprise patches before relying on this pairing.",
+            "additionalCitationUrls": [
+              "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix"
+            ],
+            "claimIds": [
+              "release-guide.itsi"
+            ],
+            "sourceUrl": "https://splunkbase.splunk.com/app/1841"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:56:04.076Z",
+        "htmlSha256": "3fe6b15e3e2f25386356561011722c113c208120c854016452bddcba2b313d92",
+        "pdfSha256": "e8101c9ef251b34fc1b4c16a9ce4b4df3fe8c6f7032afccea82a2b4458717450",
+        "status": "passed"
+      },
+      {
+        "routeId": "observability-november",
+        "sections": [
+          "release-guide.observability",
+          "release-guide.observability",
+          "release-guide.observability"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "release-guide.observability",
+            "question": "Should a November SaaS feature be treated as a Collector or language-agent upgrade?",
+            "routeId": "observability-november",
+            "region": "#readiness-list",
+            "sourceId": "collectorDocs",
+            "answer": "Inventory collectors and instrumentation",
+            "claimIds": [
+              "release-guide.observability"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-observability-cloud/manage-data/splunk-distribution-of-the-opentelemetry-collector/get-started-with-the-splunk-distribution-of-the-opentelemetry-collector"
+          },
+          {
+            "capabilityId": "release-guide.observability",
+            "question": "Which capabilities do both host-based editions include, and what does the announcement establish about tenant enablement?",
+            "routeId": "observability-november",
+            "region": "#benefit-grid",
+            "sourceId": "observabilityNotes",
+            "additionalCitationUrls": [
+              "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier"
+            ],
+            "answer": "Both host-based editions include Observability Logs, AI-assisted troubleshooting, and Agent Observability. Premier adds Database Monitoring, Secure Application, Synthetic Monitoring, RUM, Digital Experience Analytics, Business Journeys, and AI Agent Evaluation, with a higher monthly Agent Observability span allowance. Check the edition and contract for your organization. The edition announcement does not establish tenant enablement, realm availability, or an instrumentation upgrade. Splunk’s edition comparison also lists Remediation Agent for Premier.",
+            "reportAnswer": "The edition announcement does not establish tenant enablement, realm availability, or an instrumentation upgrade.",
+            "claimIds": [
+              "release-guide.observability"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/release-notes-overview"
+          },
+          {
+            "capabilityId": "release-guide.observability",
+            "question": "What does the host-based edition comparison include, and which tenant, realm and instrumentation limits remain?",
+            "routeId": "observability-november",
+            "region": "#benefit-grid",
+            "sourceId": "observabilityNotes",
+            "additionalCitationUrls": [
+              "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier"
+            ],
+            "answer": "Both host-based editions include Observability Logs, AI-assisted troubleshooting, and Agent Observability. Premier adds Database Monitoring, Secure Application, Synthetic Monitoring, RUM, Digital Experience Analytics, Business Journeys, and AI Agent Evaluation, with a higher monthly Agent Observability span allowance. Check the edition and contract for your organization. The edition announcement does not establish tenant enablement, realm availability, or an instrumentation upgrade. Splunk’s edition comparison also lists Remediation Agent for Premier.",
+            "claimIds": [
+              "release-guide.observability"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/release-notes-overview"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:56:14.366Z",
+        "htmlSha256": "fe425d50a78c526326a8ee3f4b18f0cb3a214bb6eeaa2495ddd0c5147216ebe7",
+        "pdfSha256": "5397428b0f6d464ffb49e43c3aabfcaf63cd724f1568c76cae6d6ca26d33ac7c",
+        "status": "passed"
+      },
+      {
+        "routeId": "soar-cloud-88",
+        "sections": [
+          "release-guide.soar"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "release-guide.soar",
+            "question": "When did Splunk document general availability for SOAR Cloud 8.8.0?",
+            "routeId": "soar-cloud-88",
+            "region": "#soar-cloud88-stage",
+            "sourceId": "cloud88Ga",
+            "answer": "November 4, 2026 General Availability for SOAR Cloud 8.8.0",
+            "claimIds": [
+              "release-guide.soar"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-soar/soar-cloud/release-notes/splunk-soar-cloud-release-notes/welcome-to-splunk-soar-cloud"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:56:25.883Z",
+        "htmlSha256": "04c292e567bb61ae7156a17d3e3a731b4f6e5c74d3b933d9767d18f599250c88",
+        "pdfSha256": "6c8af504bc39ab8900939875e50f20bbf7a4ec14fbd134710ab8eeaf71b6bc06",
+        "status": "passed"
+      },
+      {
+        "routeId": "uf-receiver-93",
+        "sections": [
+          "release-guide.universal-forwarder"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "release-guide.universal-forwarder",
+            "question": "Does the ordinary forwarder matrix establish an Enterprise 9.3 receiver for UF 10.6?",
+            "routeId": "uf-receiver-93",
+            "region": ".forwarder-compatibility",
+            "sourceId": "receiver",
+            "answer": "Its five receiver columns begin at 9.4.x.",
+            "claimIds": [
+              "release-guide.universal-forwarder"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/compatibility-between-forwarders-and-splunk-enterprise-indexers#ariaid-title2"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:56:34.401Z",
+        "htmlSha256": "9108a82eb491bf54056d7ecc8b13ba1070657c360eca6165dad58403174536c4",
+        "pdfSha256": "9b1d7f8deda28dde61a971fde0e96fc14ee622cbf3752bc82be6f004c356e972",
+        "status": "passed"
+      },
+      {
+        "routeId": "hf-hybrid",
+        "sections": [
+          "release-guide.heavy-forwarder"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "release-guide.heavy-forwarder",
+            "question": "Does a 10.6 hybrid heavy-forwarder route treat its Enterprise receiver and outbound Cloud service as the same compatibility decision?",
+            "routeId": "hf-hybrid",
+            "region": ".forwarder-compatibility",
+            "sourceId": "receiver",
+            "answer": "including intermediate forwarding tiers.",
+            "claimIds": [
+              "release-guide.heavy-forwarder"
+            ],
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/compatibility-between-forwarders-and-splunk-enterprise-indexers#ariaid-title2"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:56:42.205Z",
+        "htmlSha256": "a4c276484485bd1a5cee9fce21a6215140999c572065949d345aa91c98a28e79",
+        "pdfSha256": "6d0a0cdcdc25253890f845f6058810c2aa15292ee3adbd1099abdf7487b39c0b",
+        "status": "passed"
+      },
+      {
+        "routeId": "soar-cmp88-conditional-bridge",
+        "sections": [
+          "release-guide.soar",
+          "release-guide.soar"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "release-guide.soar",
+            "question": "How does the guide qualify the last-confirmed RabbitMQ cluster-bridge row?",
+            "routeId": "soar-cmp88-conditional-bridge",
+            "region": "#soar-cmp88-cluster-rabbitmq",
+            "sourceId": "on87",
+            "answer": "Splunk identifies PSAAS-37235 for affected on-premises clusters",
+            "claimIds": [
+              "release-guide.soar"
+            ],
+            "additionalCitationUrls": [
+              "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.8.0/splunk-soar-on-premises-release-notes/known-issues-for-splunk-soar-on-premises"
+            ],
+            "issueTable": {
+              "id": "soar-known",
+              "release": "8.8.0",
+              "widget": "JIRA:PSAAS-ESEditions-8.8-knownissues"
+            },
+            "sourceUrl": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.7.0/splunk-soar-on-premises-release-notes/welcome-to-splunk-soar-on-premises"
+          },
+          {
+            "capabilityId": "release-guide.soar",
+            "question": "What deployment labels accompany the last-confirmed watchdog fix?",
+            "routeId": "soar-cmp88-conditional-bridge",
+            "region": "#soar-cmp88-watchdog-stall",
+            "sourceId": "on87",
+            "answer": "The row for PSAAS-36070 and PSAAS-36084 names both Cloud and on-premises.",
+            "claimIds": [
+              "release-guide.soar"
+            ],
+            "additionalCitationUrls": [
+              "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.8.0/splunk-soar-on-premises-release-notes/fixed-issues-for-splunk-soar-on-premises"
+            ],
+            "issueTable": {
+              "id": "soar-fixed",
+              "release": "8.8.0",
+              "widget": "JIRA:PSAAS-ESEditions-8.8-changelog"
+            },
+            "sourceUrl": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.7.0/splunk-soar-on-premises-release-notes/welcome-to-splunk-soar-on-premises"
+          }
+        ],
+        "checkedAt": "2026-12-03T11:56:52.013Z",
+        "htmlSha256": "1b9a2740bb73bd891b051ebc8d0d1edeed2ac510e5ae9cea3bc58f1856d12e37",
+        "pdfSha256": "6f08eb17f3cea7957eae0f213e9c817491295f488dd0000dc9719b3117d0b463",
+        "status": "passed"
+      }
+    ]
+  }
+}

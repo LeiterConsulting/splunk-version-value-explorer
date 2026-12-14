@@ -1,0 +1,731 @@
+{
+  "schemaVersion": 1,
+  "watchId": "version-release-watch",
+  "execution": {
+    "taskId": "6aa950be0884819196ca3f8ae776f49b",
+    "schedulerRunId": "b3392fd2-3c28-832a-8504-56c8a7376804",
+    "scheduledFor": "2026-12-07T08:00:00Z",
+    "startedAt": "2026-12-07T08:03:27.378761Z",
+    "completedAt": null
+  },
+  "registryVersion": "1.5.3",
+  "baseline": {
+    "commit": "bb94d791575758d457b4c39b60be4ade5e7628dd",
+    "tree": "2426577a533f59059b34d211508e139bc6155b37",
+    "manifest": {
+      "schemaVersion": 1,
+      "revision": "content-65805af35056e548b5dc542d",
+      "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+      "engineRevision": "engine-188a1f77acfe478ec441",
+      "datasetHashes": {
+        "platform": "2203d5b21b95a062c8321828aaab42949cbf2bbf274eed65a81524dce133b40e",
+        "products": "d1809aacf7c081e2a3569c98e8573e98d8b9327a87f210a704e206c27ec94d69",
+        "guidance": "a2a627dcedaaf480b4743a31d28c17212f15cec55ada23f7cc752494730d4da0",
+        "environment": "eaa93e0752311530f72e5974c435d0be2aebeb29815b6a4dbd2f59ae17029da5",
+        "editions": "747b4f1267913faec114400b3c6a53cfa16dd3dd9ec0a86a4d9c877419de19f3",
+        "forwarders": "ce7572f1f419a259a470fbe4bc3ff044de730c8282537f999bbf8436e57ac4f1",
+        "soar": "3d671ff5a70ab903d8aac1a9dd8d1f268b4ce2e1418627f09a69bb0d6d8b49c0"
+      },
+      "recordCount": 1057,
+      "provenance": "Canonical content/datasets JSON in the public VersionCompass repository",
+      "verificationPolicy": "Migration and delivery do not create verification dates",
+      "phase": "content-model-and-database-delivery"
+    }
+  },
+  "batch": "bounded-first-batch",
+  "sectionOrder": [
+    "ai.discovery",
+    "prep11.discovery",
+    "prep11.operator",
+    "prep11.architecture",
+    "prep11.app-delivery",
+    "prep11.workload",
+    "prep11.cloud-option",
+    "prep11.context-versioning",
+    "prep11.context-ai"
+  ],
+  "scopeOutcomes": [
+    {
+      "capabilityId": "ai.discovery",
+      "disposition": "assessed-no-change",
+      "qualification": "The registered SAIA About section separates SPL assistance from its ITSI subagent. The current ES 8.8 offerings table exposes Detection Builder, Threat Graph and other separately qualified agents; both previous agentic-capabilities URLs returned 404. The Observability Assistant Availability and Data sharing sections and the separate RCA article distinguish conversational access from alert-triggered investigation with metric and opt-in limits. The checked channels supply no new admission for the directory; neither the POD announcement nor base-assistant availability establishes rollout of an individual agent. The separately read 2.4 release table describes core SPL on supported High offerings and expressly excludes Agent Mode there. It does not unconditionally admit new customer capabilities.",
+      "discoveredAt": "2026-12-07T08:25:57.559Z",
+      "retrievedAt": "2026-12-07T08:25:57.559Z",
+      "assessedAt": "2026-12-07T08:25:57.559Z",
+      "publishedAt": null,
+      "liveVerifiedAt": "2026-12-07T08:18:14.031Z",
+      "retrievals": [
+        {
+          "sourceId": "aiSaiaAbout",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T08:16:08.070Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant | Requirements; features; ITSI subagent; where the assistant runs | HTTP 200 | 162738 bytes | SHA-256 daff15ebab7107e66d8879099c52f8007f8caaa863084a830ca297cc451d488d"
+        },
+        {
+          "sourceId": "aiEsAgents88",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T08:16:35.960Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security | Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage and Response, Malware/Phishing and SOP agents; agentic chat model note | HTTP 200 | 197110 bytes | SHA-256 ac4c2f5460cec1946f9d1e08c816efdc048ed9038517f5366e488d100fa857c2"
+        },
+        {
+          "sourceId": "aiObsAssistant",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T08:16:39.276Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud | Availability; supported realms and product areas; access; context limitations; data sharing and use | HTTP 200 | 162578 bytes | SHA-256 9e6789c06a0f554904b3006cb73f96edf2d19d6695883292f38d99c196db0833"
+        },
+        {
+          "sourceId": "aiObsRca",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T08:16:39.335Z",
+          "evidence": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan | Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans | HTTP 200 | 172514 bytes | SHA-256 cbe8840e6847226ac210361ecfaa5a18cd3a1af1f1efd44c9966e1fe8e1550d3"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "ai-availability-backlog",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "aiSaiaAbout",
+            "aiEsAgents88",
+            "aiObsAssistant",
+            "aiObsRca"
+          ],
+          "assessedAt": "2026-12-07T08:25:57.559Z",
+          "evidence": "The registered SAIA About section separates SPL assistance from its ITSI subagent. The current ES 8.8 offerings table exposes Detection Builder, Threat Graph and other separately qualified agents; both previous agentic-capabilities URLs returned 404. The Observability Assistant Availability and Data sharing sections and the separate RCA article distinguish conversational access from alert-triggered investigation with metric and opt-in limits. The checked channels supply no new admission for the directory; neither the POD announcement nor base-assistant availability establishes rollout of an individual agent. The separately read 2.4 release table describes core SPL on supported High offerings and expressly excludes Agent Mode there. It does not unconditionally admit new customer capabilities.",
+          "qualification": "Search for new official release or capability documentation within the curated matrix and check discovery/rollout gaps. Record what was searched, even when no further evidence is found; coordinate ES and regional follow-up."
+        }
+      ],
+      "publicOriginEvidence": [
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-apex.json",
+          "receiptSha256": "bf59b7a54fff4fa2a11bbd21114475f944e2c551af715398e7a3013b7ad1b84c",
+          "revision": "content-65805af35056e548b5dc542d",
+          "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+          "checkedAt": "2026-12-07T08:13:40.971Z",
+          "routeId": "ai-overview",
+          "sourceId": "aiEsAgents88",
+          "htmlSha256": "a8382233c7bae2633677fe4a0202503812d509f2dd63327d66bd84a2ab0474f2",
+          "pdfSha256": "180c11673d202ff1dbb0b3aa92eefb1ff3b2b0b17890f530ffbe6c0b01eed04d"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-www.json",
+          "receiptSha256": "68fbc0967960a51e56e151bb2da18e336bcfd03679a57d3134402d8e67733a35",
+          "revision": "content-65805af35056e548b5dc542d",
+          "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+          "checkedAt": "2026-12-07T08:16:36.751Z",
+          "routeId": "ai-overview",
+          "sourceId": "aiEsAgents88",
+          "htmlSha256": "63e6050219814b5a7b756af8e1b92d2eeac344a659150eeafac1d43290585e3d",
+          "pdfSha256": "93548f8754e3b07e6e561d1eb09e0bfafdf8d2d48c1552dcd535238e4c70c2b4"
+        }
+      ],
+      "readerReview": {
+        "capabilityId": "ai.discovery",
+        "question": "Which official ES 8.8 AI capability is Controlled Availability, and are all operation and availability questions answered?",
+        "routeId": "ai-overview",
+        "region": "#ai-es-soc",
+        "sourceId": "aiEsAgents88",
+        "answer": "Autonomous Response Controlled Availability",
+        "claimIds": [
+          "ai-availability-backlog"
+        ],
+        "sourceSection": "Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage and Response, Malware/Phishing and SOP agents; agentic chat model note",
+        "checkedAt": "2026-12-07T08:18:14.031Z"
+      }
+    },
+    {
+      "capabilityId": "prep11.discovery",
+      "disposition": "assessed-no-change",
+      "qualification": "The versioned Enterprise release-introduction channel advertises 10.6.2 and links upgrade and requirements pages. Splunk platform announcement names 10.6; Cisco September 15 names the AI POD. A bounded search on Splunk Help and Splunk official domains for a version-specific 11.0/11.x announcement did not surface a qualifying primary release notice. Release timing, upgrade path and future requirements remain open.",
+      "discoveredAt": "2026-12-07T08:25:57.543Z",
+      "retrievedAt": "2026-12-07T08:25:57.543Z",
+      "assessedAt": "2026-12-07T08:25:57.543Z",
+      "publishedAt": null,
+      "liveVerifiedAt": "2026-12-07T08:18:14.031Z",
+      "retrievals": [
+        {
+          "sourceId": "prep11enterprise",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T08:15:46.273Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6 | Release introduction; upgrade and system-requirement links | HTTP 200 | 170081 bytes | SHA-256 d93053e5c33a762964a572691d788ce0cb0d6dc0d89ef48ff17a163c58fa4783"
+        },
+        {
+          "sourceId": "prep11platformnews",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T08:15:45.832Z",
+          "evidence": "https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html | Keep Apps and Integrations Ready for Updated Versioning | HTTP 200 | 32300 bytes | SHA-256 979d0861bbe4045669d6e463444d7286a42a034ac370648a466d3d040c410605"
+        },
+        {
+          "sourceId": "prep11ainews",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T08:15:54.421Z",
+          "evidence": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-delivers-trusted-ai-at-scale-through-new-splunk-advancements.html | Self-managed Splunk AI, accelerated by NVIDIA | HTTP 403 | 195 bytes | SHA-256 5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7 | Direct public response was 403; a fresh public index of the same official Cisco article exposed the named “Self-managed Splunk AI, accelerated by NVIDIA” section on 2026-12-07. It states AI POD and AI Assistant available, Agent Launchpad later in 2026, and does not announce Enterprise 11.x."
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11.release-scope",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11enterprise",
+            "prep11platformnews",
+            "prep11ainews"
+          ],
+          "assessedAt": "2026-12-07T08:25:57.543Z",
+          "evidence": "The versioned Enterprise release-introduction channel advertises 10.6.2 and links upgrade and requirements pages. Splunk platform announcement names 10.6; Cisco September 15 names the AI POD. A bounded search on Splunk Help and Splunk official domains for a version-specific 11.0/11.x announcement did not surface a qualifying primary release notice. Release timing, upgrade path and future requirements remain open.",
+          "qualification": "Release timing, stage, deployment, upgrade/pairing/security and Cloud questions; no universal absence inference."
+        }
+      ],
+      "publicOriginEvidence": [
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-apex.json",
+          "receiptSha256": "bf59b7a54fff4fa2a11bbd21114475f944e2c551af715398e7a3013b7ad1b84c",
+          "revision": "content-65805af35056e548b5dc542d",
+          "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+          "checkedAt": "2026-12-07T08:12:40.123Z",
+          "routeId": "prep11",
+          "sourceId": "prep11enterprise",
+          "htmlSha256": "7573774ea263452d50b45e6abcb49150f7cced673bf4d471c59f5c8a4d57be1e",
+          "pdfSha256": "8faa6cd877275b2b92bc50f5a1d3c88e2ee85be18f225998d177461ec0e1c692"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-www.json",
+          "receiptSha256": "68fbc0967960a51e56e151bb2da18e336bcfd03679a57d3134402d8e67733a35",
+          "revision": "content-65805af35056e548b5dc542d",
+          "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+          "checkedAt": "2026-12-07T08:15:27.190Z",
+          "routeId": "prep11",
+          "sourceId": "prep11enterprise",
+          "htmlSha256": "379198aa51004534739d6b109e1a12805539a78cbedd822c666d6f099908c813",
+          "pdfSha256": "a8be4857fd380527e2baa9dcff70e38ecf96ce32a37c0ec10b82b973f10e1ce2"
+        }
+      ],
+      "readerReview": {
+        "capabilityId": "prep11.discovery",
+        "question": "Does this guide establish an official Enterprise 11.x release date or upgrade path?",
+        "routeId": "prep11",
+        "region": ".prep11-status",
+        "sourceId": "prep11enterprise",
+        "answer": "Release timing, deployment requirements and migration paths remain unconfirmed here.",
+        "claimIds": [
+          "prep11.release-scope"
+        ],
+        "sourceSection": "Release introduction; upgrade and system-requirement links",
+        "checkedAt": "2026-12-07T08:18:14.031Z"
+      }
+    },
+    {
+      "capabilityId": "prep11.operator",
+      "disposition": "assessed-no-change",
+      "qualification": "Help compatibility: SOK 3.2.0, Sep 24, Kubernetes 1.32–1.37, Enterprise 10.0.12–10.6.0. Project changelog: 3.2.0, Sep 8, K8s 1.32–1.36, and the named Enterprise 10.6.0 row. Both reference the revised queue-secret mechanism. Help gives upgrade order; no future tuple is endorsed.",
+      "discoveredAt": "2026-12-07T08:25:57.544Z",
+      "retrievedAt": "2026-12-07T08:25:57.544Z",
+      "assessedAt": "2026-12-07T08:25:57.544Z",
+      "publishedAt": null,
+      "liveVerifiedAt": "2026-12-07T08:18:14.031Z",
+      "retrievals": [
+        {
+          "sourceId": "prep11operator",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T08:15:54.310Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/splunk-operator-for-kubernetes-guide/3.2/splunk-operator-for-kubernetes-overview/splunk-operator-compatibility-matrix | SOK to Splunk Enterprise version compatibility; Upgrade path guidance | HTTP 200 | 195846 bytes | SHA-256 56b572659d915a53dbf14b69b0ccfe34054c753e1ca7b97d6bc690a2cf5e727a"
+        },
+        {
+          "sourceId": "prep11changelog",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T08:15:59.618Z",
+          "evidence": "https://splunk.github.io/splunk-operator/reference/ChangeLog.html | 3.2.0 (2026-09-08); Breaking Changes; Supported Kubernetes and Splunk versions | HTTP 200 | 83468 bytes | SHA-256 26ab5b4459deeb2ae2d6fd8ad0f544e8c7ddbda5d85880e2b6805fffb833908e"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-operator-baseline",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11operator",
+            "prep11changelog"
+          ],
+          "assessedAt": "2026-12-07T08:25:57.544Z",
+          "evidence": "Help compatibility: SOK 3.2.0, Sep 24, Kubernetes 1.32–1.37, Enterprise 10.0.12–10.6.0. Project changelog: 3.2.0, Sep 8, K8s 1.32–1.36, and the named Enterprise 10.6.0 row. Both reference the revised queue-secret mechanism. Help gives upgrade order; no future tuple is endorsed.",
+          "qualification": "Preserve both published scopes. Confirm the exact Kubernetes, Operator and Enterprise combination before using it; neither source certifies 11.x."
+        }
+      ],
+      "publicOriginEvidence": [
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-apex.json",
+          "receiptSha256": "bf59b7a54fff4fa2a11bbd21114475f944e2c551af715398e7a3013b7ad1b84c",
+          "revision": "content-65805af35056e548b5dc542d",
+          "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+          "checkedAt": "2026-12-07T08:12:40.123Z",
+          "routeId": "prep11",
+          "sourceId": "prep11operator",
+          "htmlSha256": "7573774ea263452d50b45e6abcb49150f7cced673bf4d471c59f5c8a4d57be1e",
+          "pdfSha256": "8faa6cd877275b2b92bc50f5a1d3c88e2ee85be18f225998d177461ec0e1c692"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-www.json",
+          "receiptSha256": "68fbc0967960a51e56e151bb2da18e336bcfd03679a57d3134402d8e67733a35",
+          "revision": "content-65805af35056e548b5dc542d",
+          "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+          "checkedAt": "2026-12-07T08:15:27.190Z",
+          "routeId": "prep11",
+          "sourceId": "prep11operator",
+          "htmlSha256": "379198aa51004534739d6b109e1a12805539a78cbedd822c666d6f099908c813",
+          "pdfSha256": "a8be4857fd380527e2baa9dcff70e38ecf96ce32a37c0ec10b82b973f10e1ce2"
+        }
+      ],
+      "readerReview": {
+        "capabilityId": "prep11.operator",
+        "question": "What exact Enterprise and Kubernetes versions does the 3.2.0 matrix list, and do the sources agree?",
+        "routeId": "prep11",
+        "region": "#prep11-operator-baseline",
+        "sourceId": "prep11operator",
+        "answer": "The 3.2 help matrix lists Kubernetes 1.32–1.37 and Enterprise 10.0.12–10.6.0.",
+        "claimIds": [
+          "prep11-operator-baseline"
+        ],
+        "sourceSection": "SOK to Splunk Enterprise version compatibility; Upgrade path guidance",
+        "checkedAt": "2026-12-07T08:18:14.031Z"
+      }
+    },
+    {
+      "capabilityId": "prep11.architecture",
+      "disposition": "assessed-no-change",
+      "qualification": "The operator deployment and storage sections mandate production SmartStore, with local persistent storage for hot buckets and cache. Resilience and Scaling makes Kubernetes responsible for manager recovery rather than an active/standby manager pair. These are present Operator architecture and recovery statements, not future release requirements.",
+      "discoveredAt": "2026-12-07T08:25:57.545Z",
+      "retrievedAt": "2026-12-07T08:25:57.545Z",
+      "assessedAt": "2026-12-07T08:25:57.545Z",
+      "publishedAt": null,
+      "liveVerifiedAt": "2026-12-07T08:18:14.031Z",
+      "retrievals": [
+        {
+          "sourceId": "prep11architecture",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T08:15:58.804Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes | Deployment Options; Storage Considerations; Application Lifecycle Management / App Framework / Premium Apps; Resilience and Scaling | HTTP 200 | 189054 bytes | SHA-256 ae3e7c804f973e3e5b6287bfa3ca6ff7ac4614e473b34e85fa2a6e9482d5240e"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-architecture-baseline",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11architecture"
+          ],
+          "assessedAt": "2026-12-07T08:25:57.545Z",
+          "evidence": "The operator deployment and storage sections mandate production SmartStore, with local persistent storage for hot buckets and cache. Resilience and Scaling makes Kubernetes responsible for manager recovery rather than an active/standby manager pair. These are present Operator architecture and recovery statements, not future release requirements.",
+          "qualification": "Current architecture guidance is preparation context. An 11.x topology, sizing or migration requirement is not established."
+        }
+      ],
+      "publicOriginEvidence": [
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-apex.json",
+          "receiptSha256": "bf59b7a54fff4fa2a11bbd21114475f944e2c551af715398e7a3013b7ad1b84c",
+          "revision": "content-65805af35056e548b5dc542d",
+          "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+          "checkedAt": "2026-12-07T08:12:40.123Z",
+          "routeId": "prep11",
+          "sourceId": "prep11architecture",
+          "htmlSha256": "7573774ea263452d50b45e6abcb49150f7cced673bf4d471c59f5c8a4d57be1e",
+          "pdfSha256": "8faa6cd877275b2b92bc50f5a1d3c88e2ee85be18f225998d177461ec0e1c692"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-www.json",
+          "receiptSha256": "68fbc0967960a51e56e151bb2da18e336bcfd03679a57d3134402d8e67733a35",
+          "revision": "content-65805af35056e548b5dc542d",
+          "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+          "checkedAt": "2026-12-07T08:15:27.190Z",
+          "routeId": "prep11",
+          "sourceId": "prep11architecture",
+          "htmlSha256": "379198aa51004534739d6b109e1a12805539a78cbedd822c666d6f099908c813",
+          "pdfSha256": "a8be4857fd380527e2baa9dcff70e38ecf96ce32a37c0ec10b82b973f10e1ce2"
+        }
+      ],
+      "readerReview": {
+        "capabilityId": "prep11.architecture",
+        "question": "Can I treat a distributed non-clustered layout as resilient in a current Operator deployment?",
+        "routeId": "prep11",
+        "region": "#prep11-architecture-baseline",
+        "sourceId": "prep11architecture",
+        "answer": "It discourages distributed non-clustered deployments",
+        "claimIds": [
+          "prep11-architecture-baseline"
+        ],
+        "sourceSection": "Deployment Options; Storage Considerations; Application Lifecycle Management / App Framework / Premium Apps; Resilience and Scaling",
+        "checkedAt": "2026-12-07T08:18:14.031Z"
+      }
+    },
+    {
+      "capabilityId": "prep11.app-delivery",
+      "disposition": "assessed-no-change",
+      "qualification": "Application Lifecycle Management: the App Framework obtains app packages from external object storage and stages/deploys them by scope. It does not validate package contents or versions. The Premium Apps section gives separate ES package delivery to search and index tiers. Neither commits future premium app support.",
+      "discoveredAt": "2026-12-07T08:25:57.546Z",
+      "retrievedAt": "2026-12-07T08:25:57.546Z",
+      "assessedAt": "2026-12-07T08:25:57.546Z",
+      "publishedAt": null,
+      "liveVerifiedAt": "2026-12-07T08:18:14.031Z",
+      "retrievals": [
+        {
+          "sourceId": "prep11architecture",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T08:15:58.804Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes | Deployment Options; Storage Considerations; Application Lifecycle Management / App Framework / Premium Apps; Resilience and Scaling | HTTP 200 | 189054 bytes | SHA-256 ae3e7c804f973e3e5b6287bfa3ca6ff7ac4614e473b34e85fa2a6e9482d5240e"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-app-delivery",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11architecture"
+          ],
+          "assessedAt": "2026-12-07T08:25:57.546Z",
+          "evidence": "Application Lifecycle Management: the App Framework obtains app packages from external object storage and stages/deploys them by scope. It does not validate package contents or versions. The Premium Apps section gives separate ES package delivery to search and index tiers. Neither commits future premium app support.",
+          "qualification": "App installation and a container image do not prove ES, ITSI, SOAR or third-party compatibility with 11.x."
+        }
+      ],
+      "publicOriginEvidence": [
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-apex.json",
+          "receiptSha256": "bf59b7a54fff4fa2a11bbd21114475f944e2c551af715398e7a3013b7ad1b84c",
+          "revision": "content-65805af35056e548b5dc542d",
+          "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+          "checkedAt": "2026-12-07T08:12:40.123Z",
+          "routeId": "prep11",
+          "sourceId": "prep11architecture",
+          "htmlSha256": "7573774ea263452d50b45e6abcb49150f7cced673bf4d471c59f5c8a4d57be1e",
+          "pdfSha256": "8faa6cd877275b2b92bc50f5a1d3c88e2ee85be18f225998d177461ec0e1c692"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-www.json",
+          "receiptSha256": "68fbc0967960a51e56e151bb2da18e336bcfd03679a57d3134402d8e67733a35",
+          "revision": "content-65805af35056e548b5dc542d",
+          "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+          "checkedAt": "2026-12-07T08:15:27.190Z",
+          "routeId": "prep11",
+          "sourceId": "prep11architecture",
+          "htmlSha256": "379198aa51004534739d6b109e1a12805539a78cbedd822c666d6f099908c813",
+          "pdfSha256": "a8be4857fd380527e2baa9dcff70e38ecf96ce32a37c0ec10b82b973f10e1ce2"
+        }
+      ],
+      "readerReview": {
+        "capabilityId": "prep11.app-delivery",
+        "question": "Does deploying an app through the Operator establish 11.x premium-app compatibility?",
+        "routeId": "prep11",
+        "region": "#prep11-app-delivery",
+        "sourceId": "prep11architecture",
+        "answer": "separate considerations for premium apps",
+        "claimIds": [
+          "prep11-app-delivery"
+        ],
+        "sourceSection": "Deployment Options; Storage Considerations; Application Lifecycle Management / App Framework / Premium Apps; Resilience and Scaling",
+        "checkedAt": "2026-12-07T08:18:14.031Z"
+      }
+    },
+    {
+      "capabilityId": "prep11.workload",
+      "disposition": "assessed-no-change",
+      "qualification": "The versioned 10.6 modes table gives Advanced mode only with writable CPU and memory cgroup controllers and includes pools/categories and workload rules. Basic mode has admission rules only. The Kubernetes section documents allow_basic fallback and its false default. This is 10.6 behavior.",
+      "discoveredAt": "2026-12-07T08:25:57.547Z",
+      "retrievedAt": "2026-12-07T08:25:57.547Z",
+      "assessedAt": "2026-12-07T08:25:57.547Z",
+      "publishedAt": null,
+      "liveVerifiedAt": "2026-12-07T08:18:14.031Z",
+      "retrievals": [
+        {
+          "sourceId": "prep11workload",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T08:16:04.261Z",
+          "evidence": "https://help.splunk.com/en/splunk-enterprise/administer/manage-workloads/10.6/use-workload-management-on-kubernetes | Workload management modes | HTTP 200 | 143952 bytes | SHA-256 2c412b8eba1c5479b22b87d5f112c46c97403c749422f06c80509a08e1209f80"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-workload-baseline",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11workload"
+          ],
+          "assessedAt": "2026-12-07T08:25:57.547Z",
+          "evidence": "The versioned 10.6 modes table gives Advanced mode only with writable CPU and memory cgroup controllers and includes pools/categories and workload rules. Basic mode has admission rules only. The Kubernetes section documents allow_basic fallback and its false default. This is 10.6 behavior.",
+          "qualification": "Basic mode does not establish full workload-pool or placement-rule parity. This is current-release behavior, not an 11.x promise."
+        }
+      ],
+      "publicOriginEvidence": [
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-apex.json",
+          "receiptSha256": "bf59b7a54fff4fa2a11bbd21114475f944e2c551af715398e7a3013b7ad1b84c",
+          "revision": "content-65805af35056e548b5dc542d",
+          "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+          "checkedAt": "2026-12-07T08:12:40.123Z",
+          "routeId": "prep11",
+          "sourceId": "prep11workload",
+          "htmlSha256": "7573774ea263452d50b45e6abcb49150f7cced673bf4d471c59f5c8a4d57be1e",
+          "pdfSha256": "8faa6cd877275b2b92bc50f5a1d3c88e2ee85be18f225998d177461ec0e1c692"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-www.json",
+          "receiptSha256": "68fbc0967960a51e56e151bb2da18e336bcfd03679a57d3134402d8e67733a35",
+          "revision": "content-65805af35056e548b5dc542d",
+          "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+          "checkedAt": "2026-12-07T08:15:27.190Z",
+          "routeId": "prep11",
+          "sourceId": "prep11workload",
+          "htmlSha256": "379198aa51004534739d6b109e1a12805539a78cbedd822c666d6f099908c813",
+          "pdfSha256": "a8be4857fd380527e2baa9dcff70e38ecf96ce32a37c0ec10b82b973f10e1ce2"
+        }
+      ],
+      "readerReview": {
+        "capabilityId": "prep11.workload",
+        "question": "Can I use workload pools and placement rules in Basic mode on Enterprise 10.6 Kubernetes?",
+        "routeId": "prep11",
+        "region": "#prep11-workload-baseline",
+        "sourceId": "prep11workload",
+        "answer": "Basic mode supports admission rules only.",
+        "claimIds": [
+          "prep11-workload-baseline"
+        ],
+        "sourceSection": "Workload management modes",
+        "checkedAt": "2026-12-07T08:18:14.031Z"
+      }
+    },
+    {
+      "capabilityId": "prep11.cloud-option",
+      "disposition": "assessed-no-change",
+      "qualification": "Lantern separately addresses staffed ownership and workforce planning, two-way communications, and transition of staff once the cloud service takes over infrastructure work. This is a migration readiness option and does not assert a region, service release, or customer entitlement.",
+      "discoveredAt": "2026-12-07T08:25:57.548Z",
+      "retrievedAt": "2026-12-07T08:25:57.548Z",
+      "assessedAt": "2026-12-07T08:25:57.548Z",
+      "publishedAt": null,
+      "liveVerifiedAt": "2026-12-07T08:18:14.031Z",
+      "retrievals": [
+        {
+          "sourceId": "prep11migration",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T08:16:04.129Z",
+          "evidence": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Readiness | Organizational readiness guide: staffing plan, communications plan and post-migration staffing transition plan | HTTP 200 | 84486 bytes | SHA-256 ab1332aa041a5fba3dc75f65c319240b82abb3818f5eb2e4cee0d782af97b344"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-cloud-option",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11migration"
+          ],
+          "assessedAt": "2026-12-07T08:25:57.548Z",
+          "evidence": "Lantern separately addresses staffed ownership and workforce planning, two-way communications, and transition of staff once the cloud service takes over infrastructure work. This is a migration readiness option and does not assert a region, service release, or customer entitlement.",
+          "qualification": "Cloud is a separate migration program. Enterprise announcements do not establish Cloud rollout, entitlement or FedRAMP Moderate/High authorization."
+        }
+      ],
+      "publicOriginEvidence": [
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-apex.json",
+          "receiptSha256": "bf59b7a54fff4fa2a11bbd21114475f944e2c551af715398e7a3013b7ad1b84c",
+          "revision": "content-65805af35056e548b5dc542d",
+          "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+          "checkedAt": "2026-12-07T08:12:40.123Z",
+          "routeId": "prep11",
+          "sourceId": "prep11migration",
+          "htmlSha256": "7573774ea263452d50b45e6abcb49150f7cced673bf4d471c59f5c8a4d57be1e",
+          "pdfSha256": "8faa6cd877275b2b92bc50f5a1d3c88e2ee85be18f225998d177461ec0e1c692"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-www.json",
+          "receiptSha256": "68fbc0967960a51e56e151bb2da18e336bcfd03679a57d3134402d8e67733a35",
+          "revision": "content-65805af35056e548b5dc542d",
+          "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+          "checkedAt": "2026-12-07T08:15:27.190Z",
+          "routeId": "prep11",
+          "sourceId": "prep11migration",
+          "htmlSha256": "379198aa51004534739d6b109e1a12805539a78cbedd822c666d6f099908c813",
+          "pdfSha256": "a8be4857fd380527e2baa9dcff70e38ecf96ce32a37c0ec10b82b973f10e1ce2"
+        }
+      ],
+      "readerReview": {
+        "capabilityId": "prep11.cloud-option",
+        "question": "Which operating-model plans should I prepare if I consider a managed Cloud migration?",
+        "routeId": "prep11",
+        "region": "#prep11-cloud-option",
+        "sourceId": "prep11migration",
+        "answer": "Cloud is a separate migration program.",
+        "claimIds": [
+          "prep11-cloud-option"
+        ],
+        "sourceSection": "Organizational readiness guide: staffing plan, communications plan and post-migration staffing transition plan",
+        "checkedAt": "2026-12-07T08:18:14.031Z"
+      }
+    },
+    {
+      "capabilityId": "prep11.context-versioning",
+      "disposition": "assessed-no-change",
+      "qualification": "Keep Apps and Integrations Ready for Updated Versioning: starting with 10.6, use supported deployment product identification and check consumers that assume a particular version format; a version string alone no longer determines Cloud versus Enterprise.",
+      "discoveredAt": "2026-12-07T08:25:57.549Z",
+      "retrievedAt": "2026-12-07T08:25:57.549Z",
+      "assessedAt": "2026-12-07T08:25:57.549Z",
+      "publishedAt": null,
+      "liveVerifiedAt": "2026-12-07T08:18:14.031Z",
+      "retrievals": [
+        {
+          "sourceId": "prep11platformnews",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T08:15:45.832Z",
+          "evidence": "https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html | Keep Apps and Integrations Ready for Updated Versioning | HTTP 200 | 32300 bytes | SHA-256 979d0861bbe4045669d6e463444d7286a42a034ac370648a466d3d040c410605"
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-news-versioning",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11platformnews"
+          ],
+          "assessedAt": "2026-12-07T08:25:57.549Z",
+          "evidence": "Keep Apps and Integrations Ready for Updated Versioning: starting with 10.6, use supported deployment product identification and check consumers that assume a particular version format; a version string alone no longer determines Cloud versus Enterprise.",
+          "qualification": "This is published 10.6 guidance and a useful preparation task. It does not announce an 11.x release or a migration path."
+        }
+      ],
+      "publicOriginEvidence": [
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-apex.json",
+          "receiptSha256": "bf59b7a54fff4fa2a11bbd21114475f944e2c551af715398e7a3013b7ad1b84c",
+          "revision": "content-65805af35056e548b5dc542d",
+          "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+          "checkedAt": "2026-12-07T08:12:40.123Z",
+          "routeId": "prep11",
+          "sourceId": "prep11platformnews",
+          "htmlSha256": "7573774ea263452d50b45e6abcb49150f7cced673bf4d471c59f5c8a4d57be1e",
+          "pdfSha256": "8faa6cd877275b2b92bc50f5a1d3c88e2ee85be18f225998d177461ec0e1c692"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-www.json",
+          "receiptSha256": "68fbc0967960a51e56e151bb2da18e336bcfd03679a57d3134402d8e67733a35",
+          "revision": "content-65805af35056e548b5dc542d",
+          "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+          "checkedAt": "2026-12-07T08:15:27.190Z",
+          "routeId": "prep11",
+          "sourceId": "prep11platformnews",
+          "htmlSha256": "379198aa51004534739d6b109e1a12805539a78cbedd822c666d6f099908c813",
+          "pdfSha256": "a8be4857fd380527e2baa9dcff70e38ecf96ce32a37c0ec10b82b973f10e1ce2"
+        }
+      ],
+      "readerReview": {
+        "capabilityId": "prep11.context-versioning",
+        "question": "How should integrations distinguish Enterprise from Cloud starting with 10.6?",
+        "routeId": "prep11",
+        "region": "#prep11-update-list",
+        "sourceId": "prep11platformnews",
+        "answer": "use supported product-identification methods",
+        "claimIds": [
+          "prep11-news-versioning"
+        ],
+        "sourceSection": "Keep Apps and Integrations Ready for Updated Versioning",
+        "checkedAt": "2026-12-07T08:18:14.031Z"
+      }
+    },
+    {
+      "capabilityId": "prep11.context-ai",
+      "disposition": "assessed-no-change",
+      "qualification": "Cisco places the POD and Assistant in a specified self-managed NVIDIA/Cisco stack with Kubernetes and selected hosted models; Launchpad was prospective in the September announcement. No Enterprise 11.x requirement or universal availability follows.",
+      "discoveredAt": "2026-12-07T08:25:57.550Z",
+      "retrievedAt": "2026-12-07T08:25:57.550Z",
+      "assessedAt": "2026-12-07T08:25:57.550Z",
+      "publishedAt": null,
+      "liveVerifiedAt": "2026-12-07T08:18:14.031Z",
+      "retrievals": [
+        {
+          "sourceId": "prep11ainews",
+          "outcome": "retrieved",
+          "retrievedAt": "2026-12-07T08:15:54.421Z",
+          "evidence": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-delivers-trusted-ai-at-scale-through-new-splunk-advancements.html | Self-managed Splunk AI, accelerated by NVIDIA | HTTP 403 | 195 bytes | SHA-256 5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7 | Direct public response was 403; a fresh public index of the same official Cisco article exposed the named “Self-managed Splunk AI, accelerated by NVIDIA” section on 2026-12-07. It states AI POD and AI Assistant available, Agent Launchpad later in 2026, and does not announce Enterprise 11.x."
+        }
+      ],
+      "assessments": [
+        {
+          "claimId": "prep11-news-selfmanaged-ai",
+          "outcome": "assessed-no-change",
+          "sourceIds": [
+            "prep11ainews"
+          ],
+          "assessedAt": "2026-12-07T08:25:57.550Z",
+          "evidence": "Cisco places the POD and Assistant in a specified self-managed NVIDIA/Cisco stack with Kubernetes and selected hosted models; Launchpad was prospective in the September announcement. No Enterprise 11.x requirement or universal availability follows.",
+          "qualification": "The statement is specific to self-managed AI and Cisco AI POD for Splunk. It does not establish an 11.x deployment model or confirm later delivery of the named planned feature."
+        }
+      ],
+      "publicOriginEvidence": [
+        {
+          "origin": "https://versioncompass.com",
+          "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-apex.json",
+          "receiptSha256": "bf59b7a54fff4fa2a11bbd21114475f944e2c551af715398e7a3013b7ad1b84c",
+          "revision": "content-65805af35056e548b5dc542d",
+          "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+          "checkedAt": "2026-12-07T08:12:40.123Z",
+          "routeId": "prep11",
+          "sourceId": "prep11ainews",
+          "htmlSha256": "7573774ea263452d50b45e6abcb49150f7cced673bf4d471c59f5c8a4d57be1e",
+          "pdfSha256": "8faa6cd877275b2b92bc50f5a1d3c88e2ee85be18f225998d177461ec0e1c692"
+        },
+        {
+          "origin": "https://www.versioncompass.com",
+          "receipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-www.json",
+          "receiptSha256": "68fbc0967960a51e56e151bb2da18e336bcfd03679a57d3134402d8e67733a35",
+          "revision": "content-65805af35056e548b5dc542d",
+          "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+          "checkedAt": "2026-12-07T08:15:27.190Z",
+          "routeId": "prep11",
+          "sourceId": "prep11ainews",
+          "htmlSha256": "379198aa51004534739d6b109e1a12805539a78cbedd822c666d6f099908c813",
+          "pdfSha256": "a8be4857fd380527e2baa9dcff70e38ecf96ce32a37c0ec10b82b973f10e1ce2"
+        }
+      ],
+      "readerReview": {
+        "capabilityId": "prep11.context-ai",
+        "question": "Did the September Cisco AI POD announcement define the Enterprise 11.x architecture?",
+        "routeId": "prep11",
+        "region": "#prep11-update-list",
+        "sourceId": "prep11ainews",
+        "answer": "AI Assistant as available and Agent Launchpad as coming later in 2026.",
+        "claimIds": [
+          "prep11-news-selfmanaged-ai"
+        ],
+        "sourceSection": "Self-managed Splunk AI, accelerated by NVIDIA",
+        "checkedAt": "2026-12-07T08:18:14.031Z"
+      }
+    }
+  ],
+  "readerEvidence": [
+    {
+      "origin": "https://versioncompass.com",
+      "file": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-apex.json",
+      "sha256": "bf59b7a54fff4fa2a11bbd21114475f944e2c551af715398e7a3013b7ad1b84c",
+      "revision": "content-65805af35056e548b5dc542d",
+      "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+      "checkedAt": "2026-12-07T08:15:16.214Z"
+    },
+    {
+      "origin": "https://www.versioncompass.com",
+      "file": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-reader-public-www.json",
+      "sha256": "68fbc0967960a51e56e151bb2da18e336bcfd03679a57d3134402d8e67733a35",
+      "revision": "content-65805af35056e548b5dc542d",
+      "digest": "54b1a6159321860b51ebaff85733b8149fa3620bf955b49afe25d77f88da2cf1",
+      "checkedAt": "2026-12-07T08:18:14.031Z"
+    }
+  ],
+  "qualification": "Bounded first commit: AI discovery followed by all eight registered Prep for 11.x sections. Every mapped claim family was freshly compared; current-release evidence does not establish an 11.x release, pairing or future requirements."
+}

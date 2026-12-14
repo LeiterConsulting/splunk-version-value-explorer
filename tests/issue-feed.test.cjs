@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-const { build, validateLedger, sha256, key, sync } = require('../scripts/lib/issue-feed.cjs');
+const { build, validateLedger, sha256, key, sync, encodeProductionIndex } = require('../scripts/lib/issue-feed.cjs');
 const { readIssueFeed } = require('../scripts/read-issue-feed.cjs');
 const real = JSON.parse(fs.readFileSync('content/issue-feed.json'));
 const example = JSON.parse(fs.readFileSync('content/issue-feed-examples.json'));
@@ -177,4 +177,33 @@ test('concurrent owner streams retain original snapshots and reject changed reco
  assert.throws(()=>reconcileFork(dropped, original, baseline),/Fork record history|Compared assessment must belong to the same finding and precede this review/);
  const rewritten=clone(original);rewritten.publications[0].coverage.completeness+=' changed';
  assert.throws(()=>reconcileFork(real, rewritten, baseline),/immutable/);
+});
+
+test('production issue index checks final retained-fork size in UTF-8 bytes', () => {
+  const index = { kind: 'index', retainedForks: [{ publications: [] }] };
+  assert.deepEqual(JSON.parse(encodeProductionIndex(index)), index);
+  // Below the threshold in UTF-16 characters but over as emitted UTF-8.
+  const oversized = { ...index, retainedForks: [{ publications: ['é'.repeat(1024 * 1024)] }] };
+  assert.throws(() => encodeProductionIndex(oversized), /Final issue feed index exceeds 2 MiB/);
+});
+
+test('reference reader resumes or no-ops with the published production index size', async () => {
+  const base = 'feeds/issues/v1/';
+  const index = JSON.parse(fs.readFileSync(base + 'index.json'));
+  const latest = index.publications.at(-1);
+  const previous = index.publications.at(-2);
+  const calls = [];
+  const fetchImpl = async url => {
+    const file = url.split('/feeds/issues/v1/')[1];
+    calls.push(file);
+    return new Response(fs.readFileSync(base + file));
+  };
+  const step = await readIssueFeed({ commit, checkpoint: previous.publicationId, fetchImpl });
+  assert.deepEqual(step.publications.map(x => x.descriptor.publicationId), [latest.publicationId]);
+  assert.equal(step.checkpoint, latest.publicationId);
+  calls.length = 0;
+  const noOp = await readIssueFeed({ commit, checkpoint: latest.publicationId, fetchImpl });
+  assert.equal(noOp.checkpoint, latest.publicationId);
+  assert.equal(noOp.records.length + noOp.publications.length, 0);
+  assert.deepEqual(calls, ['index.json']);
 });

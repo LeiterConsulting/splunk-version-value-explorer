@@ -1,17 +1,22 @@
 name: Validate release metadata and reports
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 concurrency:
-  group: versioncompass-validation-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: true
+  # A shared group can replace a pending run even with cancellation disabled.
+  # Isolate main run IDs to keep original exact attempts; only supersede PR renders.
+  group: versioncompass-validation-${{ github.event_name }}-${{ github.event_name == 'push' && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   validate:
     outputs:
       export-artifact-id: ${{ steps.export_upload.outputs.artifact-id }}
       export-artifact-digest: ${{ steps.export_upload.outputs.artifact-digest }}
     runs-on: ubuntu-24.04 # Playwright 1.56.1 rejects Ubuntu 26.04.
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,10 +45,10 @@ jobs:
       - run: npm ci --prefix tools/export-verification
       - name: Use direct official Ubuntu HTTPS package transport
         run: sudo --preserve-env=GITHUB_ACTIONS node scripts/ci-ubuntu-transport.cjs --apply
-      - run: tools/export-verification/node_modules/.bin/playwright install --with-deps chromium
+      - run: bash scripts/ci-install-playwright.sh tools/export-verification/node_modules/.bin/playwright install --with-deps chromium
       - name: Install PDF page renderer
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
-      - run: node --test tools/export-verification/reader-checks.test.mjs tools/export-verification/splunk-issue-tables.test.mjs
+      - run: node --test tools/export-verification/reader-checks.test.mjs tools/export-verification/splunk-issue-tables.test.mjs tools/export-verification/reader-publication.test.mjs
       - run: node tools/export-verification/verify.mjs
         id: exports
       - name: Bind rendered exports to release readiness
@@ -59,6 +64,7 @@ jobs:
           path: export-artifacts/
           if-no-files-found: error
           retention-days: 30
+          compression-level: 9
       - name: Retain affected route images for visual review
         if: always() && steps.exports.outcome != 'skipped' && steps.exports.outcome != ''
         uses: actions/upload-artifact@v4

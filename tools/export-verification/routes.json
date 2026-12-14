@@ -31,7 +31,16 @@
   },
   {
     "id": "uf-security-notice",
-    "query": "product=forwarders&type=uf&from=10.0&to=10.4&destination=cmp&receiver=10.4"
+    "query": "product=forwarders&type=uf&from=10.0&to=10.4&destination=cmp&receiver=10.4",
+    "sourceReadback": {
+      "phrases": [
+        "Enterprise 10.4.6 (build 9074c80013a8)",
+        "not Universal Forwarder availability or exact receiver qualification"
+      ],
+      "urls": [
+        "https://www.splunk.com/en_us/download/previous-releases.html"
+      ]
+    }
   },
   {
     "id": "enterprise",
@@ -176,7 +185,8 @@
         "Splunkbase currently lists platform lines 10.4, 10.5, 10.6, 10.7 and 10.8 for the ITSI 5.0.3 package.",
         "The November 25 capture also listed 10.2 and 10.3. Splunk Help lists ITSI 5.0 for Enterprise 10.2.x without an explicit 5.0.x range. Confirm the exact app and Enterprise patches before relying on this pairing.",
         "The November 25 capture of this same package recorded the broader listing: “Splunkbase lists platform lines 10.2, 10.3, 10.4, 10.5, 10.6, 10.7 and 10.8 for the 5.0.3 package.”",
-        "Splunk Help lists ITSI 5.0 on Enterprise 10.2.x without a patch range."
+        "Splunk Help lists ITSI 5.0 on Enterprise 10.2.x without a patch range.",
+        "On December 1, the ITSI 5.0.3 package entry listed platform lines 10.4, 10.5, 10.6, 10.7 and 10.8."
       ],
       "urls": [
         "https://splunkbase.splunk.com/app/1841",
@@ -332,7 +342,7 @@
         "its current 8.8 aggregate lists Cloud and Cloud Connected CMP",
         "the older 8.6 task remains Cloud-scoped",
         "the displayed entitlement is Essentials because Splunk Cloud Services does not recognize trial entitlements",
-        "approximately one million events must be processed before any findings are created"
+        "one million events to baseline normal behavior"
       ],
       "urls": [
         "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
@@ -393,7 +403,18 @@
   },
   {
     "id": "prep11",
-    "query": "view=splunk-11"
+    "query": "view=splunk-11",
+    "sourceReadback": {
+      "phrases": [
+        "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0.",
+        "AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+        "This does not establish an 11.x deployment model"
+      ],
+      "urls": [
+        "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-pod/1.0/use-splunk-ai-capabilities-with-cisco-ai-pod-for-splunk",
+        "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier"
+      ]
+    }
   },
   {
     "id": "prep11-shared",
@@ -436,7 +457,7 @@
     "query": "view=ai-availability",
     "sourceReadback": {
       "phrases": [
-        "approximately one million events must be processed before any findings are created"
+        "One million events must baseline normal behavior"
       ],
       "urls": [
         "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/surface-findings-based-on-risk-using-the-ai-threat-graph-detection-agent"
@@ -454,6 +475,19 @@
   {
     "id": "ai-cmp",
     "query": "view=ai-availability&aiProduct=es&deployment=enterprise&edition=premier&csp=aws&region=ca-central-1"
+  },
+  {
+    "id": "ai-es-essentials-connected-calgary",
+    "query": "view=ai-availability&aiProduct=es&deployment=enterprise&edition=essentials&region=ca-west-1",
+    "sourceReadback": {
+      "phrases": [
+        "The editions overview lists Security AI Assistant with Cloud Connect for Essentials, but the regional table does not establish this edition and region combination."
+      ],
+      "urls": [
+        "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions",
+        "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability"
+      ]
+    }
   },
   {
     "id": "ai-moderate",
@@ -620,6 +654,14 @@
     "query": "view=exact-releases&from=9.4.15&to=9.4.16&asOf=2026-11-02"
   },
   {
+    "id": "exact-enterprise-kv-defaults",
+    "query": "view=exact-releases&from=10.4.4&to=10.6.2.5"
+  },
+  {
+    "id": "exact-enterprise-kv-106-match",
+    "query": "view=exact-releases&from=10.6.0.5&to=10.6.1.1"
+  },
+  {
     "id": "exact-cross-line",
     "query": "view=exact-releases&from=9.4.16&to=10.4.3&asOf=2026-11-02"
   },
@@ -630,6 +672,10 @@
   {
     "id": "exact-uf",
     "query": "view=exact-releases&component=universal-forwarder&from=10.4.2&to=10.4.3&asOf=2026-11-02"
+  },
+  {
+    "id": "exact-uf-106-default",
+    "query": "view=exact-releases&component=universal-forwarder&from=10.6.0.5&to=10.6.1.1"
   },
   {
     "id": "exact-docs",

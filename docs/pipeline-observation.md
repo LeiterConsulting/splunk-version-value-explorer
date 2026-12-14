@@ -1,0 +1,10 @@
+# Distinguish audit observations from release qualification
+
+`scripts/pipeline-status.mjs` is a read-only diagnostic, not a publisher. Report these independent results:
+
+- `coverage.daily.reviewed` counts substantive owner reviews for the current Eastern day. `nativeReviewMatched` additionally joins an attributable receipt to the native attempt. `nativeFreshSourceMatched` also requires the source retrieval and assessment to be inside that attempt. `nativeOwnerProofMatched` additionally requires the attributable two-origin reader proof clocks. These are not public delivery counts.
+- `selectedPackageReaderHealth` describes freshly observed visitor checks against the exact selected immutable Git inventory and matching successful native deployment. Both public hosts must be represented, with every expected route and proof, including screen, offline HTML, and PDF hashes/checks. It can pass for an unchanged package from a prior review date; informational coverage notices do not change that route-health result. A scan that cannot bind the package or cover its inventory is not a pass.
+- `siteDelivery` retains the formal gate: exact trusted main push, matching native Site deployment, selected manifest, and separate passing delivery readback. `readerDelivery` retains its strict requirement to join that formal evidence with the current review day, both hosts, and separately attributable fresh sources and reader proof. A selected-package visitor pass never satisfies either gate by itself.
+- `workflow-metadata-incomplete` means a potentially matching workflow item was visible, but its transport omitted fields required for proving the exact SHA, path, event, branch, attempt, or outcome. Supply an authorized full workflow read, not inferred values. This status cannot qualify a release.
+
+Only independently observed evidence can establish publication or delivery; none of these outputs establishes notification delivery. Native attempt, result, scheduled, amendment, and observation ordering retains sub-millisecond precision. Earlier attempts and saved configuration baselines are not overwritten.

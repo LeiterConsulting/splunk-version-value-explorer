@@ -4,6 +4,34 @@ import {appendFileSync, readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {chromium, webkit} from 'playwright';
 
+// Only the publisher's documentation and its declared public issue-data host
+// are needed for this check. Never contact embeds, ads, or analytics.
+export async function newIssueContext(browser) {
+  const context = await browser.newContext({serviceWorkers:'block'});
+  await context.route('**/*', async route => {
+    const request = route.request();
+    const origin = new URL(request.url()).origin;
+    if (['GET','HEAD'].includes(request.method()) &&
+        ['https://help.splunk.com','https://docs.splunk.com'].includes(origin)) {
+      // Intercept redirects before the browser can follow them beyond the
+      // approved origins. A moved article requires a separately checked URL.
+      let response;
+      try {
+        response = await route.fetch({maxRedirects:0, timeout:12000});
+        if (response.status() >= 300 && response.status() < 400) return await route.abort('blockedbyclient');
+        return await route.fulfill({response});
+      } catch {
+        return await route.abort('blockedbyclient');
+      } finally {
+        await response?.dispose();
+      }
+    }
+    return route.abort('blockedbyclient');
+  });
+  await context.routeWebSocket('**/*', socket => socket.close());
+  return context;
+}
+
 // Kept self-contained so the owner can run the same read in a public article tab.
 export function readArticle({release, widget, fragments = {}} = {}) {
   const article = document.querySelector('article');
@@ -161,14 +189,15 @@ async function main(args) {
   if (summaryFile) appendFileSync(summaryFile,'### Release Watch issue sources\n\n| Article | Result | Browser | Issue rows |\n| --- | --- | --- | ---: |\n');
   const browsers = new Map();
   async function readWith(engine, target) {
-    let page;
+    let context;
     try {
       if (!browsers.has(engine)) browsers.set(engine, await (engine === 'webkit' ? webkit : chromium).launch());
-      page = await browsers.get(engine).newPage();
+      context = await newIssueContext(browsers.get(engine));
+      const page = await context.newPage();
       return {engine, ...await inspectArticle(page,target)};
     } catch (error) {
       return {engine,url:target.url,release:target.release,checkedAt:new Date().toISOString(),status:'incomplete',error:error.message.split('\n')[0]};
-    } finally { if (page) await page.close(); }
+    } finally { if (context) await context.close(); }
   }
   try {
     for (const target of targets) {

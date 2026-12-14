@@ -113,10 +113,10 @@ window.VersionCompassForwarderData = {
       "section": "Important upgrade notice"
     },
     "maintenance": {
-      "title": "Splunk Enterprise 10.4 maintenance releases",
-      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4",
-      "reviewed": "2026-11-14",
-      "section": "What's new in 10.4.2, 10.4.3, 10.4.4 and 10.4.5"
+      "title": "Splunk Enterprise Previous Releases",
+      "url": "https://www.splunk.com/en_us/download/previous-releases.html",
+      "reviewed": "2026-12-08",
+      "section": "Splunk Enterprise 10.4.6 package, build 9074c80013a8"
     },
     "known": {
       "title": "UF 10.4 known issue directory",

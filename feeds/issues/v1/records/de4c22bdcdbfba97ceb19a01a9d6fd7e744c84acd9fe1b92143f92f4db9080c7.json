@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "assessment",
+  "synthetic": false,
+  "findingId": "vci-observability-ai-us3-region-mapping",
+  "revision": 1,
+  "recordedAt": "2026-12-09T10:18:23.945Z",
+  "assessmentId": "vcia-csp-20261209-88065527220057-11",
+  "assessedAt": "2026-12-09T10:08:31.425Z",
+  "originalAssessedAt": "2026-12-09T10:08:31.425017Z",
+  "outcome": "still-present",
+  "rationale": "Assistant Availability lists us0, us1, us2, us3, eu0, eu1, eu2, au0, jp0 and sg0. The service geography table does not establish a mapping for us3. Troubleshooting availability is separately scoped to non-governmental realms, supported APM and Kubernetes-related alerts, and customer interest/access. Neither the base listing nor Platform authorization establishes regulated Observability availability.",
+  "reviewedScope": {
+    "products": [
+      "ai.regional-observability"
+    ],
+    "versions": null,
+    "editions": null,
+    "deployments": null,
+    "regions": null,
+    "audiences": null,
+    "exclusions": [
+      "Scope stays with the named release and deployment. No tenant eligibility, unstated region, undocumented pairing or offering authorization is established."
+    ]
+  },
+  "comparedAssessmentIds": [
+    "vcia-csp-20261206-2393104a-11"
+  ],
+  "remainingConcerns": [
+    "Review the exact documentation and unresolved applicability with CSP FedRAMP Watch on December 10. Prior issue evidence retains its original scope and time."
+  ],
+  "evidence": [
+    {
+      "evidenceId": "vcia-csp-20261209-88065527220057-11-0",
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud",
+      "section": "Availability; supported realms and product areas; access; context limitations; data sharing and use",
+      "statement": "Assistant Availability lists us0, us1, us2, us3, eu0, eu1, eu2, au0, jp0 and sg0. The service geography table does not establish a mapping for us3. Troubleshooting availability is separately scoped to non-governmental realms, supported APM and Kubernetes-related alerts, and customer interest/access. Neither the base listing nor Platform authorization establishes regulated Observability availability.",
+      "excerpt": null,
+      "role": "observed",
+      "sourceCheckedAt": "2026-12-09T10:05:39.011Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "59ae826e5b3b5c0651416d5df3cb59350cdd45f26807535aa695d7f4f067af4d",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    },
+    {
+      "evidenceId": "vcia-csp-20261209-88065527220057-11-1",
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description",
+      "section": "Available regions or realms; realm-to-region equivalence; available components per realm",
+      "statement": "Exact supporting or contrasting vendor section examined during this review; see the source audit for release and deployment scope.",
+      "excerpt": null,
+      "role": "challenging",
+      "sourceCheckedAt": "2026-12-09T10:05:52.447Z",
+      "availability": "retrieved",
+      "documentRevision": {
+        "type": "sha256",
+        "value": "e3f60a6079a69034207a8b082d45abf63cd155f79a8b6142671957bab0599e8b",
+        "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+      },
+      "qualification": "Current raw response hash and exact section; claim assessment independently recorded in the source audit."
+    }
+  ],
+  "provenance": [
+    {
+      "basis": "direct-public-review",
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/9fbd9c6d9762e5155356b592346b410463317225/docs/audits/2026-12-09-csp-fedramp-watch-review-88065527220057-sources.json",
+      "pointer": "/issueObservations/10",
+      "originalLabel": "still-present"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ const clone=()=>structuredClone(seed),id=(v,c='enterprise')=>'splunk:'+c+':'+v;
 const compare=(from,to,component='enterprise',g=seed,extra={})=>a.compare(g,d.sources,{from:id(from,component),to:id(to,component),asOf:day,...extra});
 function routeFixture(){const g=clone();g.releases.push({id:id('10.4.1','universal-forwarder'),product:'splunk',component:'universal-forwarder',branch:'enterprise-10.4',version:'10.4.1',src:['exactUF']});return g;}
 const row=(s,entity)=>s.rows.find(r=>r.entity===entity);
-test('canonical graph has stable product/component identities and bounded official evidence',()=>{assert.equal(a.validate(seed,d.sources),true);assert.equal(seed.branches.length,2);for(const r of seed.releases)assert.equal(r.id,a.key(r));});
+test('canonical graph has stable product/component identities and bounded official evidence',()=>{assert.equal(a.validate(seed,d.sources),true);assert(seed.branches.some(b=>b.id==="enterprise-10.6"));for(const r of seed.releases)assert.equal(r.id,a.key(r));});
 test('exact four-component versions retain identity and never round unlisted inputs',()=>{assert.deepEqual(a.version('9.4.0.1'),[9,4,0,1]);assert(a.order('9.4.0.1','9.4.0')>0);assert.notEqual(id('9.4.0.0'),id('9.4.0'));for(const v of ['9.4','9.04.1','9.4.1.','9.4.1.2.3','latest','9.4.-1'])assert.throws(()=>a.version(v));assert.throws(()=>compare('9.4.0.1','9.4.16'),/outside/);const g=clone(),r={...g.releases[0],id:id('9.4.0.1'),version:'9.4.0.1'};g.releases.push(r);assert.equal(a.snapshot(g,d.sources,r.id,day).release.version,'9.4.0.1');});
 test('same-line security fix and cross-line older-branch remediation derive endpoint states',()=>{const r=compare('9.4.15','9.4.16');assert.equal(row(r.from,'CVE-2026-76288').status,'affected');assert.equal(row(r.to,'CVE-2026-76288').status,'fixed');const cross=compare('9.4.16','10.4.3');assert.equal(row(cross.from,'CVE-2026-76288').status,'fixed');assert.equal(row(cross.to,'CVE-2026-76288').status,'affected');assert.equal(seed.relationships.find(e=>e.type==='backport-of').qualification.includes('not source-code ancestry'),true);});
 test('UF regression/fix never becomes Enterprise package evidence or vice versa',()=>{const r=compare('10.4.2','10.4.3','universal-forwarder');assert.equal(row(r.from,'uf-useack').status,'affected');assert.equal(row(r.to,'uf-useack').status,'fixed');assert.equal(row(r.to,'CVE-2026-76288').status,'unknown');assert.equal(row(compare('10.4.2','10.4.3').to,'uf-useack').status,'unknown');assert.match(row(r.from,'uf-useack').claims[0].qualification,/Receiving component/);});
@@ -79,4 +79,80 @@ test('documentation corrections match the selected component and endpoint branch
  assert(!v.corrections(compare('10.4.2','10.4.3')).includes('9.4.8 / enterprise'));
  assert(v.corrections(compare('9.4.2','9.4.8')).includes('9.4.8 / enterprise'));
  assert(v.corrections(compare('9.4.16','10.4.3')).includes('9.4.8 / enterprise'));
+});
+
+test('decision summary answers the default upgrade, cites the narrow change and does not equate missing evidence',()=>{
+ const r=compare('9.4.15','10.4.4','enterprise',seed,{asOf:'2026-12-05'}), v=view(d);
+ const bothUnknown=r.rows.find(x=>x.entity==='html-dashboards');
+ const onlySource=r.rows.find(x=>x.entity==='filter-type');
+ assert.equal(bothUnknown.net,'exact difference not established');
+ assert.equal(onlySource.net,'exact difference not established');
+ const html=v.decision(r);
+ assert.match(html,/1 documented difference/);
+ assert.match(html,/0 matching assessed states/);
+ assert.match(html,/7 unresolved topics/);
+ assert.match(html,/affected → fixed/);
+ assert.match(html,/Splunk Web/);
+ assert.match(html,/svd-2026-1007/i);
+ assert.match(html,/6 catalog topics have no exact evidence for either release/);
+ assert.match(html,/Review overdue/);
+ assert.match(html,/Not verified for this exact pair/);
+ assert.match(v.report(r),/At a glance/);
+});
+test('decision summary does not count a source conflict or one-sided scope as a documented difference',()=>{
+ const r=compare('9.4.0','10.4.0'), html=view(d).decision(r);
+ assert.equal(r.rows.find(x=>x.entity==='legacy-tls').net,'exact difference not established');
+ assert.match(html,/1 documented difference/);
+ assert.match(html,/HTML dashboard support.*deprecated → removed/);
+ assert.match(html,/TLS 1\.0 \/ 1\.1 migration availability \(No exact evidence → conflicting\)/);
+ assert.match(html,/TLS 1\.3 support \(No exact evidence → available\)/);
+});
+test('decision summary handles no-evidence dates and component-specific fallback without substitution',()=>{
+ const r=compare('10.4.2','10.4.3','universal-forwarder',seed,{asOf:'2026-11-01'}),v=view(d);
+ const html=v.decision(r,{theme:'cisco'});
+ assert.match(html,/No difference was established/);
+ assert.match(html,/does not mean the releases are identical/);
+ assert.match(html,/product=forwarders&amp;type=uf&amp;theme=cisco/);
+ assert.doesNotMatch(html,/from=|to=/);
+});
+
+test('Enterprise 10.6 cohort compares two exact, dated KV Store defaults without implying a route',()=>{
+ const date={asOf:'2026-12-06'};
+ const cross=compare('10.4.4','10.6.2.5','enterprise',seed,date);
+ const ids=['kvstore-default-type','kvstore-startup-migration'];
+ assert.deepEqual(cross.rows.filter(r=>ids.includes(r.entity)).map(r=>[r.entity,r.from.status,r.to.status,r.net]),[
+  [ids[0],'local','cohosted','different assessed state'],
+  [ids[1],'automatic-migration-disabled','automatic-migration-enabled','different assessed state']]);
+ assert.equal(cross.path.status,'unknown');
+ assert.match(view(d).report(cross),/more than 50% free disk/);
+ assert.match(view(d).report(cross),/10\.6\.2-configuration-file-reference\/server\.conf/);
+ for(const pair of [['10.6.0.5','10.6.1.1'],['10.6.1.1','10.6.2.5']]){
+  const r=compare(...pair,'enterprise',seed,date);
+  assert(r.rows.filter(x=>ids.includes(x.entity)).every(x=>x.net==='same assessed state'));
+  assert(!r.intervalEvents.some(x=>x.id.includes('kvstore')));
+ }
+ const historical=compare('10.4.4','10.6.2.5','enterprise',seed,{asOf:'2026-12-05'});
+ assert(historical.rows.filter(r=>ids.includes(r.entity)).every(r=>r.net==='exact difference not established'));
+ const r=compare('10.4.3','10.6.2.5','enterprise',seed,date);
+ assert(r.rows.filter(x=>ids.includes(x.entity)).every(x=>x.from.status==='unknown'));
+ assert.throws(()=>compare('10.4.2','10.6.2.5','universal-forwarder',seed,date),/outside/);
+ assert.throws(()=>compare('10.4.4','10.6.2','enterprise',seed,date),/outside/);
+});
+
+test('UF 10.6 packages compare the acknowledgement default without establishing patch behavior',()=>{
+ const current={asOf:'2026-12-07'};
+ const r=compare('10.6.0.5','10.6.1.1','universal-forwarder',seed,current);
+ const scoped=r.rows.find(x=>x.entity==='uf-useack-default');
+ assert.equal(scoped.from.status,'disabled-by-default');
+ assert.equal(scoped.to.status,'disabled-by-default');
+ assert.equal(scoped.net,'same assessed state');
+ assert.equal(r.rows.find(x=>x.entity==='uf-useack').to.status,'unknown');
+ assert.equal(r.path.status,'unknown');
+ assert.equal(row(compare('10.6.0.5','10.6.1.1','universal-forwarder',seed,{asOf:'2026-12-06'}).to,'uf-useack-default').status,'unknown');
+ const enterprise=compare('10.6.0.5','10.6.1.1','enterprise',seed,current);
+ assert(!row(enterprise.to,'uf-useack-default'));
+ const html=view(d).report(r);
+ assert.match(html,/pipeline blockage/);
+ assert.match(html,/Exact patch behavior and a direct upgrade path have not been verified/);
+ assert.match(html,/Not verified for this exact pair/);
 });

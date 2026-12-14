@@ -1,4 +1,8 @@
 /* Shared screen chrome. Workspace colors are tokens; report print styles stay independent. */
+@media print { .daily-review-link { display:none; } }
+@media screen {
+ .daily-review-link { display:block; padding:.5rem max(18px,calc((100vw - 1380px)/2)); background:var(--chrome-paper); color:var(--chrome-text); text-decoration:underline; font:600 .8rem/1.5 system-ui,sans-serif; border-bottom:1px solid var(--chrome-line); }
+}
 @media screen {
   :root { --chrome-bg:#071e15; --chrome-ink:#eef9f2; --chrome-muted:#b5cbc0; --chrome-accent:#8ee0b6; --chrome-paper:#fff; --chrome-text:#183d2c; --chrome-line:#d9e4dd; --chrome-selected:#e7f3eb; --compass-header-height:76px; }
   .theme-cisco { --chrome-bg:#101d34; --chrome-accent:#a7ddff; --chrome-paper:#14213a; --chrome-text:#edf4ff; --chrome-line:#435a7b; --chrome-selected:#263e60; }

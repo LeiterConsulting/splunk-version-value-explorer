@@ -17,7 +17,7 @@ function assertReaderAssertions(expected, observed = []) {
   }
 }
 function target(root = process.cwd(), proofs = readerExpectations(root)) {
-  const readerFiles = new Set(proofs.map(proof => proof.receipt));
+  const readerFiles = new Set(proofs.flatMap(proof => [proof.receipt, ...(proof.inputReceipts || [])]));
   if (hasReaderContract(root)) {
     readerFiles.add('content/automation-coverage.json');
     readerFiles.add('scripts/lib/reader-review.cjs');

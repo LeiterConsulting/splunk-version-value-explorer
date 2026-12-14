@@ -381,3 +381,29 @@ test('separate observer matches only the recorded caller flag and exact saved se
   saved.configurationHistory[1].taskId = 'other';
   assert.throws(() => first(f), /Invalid dated owner configuration/);
 });
+
+test('same-millisecond stale result cannot be accepted for a later retry with the same scheduler ID', () => {
+  const f = fixture(), {last_run, latest_result} = f.snapshot.tasks[0].run_details;
+  Object.assign(last_run,{started_at:'2026-11-05T13:01:00.000002Z',completed_at:'2026-11-05T13:01:00.000003Z'});
+  Object.assign(latest_result,{created_at:'2026-11-05T13:01:00.000001Z',completed_at:'2026-11-05T13:01:00.000001Z'});
+  Object.assign(f.context.runs[0],{runId:'same-ms-prior',execution:{...f.context.runs[0].execution,startedAt:last_run.started_at}});
+  const early = first(f);
+  assert(early.result.issues.includes('result-predates-current-attempt'));
+  assert(early.result.issues.includes('result-predates-current-attempt-completion'));
+  assert.deepEqual(early.matchingReceiptIds,[]);
+  assert.equal(early.accepted,false);
+  Object.assign(latest_result,{created_at:last_run.started_at,completed_at:last_run.completed_at});
+  assert.equal(first(f).accepted,true); // Result creation just before finalization remains valid.
+  latest_result.scheduled_for = '2026-11-05T13:00:00.000001Z';
+  assert(first(f).result.issues.includes('result-schedule-does-not-match-attempt'));
+});
+test('observation and amendment boundaries retain sub-millisecond ordering', () => {
+  const f = fixture(), {last_run,latest_result} = f.snapshot.tasks[0].run_details;
+  f.snapshot.observedAt = '2026-11-05T13:05:01.000001Z';
+  latest_result.created_at = '2026-11-05T13:05:01.000002Z';
+  assert(first(f).result.issues.includes('result-created-clock-after-observation'));
+  f.context.ledger.amendments[0].savedTasks[0].readbackAt = '2026-11-05T13:01:00.000001Z';
+  assert(first(f).attempt.issues.includes('run-predates-saved-amendment'));
+  last_run.completed_at = '2026-11-05T13:00:59.999999Z';
+  assert(first(f).attempt.issues.includes('run-time-order-invalid'));
+});

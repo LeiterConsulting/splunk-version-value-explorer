@@ -1,0 +1,295 @@
+{
+  "date": "2026-12-13",
+  "watchId": "version-guidance-audit",
+  "kind": "daily-integration-handoff",
+  "recordedAt": "2026-12-13T12:53:03.909410+00:00",
+  "registryVersion": "1.5.4",
+  "execution": {
+    "taskId": "6aa953b3525c81918e61d1584274573e",
+    "schedulerRunId": "f1d20567-968c-8333-96dc-9002cf620daf",
+    "startedAt": "2026-12-13T12:43:50.972671Z",
+    "priorStart": "2026-12-13T12:11:06.035969Z",
+    "association": "Same native ID with a changed exact start is a distinct occurrence. Earlier handoff remains immutable at PR410 and supplies no fresh review credit.",
+    "entryLatestResultRunId": "7d07899e-1fcc-832d-8980-e9fe56775581",
+    "entryResultAssociation": "different attempt; inconclusive"
+  },
+  "independentSourceReview": {
+    "due": false,
+    "credit": 0,
+    "reason": "Sunday handoff only; independent source research remains Monday/Thursday"
+  },
+  "baseMain": "177e4c9f9f282b656029bd1463ccb22fff141f2e",
+  "inputs": [
+    {
+      "pr": 408,
+      "sha": "7b570b15c1feb32980d4ed4358f73fba867fe19b"
+    },
+    {
+      "pr": 409,
+      "sha": "1f4ab3ebe3e017783ed7f3f07c9368bec7f2bd63"
+    }
+  ],
+  "queuedInputs": [
+    {
+      "pr": 406,
+      "sha": "7b90b00f10c820493e5efb68547bb24a55e9a5bc",
+      "reason": "Prior handoff includes ES receipts whose current required pricing and UEBA source access is unresolved"
+    },
+    {
+      "pr": 410,
+      "sha": "3e64d51a4b3917ff73aacc934b29e2c4757fb202",
+      "reason": "Full earlier combination retained unchanged; owner workflow 49110708586 failed in ES source retrieval"
+    }
+  ],
+  "isolation": {
+    "owner": "es-editions-watch",
+    "failedWorkflow": 49110708586,
+    "failedJob": 151069577710,
+    "firstFailedStep": "Retrieve registered public sources",
+    "artifactId": 16673994779,
+    "artifactSha256": "29efd040658844f29897e58d73a813067b88aa98ede2ff1204092ca33d6f4161",
+    "sources": [
+      {
+        "url": "https://www.splunk.com/en_us/products/pricing.html",
+        "http": 403,
+        "finalUrl": "https://www.splunk.com/en_us/products/pricing.html",
+        "contentType": "text/html",
+        "status": "blocked",
+        "reason": "HTTP 403",
+        "checkedAt": "2026-12-13T12:41:32.439Z",
+        "requiredBy": [
+          {
+            "capabilityId": "es-editions.licensing",
+            "sourceId": "pricing",
+            "section": "Enterprise Security and SOAR pricing models"
+          }
+        ],
+        "resolution": {
+          "method": "unresolved"
+        }
+      },
+      {
+        "url": "https://www.splunk.com/en_us/products/user-and-entity-behavior-analytics.html",
+        "http": 403,
+        "finalUrl": "https://www.splunk.com/en_us/products/user-and-entity-behavior-analytics.html",
+        "contentType": "text/html",
+        "status": "blocked",
+        "reason": "HTTP 403",
+        "checkedAt": "2026-12-13T12:41:32.886Z",
+        "requiredBy": [
+          {
+            "capabilityId": "es-editions.workflows",
+            "sourceId": "ueba",
+            "section": "UEBA capabilities and prerequisites"
+          }
+        ],
+        "resolution": {
+          "method": "unresolved"
+        }
+      }
+    ],
+    "qualification": "HTTP 403 is failed access, not evidence about edition entitlement or product capability. ES preview exports were skipped. Earlier ES dates/claims remain in their original receipts; no source date is advanced."
+  },
+  "immutableReceiptManifest": "docs/audits/2026-12-13-version-guidance-audit-handoff-124350972671-immutable-receipts.json",
+  "originalReceiptCount": 24,
+  "coverage": {
+    "registeredPrimary": 42,
+    "ownerReviewed": 7,
+    "releaseDeferred": 29,
+    "esMissing": 6,
+    "guidanceSourceCredit": 0,
+    "qualification": "Seven CSP outcomes retain their original actual source/claim and public-reader times. Release latest-start deferrals remain distinct from its earlier source assessments. No fresh ES-owned dated receipt exists. This handoff does not claim complete semantic coverage or live delivery."
+  },
+  "archives": [
+    {
+      "pr": 408,
+      "artifactId": 16666614423,
+      "archiveSha256": "ba9d9a056e403444c5125fb3bb4f9a2cabca784f5671310cf92fb0c46e034885",
+      "bytes": 448789202,
+      "commit": "730a0b27ef171ad51543a618c11a8c9417861298",
+      "tree": "ef558fcff18fe66c4056f4846c3fe5ae33dd2b37",
+      "runId": "49092615637",
+      "fingerprint": "08acd2a7e1a9a3b413093c302536397a4fc1a0df9b91c2fdeadd8b85af2d193c",
+      "cases": 256,
+      "artifactHashes": 5410,
+      "status": "verified-original-inputs",
+      "qualification": "Original readback and check times retained; ZIP hash checked again in this continuation. Automated PDF-page checks are not human visual review or public D1 proof."
+    },
+    {
+      "pr": 409,
+      "artifactId": 16670575667,
+      "archiveSha256": "eb3f6fb944c14c44e12810d91c9d8e11bcf6df8e5e9c072d7963479726333d7f",
+      "bytes": 447605792,
+      "commit": "7573d69e5b9dc1822b759fad82007932ee346990",
+      "tree": "577cfc93a5df936b2c787065db69229d135fda8b",
+      "runId": "49098272111",
+      "fingerprint": "54a739ff0a89fbfa1a0323714e6ce98d03ae222844cd190a121541d88f6214e5",
+      "cases": 256,
+      "artifactHashes": 5410,
+      "status": "verified-original-inputs",
+      "qualification": "Original readback and check times retained; ZIP hash checked again in this continuation. Automated PDF-page checks are not human visual review or public D1 proof."
+    }
+  ],
+  "readerChecks": {
+    "status": "partial",
+    "reports": [
+      {
+        "file": "docs/audits/2026-12-13-version-guidance-audit-handoff-124350972671-reader-public-apex.json",
+        "sha256": "d2a219385cd61ff123efd6534985514cddf61ea425ddffd1b9f8ea7eae7c5bbc",
+        "origin": "https://versioncompass.com",
+        "revision": "content-6960342a752e4f0e5a223736",
+        "digest": "05d07085ea26fa93e7c50c7b620e9f79110f86cb512409f68fb2aeca65346997",
+        "checkedAt": "2026-12-13T12:49:58.944Z",
+        "passed": 3,
+        "routes": 5,
+        "sections": [
+          "ai.regional-platform",
+          "cloud-environment.experience",
+          "release-guide.cloud",
+          "release-guide.observability"
+        ]
+      },
+      {
+        "file": "docs/audits/2026-12-13-version-guidance-audit-handoff-124350972671-reader-public-www.json",
+        "sha256": "c5485d6765007eef80d1a429abdf4a57c2816758800f6a87ab20e19c365587b8",
+        "origin": "https://www.versioncompass.com",
+        "revision": "content-6960342a752e4f0e5a223736",
+        "digest": "05d07085ea26fa93e7c50c7b620e9f79110f86cb512409f68fb2aeca65346997",
+        "checkedAt": "2026-12-13T12:50:23.243Z",
+        "passed": 0,
+        "routes": 5,
+        "sections": [
+          "ai.regional-platform",
+          "cloud-environment.experience",
+          "release-guide.cloud",
+          "release-guide.observability"
+        ]
+      }
+    ],
+    "method": "owner-reader.mjs against admitted main publication using public-origin Node HTTPS transport into Chromium; independently reopened HTML uses a network-disabled context",
+    "qualification": "Apex Observability, FedRAMP and ITSI Dublin routes passed actual visible answer/citation, offline HTML and real PDF checks. Cloud and SPL Dublin on apex and all five WWW routes rendered fallback. Failed checks do not certify publication and are retained separately. Previous evidence remains dated."
+  },
+  "originalPublicReports": [
+    {
+      "pr": 408,
+      "commit": "7b570b15c1feb32980d4ed4358f73fba867fe19b",
+      "file": "docs/audits/2026-12-13-version-release-watch-review-82846311665-reader-public-apex.json",
+      "sha256": "f820f3819826cfea6e390e283728c5f1137554a2bd5756da8449d3de5fca639c"
+    },
+    {
+      "pr": 408,
+      "commit": "7b570b15c1feb32980d4ed4358f73fba867fe19b",
+      "file": "docs/audits/2026-12-13-version-release-watch-review-82846311665-reader-public-www.json",
+      "sha256": "d99eaa371e6be872b35f356d7c324be995eca37089b9c7b6db14a6fab414a884"
+    },
+    {
+      "pr": 408,
+      "commit": "7b570b15c1feb32980d4ed4358f73fba867fe19b",
+      "file": "docs/audits/2026-12-13-version-release-watch-review-90319230103-reader-public-apex.json",
+      "sha256": "21319805abac6056a3bee529b59d52df722d5663d0d1713439ef44931aecc9e5"
+    },
+    {
+      "pr": 408,
+      "commit": "7b570b15c1feb32980d4ed4358f73fba867fe19b",
+      "file": "docs/audits/2026-12-13-version-release-watch-review-90319230103-reader-public-www.json",
+      "sha256": "dd46efbd8f5aa994cb6be0b83b73eba29d6e5a79db822dea10a76685ae59f563"
+    },
+    {
+      "pr": 408,
+      "commit": "7b570b15c1feb32980d4ed4358f73fba867fe19b",
+      "file": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-apex.json",
+      "sha256": "689dc812d1f20cd53004711bba42319a79f96dee0d651c624a64b93fa49e0d77"
+    },
+    {
+      "pr": 408,
+      "commit": "7b570b15c1feb32980d4ed4358f73fba867fe19b",
+      "file": "docs/audits/2026-12-13-version-release-watch-review-98327497415842-reader-public-www.json",
+      "sha256": "a69c82cb7964ed74b593991b521f285ed2e4accc0cd25db861ae623d26ba8459"
+    },
+    {
+      "pr": 409,
+      "commit": "1f4ab3ebe3e017783ed7f3f07c9368bec7f2bd63",
+      "file": "docs/audits/2026-12-13-csp-fedramp-watch-review-269632562712148-reader-public-apex.json",
+      "sha256": "8715e13e27d02e39254cf59d8d5b99f42e3103478767a96d0a89ea48fde24a93"
+    },
+    {
+      "pr": 409,
+      "commit": "1f4ab3ebe3e017783ed7f3f07c9368bec7f2bd63",
+      "file": "docs/audits/2026-12-13-csp-fedramp-watch-review-269632562712148-reader-public-www.json",
+      "sha256": "12b6e5ef8521b2e80c63a8a89f36946868702ea15fd3513c1b254f54382b10bc"
+    }
+  ],
+  "issueFeed": {
+    "status": "handoff-only-no-new-semantic-observation",
+    "checkpoint": 164,
+    "ledgerSha256": "b2cbc70a73deb6b6a40a4ff0bc1d064c15b8ee5dfefcf7bfbbee2cca78e0240c",
+    "qualification": "No ledger, checkpoint, record, snapshot or retained fork changed. CSP prepared feed continuation remains queued with that owner; not counted as delivered."
+  },
+  "conflictResolution": {
+    "historicalCitation": "Reuse strict differing-registry guard from prior qualified code: retired proof remains in its receipt but cannot enter current projection; current unknown source still fails",
+    "pause": "Reuse exact-start-aware identical deferred-obligation handling and its regression tests; completed or different obligations remain present",
+    "generated": "Ordered full regeneration after isolated merge",
+    "history": "PR406 and PR410 remain reviewable and unchanged; no main historical evidence is deleted"
+  },
+  "diagnostic": {
+    "evaluatedAt": "2026-12-13T12:50:05.882Z",
+    "main": "177e4c9f9f282b656029bd1463ccb22fff141f2e",
+    "validation": {
+      "status": "success",
+      "runId": 48998668334,
+      "url": "https://github.com/LeiterConsulting/splunk-version-value-explorer/actions/runs/48998668334"
+    },
+    "nativeStatus": "unverified",
+    "qualification": "Current private native snapshot reports the new start separately from the previous handoff. Configuration baselines, complete coverage and live delivery remain unverified; green CI is separate."
+  },
+  "validation": {
+    "targetedRegressionPassed": 13,
+    "orderedGeneration": "passed in isolation with all required structural gates; generated diff reviewed",
+    "exactPrepush": "required before push",
+    "candidateExports": "pending normal Linux qualification and original artifact readback",
+    "preparationAttempts": [
+      {
+        "status": "failed-before-generation",
+        "firstFailedStage": "input manifest",
+        "error": "Non-regular input: node_modules",
+        "repair": "Replaced dependency symlinks with regular ignored dependency directories; no candidate source was generated or published by the failed attempt.",
+        "observedAt": "2026-12-13T12:53:50.982573+00:00"
+      }
+    ]
+  },
+  "openGates": [
+    {
+      "owner": "version-guidance-audit",
+      "action": "Qualify isolated exact commit/tree with pre-push, full tests/build, normal PR source/export workflow, then exact-main signing/render gate after merge",
+      "reviewBy": "2026-12-14"
+    },
+    {
+      "owner": "es-editions-watch",
+      "action": "Supply own six-section receipt and exact public pricing/UEBA evidence or bounded explicit deferrals; retain foreign-result observation",
+      "reviewBy": "2026-12-14"
+    },
+    {
+      "owner": "version-release-watch",
+      "action": "Complete latest-start deferred sections with source comparisons and both-origin report evidence",
+      "reviewBy": "2026-12-14"
+    },
+    {
+      "owner": "csp-fedramp-watch",
+      "action": "Complete queued feed provenance continuation against current checkpoint without rewriting either retained history",
+      "reviewBy": "2026-12-14"
+    }
+  ],
+  "publication": {
+    "integratedMain": false,
+    "sitePublished": false,
+    "d1Changed": false,
+    "status": "isolated candidate held pending qualification"
+  },
+  "archivedD1": {
+    "status": "unverified",
+    "qualification": "This repository handoff performs no Site or D1 writes. Bundled public API checks remain separate from archived D1 delivery.",
+    "owner": "version-guidance-audit",
+    "nextAction": "Read a documented archived revision/engine through the existing read-only path; do not substitute bundled health for D1 evidence.",
+    "reviewBy": "2026-12-14"
+  }
+}

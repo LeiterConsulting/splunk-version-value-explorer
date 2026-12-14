@@ -49,7 +49,8 @@ function compare(g,sources,input){
  const from=snapshot(g,sources,input.from,input.asOf),to=snapshot(g,sources,input.to,input.asOf);
  if(from.release.product!==to.release.product||from.release.component!==to.release.component)throw Error('Select the same product and component');
  if(order(from.release.version,to.release.version)>=0)throw Error('Select a later distinct target; identifiers are never rounded');
- const rows=to.rows.map(row=>{const before=from.rows.find(r=>r.entity===row.entity);return {entity:row.entity,title:row.title,from:before,to:row,net:before.status===row.status?'same assessed state':'different assessed state'};});
+ const unresolved=row=>['unknown','uncertain','conflicting'].includes(row.status);
+ const rows=to.rows.map(row=>{const before=from.rows.find(r=>r.entity===row.entity);return {entity:row.entity,title:row.title,from:before,to:row,net:unresolved(before)||unresolved(row)?'exact difference not established':before.status===row.status?'same assessed state':'different assessed state'};});
  const relevant=g.releases.filter(r=>r.product===to.release.product&&r.component===to.release.component&&[from.release.branch,to.release.branch].includes(r.branch));
  const eventAvailable=e=>eventClaims(g,e,input.asOf).length>0;
  const intervalEvents=g.events.filter(e=>eventAvailable(e)&&e.softwareChange!==false&&e.type!=='documentation-correction'&&relevant.some(r=>r.id===e.release&&order(r.version,from.release.version)>0&&order(r.version,to.release.version)<=0)).sort((a,b)=>order(g.releases.find(r=>r.id===a.release).version,g.releases.find(r=>r.id===b.release).version)||a.id.localeCompare(b.id));

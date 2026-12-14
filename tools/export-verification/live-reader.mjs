@@ -6,6 +6,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {chromium} from 'playwright';
+import {requireReaderPublication} from './reader-publication.mjs';
 import {checkReaderReport,gotoReaderPage} from './reader-report.mjs';
 
 const require = createRequire(import.meta.url);
@@ -36,6 +37,7 @@ try {
       const about = await browser.newPage();
       try {
         await gotoReaderPage(about,host+'/?view=about');
+        result.aboutPublication = await requireReaderPublication(about,manifest);
         const details = about.locator('#daily-section-reviews');
         await details.locator('summary').click();
         assert((await details.locator('summary').innerText()).includes(receiptDate));
@@ -51,10 +53,10 @@ try {
       const check = {routeId,sections:selected.map(({capabilityId,proofId,receipt,checkedAt}) => ({capabilityId,proofId,receipt,checkedAt})),status:'failed'};
       result.checks.push(check);
       try {
-        Object.assign(check,await checkReaderReport(browser,host,route,selected,directory));
+        Object.assign(check,await checkReaderReport(browser,host,route,selected,directory,manifest));
         check.screen = check.offlineHtml = check.pdf = 'passed';
         check.status = 'passed';
-        for (const proof of selected) if (dayOf(proof.checkedAt) === date) current.add(proof.capabilityId);
+        for (const proof of selected) if (!proof.candidateOnly && dayOf(proof.checkedAt) === date) current.add(proof.capabilityId);
       } catch (error) {check.error = error.message;}
     }
     result.currentSections = current.size;
@@ -65,7 +67,7 @@ if (status !== null) {
   receipt.redirectEvidence = await collectRedirect('reader',release.binding);
   if (!matchesRedirect(receipt.redirectEvidence,'reader',release.binding,status,release.time,Date.now())) process.exitCode=1;
 }
-receipt.checkedAt = new Date().toISOString();
+receipt.completedAt = new Date().toISOString();
 if (status !== redirectStatusAt(Date.now())) process.exitCode=1;
 console.log(JSON.stringify(receipt,null,2));
 if (receipt.hosts.some(host => host.issues.length || host.checks.some(check => check.status !== 'passed'))) process.exitCode = 1;
