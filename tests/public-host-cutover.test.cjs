@@ -22,6 +22,14 @@ test('routing preserves literal URLs and methods through temporary, permanent an
   }
 });
 
+test('withdrawn December 15 transition is not inherited by subsequent packages', () => {
+  const at = Date.parse('2026-12-15T14:35:00.000Z');
+  assert.equal(redirectStatusAt(at - 1),null);
+  assert.equal(redirectStatusAt(at),null);
+  assert.equal(redirectStatusAt(at + 1),null);
+  assert.deepEqual(fullHosts(redirectStatusAt(at)),[apex,www]);
+});
+
 test('reader policies reject transitions in either direction, even if the final status matches', () => {
   const history=[307,null,307,308].map((status,i)=>({at:new Date(1000*(i+1)).toISOString(),status}));
   assert.equal(sameHostPolicyWindow(1000,1999,history),true);
