@@ -922,10 +922,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "version-release-watch",
       "name": "Version Release Watch",
-      "lastAttempt": "2026-12-07T08:03:27.378761Z",
+      "lastAttempt": "2026-12-15T08:01:26.690506Z",
       "lastSuccess": "2026-12-04T08:23:17.265Z",
       "outcome": "blocked",
-      "summary": "Twenty-three primary sections match current evidence and public reports; five primary sections and supporting SOC remain open.",
+      "summary": "Seven sections completed; current compatibility and release signals require reconciliation before broader guidance can advance.",
       "history": [
         {
           "at": "2026-09-25T09:49:25.513366+00:00",
@@ -1987,9 +1987,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Twenty-three primary sections match current evidence and public reports; five primary sections and supporting SOC remain open.",
           "scope": "Current release registry, both public reports, reopened HTML, printed PDFs and bounded issue-table recovery."
+        },
+        {
+          "at": "2026-12-15T08:01:26.690506Z",
+          "outcome": "running",
+          "summary": "Reviewing current release, upgrade, compatibility and public report evidence.",
+          "scope": "Release, Prep for Splunk 11.x, Exact Releases, AI Availability, Advisor and Release Guide sections."
+        },
+        {
+          "at": "2026-12-15T08:18:30.000Z",
+          "outcome": "blocked",
+          "summary": "Seven sections completed; current compatibility and release signals require reconciliation before broader guidance can advance.",
+          "scope": "Prep for Splunk 11.x completed except the Operator version-floor conflict. Cloud, ES, Observability and SOAR reports passed reader checks but retain incomplete mapped-source review."
         }
       ],
-      "scope": "Current release registry, both public reports, reopened HTML, printed PDFs and bounded issue-table recovery."
+      "scope": "Prep for Splunk 11.x completed except the Operator version-floor conflict. Cloud, ES, Observability and SOAR reports passed reader checks but retain incomplete mapped-source review."
     },
     {
       "id": "es-editions-watch",
