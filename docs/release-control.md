@@ -117,7 +117,6 @@ separate results.
 
 ### Public host cutover and rollback
 
-The candidate schedules a temporary 307 at 09:35 Eastern on December 15, 2026. Hold promotion if this exact package cannot be validated, signed, delivered and reconciled before the transition. Do not deploy a missed window; qualify a new UTC instant instead.
 The 09:00 Eastern steward remains the sole public publisher. A later authorized
 change can append a UTC instant and an exact status, first 307 for temporary
 routing and then 308 for permanent routing. Append a transition with JSON
@@ -128,6 +127,12 @@ Before activation, confirm that the saved steward and auditor use these receipt
 commands and the morning watches retain the apex report with the native attempt
 input described in [daily surface reviews](daily-surface-reviews.md).
 If a collection straddles the change, repeat it against the reconciled release.
+
+The planned December 15, 2026 14:35 UTC temporary redirect from #415 was
+withdrawn before its activation time. Do not ship that timer in descendants.
+A new cutover must use separately qualified evidence and a new window. Keep
+the routing and evidence gates in place while the transition history is empty.
+Never deploy a missed window; qualify a new UTC instant instead.
 
 Before activation both hosts require all six delivery checks and the full
 source-bound reader matrix. After activation only the apex runs those checks.

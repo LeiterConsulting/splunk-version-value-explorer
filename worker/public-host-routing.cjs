@@ -1,6 +1,6 @@
 // Append a UTC transition only in a separately authorized cutover or rollback.
 // The same history ships in the Worker, the collectors and the diagnostic.
-const transitions = [{ at: "2026-12-15T14:35:00.000Z", status: 307 }];
+const transitions = [];
 const apex = 'https://versioncompass.com';
 const www = 'https://www.versioncompass.com';
 
