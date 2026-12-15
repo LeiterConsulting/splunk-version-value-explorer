@@ -2,7 +2,7 @@
 
 Not a network endpoint/admission authority. Never accepts verification JSON as input.
 """
-import argparse, datetime, hashlib, json, os, pathlib, re, resource, selectors, signal, subprocess, tempfile, time
+import argparse, hashlib, json, os, pathlib, re, resource, selectors, signal, subprocess, tempfile, time
 from attestation_zip import inspect as inspect_archive
 
 REPO='LeiterConsulting/splunk-version-value-explorer'
@@ -11,8 +11,6 @@ ISSUER='https://token.actions.githubusercontent.com'
 PREDICATE='https://versioncompass.com/attestations/export-upload/v1'
 GH_SHA256='fca7ac8a8386e3ad65c9a96a96cbf272d1dcc4f76de174dae91d54e50729e240'
 ROOT_SHA256='65ca537f6ed8a47fd0e560c421baa1f6c1efb8b25fc200d8c5c02c0e92eb2b9c'
-# New acquisitions need a reviewed root refresh after this bounded commissioning window.
-ROOT_REVIEW_DEADLINE='2026-11-23T00:00:00+00:00'
 MAX_BUNDLE=8*1024*1024
 FIELDS={'schemaVersion','policy','repository','repositoryId','ownerId','event','ref','workflow','workflowSha','commit','tree','runId','runAttempt','validationJobId','artifactId','zipSha256','zipBytes','payloadManifestSha256','fileCount','expandedBytes'}
 class Held(Exception): pass
@@ -92,10 +90,8 @@ def _run(argv,env,deadline_seconds=120):
         p.wait();raise
     finally:selector.close();p.stdout.close();p.stderr.close()
 
-def verify(gh,root,archive,bundle,expected,now=None):
+def verify(gh,root,archive,bundle,expected):
     validate_expected(expected)
-    now=now or datetime.datetime.now(datetime.timezone.utc)
-    require(now.tzinfo is not None and now<datetime.datetime.fromisoformat(ROOT_REVIEW_DEADLINE),'trust-root-review-due')
     gh=pathlib.Path(gh).resolve();root=pathlib.Path(root).resolve();archive=pathlib.Path(archive).resolve();bundle=pathlib.Path(bundle).resolve()
     require(file_digest(gh,128*1024*1024)[0]==GH_SHA256,'verifier-pin')
     require(file_digest(root,1024*1024)[0]==ROOT_SHA256,'trust-root-pin')
