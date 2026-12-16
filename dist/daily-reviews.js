@@ -225,15 +225,12 @@ window.VersionCompassDailyReviews = {
       "id": "ai.regional-platform",
       "title": "SAIA and ITSI feature-specific region and regulated scope",
       "owner": "csp-fedramp-watch",
-      "disposition": "deferred",
-      "reviewedOnDate": false,
+      "disposition": "assessed-no-change",
+      "reviewedOnDate": true,
       "receipt": "docs/audits/2026-12-16-csp-fedramp-watch-review-222711893674192-coverage.json",
-      "followUp": {
-        "owner": "csp-fedramp-watch",
-        "reviewBy": "2026-12-17"
-      },
-      "lastAssessedAt": "2026-12-14T10:07:00.500Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-14-csp-fedramp-watch-review-33236513827626-coverage.json"
+      "followUp": null,
+      "lastAssessedAt": "2026-12-16T10:06:37.547Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-16-csp-fedramp-watch-review-222711893674192-coverage.json"
     },
     {
       "id": "ai.regional-es",
