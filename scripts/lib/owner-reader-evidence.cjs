@@ -5,6 +5,7 @@ const {readerChecks} = require('./reader-review.cjs');
 const {sameAttemptStart} = require('./task-runtime.cjs');
 const {apex,www,redirectStatusAt,ownerBinding,matchesRedirect} = require('./public-host-evidence.cjs');
 const hosts = [apex,www];
+const {select:selectPlatformRetry} = require('./owner-reader-retry.cjs');
 const hash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 const evidenceObject = value => !!value && typeof value === 'object' && !Array.isArray(value);
 const esLegacyKeys = ['checkedAt','checks','digest','execution','kind','origin','revision','runId','watchId'];
@@ -92,6 +93,11 @@ function ownerReaderTimes(root,run,registry,cache = new Map(),hostHistory) {
       times.push(a.checkedAt,b.checkedAt);
     }
     if (times.length === 2*readerChecks(row).length) bySection[row.capabilityId] = times;
+    else if (status === null) {
+      const retry = selectPlatformRetry(root,run,row,cap,file=>artifact(root,file,cache),
+        time=>redirectStatusAt(Date.parse(time),hostHistory) === null);
+      if (retry) bySection[row.capabilityId] = retry;
+    }
   }
   return bySection;
 }
