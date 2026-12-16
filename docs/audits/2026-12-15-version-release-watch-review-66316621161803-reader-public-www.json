@@ -1,0 +1,150 @@
+{
+  "origin": "https://www.versioncompass.com",
+  "revision": "content-26ae937cc5cd599b27e24759",
+  "digest": "7f34a43c5f3de5e1f04628dc0d9b76b9d06cfe233ac3d1e804b9f7de5dcd1603",
+  "checkedAt": "2026-12-15T08:09:17.405Z",
+  "checks": [
+    {
+      "routeId": "prep11",
+      "sections": [
+        "prep11.discovery",
+        "prep11.operator",
+        "prep11.architecture",
+        "prep11.app-delivery",
+        "prep11.workload",
+        "prep11.cloud-option",
+        "prep11.context-versioning",
+        "prep11.context-ai",
+        "prep11.context-ai"
+      ],
+      "expectations": [
+        {
+          "capabilityId": "prep11.discovery",
+          "question": "Does this guide establish an official Enterprise 11.x release date or upgrade path?",
+          "routeId": "prep11",
+          "region": ".prep11-status",
+          "sourceId": "prep11enterprise",
+          "answer": "Release timing, deployment requirements and migration paths remain unconfirmed here.",
+          "claimIds": [
+            "prep11.release-scope"
+          ],
+          "registryVersion": "1.5.4",
+          "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6"
+        },
+        {
+          "capabilityId": "prep11.operator",
+          "question": "What exact Enterprise and Kubernetes versions does the 3.2.0 matrix list, and do the sources agree?",
+          "routeId": "prep11",
+          "region": "#prep11-operator-baseline",
+          "sourceId": "prep11operator",
+          "answer": "The 3.2 help matrix lists Kubernetes 1.32–1.37 and Enterprise 10.0.12–10.6.0.",
+          "claimIds": [
+            "prep11-operator-baseline"
+          ],
+          "registryVersion": "1.5.4",
+          "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/splunk-operator-for-kubernetes-guide/3.2/splunk-operator-for-kubernetes-overview/splunk-operator-compatibility-matrix"
+        },
+        {
+          "capabilityId": "prep11.architecture",
+          "question": "Can I treat a distributed non-clustered layout as resilient in a current Operator deployment?",
+          "routeId": "prep11",
+          "region": "#prep11-architecture-baseline",
+          "sourceId": "prep11architecture",
+          "answer": "It discourages distributed non-clustered deployments",
+          "claimIds": [
+            "prep11-architecture-baseline"
+          ],
+          "registryVersion": "1.5.4",
+          "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes"
+        },
+        {
+          "capabilityId": "prep11.app-delivery",
+          "question": "Does deploying an app through the Operator establish 11.x premium-app compatibility?",
+          "routeId": "prep11",
+          "region": "#prep11-app-delivery",
+          "sourceId": "prep11architecture",
+          "answer": "separate considerations for premium apps",
+          "claimIds": [
+            "prep11-app-delivery"
+          ],
+          "registryVersion": "1.5.4",
+          "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes"
+        },
+        {
+          "capabilityId": "prep11.workload",
+          "question": "Can I use workload pools and placement rules in Basic mode on Enterprise 10.6 Kubernetes?",
+          "routeId": "prep11",
+          "region": "#prep11-workload-baseline",
+          "sourceId": "prep11workload",
+          "answer": "Basic mode supports admission rules only.",
+          "claimIds": [
+            "prep11-workload-baseline"
+          ],
+          "registryVersion": "1.5.4",
+          "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/administer/manage-workloads/10.6/use-workload-management-on-kubernetes"
+        },
+        {
+          "capabilityId": "prep11.cloud-option",
+          "question": "Which operating-model plans should I prepare if I consider a managed Cloud migration?",
+          "routeId": "prep11",
+          "region": "#prep11-cloud-option",
+          "sourceId": "prep11migration",
+          "answer": "Cloud is a separate migration program.",
+          "claimIds": [
+            "prep11-cloud-option"
+          ],
+          "registryVersion": "1.5.4",
+          "sourceUrl": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Readiness"
+        },
+        {
+          "capabilityId": "prep11.context-versioning",
+          "question": "How should integrations distinguish Enterprise from Cloud starting with 10.6?",
+          "routeId": "prep11",
+          "region": "#prep11-update-list",
+          "sourceId": "prep11platformnews",
+          "answer": "use supported product-identification methods",
+          "claimIds": [
+            "prep11-news-versioning"
+          ],
+          "registryVersion": "1.5.4",
+          "sourceUrl": "https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html"
+        },
+        {
+          "capabilityId": "prep11.context-ai",
+          "question": "Which Enterprise and AI component versions does the Cisco AI POD 1.0 manual document?",
+          "routeId": "prep11",
+          "region": "#prep11-update-list",
+          "sourceId": "prep11aiPod10",
+          "answer": "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0.",
+          "claimIds": [
+            "prep11-news-selfmanaged-ai"
+          ],
+          "registryVersion": "1.5.4",
+          "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-pod/1.0/use-splunk-ai-capabilities-with-cisco-ai-pod-for-splunk"
+        },
+        {
+          "capabilityId": "prep11.context-ai",
+          "question": "Does Splunk AI tier 1.0.0 document the AI Toolkit Agent Launchpad?",
+          "routeId": "prep11",
+          "region": "#prep11-update-list",
+          "sourceId": "prep11aiTier100",
+          "answer": "AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+          "claimIds": [
+            "prep11-news-selfmanaged-ai"
+          ],
+          "registryVersion": "1.5.4",
+          "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier"
+        }
+      ],
+      "checkedAt": "2026-12-15T08:09:12.872Z",
+      "readerPublication": {
+        "delivery": "bundled",
+        "revision": "content-26ae937cc5cd599b27e24759",
+        "engineRevision": "engine-80b5c7daa3891e8e4014"
+      },
+      "htmlSha256": "21f856723b79dc1e9ee185ce2422d39fe36e297fb1295f503d93f45a916ff7b4",
+      "pdfSha256": "938bb73f00a70522187a27c16efe81fabefd81a6480c56669825e0a125ec52d9",
+      "status": "passed"
+    }
+  ]
+}

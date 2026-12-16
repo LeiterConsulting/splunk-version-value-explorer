@@ -922,10 +922,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "version-release-watch",
       "name": "Version Release Watch",
-      "lastAttempt": "2026-12-07T08:03:27.378761Z",
+      "lastAttempt": "2026-12-15T08:01:26.690506Z",
       "lastSuccess": "2026-12-04T08:23:17.265Z",
       "outcome": "blocked",
-      "summary": "Twenty-three primary sections match current evidence and public reports; five primary sections and supporting SOC remain open.",
+      "summary": "Seven sections completed; current compatibility and release signals require reconciliation before broader guidance can advance.",
       "history": [
         {
           "at": "2026-09-25T09:49:25.513366+00:00",
@@ -1987,9 +1987,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Twenty-three primary sections match current evidence and public reports; five primary sections and supporting SOC remain open.",
           "scope": "Current release registry, both public reports, reopened HTML, printed PDFs and bounded issue-table recovery."
+        },
+        {
+          "at": "2026-12-15T08:01:26.690506Z",
+          "outcome": "running",
+          "summary": "Reviewing current release, upgrade, compatibility and public report evidence.",
+          "scope": "Release, Prep for Splunk 11.x, Exact Releases, AI Availability, Advisor and Release Guide sections."
+        },
+        {
+          "at": "2026-12-15T08:18:30.000Z",
+          "outcome": "blocked",
+          "summary": "Seven sections completed; current compatibility and release signals require reconciliation before broader guidance can advance.",
+          "scope": "Prep for Splunk 11.x completed except the Operator version-floor conflict. Cloud, ES, Observability and SOAR reports passed reader checks but retain incomplete mapped-source review."
         }
       ],
-      "scope": "Current release registry, both public reports, reopened HTML, printed PDFs and bounded issue-table recovery."
+      "scope": "Prep for Splunk 11.x completed except the Operator version-floor conflict. Cloud, ES, Observability and SOAR reports passed reader checks but retain incomplete mapped-source review."
     },
     {
       "id": "es-editions-watch",
@@ -2946,10 +2958,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "version-guidance-audit",
       "name": "Version Guidance Audit",
-      "lastAttempt": "2026-12-13T12:43:50.972671Z",
+      "lastAttempt": "2026-12-16T11:53:52.275912Z",
       "lastSuccess": "2026-12-03T11:57:48.943Z",
       "outcome": "blocked",
-      "summary": "Prepared Release and CSP integration; ES source access remains blocked.",
+      "summary": "Owner evidence queued; Advisor reader mismatch and combined qualification remain open.",
       "history": [
         {
           "at": "2026-09-24T12:45:24.855849+00:00",
@@ -3399,9 +3411,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Prepared Release and CSP integration; ES source access remains blocked.",
           "scope": "Sunday handoff only. Seven CSP reviews retained; Release deferrals and missing ES review remain explicit. Source review, repository qualification and live delivery remain separate."
+        },
+        {
+          "at": "2026-12-16T11:53:52.275912Z",
+          "outcome": "running",
+          "summary": "Reviewing owner handoff and retained evidence.",
+          "scope": "GitHub handoff and selected public report checks only; no independent source review or live delivery."
+        },
+        {
+          "at": "2026-12-16T12:03:47.788Z",
+          "outcome": "blocked",
+          "summary": "Owner evidence queued; Advisor reader mismatch and combined qualification remain open.",
+          "scope": "GitHub handoff and selected public report checks only; no independent source review or live delivery."
         }
       ],
-      "scope": "Sunday handoff only. Seven CSP reviews retained; Release deferrals and missing ES review remain explicit. Source review, repository qualification and live delivery remain separate."
+      "scope": "GitHub handoff and selected public report checks only; no independent source review or live delivery."
     }
   ]
 };
