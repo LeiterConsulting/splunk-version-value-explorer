@@ -1,6 +1,7 @@
 // Locate exact changed owner receipts for this validation. Read Git blobs only through the checked-out PR head.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {requireFeedCheckpoint} from './owner-feed-checkpoint.mjs';
 import {obsoletePauseDuplicate,ownerPause} from './owner-pause.mjs';
 import {assessedSources} from './owner-source-evidence.mjs';
 import {execFileSync} from 'node:child_process';
@@ -25,6 +26,18 @@ if (base) {
     .split('\n').filter(f => /^docs\/audits\/\d{4}-\d{2}-\d{2}-[a-z0-9-]+-coverage\.json$/.test(f));
 }
 const receipts = [], observations = [];
+const feedChecks = new Map();
+let feedIndex;
+function checkFeed(file,audit){
+  if (feedChecks.has(file)) return;
+  try {
+    feedIndex ??= read('feeds/issues/v1/index.json');
+    requireFeedCheckpoint(feedIndex,audit.issueFeed?.publicationId,file=>fs.readFileSync('feeds/issues/v1/'+file));
+    feedChecks.set(file,{file,status:'passed'});
+  } catch(error) {
+    feedChecks.set(file,{file,status:'held',reason:error.message});
+  }
+}
 const receiptQuestions = [], newest = new Map();
 for (const file of files) {
   const run = read(file);
@@ -40,6 +53,7 @@ for (const file of files) {
     const audit = read(binding.file);
     assert(audit.automationCoverage?.runFile === file && native.reviewDigest(audit) === binding.reviewDigest,'Source binding differs');
     coverage.validateBoundExecution(run,audit);
+    checkFeed(binding.file,audit);
     sourceAudits.push({file:binding.file,blob:git('rev-parse',head+':'+binding.file),reviewDigest:binding.reviewDigest});
     bound &&= audit.execution?.taskId === execution.taskId && audit.execution?.schedulerRunId === execution.schedulerRunId &&
       sameAttemptStart(audit.execution?.startedAt,execution.startedAt);
@@ -63,7 +77,9 @@ for (const file of files) {
     }
   }
 }
-console.log(JSON.stringify({watchId,head,base:base || null,receipts,assessedSources:observations},null,2));
+const feedDeclarations = Array.from(feedChecks.values());
+const feedReady = feedDeclarations.every(row=>row.status==='passed');
+console.log(JSON.stringify({watchId,head,base:base || null,receipts,assessedSources:observations,feedDeclarations},null,2));
 // Attach bounded alternatives only to registered templates, never to an
 // affirmative question from a completed source receipt.
 const registered = templates.map(question => {
@@ -75,4 +91,4 @@ const selectedQuestions = [...registered,...receiptQuestions
     obsoletePauseDuplicate(question,recordedAt,template,newest.get(question.capabilityId),attempt)))
   .map(({question}) => question)];
 fs.writeFileSync('owner-review/questions.json',JSON.stringify(selectedQuestions,null,2)+'\n');
-if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT,'selected='+(!base || !!receipts.length)+'\n');
+if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT,'selected='+(!base || !!receipts.length)+'\nfeed_ready='+feedReady+'\n');
