@@ -1,4 +1,5 @@
-import copy,datetime,hashlib,json,pathlib,tempfile,unittest
+import copy,hashlib,json,pathlib,tempfile,unittest
+from unittest import mock
 import verify_export_attestation as v
 def expected():
  return {'schemaVersion':1,'policy':'export-upload-v1','repository':v.REPO,'repositoryId':'1366223729','ownerId':'152733483','event':'push','ref':'refs/heads/main','workflow':v.WORKFLOW,'workflowSha':'1'*40,'commit':'1'*40,'tree':'2'*40,'runId':'1234','runAttempt':'1','validationJobId':'5678','artifactId':'9999','zipSha256':'a'*64,'zipBytes':100,'payloadManifestSha256':'b'*64,'fileCount':5,'expandedBytes':200}
@@ -43,8 +44,11 @@ class Tests(unittest.TestCase):
    with self.subTest(k=k):
     e=expected();e[k]=x
     with self.assertRaises(v.Held):v.validate_expected(e)
- def test_root_review_window(self):
-  with self.assertRaises(v.Held):v.verify('/missing','/missing','/missing','/missing',expected(),datetime.datetime(2026,11,24,tzinfo=datetime.timezone.utc))
+ def test_verifier_and_trust_root_pins_still_fail_closed(self):
+  for digests,reason in [([('0'*64,1)],'verifier-pin'), ([(v.GH_SHA256,1),('0'*64,1)],'trust-root-pin')]:
+   with self.subTest(reason=reason),mock.patch.object(v,'file_digest',side_effect=digests):
+    with self.assertRaisesRegex(v.Held,'^'+reason+'$'):
+     v.verify('/gh','/root','/archive','/bundle',expected())
  def test_process_failure(self):
   with self.assertRaises(v.Held):v._run(['/bin/false'],{})
  def test_output_limit(self):
