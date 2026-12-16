@@ -1,5 +1,5 @@
 window.VersionCompassDailyReviews = {
-  "date": "2026-12-14",
+  "date": "2026-12-16",
   "sections": [
     {
       "id": "prep11.discovery",
@@ -9,8 +9,8 @@ window.VersionCompassDailyReviews = {
       "reviewedOnDate": false,
       "receipt": null,
       "followUp": null,
-      "lastAssessedAt": "2026-12-07T08:25:57.543Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-coverage.json"
+      "lastAssessedAt": "2026-12-15T08:08:23.052Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-15-version-release-watch-review-66316621161803-coverage.json"
     },
     {
       "id": "prep11.operator",
@@ -31,8 +31,8 @@ window.VersionCompassDailyReviews = {
       "reviewedOnDate": false,
       "receipt": null,
       "followUp": null,
-      "lastAssessedAt": "2026-12-07T08:25:57.545Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-coverage.json"
+      "lastAssessedAt": "2026-12-15T08:08:23.052Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-15-version-release-watch-review-66316621161803-coverage.json"
     },
     {
       "id": "prep11.app-delivery",
@@ -42,8 +42,8 @@ window.VersionCompassDailyReviews = {
       "reviewedOnDate": false,
       "receipt": null,
       "followUp": null,
-      "lastAssessedAt": "2026-12-07T08:25:57.546Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-coverage.json"
+      "lastAssessedAt": "2026-12-15T08:08:23.052Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-15-version-release-watch-review-66316621161803-coverage.json"
     },
     {
       "id": "prep11.workload",
@@ -53,8 +53,8 @@ window.VersionCompassDailyReviews = {
       "reviewedOnDate": false,
       "receipt": null,
       "followUp": null,
-      "lastAssessedAt": "2026-12-07T08:25:57.547Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-coverage.json"
+      "lastAssessedAt": "2026-12-15T08:08:23.052Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-15-version-release-watch-review-66316621161803-coverage.json"
     },
     {
       "id": "prep11.cloud-option",
@@ -64,8 +64,8 @@ window.VersionCompassDailyReviews = {
       "reviewedOnDate": false,
       "receipt": null,
       "followUp": null,
-      "lastAssessedAt": "2026-12-07T08:25:57.548Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-coverage.json"
+      "lastAssessedAt": "2026-12-15T08:08:23.052Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-15-version-release-watch-review-66316621161803-coverage.json"
     },
     {
       "id": "prep11.context-versioning",
@@ -75,8 +75,8 @@ window.VersionCompassDailyReviews = {
       "reviewedOnDate": false,
       "receipt": null,
       "followUp": null,
-      "lastAssessedAt": "2026-12-07T08:25:57.549Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-coverage.json"
+      "lastAssessedAt": "2026-12-15T08:08:23.052Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-15-version-release-watch-review-66316621161803-coverage.json"
     },
     {
       "id": "prep11.context-ai",
@@ -86,8 +86,8 @@ window.VersionCompassDailyReviews = {
       "reviewedOnDate": false,
       "receipt": null,
       "followUp": null,
-      "lastAssessedAt": "2026-12-07T08:25:57.550Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-07-version-release-watch-review-140215711332994-coverage.json"
+      "lastAssessedAt": "2026-12-15T08:08:23.052Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-15-version-release-watch-review-66316621161803-coverage.json"
     },
     {
       "id": "advisor.agent-mode",
@@ -115,10 +115,13 @@ window.VersionCompassDailyReviews = {
       "id": "advisor.soc-workflow",
       "title": "Untangle ES AI SOC requirements",
       "owner": "es-editions-watch",
-      "disposition": "missing",
+      "disposition": "deferred",
       "reviewedOnDate": false,
-      "receipt": null,
-      "followUp": null,
+      "receipt": "docs/audits/2026-12-16-es-editions-watch-review-236871100499854-coverage.json",
+      "followUp": {
+        "owner": "es-editions-watch",
+        "reviewBy": "2026-12-17"
+      },
       "lastAssessedAt": "2026-12-04T09:10:50.209184Z",
       "lastAssessmentReceipt": "docs/audits/2026-12-04-es-editions-watch-review-172723925935952-coverage.json"
     },
@@ -203,10 +206,13 @@ window.VersionCompassDailyReviews = {
       "id": "ai.es-capabilities",
       "title": "ES AI capabilities, editions and dependencies",
       "owner": "es-editions-watch",
-      "disposition": "missing",
+      "disposition": "deferred",
       "reviewedOnDate": false,
-      "receipt": null,
-      "followUp": null,
+      "receipt": "docs/audits/2026-12-16-es-editions-watch-review-236871100499854-coverage.json",
+      "followUp": {
+        "owner": "es-editions-watch",
+        "reviewBy": "2026-12-17"
+      },
       "lastAssessedAt": "2026-12-08T09:09:43.434Z",
       "lastAssessmentReceipt": "docs/audits/2026-12-08-es-editions-watch-review-183493726432372-coverage.json"
     },
@@ -227,19 +233,22 @@ window.VersionCompassDailyReviews = {
       "owner": "csp-fedramp-watch",
       "disposition": "assessed-no-change",
       "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-14-csp-fedramp-watch-review-33236513827626-coverage.json",
+      "receipt": "docs/audits/2026-12-16-csp-fedramp-watch-review-222711893674192-coverage.json",
       "followUp": null,
-      "lastAssessedAt": "2026-12-14T10:07:00.500Z",
-      "lastAssessmentReceipt": "docs/audits/2026-12-14-csp-fedramp-watch-review-33236513827626-coverage.json"
+      "lastAssessedAt": "2026-12-16T10:06:37.547Z",
+      "lastAssessmentReceipt": "docs/audits/2026-12-16-csp-fedramp-watch-review-222711893674192-coverage.json"
     },
     {
       "id": "ai.regional-es",
       "title": "ES AI regional and regulated scope by edition and service",
       "owner": "csp-fedramp-watch",
-      "disposition": "assessed-no-change",
-      "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-14-csp-fedramp-watch-review-33236513827626-coverage.json",
-      "followUp": null,
+      "disposition": "deferred",
+      "reviewedOnDate": false,
+      "receipt": "docs/audits/2026-12-16-csp-fedramp-watch-review-222711893674192-coverage.json",
+      "followUp": {
+        "owner": "csp-fedramp-watch",
+        "reviewBy": "2026-12-17"
+      },
       "lastAssessedAt": "2026-12-14T10:07:00.500Z",
       "lastAssessmentReceipt": "docs/audits/2026-12-14-csp-fedramp-watch-review-33236513827626-coverage.json"
     },
@@ -247,10 +256,13 @@ window.VersionCompassDailyReviews = {
       "id": "ai.regional-observability",
       "title": "Observability AI region, realm and provider evidence",
       "owner": "csp-fedramp-watch",
-      "disposition": "assessed-no-change",
-      "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-14-csp-fedramp-watch-review-33236513827626-coverage.json",
-      "followUp": null,
+      "disposition": "deferred",
+      "reviewedOnDate": false,
+      "receipt": "docs/audits/2026-12-16-csp-fedramp-watch-review-222711893674192-coverage.json",
+      "followUp": {
+        "owner": "csp-fedramp-watch",
+        "reviewBy": "2026-12-17"
+      },
       "lastAssessedAt": "2026-12-14T10:07:00.500Z",
       "lastAssessmentReceipt": "docs/audits/2026-12-14-csp-fedramp-watch-review-33236513827626-coverage.json"
     },
@@ -357,10 +369,13 @@ window.VersionCompassDailyReviews = {
       "id": "es-editions.licensing",
       "title": "Essentials/Premier edition tiers and licensing",
       "owner": "es-editions-watch",
-      "disposition": "missing",
+      "disposition": "deferred",
       "reviewedOnDate": false,
-      "receipt": null,
-      "followUp": null,
+      "receipt": "docs/audits/2026-12-16-es-editions-watch-review-236871100499854-coverage.json",
+      "followUp": {
+        "owner": "es-editions-watch",
+        "reviewBy": "2026-12-17"
+      },
       "lastAssessedAt": "2026-12-08T09:09:43.434Z",
       "lastAssessmentReceipt": "docs/audits/2026-12-08-es-editions-watch-review-183493726432372-coverage.json"
     },
@@ -368,10 +383,13 @@ window.VersionCompassDailyReviews = {
       "id": "es-editions.history",
       "title": "Release history and entitlement changes",
       "owner": "es-editions-watch",
-      "disposition": "missing",
+      "disposition": "deferred",
       "reviewedOnDate": false,
-      "receipt": null,
-      "followUp": null,
+      "receipt": "docs/audits/2026-12-16-es-editions-watch-review-236871100499854-coverage.json",
+      "followUp": {
+        "owner": "es-editions-watch",
+        "reviewBy": "2026-12-17"
+      },
       "lastAssessedAt": "2026-12-08T09:09:43.434Z",
       "lastAssessmentReceipt": "docs/audits/2026-12-08-es-editions-watch-review-183493726432372-coverage.json"
     },
@@ -379,10 +397,13 @@ window.VersionCompassDailyReviews = {
       "id": "es-editions.deployment",
       "title": "ES deployment and regional prerequisites",
       "owner": "es-editions-watch",
-      "disposition": "missing",
+      "disposition": "deferred",
       "reviewedOnDate": false,
-      "receipt": null,
-      "followUp": null,
+      "receipt": "docs/audits/2026-12-16-es-editions-watch-review-236871100499854-coverage.json",
+      "followUp": {
+        "owner": "es-editions-watch",
+        "reviewBy": "2026-12-17"
+      },
       "lastAssessedAt": "2026-12-08T09:09:43.434Z",
       "lastAssessmentReceipt": "docs/audits/2026-12-08-es-editions-watch-review-183493726432372-coverage.json"
     },
@@ -390,10 +411,13 @@ window.VersionCompassDailyReviews = {
       "id": "es-editions.workflows",
       "title": "ES feature and workflow dependencies",
       "owner": "es-editions-watch",
-      "disposition": "missing",
+      "disposition": "deferred",
       "reviewedOnDate": false,
-      "receipt": null,
-      "followUp": null,
+      "receipt": "docs/audits/2026-12-16-es-editions-watch-review-236871100499854-coverage.json",
+      "followUp": {
+        "owner": "es-editions-watch",
+        "reviewBy": "2026-12-17"
+      },
       "lastAssessedAt": "2026-12-08T09:09:43.434Z",
       "lastAssessmentReceipt": "docs/audits/2026-12-08-es-editions-watch-review-183493726432372-coverage.json"
     },
@@ -401,10 +425,13 @@ window.VersionCompassDailyReviews = {
       "id": "cloud-environment.regions",
       "title": "Cloud providers and regional service availability",
       "owner": "csp-fedramp-watch",
-      "disposition": "assessed-no-change",
-      "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-14-csp-fedramp-watch-review-33236513827626-coverage.json",
-      "followUp": null,
+      "disposition": "deferred",
+      "reviewedOnDate": false,
+      "receipt": "docs/audits/2026-12-16-csp-fedramp-watch-review-222711893674192-coverage.json",
+      "followUp": {
+        "owner": "csp-fedramp-watch",
+        "reviewBy": "2026-12-17"
+      },
       "lastAssessedAt": "2026-12-14T10:07:00.500Z",
       "lastAssessmentReceipt": "docs/audits/2026-12-14-csp-fedramp-watch-review-33236513827626-coverage.json"
     },
@@ -412,10 +439,13 @@ window.VersionCompassDailyReviews = {
       "id": "cloud-environment.experience",
       "title": "Classic/Victoria and Cloud service controls",
       "owner": "csp-fedramp-watch",
-      "disposition": "assessed-no-change",
-      "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-14-csp-fedramp-watch-review-33236513827626-coverage.json",
-      "followUp": null,
+      "disposition": "deferred",
+      "reviewedOnDate": false,
+      "receipt": "docs/audits/2026-12-16-csp-fedramp-watch-review-222711893674192-coverage.json",
+      "followUp": {
+        "owner": "csp-fedramp-watch",
+        "reviewBy": "2026-12-17"
+      },
       "lastAssessedAt": "2026-12-14T10:07:00.500Z",
       "lastAssessmentReceipt": "docs/audits/2026-12-14-csp-fedramp-watch-review-33236513827626-coverage.json"
     },
@@ -423,10 +453,13 @@ window.VersionCompassDailyReviews = {
       "id": "cloud-environment.fedramp",
       "title": "FedRAMP Moderate and High boundaries",
       "owner": "csp-fedramp-watch",
-      "disposition": "assessed-no-change",
-      "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-14-csp-fedramp-watch-review-33236513827626-coverage.json",
-      "followUp": null,
+      "disposition": "deferred",
+      "reviewedOnDate": false,
+      "receipt": "docs/audits/2026-12-16-csp-fedramp-watch-review-222711893674192-coverage.json",
+      "followUp": {
+        "owner": "csp-fedramp-watch",
+        "reviewBy": "2026-12-17"
+      },
       "lastAssessedAt": "2026-12-14T10:07:00.500Z",
       "lastAssessmentReceipt": "docs/audits/2026-12-14-csp-fedramp-watch-review-33236513827626-coverage.json"
     },
@@ -434,10 +467,13 @@ window.VersionCompassDailyReviews = {
       "id": "cloud-environment.product-services",
       "title": "Premium products, Observability realms and service scope",
       "owner": "csp-fedramp-watch",
-      "disposition": "assessed-no-change",
-      "reviewedOnDate": true,
-      "receipt": "docs/audits/2026-12-14-csp-fedramp-watch-review-33236513827626-coverage.json",
-      "followUp": null,
+      "disposition": "deferred",
+      "reviewedOnDate": false,
+      "receipt": "docs/audits/2026-12-16-csp-fedramp-watch-review-222711893674192-coverage.json",
+      "followUp": {
+        "owner": "csp-fedramp-watch",
+        "reviewBy": "2026-12-17"
+      },
       "lastAssessedAt": "2026-12-14T10:07:00.500Z",
       "lastAssessmentReceipt": "docs/audits/2026-12-14-csp-fedramp-watch-review-33236513827626-coverage.json"
     },
