@@ -1,0 +1,86 @@
+name: VersionCompass historical handoff shadow
+on:
+  push:
+    branches: [shadow/versioncompass-handoff-replay]
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: git fetch --no-tags origin 5d4335d298a254e4b331e3e9e3c6b06f4417410a c7a9aeb0999e7699570e110da58aac1ea6bc6313 31e57960f52e4b2d9425f078584f793ecef0825a
+      - run: node --test tools/shadow-handoff/shadow-handoff.test.cjs
+      - run: node tools/shadow-handoff/replay.cjs collect shadow-state
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-collect-${{ github.run_attempt }}
+          path: shadow-state
+          if-no-files-found: error
+          retention-days: 3
+  processor:
+    needs: collect
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: shadow-collect-${{ github.run_attempt }}
+          path: shadow-state
+      - run: node tools/shadow-handoff/replay.cjs processor shadow-state
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-processor-${{ github.run_attempt }}
+          path: shadow-state
+          if-no-files-found: error
+          retention-days: 3
+  audit:
+    needs: processor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: shadow-processor-${{ github.run_attempt }}
+          path: shadow-state
+      - run: node tools/shadow-handoff/replay.cjs audit shadow-state
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-audit-${{ github.run_attempt }}
+          path: shadow-state
+          if-no-files-found: error
+          retention-days: 3
+  publisher-check:
+    needs: audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: shadow-audit-${{ github.run_attempt }}
+          path: shadow-state
+      - run: node tools/shadow-handoff/replay.cjs publisher-check shadow-state
