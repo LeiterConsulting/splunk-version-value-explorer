@@ -1,0 +1,47 @@
+name: VersionCompass fresh source shadow
+on:
+  push:
+    branches: [shadow/versioncompass-fresh-source-trial]
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    outputs:
+      receipt_sha: ${{ steps.collect.outputs.receipt_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/shadow-fresh/receipt.py selftest
+      - id: collect
+        run: python3 tools/shadow-fresh/receipt.py collect
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fresh-collection-${{ github.run_attempt }}
+          path: shadow-state/evidence.json
+          if-no-files-found: error
+          retention-days: 3
+  independent-read:
+    needs: collect
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: fresh-collection-${{ github.run_attempt }}
+          path: shadow-state
+      - run: python3 tools/shadow-fresh/receipt.py verify
+        env:
+          EXPECTED_SHA: ${{ needs.collect.outputs.receipt_sha }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: fresh-independent-read-${{ github.run_attempt }}
+          path: shadow-state/independent.json
+          if-no-files-found: error
+          retention-days: 3
