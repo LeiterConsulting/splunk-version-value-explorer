@@ -93,10 +93,10 @@ jobs:
           path: release-issue-tables.jsonl
           if-no-files-found: error
           retention-days: 30
-      # Do not spend a PR render on a candidate the source step already rejected.
+      # Do not spend a PR render on a candidate rejected by sources or the feed checkpoint.
       # The source artifact, issue acquisition and manual live diagnosis still run.
       - name: Verify scoped exports on the exact PR preview
-        if: "!cancelled() && github.event_name == 'pull_request' && steps.sources.outcome == 'success' && steps.reader_preflight.outcome == 'success'"
+        if: "!cancelled() && github.event_name == 'pull_request' && steps.sources.outcome == 'success' && steps.reader_preflight.outcome == 'success' && steps.handoff.outputs.feed_ready == 'true'"
         env:
           CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
