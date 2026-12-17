@@ -150,6 +150,26 @@ here. Exact-candidate CI must rerun the current complete matrix.
    run after generation. `maintenance:verify` also runs the full Node suite and
    Worker build. Neither command publishes or reviews upstream evidence. Scripts
    never update admission pins or claim dates automatically.
+
+   Before starting costly preview or export work in a time-limited watch, save
+   the original bound source and coverage JSON in an attempt checkpoint. Use
+   the actual native task, run, and full start; the base must be the pinned Git
+   commit. A partial source-only checkpoint is allowed, but it is neither reader
+   proof nor review or publication credit. From the repository root:
+
+   ```bash
+   node scripts/lib/owner-recovery-checkpoint.cjs pack STEM BASE WATCH TASK RUN START PRIVATE_CHECKPOINT
+   node scripts/lib/owner-recovery-checkpoint.cjs verify RECEIVED SHA256 BASE WATCH TASK RUN START
+   ```
+
+   Use an authorized private transfer channel. Keep the SHA-256 and expected
+   native attempt independently of the archive; confirm the receiving process
+   can read it. Never commit the checkpoint archive or native task settings.
+   If a later reader or feed receipt changes the inputs, preserve the earlier
+   checkpoint, capture new evidence separately and run
+   `npm run maintenance:sync` followed by
+   `node scripts/sync-daily-reviews.cjs --check` before the next expensive
+   preview. The exact committed pre-push, reader/export and release gates remain.
 8. Transfer files as raw bytes, Git blobs or archives. Never copy a rendered tool
    result, its warning header, truncated preview or JSON string representation
    into a repository file. Capture the original byte manifest before transfer:
