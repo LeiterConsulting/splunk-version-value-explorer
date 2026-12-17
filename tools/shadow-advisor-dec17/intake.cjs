@@ -23,7 +23,7 @@ const scope=()=>{
 function put(file,obj){fs.writeFileSync(file,JSON.stringify(obj)+'\n',{flag:'wx'});}
 const semantic=({sourceSha256,observedAt,...claim})=>claim;
 const collectTyped=(body,when)=>{
-  const child=cp.spawnSync(process.env.VC_SHADOW_PYTHON||'/tmp/vc-source-venv/bin/python',[__dirname+'/headed.py','/dev/stdin',when],{input:body,encoding:'utf8',timeout:12000,maxBuffer:32768});
+  const child=cp.spawnSync(process.env.VC_SHADOW_PYTHON||'/tmp/vc-source-venv/bin/python',[__dirname+'/headed.py','-',when],{input:body,encoding:'utf8',timeout:12000,maxBuffer:32768});
   if(child.status!==0)throw Error('headed evidence not verified');
   const typed=JSON.parse(child.stdout); assert.equal(typed.sourceSha256,sha(body)); assert.equal(typed.url,source().url);
   return typed;
@@ -38,7 +38,7 @@ async function sourceRead(){
 }
 async function main(){
  const stage=process.argv[2];
- const parent=cp.execFileSync('git',['rev-parse','HEAD^^'],{encoding:'utf8'}).trim();
+ const parent=cp.execFileSync('git',['rev-parse','HEAD^^^'],{encoding:'utf8'}).trim();
  assert.equal(parent,pin);
  const affected=scope(); assert.deepEqual(affected.map(x=>x.watch),['version-release-watch','es-editions-watch']);
  assert.equal(new URL(source().url).hostname,'help.splunk.com');

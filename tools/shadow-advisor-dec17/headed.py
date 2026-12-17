@@ -43,4 +43,4 @@ def extract(raw, observed):
       'boundary':{'esEntitlementInferred':False,'reviewCredit':0,'publish':False}}
     return evidence
 if __name__=='__main__':
- print(json.dumps(extract(Path(sys.argv[1]).read_bytes(),sys.argv[2]),sort_keys=True))
+ print(json.dumps(extract((sys.stdin.buffer.read() if sys.argv[1]=='-' else Path(sys.argv[1]).read_bytes()),sys.argv[2]),sort_keys=True))
