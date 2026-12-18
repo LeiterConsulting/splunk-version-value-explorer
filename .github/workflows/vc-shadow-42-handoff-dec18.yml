@@ -1,0 +1,160 @@
+name: VersionCompass full roster shadow handoff
+on:
+  push:
+    branches: [shadow/versioncompass-42-handoff-dec18]
+    paths: [.github/workflows/vc-shadow-42-handoff-dec18.yml]
+permissions:
+  contents: read
+concurrency:
+  group: versioncompass-42-handoff-dec18
+  cancel-in-progress: false
+jobs:
+  collector:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      ledger: ${{ steps.ack.outputs.ledger }}
+      packet: ${{ steps.ack.outputs.packet }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reconstruct all 42 status rows from archived evidence
+        id: ack
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        run: |
+          set -euo pipefail
+          mkdir packet
+          python3 - <<'PY'
+          import os
+          from prepare_export_attestation import Acquisition
+          a = Acquisition(os.environ['GH_TOKEN'])
+          try:
+              for aid,f,size,h in [
+                          ('17245659432','source.zip',2680176,'fc415c24964c178ff1fe4611e1b8fc5b043f528827c74c53beca7e6988f5fd11'),
+                          ('17246183437','reader.zip',1164454,'b944a90b2115386de3adbf8377452b9e6fdb54baf393efa153bb6617f97f1a69')]:
+                  row = a.api('/actions/artifacts/'+aid)
+                  if (row['workflow_run']['id'] != 50340079214 or row['digest'] != 'sha256:'+h
+                      or row['expired'] or row['size_in_bytes'] != size or a.download(aid,f,size)!=h):
+                      raise ValueError('original-artifact identity')
+          except Exception:
+              raise SystemExit('Exact original two-archive check did not pass') from None
+          PY
+          python3 tools/shadow-42-dec18/ledger.py build source.zip reader.zip packet/ledger.json "$(date -u +%FT%T.%6NZ)"
+          python3 tools/shadow-42-dec18/ledger.py role collector packet/ledger.json - packet/collector.json
+          echo "ledger=$(sha256sum packet/ledger.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "packet=$(sha256sum packet/collector.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ledger-collector-${{ github.run_id }}-${{ github.run_attempt }}
+          path: packet/
+          retention-days: 3
+          if-no-files-found: error
+  processor:
+    needs: collector
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      ledger: ${{ steps.ack.outputs.ledger }}
+      packet: ${{ steps.ack.outputs.packet }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ledger-collector-${{ github.run_id }}-${{ github.run_attempt }}
+          path: packet
+      - name: Acknowledge exact immutable predecessor
+        id: ack
+        env:
+          EXPECT_LEDGER: ${{ needs.collector.outputs.ledger }}
+          EXPECT_PACKET: ${{ needs.collector.outputs.packet }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECT_LEDGER" =~ ^[a-f0-9]{64}$ && "$EXPECT_PACKET" =~ ^[a-f0-9]{64}$ ]]
+          printf '%s  %s\n' "$EXPECT_LEDGER" packet/ledger.json "$EXPECT_PACKET" packet/collector.json | sha256sum -c
+          python3 tools/shadow-42-dec18/ledger.py role processor packet/ledger.json packet/collector.json packet/processor.json
+          python3 tools/shadow-42-dec18/ledger.py role processor packet/ledger.json packet/collector.json packet/processor.json
+          echo "ledger=$EXPECT_LEDGER" >> "$GITHUB_OUTPUT"
+          echo "packet=$(sha256sum packet/processor.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ledger-processor-${{ github.run_id }}-${{ github.run_attempt }}
+          path: packet/
+          retention-days: 3
+          if-no-files-found: error
+  audit:
+    needs: processor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      ledger: ${{ steps.ack.outputs.ledger }}
+      packet: ${{ steps.ack.outputs.packet }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ledger-processor-${{ github.run_id }}-${{ github.run_attempt }}
+          path: packet
+      - name: Acknowledge exact immutable predecessor
+        id: ack
+        env:
+          EXPECT_LEDGER: ${{ needs.processor.outputs.ledger }}
+          EXPECT_PACKET: ${{ needs.processor.outputs.packet }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECT_LEDGER" =~ ^[a-f0-9]{64}$ && "$EXPECT_PACKET" =~ ^[a-f0-9]{64}$ ]]
+          printf '%s  %s\n' "$EXPECT_LEDGER" packet/ledger.json "$EXPECT_PACKET" packet/processor.json | sha256sum -c
+          python3 tools/shadow-42-dec18/ledger.py role audit packet/ledger.json packet/processor.json packet/audit.json
+          python3 tools/shadow-42-dec18/ledger.py role audit packet/ledger.json packet/processor.json packet/audit.json
+          echo "ledger=$EXPECT_LEDGER" >> "$GITHUB_OUTPUT"
+          echo "packet=$(sha256sum packet/audit.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ledger-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: packet/
+          retention-days: 3
+          if-no-files-found: error
+  publisher-admission:
+    needs: audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      ledger: ${{ steps.ack.outputs.ledger }}
+      packet: ${{ steps.ack.outputs.packet }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ledger-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: packet
+      - name: Acknowledge exact immutable predecessor
+        id: ack
+        env:
+          EXPECT_LEDGER: ${{ needs.audit.outputs.ledger }}
+          EXPECT_PACKET: ${{ needs.audit.outputs.packet }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECT_LEDGER" =~ ^[a-f0-9]{64}$ && "$EXPECT_PACKET" =~ ^[a-f0-9]{64}$ ]]
+          printf '%s  %s\n' "$EXPECT_LEDGER" packet/ledger.json "$EXPECT_PACKET" packet/audit.json | sha256sum -c
+          python3 tools/shadow-42-dec18/ledger.py role publisher-admission packet/ledger.json packet/audit.json packet/publisher-admission.json
+          python3 tools/shadow-42-dec18/ledger.py role publisher-admission packet/ledger.json packet/audit.json packet/publisher-admission.json
+          echo "ledger=$EXPECT_LEDGER" >> "$GITHUB_OUTPUT"
+          echo "packet=$(sha256sum packet/publisher-admission.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ledger-publisher-admission-${{ github.run_id }}-${{ github.run_attempt }}
+          path: packet/
+          retention-days: 3
+          if-no-files-found: error
