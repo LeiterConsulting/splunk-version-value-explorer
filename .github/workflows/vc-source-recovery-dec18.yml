@@ -1,0 +1,109 @@
+name: VersionCompass isolated source recovery probe
+on:
+  push:
+    branches: [shadow/versioncompass-source-recovery-dec18]
+permissions: {}
+jobs:
+  source-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Recheck the three exact previously unavailable source routes
+        run: |
+          python3 - <<'PY'
+          import datetime, hashlib, html, json, os, re, urllib.error, urllib.request
+          from urllib.parse import urlsplit
+          from html.parser import HTMLParser
+          from pathlib import Path
+          
+          ROUTES = [
+           ('announcement', 'https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html', ['prep11.discovery', 'prep11.context-versioning']),
+           ('pricing', 'https://www.splunk.com/en_us/products/pricing.html', ['es-editions.licensing']),
+           ('download', 'https://www.splunk.com/en_us/download/splunk-enterprise.html?locale=en_us', ['release-guide.enterprise']),
+          ]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+           def redirect_request(self, *args, **kwargs): return None
+          
+          class Page(HTMLParser):
+           def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.headings=[]; self.packages=[]; self.in_heading=False; self.h=''; self.after=[]; self.ignore=None
+           def handle_starttag(self,tag,attrs):
+            a=dict(attrs)
+            if tag in ('script','style'): self.ignore=tag
+            if tag in ('h1','h2','h3','h4','h5','h6'):
+             self.in_heading=True; self.h=''
+            name,link=a.get('data-filename'),a.get('data-link')
+            if tag=='a' and name and link: self.packages.append((name,link,a.get('data-arch')))
+           def handle_endtag(self,tag):
+            if tag==self.ignore: self.ignore=None
+            if tag in ('h1','h2','h3','h4','h5','h6') and self.in_heading:
+             self.headings.append((' '.join(self.h.split()).casefold(),[])); self.in_heading=False
+           def handle_data(self,data):
+            if self.ignore: return
+            if self.in_heading: self.h+=data
+            elif self.headings: self.headings[-1][1].append(data)
+          
+          def validate(kind, body):
+           p=Page(); p.feed(body.decode('utf-8', errors='replace'))
+           sections={k:' '.join(' '.join(v).split()).casefold() for k,v in p.headings}
+           if kind=='announcement':
+            section=sections.get('keep apps and integrations ready for updated versioning','')
+            return bool('starting with version 10.6' in section and 'supported product identification methods' in section and 'version number alone' in section and 'splunk cloud platform' in section), []
+           if kind=='pricing':
+            observed=False
+            for i,(heading,v) in enumerate(p.headings):
+             if heading=='splunk enterprise security':
+              nxt=next((k for k in range(i+1,len(p.headings)) if p.headings[k][0] in ('splunk soar','splunk attack analyzer','splunk observability')), i+1)
+              region=' '.join(' '.join(y) for _,y in p.headings[i:nxt]).casefold()
+              if all(x in region for x in ('activity-based','workload','ingest','essentials','premier')) and 'splunk soar' in sections: observed=True
+            return observed,[]
+           rows=set()
+           for filename,link,arch in p.packages:
+            m=re.fullmatch(r'splunk-(\d+\.\d+\.\d+\.\d+)-([0-9a-f]{12})-linux-amd64\.tgz',filename)
+            if not m or arch!='x86_64': continue
+            path=urlsplit(link)
+            if (path.scheme,path.netloc,path.path)==('https','download.splunk.com',f'/products/splunk/releases/{m[1]}/linux/{filename}'):
+             rows.add((m[1],m[2]))
+           return bool(rows), sorted(rows)
+          
+          def selftest():
+           fake=b'<title>Splunk</title><script>supported product identification methods</script><h3>Unrelated</h3>Starting with version 10.6: supported product identification methods, version number alone, Splunk Cloud Platform'
+           assert not validate('announcement',fake)[0]
+           assert not validate('pricing',b'<h4>Splunk Enterprise Security</h4><h4>Splunk SOAR</h4><h4>Observability</h4>Essentials Premier activity-based workload ingest')[0]
+           assert not validate('download',b'<div data-link="https://download.splunk.com/products/splunk/releases/10.6.2.5/linux/splunk-10.6.2.5-b07ce3b48d58-linux-amd64.tgz" data-filename="splunk-10.6.2.5-b07ce3b48d58-linux-amd64.tgz" data-arch="x86_64"></div>')[0]
+           assert not validate('download',b'<a data-link="https://other.example/products/splunk/releases/10.6.2.5/linux/splunk-10.6.2.5-b07ce3b48d58-linux-amd64.tgz" data-filename="splunk-10.6.2.5-b07ce3b48d58-linux-amd64.tgz" data-arch="x86_64"></a>')[0]
+           print('Four wrong-section, metadata-only and wrong-origin controls passed')
+          
+          def now(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
+          def run():
+           selftest()
+           op=urllib.request.build_opener(NoRedirect())
+           out=Path(os.environ.get('VC_PROBE_OUT','probe')); out.mkdir(exist_ok=False)
+           result=dict(run=os.environ.get('GITHUB_RUN_ID'), attempt=os.environ.get('GITHUB_RUN_ATTEMPT'), commit=os.environ.get('GITHUB_SHA'), startedAt=now(), rows=[], qualification=False, reviewCredit=0, publicationAllowed=False)
+           for key,url,scopes in ROUTES:
+            row=dict(id=key,url=url,scopes=scopes,observedAt=now())
+            try:
+             req=urllib.request.Request(url,headers={'User-Agent':'VersionCompass shadow documentation check'})
+             with op.open(req,timeout=10) as r:
+              data=r.read(8*1024*1024+1)
+              if not data or len(data)>8*1024*1024: raise ValueError('body-length-not-accepted')
+              checks, packages=validate(key,data)
+              row.update(http=r.status,rawDigest=hashlib.sha256(data).hexdigest(),length=len(data),scopedCheck=checks,packageRows=packages)
+              (out/f'{key}.html').write_bytes(data)
+            except urllib.error.HTTPError as e: row.update(http=e.code,scopedCheck=False)
+            except Exception as e: row.update(status=type(e).__name__,scopedCheck=False)
+            row['observedAt']=now()
+            result['rows'].append(row)
+           result['completedAt']=now()
+           (out/'report.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
+           print(json.dumps(result,sort_keys=True))
+          run()
+          PY
+      - name: Retain scope-only probe report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: source-recovery-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: probe/report.json
+          if-no-files-found: error
+          retention-days: 3
