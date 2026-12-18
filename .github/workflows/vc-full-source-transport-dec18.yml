@@ -1,0 +1,59 @@
+name: VersionCompass full source transport shadow
+on:
+  push:
+    branches: [shadow/versioncompass-full-collect-dec18]
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      checkpoint: ${{ steps.capture.outputs.digest }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Build and test pinned source roster
+        run: |
+          node tools/shadow-full-dec18/plan.cjs 62a353a5c0f61e5cb5e72138f09f91685a526c5e > tools/shadow-full-dec18/roster.json
+          node --test tools/shadow-full-dec18/checkpoint.test.cjs
+      - name: Bounded public source capture
+        id: capture
+        run: node tools/shadow-full-dec18/transport.cjs collect tools/shadow-full-dec18/roster.json captured
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-source-bodies-${{ github.run_id }}-${{ github.run_attempt }}
+          path: captured
+          if-no-files-found: error
+          retention-days: 3
+  replay:
+    needs: collect
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: original-source-bodies-${{ github.run_id }}-${{ github.run_attempt }}
+          path: captured
+      - name: Reopen bodies on independent Linux runner
+        env:
+          COLLECTOR_DIGEST: ${{ needs.collect.outputs.checkpoint }}
+        run: |
+          node tools/shadow-full-dec18/plan.cjs 62a353a5c0f61e5cb5e72138f09f91685a526c5e > tools/shadow-full-dec18/roster.json
+          node tools/shadow-full-dec18/transport.cjs replay tools/shadow-full-dec18/roster.json captured
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: source-transport-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            transport-replay.json
+            captured/checkpoint.json
+            captured/control.json
+          if-no-files-found: error
+          retention-days: 3
+

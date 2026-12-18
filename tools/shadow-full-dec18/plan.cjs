@@ -1,0 +1,87 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const {createHash} = require('node:crypto');
+const {coversRoute} = require('../../scripts/lib/reader-review.cjs');
+const owners = ['version-release-watch','es-editions-watch','csp-fedramp-watch'];
+const cmp = (a,b) => a < b ? -1 : a > b ? 1 : 0;
+const digest = x => createHash('sha256').update(JSON.stringify(x)).digest('hex');
+function plan(registry,questions,routes) {
+  const caps = new Map();
+  const sources = new Map();
+  const extra = new Map();
+  const validateUrl = raw => {
+    const url = new URL(raw);
+    assert(url.protocol === 'https:' && !url.username && !url.password &&
+      !url.port && registry.publicSourceHosts.includes(url.hostname), 'Unsupported source URL');
+    // Preserve path, query, and fragment as supplied in each claim binding.
+    // Only the fragment is not a part of transport; don't normalize query params.
+    return raw.split('#',1)[0];
+  };
+  for(const c of registry.capabilities.filter(x=>x.mandatory)) {
+    assert(owners.includes(c.primaryOwner), 'Unmapped primary owner: '+c.id);
+    assert(!caps.has(c.id), 'Duplicate capability: '+c.id);
+    const sourceIds = new Map();
+    for(const s of c.sources) {
+      assert(!sourceIds.has(s.id) && s.section, 'Invalid source binding: '+c.id);
+      const key = validateUrl(s.url);
+      sourceIds.set(s.id,s.url);
+      if(!sources.has(key)) sources.set(key,[]);
+      sources.get(key).push({scope:c.id,owner:c.primaryOwner,sourceId:s.id,url:s.url,section:s.section});
+    }
+    const claims = new Set();
+    for(const f of c.claimFamilies) {
+      assert(!claims.has(f.id) && f.sourceIds.length && f.sourceIds.every(s=>sourceIds.has(s)),
+        'Invalid claim source map: '+c.id);
+      claims.add(f.id);
+    }
+    assert(claims.size && sourceIds.size,'Empty scope: '+c.id);
+    caps.set(c.id,{cap:c,sourceIds,checks:[]});
+  }
+  const knownRoutes = new Map(routes.map(r=>[r.id,r]));
+  const questionIds = new Set();
+  for(const q of questions) {
+    const row = caps.get(q.capabilityId);
+    assert(row,'Unmapped reader question: '+q.capabilityId);
+    assert(coversRoute(row.cap,knownRoutes.get(q.routeId)),'Wrong reader route: '+q.capabilityId);
+    assert(q.claimIds.length && new Set(q.claimIds).size === q.claimIds.length && q.claimIds.every(id=>
+      row.cap.claimFamilies.some(f=>f.id===id && f.sourceIds.includes(q.sourceId))),
+      'Wrong reader claim/source: '+q.capabilityId);
+    const id = digest([q.capabilityId,q.routeId,q.region,q.sourceId,[...q.claimIds].sort(),q.question]);
+    assert(!questionIds.has(id),'Duplicate reader question: '+q.capabilityId);
+    questionIds.add(id);
+    const supplemental = [...new Set(q.additionalCitationUrls ?? [])].sort(cmp);
+    row.checks.push({id,route:q.routeId,sourceId:q.sourceId,claimIds:q.claimIds,supplemental});
+    for(const url of supplemental) {
+      validateUrl(url);
+      if([...row.sourceIds.values()].includes(url)) continue;
+      const key = JSON.stringify([q.capabilityId,url]);
+      if(!extra.has(key)) extra.set(key,{scope:q.capabilityId,owner:row.cap.primaryOwner,url,checkIds:[]});
+      extra.get(key).checkIds.push(id);
+    }
+  }
+  const sections = [...caps.values()].map(({cap,sourceIds,checks})=>{
+    assert(checks.length,'Missing reader question: '+cap.id);
+    return {scope:cap.id,owner:cap.primaryOwner,sourceIds:[...sourceIds.keys()].sort(cmp),
+      claimIds:cap.claimFamilies.map(f=>f.id).sort(cmp),checks:checks.sort((a,b)=>cmp(a.id,b.id))};
+  }).sort((a,b)=>cmp(a.scope,b.scope));
+  assert(owners.every(o=>sections.some(s=>s.owner===o)),'Empty daily owner');
+  const fetches = [...sources.keys()].sort(cmp).map(url=>({url,
+    consumers:sources.get(url).sort((a,b)=>cmp(a.scope,b.scope)||cmp(a.sourceId,b.sourceId))}));
+  const supplementalOnly = [...extra.keys()].sort(cmp).map(k=>({...extra.get(k),checkIds:extra.get(k).checkIds.sort(cmp)}));
+  return {schema:1,registryVersion:registry.registryVersion,sections,fetches,supplementalOnly,
+    reviewCredit:0,publicationAllowed:false};
+}
+if (require.main === module) {
+  const expected = process.argv[2];
+  assert(/^[a-f0-9]{40}$/.test(expected ?? ''),'Pass the independently verified input commit');
+  const paths=['../../content/automation-coverage.json','../../tools/export-verification/owner-questions.json',
+    '../../tools/export-verification/routes.json'];
+  const raws=paths.map(path=>fs.readFileSync(require.resolve(path)));
+  const out=plan(...raws.map(x=>JSON.parse(x)));
+  const basis={commit:expected,files:paths.map((relative,i)=>({path:relative.slice(6),sha256:
+    createHash('sha256').update(raws[i]).digest('hex')}))};
+  const seal={basis, ...out};
+  console.log(JSON.stringify({...seal,planDigest:digest(seal)},null,2));
+}
+module.exports = {plan};
