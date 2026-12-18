@@ -1,0 +1,185 @@
+name: VersionCompass single-cycle scoped rehearsal
+on:
+  push:
+    branches: [shadow/versioncompass-one-cycle-dec18]
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      digest: ${{ steps.proof.outputs.digest }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/vc-three
+          /tmp/vc-three/bin/pip install --disable-pip-version-check --no-deps --only-binary=:all: lxml==6.1.1
+      - id: proof
+        run: /tmp/vc-three/bin/python tools/shadow-three-dec17/runner.py collect
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: vc-three-collect
+          path: shadow-evidence/
+          retention-days: 3
+          if-no-files-found: error
+  process:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [collect]
+    outputs:
+      digest: ${{ steps.proof.outputs.digest }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: vc-three-collect
+          path: shadow-evidence
+      - run: |
+          python3 -m venv /tmp/vc-three
+          /tmp/vc-three/bin/pip install --disable-pip-version-check --no-deps --only-binary=:all: lxml==6.1.1
+      - id: proof
+        run: /tmp/vc-three/bin/python tools/shadow-three-dec17/runner.py process
+        env:
+          CAPTURE_SHA: ${{ needs.collect.outputs.digest }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: vc-three-process
+          path: shadow-evidence/
+          retention-days: 3
+          if-no-files-found: error
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [collect, process]
+    outputs:
+      digest: ${{ steps.proof.outputs.digest }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: vc-three-process
+          path: shadow-evidence
+      - run: |
+          python3 -m venv /tmp/vc-three
+          /tmp/vc-three/bin/pip install --disable-pip-version-check --no-deps --only-binary=:all: lxml==6.1.1
+      - id: proof
+        run: /tmp/vc-three/bin/python tools/shadow-three-dec17/runner.py audit
+        env:
+          CAPTURE_SHA: ${{ needs.collect.outputs.digest }}
+          PROCESS_SHA: ${{ needs.process.outputs.digest }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: vc-three-audit
+          path: shadow-evidence/
+          retention-days: 3
+          if-no-files-found: error
+  source_admission:
+    outputs:
+      digest: ${{ steps.proof.outputs.digest }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [collect, process, audit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: vc-three-audit
+          path: shadow-evidence
+      - run: |
+          python3 -m venv /tmp/vc-three
+          /tmp/vc-three/bin/pip install --disable-pip-version-check --no-deps --only-binary=:all: lxml==6.1.1
+      - id: proof
+        run: /tmp/vc-three/bin/python tools/shadow-three-dec17/runner.py admission
+        env:
+          CAPTURE_SHA: ${{ needs.collect.outputs.digest }}
+          PROCESS_SHA: ${{ needs.process.outputs.digest }}
+          AUDIT_SHA: ${{ needs.audit.outputs.digest }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: vc-three-admission
+          path: shadow-evidence/
+          retention-days: 3
+          if-no-files-found: error
+
+  reader:
+    needs: [source_admission]
+    outputs:
+      digest: ${{ steps.reader_outputs.outputs.digest }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/build-worker.cjs
+      - run: npm ci --prefix tools/export-verification
+      - run: sudo --preserve-env=GITHUB_ACTIONS node scripts/ci-ubuntu-transport.cjs --apply
+      - run: bash scripts/ci-install-playwright.sh tools/export-verification/node_modules/.bin/playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Run four exact reader regressions
+        id: reader_outputs
+        run: |
+          set -euo pipefail
+          node scripts/preview.cjs --port 4637 > /tmp/vc-scoped-reader-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 --max-time 5 -fsS http://127.0.0.1:4637/ -o /dev/null
+          node --check tools/export-verification/verify.mjs
+          node scoped-reader-shadow.mjs
+          find scoped-reader-output -maxdepth 1 -type f \( -name '*.html' -o -name '*.pdf' \) -print0 | sort -z | xargs -0 -r sha256sum > scoped-reader-output/digests.txt
+          echo "digest=$(sha256sum scoped-reader-output/receipt.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-scoped-reader-unsigned
+          path: scoped-reader-output/
+          if-no-files-found: error
+          retention-days: 3
+  combined_admission:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: [source_admission, reader]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: vc-three-admission
+          path: shadow-evidence
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: shadow-scoped-reader-unsigned
+          path: scoped-reader-output
+      - run: |
+          python3 -m venv /tmp/vc-three
+          /tmp/vc-three/bin/pip install --disable-pip-version-check --no-deps --only-binary=:all: lxml==6.1.1
+          /tmp/vc-three/bin/python tools/shadow-three-dec17/cycle.py
+        env:
+          SOURCE_ADMISSION_SHA: ${{ needs.source_admission.outputs.digest }}
+          READER_RECEIPT_SHA: ${{ needs.reader.outputs.digest }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: vc-combined-cycle-unsigned
+          path: |
+            shadow-evidence/
+            scoped-reader-output/
+          retention-days: 3
+          if-no-files-found: error
