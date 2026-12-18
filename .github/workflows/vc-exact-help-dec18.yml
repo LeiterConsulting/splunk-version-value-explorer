@@ -1,0 +1,128 @@
+name: VersionCompass exact Splunk Help intake diagnostic
+on:
+  push:
+    branches: [shadow/versioncompass-exact-help-dec18]
+    paths: [.github/workflows/vc-exact-help-dec18.yml]
+permissions: {}
+jobs:
+  direct-source-proof:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check registered source and exact redirect
+        run: |
+          set -euo pipefail
+          cat > doccheck.py <<'PY'
+          import json,re,sys
+          from html.parser import HTMLParser
+          class Text(HTMLParser):
+           def __init__(self): super().__init__(convert_charrefs=True); self.ignore=None; self.blocks=[]; self.chunk=[]
+           def handle_starttag(self,t,a):
+            if t in ('script','style','noscript'): self.ignore=t
+           def handle_endtag(self,t):
+            if self.ignore:
+             if t==self.ignore: self.ignore=None
+             return
+            if t in ('title','h1','h2','h3','h4','h5','p','li','th','td','tr','section','article'):
+             q=' '.join(' '.join(self.chunk).split()).casefold()
+             if q: self.blocks.append((t,q))
+             self.chunk=[]
+           def handle_data(self,d):
+            if self.ignore is None: self.chunk.append(d)
+          def witness(key,body):
+           p=Text(); p.feed(body)
+           title=' '.join(x for t,x in p.blocks if t=='title')
+           if any(x in title for x in ('access denied','just a moment','request rejected','not found')): return False
+           bs=p.blocks
+           def vicinity(h,terms,limit):
+            for i,(tag,text) in enumerate(bs):
+             if tag in ('h1','h2','h3','h4','td','th') and h in text:
+              val=' '.join(y for _,y in bs[i:i+limit])
+              if all(t in val for t in terms):return True
+            return False
+           if key=='enterprise':
+            return 'welcome to splunk enterprise 10.6' in title and vicinity('splunk enterprise versioning change',('four-segment version format','splunk cloud','10.6'),9)
+           if key=='licensing':
+            return ('licensing for splunk enterprise security' in title
+             and vicinity('licensing terms and capacity usage',('additional ingestion capacity','daily indexing volume','vcpu'),14)
+             and vicinity('trial license to evaluate',('essentials trial: 30-day','premier trial: 90-day'),12))
+           if key=='editions':
+            return ('splunk enterprise security editions' in title
+             and vicinity('splunk enterprise security essentials',('splunk enterprise security premier','ueba','soar'),14))
+           return False
+          if len(sys.argv)==1:
+           assert not witness('enterprise','<title>Access denied</title><h1>Splunk Enterprise Versioning Change</h1><p>four-segment version format, Splunk Cloud 10.6</p>')
+           assert not witness('licensing','<title>Licensing for Splunk Enterprise Security</title><h1>Unrelated</h1><p>ES Essentials trial: 30-day. ES Premier trial: 90-day. Additional ingestion capacity and daily indexing volume vCPU.</p>')
+           assert not witness('editions','<title>Overview of Splunk Enterprise Security Editions</title><nav>Essentials Premier SOAR UEBA</nav>')
+           print('Three wrong-document, wrong-section and navigation-shell controls passed')
+          else:
+           print(json.dumps(witness(sys.argv[1],sys.stdin.read())))
+          PY
+          cat > intake.mjs <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          const base='https://help.splunk.com/en/';
+          const editions=base+'splunk-enterprise-security-8/enterprise-security-editions';
+          const sources=[
+           ['enterprise',base+'splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6',null,['prep11.discovery']],
+           ['licensing',base+'splunk-enterprise-security-8/user-guide/8.8/introduction/licensing-for-splunk-enterprise-security',null,['es-editions.licensing']],
+           ['editions',editions,editions+'/overview-of-splunk-enterprise-security-editions',['es-editions.licensing']]
+          ];
+          const startedAt=new Date().toISOString(), dir='scoped-help';
+          fs.mkdirSync(dir);
+          function destination(original,allowed,location){
+           const next=new URL(location,original).href;
+           assert(allowed&&next===allowed,'unregistered redirect');
+           return next;
+          }
+          assert.equal(destination(editions,sources[2][2],sources[2][2]),sources[2][2]);
+          assert.throws(()=>destination(editions,sources[2][2],'https://example.org/redirect'));
+          assert.throws(()=>destination(sources[0][1],null,editions));
+          const identity=[process.env.GITHUB_SHA,process.env.GITHUB_RUN_ID,process.env.GITHUB_RUN_ATTEMPT];
+          assert(identity.every(Boolean)&&identity[2]==='1');
+          const redir=new Set([301,302,303,307,308]);
+          const match=async ([id,url,allowedFinal,scopes])=>{
+           const out={id,registeredUrl:url,observedFinalUrl:null,priorHttp:403,scopes,http:null,matched:false,redirects:[]};
+           const signal=AbortSignal.timeout(11000), headers={'User-Agent':'VersionCompass shadow documentation check'};
+           let target=url;
+           try{
+            let res=await fetch(target,{signal,headers,redirect:'manual'});
+            out.http=res.status;out.observedFinalUrl=target;
+            if(redir.has(res.status)){
+             const location=res.headers.get('location');
+             await res.body?.cancel();
+             if(!location)throw Error('redirect missing target');
+             const next=destination(target,allowedFinal,location);
+             out.redirects.push({from:target,to:next,http:res.status});
+             target=next;res=await fetch(target,{signal,headers,redirect:'manual'});
+             out.http=res.status;out.observedFinalUrl=target;
+            }
+            if(res.status!==200){await res.body?.cancel();return {...out,observedAt:new Date().toISOString()};}
+            assert((res.headers.get('content-type')??'').includes('text/html'),'not HTML');
+            let total=0;const parts=[];
+            for await(const chunk of res.body){total+=chunk.length;assert(total<=4*1024*1024,'body limit');parts.push(Buffer.from(chunk));}
+            const body=Buffer.concat(parts);assert(body.length,'empty evidence');
+            out.sha256=createHash('sha256').update(body).digest('hex');out.bytes=body.length;
+            out.matched=JSON.parse(execFileSync('python3',['doccheck.py',id],{input:body,encoding:'utf8'}));
+            fs.writeFileSync(dir+'/'+id+'.html',body,{flag:'wx'});
+           }catch(e){out.reason=['AbortError','TimeoutError'].includes(e.name)?'bounded-timeout':e.code==='ERR_ASSERTION'?'document or redirect policy':'capture-error';}
+           out.observedAt=new Date().toISOString();return out;
+          };
+          const rows=await Promise.all(sources.map(match));
+          const out={schema:'vc-shadow-exact-help/v1',identity,startedAt,finishedAt:new Date().toISOString(),rows,
+            oldAttempt:'50403090339/1',reviewCredit:0,publicationAllowed:false,qualifiesCycle:false};
+          fs.writeFileSync(dir+'/receipt.json',JSON.stringify(out,null,2)+'\n');
+          console.log(JSON.stringify(out));
+          JS
+          python3 doccheck.py
+          node --check intake.mjs
+          node intake.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: help-source-proof-${{ github.run_id }}-${{ github.run_attempt }}
+          path: scoped-help/
+          if-no-files-found: error
+          retention-days: 8
