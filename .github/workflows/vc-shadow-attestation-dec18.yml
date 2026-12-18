@@ -1,0 +1,181 @@
+name: VersionCompass archive-only shadow attestation
+on:
+  push:
+    branches: [shadow/versioncompass-attestation-dec18]
+permissions: {}
+concurrency:
+  group: vc-dec18-shadow-attestation
+  cancel-in-progress: false
+jobs:
+  sign:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      actions: read
+      contents: read
+      attestations: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reconstruct packet from exact original GitHub archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          from prepare_export_attestation import Acquisition, require
+          
+          source_commit = '00aba128925bfb5b117df1cf85eb7f923710d696'
+          source_tree = '8701584dda23a37f1cbbd9abbb300908fe34c5a0'
+          run_id = 50340079214
+          branch = 'shadow/versioncompass-hosted-join-dec18'
+          source_path = '.github/workflows/vc-hosted-source-reader-dec18.yml'
+          targets = [
+              ('source', 17245659432, 2680176, 'fc415c24964c178ff1fe4611e1b8fc5b043f528827c74c53beca7e6988f5fd11'),
+              ('reader', 17246183437, 1164454, 'b944a90b2115386de3adbf8377452b9e6fdb54baf393efa153bb6617f97f1a69'),
+          ]
+          root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'shadow-attestation'
+          root.mkdir(exist_ok=False)
+          phase = 'run'
+          try:
+              acq = Acquisition(os.environ['GH_TOKEN'])
+              run = acq.api(f'/actions/runs/{run_id}/attempts/1')
+              require(run['id'] == run_id and run['run_attempt'] == 1 and run['head_sha'] == source_commit
+                      and run['head_branch'] == branch and run['path'] == source_path
+                      and run['event'] == 'push' and run['status'] == 'completed'
+                      and run['conclusion'] == 'success' and run['repository']['id'] == 1366223729, phase)
+              phase = 'tree'
+              require(acq.api(f'/git/commits/{source_commit}')['tree']['sha'] == source_tree, phase)
+              artifacts = []
+              for role, aid, size, digest in targets:
+                  phase = f'{role}-metadata'
+                  a = acq.api(f'/actions/artifacts/{aid}')
+                  wr = a['workflow_run']
+                  require(a['id'] == aid and not a['expired'] and a['digest'] == f'sha256:{digest}'
+                          and a['size_in_bytes'] == size and wr['id'] == run_id
+                          and wr['head_sha'] == source_commit and wr['repository_id'] == 1366223729
+                          and wr['head_repository_id'] == 1366223729, phase)
+                  phase = f'{role}-exact-bytes'
+                  require(acq.download(str(aid), root / f'{role}.zip', size) == digest, phase)
+                  artifacts.append(dict(role=role, artifactId=aid, length=size, sha256=digest))
+              phase = 'write-rehearsal'
+              record = dict(schema='versioncompass-shadow-archive-join-v1',
+                            sourceRun=run_id, sourceAttempt=1, sourceCommit=source_commit,
+                            sourceTree=source_tree, archives=artifacts, publicationAllowed=False,
+                            reviewCredit=0, qualifiesCycle=False)
+              body = (json.dumps(record, sort_keys=True, separators=(',', ':')) + '\n').encode()
+              (root / 'packet.json').write_bytes(body)
+              (root / 'predicate.json').write_bytes(body)
+              print('Reconstructed original two-archive packet: ' + hashlib.sha256(body).hexdigest())
+          except Exception:
+              raise SystemExit('Shadow rehearsal held at ' + phase) from None
+          PY
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ${{ runner.temp }}/shadow-attestation/packet.json
+          predicate-type: https://versioncompass.com/attestations/shadow-cycle/v1
+          predicate-path: ${{ runner.temp }}/shadow-attestation/predicate.json
+  audit:
+    needs: sign
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      actions: read
+      contents: read
+      attestations: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reconstruct packet from exact original GitHub archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          from prepare_export_attestation import Acquisition, require
+          
+          source_commit = '00aba128925bfb5b117df1cf85eb7f923710d696'
+          source_tree = '8701584dda23a37f1cbbd9abbb300908fe34c5a0'
+          run_id = 50340079214
+          branch = 'shadow/versioncompass-hosted-join-dec18'
+          source_path = '.github/workflows/vc-hosted-source-reader-dec18.yml'
+          targets = [
+              ('source', 17245659432, 2680176, 'fc415c24964c178ff1fe4611e1b8fc5b043f528827c74c53beca7e6988f5fd11'),
+              ('reader', 17246183437, 1164454, 'b944a90b2115386de3adbf8377452b9e6fdb54baf393efa153bb6617f97f1a69'),
+          ]
+          root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'shadow-attestation'
+          root.mkdir(exist_ok=False)
+          phase = 'run'
+          try:
+              acq = Acquisition(os.environ['GH_TOKEN'])
+              run = acq.api(f'/actions/runs/{run_id}/attempts/1')
+              require(run['id'] == run_id and run['run_attempt'] == 1 and run['head_sha'] == source_commit
+                      and run['head_branch'] == branch and run['path'] == source_path
+                      and run['event'] == 'push' and run['status'] == 'completed'
+                      and run['conclusion'] == 'success' and run['repository']['id'] == 1366223729, phase)
+              phase = 'tree'
+              require(acq.api(f'/git/commits/{source_commit}')['tree']['sha'] == source_tree, phase)
+              artifacts = []
+              for role, aid, size, digest in targets:
+                  phase = f'{role}-metadata'
+                  a = acq.api(f'/actions/artifacts/{aid}')
+                  wr = a['workflow_run']
+                  require(a['id'] == aid and not a['expired'] and a['digest'] == f'sha256:{digest}'
+                          and a['size_in_bytes'] == size and wr['id'] == run_id
+                          and wr['head_sha'] == source_commit and wr['repository_id'] == 1366223729
+                          and wr['head_repository_id'] == 1366223729, phase)
+                  phase = f'{role}-exact-bytes'
+                  require(acq.download(str(aid), root / f'{role}.zip', size) == digest, phase)
+                  artifacts.append(dict(role=role, artifactId=aid, length=size, sha256=digest))
+              phase = 'write-rehearsal'
+              record = dict(schema='versioncompass-shadow-archive-join-v1',
+                            sourceRun=run_id, sourceAttempt=1, sourceCommit=source_commit,
+                            sourceTree=source_tree, archives=artifacts, publicationAllowed=False,
+                            reviewCredit=0, qualifiesCycle=False)
+              body = (json.dumps(record, sort_keys=True, separators=(',', ':')) + '\n').encode()
+              (root / 'packet.json').write_bytes(body)
+              (root / 'predicate.json').write_bytes(body)
+              print('Reconstructed original two-archive packet: ' + hashlib.sha256(body).hexdigest())
+          except Exception:
+              raise SystemExit('Shadow rehearsal held at ' + phase) from None
+          PY
+      - name: Verify the workflow-pinned signature and refuse publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/shadow-attestation"
+          options=(--repo 'LeiterConsulting/splunk-version-value-explorer' --signer-workflow 'LeiterConsulting/splunk-version-value-explorer/.github/workflows/vc-shadow-attestation-dec18.yml' --source-ref 'refs/heads/shadow/versioncompass-attestation-dec18' --source-digest "$GITHUB_SHA" --deny-self-hosted-runners --predicate-type 'https://versioncompass.com/attestations/shadow-cycle/v1')
+          # Retry only lookup of this immutable signed object, never the signing job.
+          verified=false
+          for delay in 0 5 10; do
+            sleep "$delay"
+            if gh attestation verify packet.json "${options[@]}" --format json > verified.json; then
+              verified=true
+              break
+            fi
+          done
+          test "$verified" = true
+          python3 - <<'PY'
+          import json, pathlib
+          packet = json.loads(pathlib.Path('packet.json').read_bytes())
+          verified = json.loads(pathlib.Path('verified.json').read_bytes())
+          if len(verified) != 1 or verified[0]['verificationResult']['statement']['predicate'] != packet:
+              raise SystemExit('Shadow predicate mismatch')
+          if packet.get('publicationAllowed') is not False or packet.get('qualifiesCycle') is not False or packet.get('reviewCredit') != 0:
+              raise SystemExit('Shadow object incorrectly claims release authority')
+          print('Verified two original archives with hosted signature. Simulated admission: HOLD; zero review credit.')
+          PY
+          cp packet.json modified.json
+          printf ' ' >> modified.json
+          if gh attestation verify modified.json "${options[@]}" --format json > altered.json 2> altered.err; then
+            echo 'Modified packet unexpectedly verified' >&2
+            exit 1
+          fi
+          printf '%s\n' 'The altered packet was rejected. No publication attempted.'
