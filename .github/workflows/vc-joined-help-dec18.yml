@@ -1,0 +1,260 @@
+name: VersionCompass exact Help and reader evidence join
+on:
+  push:
+    branches: [shadow/versioncompass-joined-help-dec18]
+    paths: [.github/workflows/vc-joined-help-dec18.yml]
+permissions:
+  contents: read
+concurrency:
+  group: vc-joined-help-dec18
+  cancel-in-progress: false
+jobs:
+  fresh-reader:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/build-worker.cjs
+      - run: npm ci --prefix tools/export-verification
+      - run: sudo --preserve-env=GITHUB_ACTIONS node scripts/ci-ubuntu-transport.cjs --apply
+      - run: bash scripts/ci-install-playwright.sh tools/export-verification/node_modules/.bin/playwright install --with-deps chromium
+      - run: command -v pdftotext && command -v pdfinfo || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - name: Install scoped source DOM parser in an isolated venv
+        run: |
+          python3 -m venv /tmp/vc-help-scope
+          /tmp/vc-help-scope/bin/pip install --disable-pip-version-check --no-deps --only-binary=:all: lxml==6.1.1
+      - name: Capture five exact sources in one attempt
+        run: |
+          set -euo pipefail
+          export PATH="/tmp/vc-help-scope/bin:$PATH"
+          cat > doccheck.py <<'PY'
+          import json,sys
+          from lxml import html
+          def norm(s):return ' '.join(s.split()).casefold()
+          def txt(e):return norm(e.text_content())
+          def rows(d):
+           for tr in d.xpath('//main/article//table//tr'):
+            yield [txt(x) for x in tr.xpath('./th|./td')]
+          def witness(key,b):
+           d=html.fromstring(b)
+           title=norm(d.xpath('string(//title)'))
+           if key=='enterprise':
+            items=[row for row in rows(d) if len(row)==2 and row[0]=='splunk enterprise versioning change']
+            return title.startswith('welcome to splunk enterprise 10.6 | platform') and len(items)==1 and all(x in items[0][1] for x in ('splunk enterprise and splunk cloud platform release 10.6','unified four-segment version format','major.minor.maintenance.patch','customer-managed platform builds'))
+           if key=='licensing':
+            paragraphs=[txt(x) for x in d.xpath('//main/article//p')]
+            items=[txt(x) for x in d.xpath('//main/article//li')]
+            return title.startswith('licensing for splunk enterprise security |') and any('do not receive any additional ingestion capacity' in x and '1 gb' in x for x in paragraphs) and 'es essentials trial: 30-day term.' in items and 'es premier trial: 90-day term.' in items
+           if key=='editions':
+            items=[row for row in rows(d) if len(row)==2 and row[0].startswith('splunk enterprise security essentials ') and row[1].startswith('splunk enterprise security premier ')]
+            return title.startswith('overview of splunk enterprise security editions |') and len(items)==1 and all(x in items[0][1] for x in ('extends essentials with native soar and ueba','user and entity behavioral analytics (ueba)')) and 'user and entity behavioral analytics (ueba)' not in items[0][0]
+           return False
+          print(json.dumps(witness(sys.argv[1],sys.stdin.buffer.read())))
+          PY
+          cat > intake.mjs <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          const base='https://help.splunk.com/en/';
+          const editions=base+'splunk-enterprise-security-8/enterprise-security-editions';
+          const sources=[
+           ['enterprise',base+'splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6',null,['prep11.discovery']],
+           ['licensing',base+'splunk-enterprise-security-8/user-guide/8.8/introduction/licensing-for-splunk-enterprise-security',null,['es-editions.licensing']],
+           ['editions',editions,editions+'/overview-of-splunk-enterprise-security-editions',['es-editions.licensing']]
+          ];
+          const startedAt=new Date().toISOString(), dir='scoped-help';
+          fs.mkdirSync(dir);
+          function destination(original,allowed,location){
+           const next=new URL(location,original).href;
+           assert(allowed&&next===allowed,'unregistered redirect');
+           return next;
+          }
+          assert.equal(destination(editions,sources[2][2],sources[2][2]),sources[2][2]);
+          assert.throws(()=>destination(editions,sources[2][2],'https://example.org/redirect'));
+          assert.throws(()=>destination(sources[0][1],null,editions));
+          const identity=[process.env.GITHUB_SHA,process.env.GITHUB_RUN_ID,process.env.GITHUB_RUN_ATTEMPT];
+          assert(identity.every(Boolean)&&identity[2]==='1');
+          const redir=new Set([301,302,303,307,308]);
+          const match=async ([id,url,allowedFinal,scopes])=>{
+           const out={id,registeredUrl:url,observedFinalUrl:null,priorHttp:403,scopes,http:null,matched:false,redirects:[]};
+           const signal=AbortSignal.timeout(11000), headers={'User-Agent':'VersionCompass shadow documentation check'};
+           let target=url;
+           try{
+            let res=await fetch(target,{signal,headers,redirect:'manual'});
+            out.http=res.status;out.observedFinalUrl=target;
+            if(redir.has(res.status)){
+             const location=res.headers.get('location');
+             await res.body?.cancel();
+             if(!location)throw Error('redirect missing target');
+             const next=destination(target,allowedFinal,location);
+             out.redirects.push({from:target,to:next,http:res.status});
+             target=next;res=await fetch(target,{signal,headers,redirect:'manual'});
+             out.http=res.status;out.observedFinalUrl=target;
+            }
+            if(res.status!==200){await res.body?.cancel();return {...out,observedAt:new Date().toISOString()};}
+            assert((res.headers.get('content-type')??'').includes('text/html'),'not HTML');
+            let total=0;const parts=[];
+            for await(const chunk of res.body){total+=chunk.length;assert(total<=4*1024*1024,'body limit');parts.push(Buffer.from(chunk));}
+            const body=Buffer.concat(parts);assert(body.length,'empty evidence');
+            out.sha256=createHash('sha256').update(body).digest('hex');out.bytes=body.length;
+            out.matched=JSON.parse(execFileSync('python3',['doccheck.py',id],{input:body,encoding:'utf8'}));
+            fs.writeFileSync(dir+'/'+id+'.html',body,{flag:'wx'});
+           }catch(e){out.reason=['AbortError','TimeoutError'].includes(e.name)?'bounded-timeout':e.code==='ERR_ASSERTION'?'document or redirect policy':'capture-error';}
+           out.observedAt=new Date().toISOString();return out;
+          };
+          const rows=await Promise.all(sources.map(match));
+          const out={schema:'vc-shadow-exact-help/v1',identity,startedAt,finishedAt:new Date().toISOString(),rows,
+            oldAttempt:'50403090339/1',reviewCredit:0,publicationAllowed:false,qualifiesCycle:false};
+          fs.writeFileSync(dir+'/receipt.json',JSON.stringify(out,null,2)+'\n');
+          console.log(JSON.stringify(out));
+          JS
+          python3 <<'PY'
+          import datetime, hashlib, html, json, os, re, urllib.error, urllib.request
+          from urllib.parse import urlsplit
+          from html.parser import HTMLParser
+          from pathlib import Path
+          
+          ROUTES = [
+           ('announcement', 'https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html', ['prep11.discovery', 'prep11.context-versioning']),
+           ('pricing', 'https://www.splunk.com/en_us/products/pricing.html', ['es-editions.licensing']),
+           ('download', 'https://www.splunk.com/en_us/download/splunk-enterprise.html?locale=en_us', ['release-guide.enterprise']),
+          ]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+           def redirect_request(self, *args, **kwargs): return None
+          
+          class Page(HTMLParser):
+           def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.headings=[]; self.packages=[]; self.in_heading=False; self.h=''; self.after=[]; self.ignore=None
+           def handle_starttag(self,tag,attrs):
+            a=dict(attrs)
+            if tag in ('script','style'): self.ignore=tag
+            if tag in ('h1','h2','h3','h4','h5','h6'):
+             self.in_heading=True; self.h=''
+            name,link=a.get('data-filename'),a.get('data-link')
+            if tag=='a' and name and link: self.packages.append((name,link,a.get('data-arch')))
+           def handle_endtag(self,tag):
+            if tag==self.ignore: self.ignore=None
+            if tag in ('h1','h2','h3','h4','h5','h6') and self.in_heading:
+             self.headings.append((' '.join(self.h.split()).casefold(),[])); self.in_heading=False
+           def handle_data(self,data):
+            if self.ignore: return
+            if self.in_heading: self.h+=data
+            elif self.headings: self.headings[-1][1].append(data)
+          
+          def validate(kind, body):
+           p=Page(); p.feed(body.decode('utf-8', errors='replace'))
+           sections={k:' '.join(' '.join(v).split()).casefold() for k,v in p.headings}
+           if kind=='announcement':
+            section=sections.get('keep apps and integrations ready for updated versioning','')
+            return bool('starting with version 10.6' in section and 'supported product identification methods' in section and 'version number alone' in section and 'splunk cloud platform' in section), []
+           if kind=='pricing':
+            observed=False
+            for i,(heading,v) in enumerate(p.headings):
+             if heading=='splunk enterprise security':
+              nxt=next((k for k in range(i+1,len(p.headings)) if p.headings[k][0] in ('splunk soar','splunk attack analyzer','splunk observability')), i+1)
+              region=' '.join(' '.join(y) for _,y in p.headings[i:nxt]).casefold()
+              if all(x in region for x in ('activity-based','workload','ingest','essentials','premier')) and 'splunk soar' in sections: observed=True
+            return observed,[]
+           rows=set()
+           for filename,link,arch in p.packages:
+            m=re.fullmatch(r'splunk-(\d+\.\d+\.\d+\.\d+)-([0-9a-f]{12})-linux-amd64\.tgz',filename)
+            if not m or arch!='x86_64': continue
+            path=urlsplit(link)
+            if (path.scheme,path.netloc,path.path)==('https','download.splunk.com',f'/products/splunk/releases/{m[1]}/linux/{filename}'):
+             rows.add((m[1],m[2]))
+           return bool(rows), sorted(rows)
+          
+          import concurrent.futures
+          ROUTES = [row for row in ROUTES if row[0] in ('pricing','announcement')]+[
+           ('enterprise','https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6',['prep11.discovery']),
+           ('licensing','https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/licensing-for-splunk-enterprise-security',['es-editions.licensing']),
+           ('editions','https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions',['es-editions.licensing'])
+          ]
+          ROUTES=ROUTES[:2]
+          def validate_more(k,body):
+           if k in ('announcement','pricing'): return validate(k,body)[0]
+           p=Page(); p.feed(body.decode('utf-8',errors='replace'))
+           entries={name:' '.join(' '.join(parts).split()).casefold() for name,parts in p.headings}
+           if k=='enterprise':
+            return any('splunk enterprise 10.6' in h for h in entries) and any(
+             'four-segment version format' in s and 'splunk cloud' in s for s in entries.values())
+           if k=='licensing':
+            return any('licensing for splunk enterprise security' in h for h in entries) and any(
+             'license' in s and ('daily indexing volume' in s or 'data per day' in s) for s in entries.values())
+           return any('splunk enterprise security' in h for h in entries) and all(
+            any(n in h or n in s for h,s in entries.items()) for n in ('essentials','premier'))
+          def now():return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='milliseconds').replace('+00:00','Z')
+          out=Path('scoped-proof'); out.mkdir(exist_ok=False)
+          identity=[os.environ.get(k) for k in ('GITHUB_SHA','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT')]
+          assert all(identity) and identity[2]=='1'
+          started=now()
+          def capture(q):
+           key,url,scopes=q
+           row=dict(id=key,url=url,scopes=scopes,http=None,matched=False)
+           try:
+            opener=urllib.request.build_opener(NoRedirect())
+            req=urllib.request.Request(url,headers={'User-Agent':'VersionCompass shadow documentation check'})
+            with opener.open(req,timeout=12) as res:
+             row['http']=res.status
+             data=res.read(8*1024*1024+1)
+             if not data or len(data)>8*1024*1024: raise ValueError('body bounds')
+             (out/f'source-{key}.html').write_bytes(data)
+             row.update(matched=validate_more(key,data),sha256=hashlib.sha256(data).hexdigest(),length=len(data))
+           except urllib.error.HTTPError as err: row['http']=err.code
+           except Exception as e: row['reason']=type(e).__name__
+           row['at']=now(); return row
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool: rows=list(pool.map(capture,ROUTES))
+          record=dict(identity=identity,startedAt=started,finishedAt=now(),rows=rows,publicationAllowed=False,reviewCredit=0)
+          (out/'sources.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+          print(json.dumps(record,sort_keys=True))
+          PY
+          node intake.mjs
+          python3 <<'PY'
+          import json,shutil
+          from pathlib import Path
+          root=Path('scoped-proof')
+          www=json.loads((root/'sources.json').read_bytes())
+          help_pages=json.loads(Path('scoped-help/receipt.json').read_bytes())
+          assert www['identity']==help_pages['identity']
+          assert www['reviewCredit']==help_pages['reviewCredit']==0
+          rows=www['rows']
+          for q in help_pages['rows']:
+           row=dict(q,at=q['observedAt'],url=q['registeredUrl'])
+           if row['http']==200:
+            source=Path('scoped-help')/(q['id']+'.html')
+            # Transfer only bytes we actually captured; do not turn a parser failure into a pass.
+            if source.exists():shutil.copyfile(source,root/('source-'+q['id']+'.html'))
+            else:row['http']=None;row['reason']='missing-original-body';row['matched']=False
+           rows.append(row)
+          assert {x['id'] for x in rows}=={'pricing','announcement','enterprise','licensing','editions'} and len(rows)==5
+          www['startedAt']=min(www['startedAt'],help_pages['startedAt'])
+          www['finishedAt']=max(www['finishedAt'],help_pages['finishedAt'])
+          assert www['startedAt']<=www['finishedAt']
+          (root/'sources.json').write_text(json.dumps(www,sort_keys=True,indent=2)+'\n')
+          print(json.dumps(www,sort_keys=True))
+          PY
+      - name: Verify only prep and ES licensing browser and export routes
+        run: |
+          set -euo pipefail
+          node scripts/preview.cjs --port 4637 >/tmp/vc-recovered-preview.log 2>&1 &
+          p=$!
+          trap 'kill "$p" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 --max-time 5 -fsS http://127.0.0.1:4637/ -o /dev/null
+          node joined-help-reader-shadow.mjs
+      - name: Retain scoped originals and explicit holds
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: joined-help-reader-${{ github.run_id }}-${{ github.run_attempt }}
+          path: scoped-proof/
+          if-no-files-found: warn
+          retention-days: 8
