@@ -7,6 +7,7 @@ import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { checkReaderSurface } from './reader-checks.mjs';
+import { assertScopedScreen, assertScopedOffline, assertScopedPdf } from './scoped-source-readback.mjs';
 import { verifyNavigation } from './navigation.mjs';
 import { verifyRippleScroll } from './ripple-scroll.mjs';
 import { verifyAdvisor, configureAdvisorRoute, setAdvisorFixtureTime } from './advisor.mjs';
@@ -152,6 +153,7 @@ try {
     await configureAdvisorRoute(page,route);
     const routeProofs = proofs.filter(proof => proof.routeId === route.id);
     await checkReaderSurface(page, routeProofs);
+    await assertScopedScreen(page, route);
     await verifyExact(page,route,theme);
     if(route.id==='forwarder-invalid-enterprise-107'){
       assert.equal(new URL(page.url()).searchParams.get('receiver'),'10.7');
@@ -617,6 +619,7 @@ try {
       });
       await reopened.goto(pathToFileURL(htmlFile).href);
       await checkReaderSurface(reopened, routeProofs, true);
+      await assertScopedOffline(reopened, route);
       const reopenedText = normalize(await reopened.locator('body').textContent());
       if (route.sourceReadback) {
         const links = await reopened.locator('a[href]').evaluateAll(anchors => anchors.map(anchor => anchor.href));
@@ -636,6 +639,7 @@ try {
       const pdf = path.join(directory,'report.pdf');
       await page.pdf({path:pdf,format:'A4',printBackground:true,preferCSSPageSize:true});
       const inspected = JSON.parse(execFileSync('python3',['tools/export-verification/inspect-pdf.py',pdf,directory,path.join(directory,'expected.json')],{encoding:'utf8'}));
+      if (route.id === 'editions-88-investigation-aggregation') assertScopedPdf(fs.readFileSync(path.join(directory,'content.txt'),'utf8'), route);
       entry.pdf = {...inspected,file:relative(pdf),inspection:relative(path.join(directory,'inspection.json')),pages:inspected.pages.map(p=>({...p,file:relative(p.file)}))};
       if(expected.paginationCoverage)entry.prep11PaginationCoverage={...expected.paginationCoverage,passed:true};
       if(expected.advisorPaginationCoverage)entry.advisorPaginationCoverage={...expected.advisorPaginationCoverage,passed:true};

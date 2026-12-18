@@ -1,0 +1,47 @@
+name: Shadow scoped release reader
+on:
+  push:
+    branches: [shadow/versioncompass-reader-regression-dec17]
+    paths:
+      - '.github/workflows/shadow-scoped-reader.yml'
+      - 'scoped-reader-shadow.mjs'
+      - 'tools/export-verification/**'
+permissions:
+  contents: read
+concurrency:
+  group: vc-scoped-reader-shadow
+  cancel-in-progress: false
+jobs:
+  reader:
+    if: github.ref == 'refs/heads/shadow/versioncompass-reader-regression-dec17'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/build-worker.cjs
+      - run: npm ci --prefix tools/export-verification
+      - run: sudo --preserve-env=GITHUB_ACTIONS node scripts/ci-ubuntu-transport.cjs --apply
+      - run: bash scripts/ci-install-playwright.sh tools/export-verification/node_modules/.bin/playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Run only the two scoped reader regressions
+        run: |
+          set -euo pipefail
+          node scripts/preview.cjs --port 4637 > /tmp/vc-scoped-reader-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 --max-time 5 -fsS http://127.0.0.1:4637/ -o /dev/null
+          node --check tools/export-verification/verify.mjs
+          node scoped-reader-shadow.mjs
+          sha256sum scoped-reader-output/*.html scoped-reader-output/*.pdf > scoped-reader-output/digests.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-scoped-reader-unsigned
+          path: scoped-reader-output/
+          if-no-files-found: error
+          retention-days: 3
