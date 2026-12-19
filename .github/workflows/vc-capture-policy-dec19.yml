@@ -1,0 +1,170 @@
+name: VersionCompass bounded source recovery policy shadow
+on:
+  push:
+    branches: [shadow/versioncompass-capture-policy-dec19]
+    paths: [.github/workflows/vc-capture-policy-dec19.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    if: github.run_attempt == 1
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reopen original diagnostic evidence and classify scoped recovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          from prepare_export_attestation import Acquisition
+          a=Acquisition(os.environ['GH_TOKEN'])
+          try:
+              id='17277537053'; digest='dae3403cc0ed3e3144fc9a89c4f762c30f3f015538ce50263156fa579dbf4407'
+              x=a.api('/actions/artifacts/'+id)
+              assert x['id']==int(id) and x['digest']=='sha256:'+digest and x['size_in_bytes']==537530
+              assert x['workflow_run']['id']==50411798692 and x['workflow_run']['head_sha']=='95d548097cba8e7d0a3829db8d38b18c0fcfcd54' and not x['expired']
+              assert a.download(id,'original.zip',537530)==digest
+          except Exception:
+              raise SystemExit('Could not verify the exact original scoped reader archive') from None
+          PY
+          cat > capture-policy.py <<'PY'
+          """Shadow-only bounded within-attempt evidence planner. No network or writes."""
+          from datetime import datetime,timedelta,timezone
+          import hashlib,json,re,sys,zipfile
+          from pathlib import Path
+          
+          SCOPES={
+           'prep11.discovery': ('enterprise','announcement'),
+           'prep11.context-versioning': ('announcement',),
+           'es-editions.licensing': ('pricing','licensing','editions'),
+          }
+          EXPECTED='dae3403cc0ed3e3144fc9a89c4f762c30f3f015538ce50263156fa579dbf4407'
+          IDENTITY=['95d548097cba8e7d0a3829db8d38b18c0fcfcd54','50411798692','1']
+          TRANSIENT={408,425,429,500,502,503,504}
+          def dt(x):
+           if not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z',x):raise ValueError('exact UTC required')
+           return datetime.fromisoformat(x)
+          def utc(t):return t.isoformat().replace('+00:00','Z')
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def need(v,tag):
+           if not v:raise ValueError(tag)
+          
+          def plan(attempt, events, verified_bodies, at, deadline, deadline_mode='rehearsal'):
+           start,now,cutoff=map(dt,[attempt['startedAt'],at,deadline])
+           need(start<=now and start<cutoff,'attempt clock')
+           grouped={k:[] for k in {x for v in SCOPES.values() for x in v}}
+           replay={}
+           for e in events:
+            need(e['attempt']==attempt and e['id'] in grouped,'attempt or source mismatch')
+            t=dt(e['at']); need(start<=t<=now,'pre-attempt or future evidence')
+            need(type(e['n']) is int and 1<=e['n']<=2,'attempt limit')
+            key=(e['id'],e['n'])
+            if key in replay:
+             need(replay[key]==e,'superseded observation');continue
+            replay[key]=e; grouped[e['id']].append(e)
+           def backoff(e):
+            c=e.get('retryAfterSeconds',0)
+            need(type(c) is int and c>=0,'invalid retry-after')
+            return dt(e['at'])+timedelta(seconds=max(20,c))
+           source={}
+           for k,history in grouped.items():
+            history=sorted(history,key=lambda e:e['n'])
+            if history:
+             need(history[0]['n']==1,'missing first observation')
+             if len(history)==2:
+              a,b=history
+              need(a['http'] in TRANSIENT and not a['matched'] and dt(b['at'])>=backoff(a),'invalid repeat or early retry')
+            late=[e['n'] for e in history if dt(e['at'])>cutoff]
+            on=[e for e in history if dt(e['at'])<=cutoff]
+            e=on[-1] if on else None
+            row=dict(status='pending',reason='no current observation',autoRetryAt=None,late=late,acceptedDigest=None,events=history)
+            if e and e['http']==200 and e['matched']:
+             v=e.get('digest','')
+             need(bool(re.fullmatch('[a-f0-9]{64}',v)) and (e['id'],v) in verified_bodies,'missing original body')
+             row.update(status='source-ready',reason='verified original',acceptedDigest=v)
+            elif e and e['http'] in TRANSIENT and e['n']==1 and len(history)==1:
+             retry=backoff(e)
+             # Reserve 10 seconds for the bounded source read; use cutoff rather than spinning.
+             if now<cutoff and max(now,retry)+timedelta(seconds=10)<=cutoff:
+              row.update(reason='transient source failure',autoRetryAt=utc(max(now,retry)))
+             else:row.update(status='deferred',reason='retry cannot finish by cutoff')
+            elif e:
+             row.update(status='deferred',reason='access denied; no automatic retry' if e['http']==403 else 'required source not verified')
+            if now>=cutoff and row['status']=='pending':row.update(status='deferred',reason='cutoff reached')
+            source[k]=row
+           scope={}
+           for sid,requires in SCOPES.items():
+            states=[source[k]['status'] for k in requires]
+            scope[sid]=dict(status='source-ready' if all(x=='source-ready' for x in states) else 'deferred' if 'deferred' in states else 'pending',
+             missing=[k for k in requires if source[k]['status']!='source-ready'])
+           return dict(schema='vc-shadow-patience/v1',attempt=attempt,at=at,deadline=cutoff.isoformat(),deadlineMode=deadline_mode,
+            sources=source,scopes=scope,publicationAllowed=False,reviewCredit=0,qualifiesCycle=False)
+          
+          def fixture(path):
+           raw=Path(path).read_bytes();need(len(raw)==537530 and sha(raw)==EXPECTED,'original archive identity')
+           with zipfile.ZipFile(path) as z:
+            src=json.loads(z.read('sources.json')); reader=json.loads(z.read('result.json'))
+            need(src['identity']==reader['identity']==IDENTITY and reader['publicationAllowed'] is False and reader['reviewCredit']==0,'wrong capture identity')
+            attempt=dict(identity=IDENTITY,startedAt=src['startedAt'])
+            events=[]; bodies=set()
+            for x in src['rows']:
+             event=dict(id=x['id'],attempt=attempt,n=1,at=x['at'],http=x['http'],matched=x['matched'])
+             if x['http']==200:
+              b=z.read('source-'+x['id']+'.html');need(sha(b)==x['sha256'],'original body digest')
+              event.update(digest=x['sha256']);bodies.add((x['id'],x['sha256']))
+             events.append(event)
+            for x in reader['rows']:
+             for f,d in x['readerDigests'].items():need(sha(z.read(f.removeprefix('scoped-proof/')))==d,'reader hash')
+           return attempt,events,bodies,src['finishedAt']
+          
+          def main(path):
+           a,e,b,observed=fixture(path)
+           cutoff=utc(dt(a['startedAt'])+timedelta(seconds=75))
+           actual=plan(a,e,b,observed,cutoff)
+           p=actual['sources']['pricing']
+           need(p['status']=='deferred' and p['autoRetryAt'] is None,'403 sent to retry')
+           need({k for k,v in actual['scopes'].items() if v['status']=='source-ready'}=={'prep11.discovery','prep11.context-versioning'},'unrelated scopes blocked')
+           # These controlled injections never change the original historical receipt.
+           simulated=[dict(x,http=429,retryAfterSeconds=21) if x['id']=='pricing' else x for x in e]
+           before=plan(a,simulated,b,observed,cutoff)
+           need(before['scopes']['es-editions.licensing']['status']=='pending' and before['sources']['pricing']['autoRetryAt'] is not None,'transient retry')
+           first=next(x for x in simulated if x['id']=='pricing')
+           v=sha(b'synthetic fixture bytes, no fresh evidence'); fake=set(b)|{('pricing',v)}
+           re=utc(dt(first['at'])+timedelta(seconds=22))
+           new=dict(first,n=2,at=re,http=200,matched=True,digest=v)
+           ready=plan(a,simulated+[new,new],fake,re,cutoff)
+           need(ready['sources']['pricing']['status']=='source-ready' and len(ready['sources']['pricing']['events'])==2,'retry resumed or duplicate')
+           late=utc(dt(cutoff)+timedelta(seconds=1))
+           past=plan(a,simulated+[dict(new,at=late)],fake,late,cutoff)
+           need(past['sources']['pricing']['acceptedDigest'] is None and past['sources']['pricing']['late']==[2],'late backfill')
+           near=plan(a,simulated,b,utc(dt(cutoff)-timedelta(seconds=3)),cutoff)
+           need(near['sources']['pricing']['autoRetryAt'] is None,'late retry dispatch')
+           never=plan(a,[x for x in e if x['id']!='pricing'],b,late,cutoff)
+           need(never['sources']['pricing']['status']=='deferred' and never['sources']['pricing']['acceptedDigest'] is None,'missing source not closed at cutoff')
+           for tag,events,verified,t in [
+            ('early retry',simulated+[dict(new,at=first['at'])],fake,re),
+            ('changed attempt',e+[dict(e[0],attempt=dict(a,startedAt='2026-12-18T23:39:04.685Z'))],b,observed),
+            ('tamper',e,set(),observed),
+            ('conflict',e+[dict(e[0],http=503)],b,observed)]:
+            try:plan(a,events,verified,t,cutoff)
+            except ValueError:pass
+            else:raise ValueError(tag+' unexpectedly admitted')
+           print('11 tested decisions against original evidence and labeled fault fixtures')
+           print(json.dumps({k:v for k,v in actual.items() if k!='sources'},sort_keys=True))
+           Path('actual.json').write_text(json.dumps(actual,sort_keys=True,indent=2)+'\n')
+          if __name__=='__main__':main(sys.argv[1])
+          PY
+          python3 capture-policy.py original.zip
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: capture-policy-shadow-${{ github.run_id }}-${{ github.run_attempt }}
+          path: actual.json
+          if-no-files-found: error
+          retention-days: 8
