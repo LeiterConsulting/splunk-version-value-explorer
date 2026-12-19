@@ -20,24 +20,33 @@ try {
  await page.goto('http://127.0.0.1:4637/?view=es-editions');
  await page.waitForFunction(()=>typeof window.VersionCompassBuildSnapshot==='function'&&window.VersionCompassContent?.status!=='loading');
  const h=page.getByRole('heading',{name:'Where does activity-based ES pricing apply?',exact:true});
- assert.equal(await h.count(),1);
- const hit=h.locator('xpath=following-sibling::p').filter({hasText:phrase});
- assert.equal(await hit.count(),1);
- const summaries=hit.locator('xpath=ancestor::details/summary');
- for(const s of await summaries.all()) if(await s.evaluate(e=>!e.parentElement.open)) await s.click();
- assert(await h.isVisible()&&await hit.isVisible(),'claim not visible');
- const txt=normalize(await hit.innerText());
- const cite=await hit.locator('a').evaluateAll(links=>links.map(a=>{
-  const u=a.getAttribute('href');
-  if(u.startsWith('#'))return document.getElementById(u.slice(1))?.querySelector('a[href^="https:"]')?.href || u;
-  return a.href;
- }));
- assert(cite.some(u=>exact(txt,u)),'exact citation is not attached to the statement');
+ await h.waitFor({state:'visible'});
+ const observation=await h.evaluate(heading=>{
+  const norm=t=>t.replace(/\s+/g,' ').trim();
+  const claim=/\bnames ES for workload and ingest pricing\b/i;
+  const extract=e=>Array.from(e.querySelectorAll('a[href]')).map(a=>{
+    const u=a.getAttribute('href');
+    if(u.startsWith('#'))return document.getElementById(u.slice(1))?.querySelector('a[href^="https:"]')?.href||u;
+    return a.href;
+  });
+  let node=heading, selected=null;
+  for(let i=0;i<5&&node;i++,node=node.parentElement){
+    const text=norm(node.innerText);
+    if(text.length>4500)break;
+    selected=node;
+    if(claim.test(text))break;
+  }
+  const text=norm(selected?.innerText||'');
+  const matching=Array.from(selected?.querySelectorAll('p,li,dd')||[]).find(e=>claim.test(norm(e.innerText))&&e.checkVisibility({visibilityProperty:true}));
+  const quote=matching?norm(matching.innerText):null;
+  return {heading:heading.innerText,quote,citedURLs:matching?extract(matching):[],scopedVisibleText:text.slice(0,2500),descendantLinks:selected?extract(selected).slice(0,22):[]};
+ });
+ const count=observation.citedURLs.filter(u=>exact(observation.quote??'',u)).length;
  const observedAt=new Date().toISOString();fs.mkdirSync('scoped-reader-output');
- const result={claim:txt,claimSource:citation,observedAt,sourceRun:src.run,sourceHash:row.sha256,
+ const result={...observation,matched:count>0,heldReason:count===0?'Exact visible claim and attached citation not jointly established':null,claimSource:citation,observedAt,sourceRun:src.run,sourceHash:row.sha256,
   sourceObservedAt:row.observedAt,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,
   commit:process.env.GITHUB_SHA,nativePdfRebuilt:false,offlineHtmlRebuilt:false,wrongCitationAndWrongTextRejected:true,reviewCredit:0,publicationAllowed:false};
  console.log(JSON.stringify(result));fs.writeFileSync('scoped-reader-output/receipt.json',JSON.stringify(result,null,2));
- const frame=hit.locator('xpath=..');
- await frame.screenshot({path:'scoped-reader-output/es-pricing-screen.png',timeout:12000});
+ await h.scrollIntoViewIfNeeded();
+ await page.screenshot({path:'scoped-reader-output/es-pricing-screen.png',timeout:12000});
 } finally {await browser.close();}

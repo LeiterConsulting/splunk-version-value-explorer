@@ -12,16 +12,16 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - name: Verify reader revision and reopen exact original artifacts
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 62a353a5c0f61e5cb5e72138f09f91685a526c5e
+          test "$(git rev-parse HEAD^^)" = 62a353a5c0f61e5cb5e72138f09f91685a526c5e
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git diff --name-only HEAD^ HEAD)" = "$(printf '%s\n' .github/workflows/vc-shadow-es-pricing-screen-dec19.yml scoped-es-pricing-screen.mjs)"
+          test "$(git diff --name-only HEAD^^ HEAD)" = "$(printf '%s\n' .github/workflows/vc-shadow-es-pricing-screen-dec19.yml scoped-es-pricing-screen.mjs)"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17298747079/zip" > /tmp/vc-scoped-source.zip
           echo 'f02ad71a8ceecfdbc8f448cca1b3aed7c04e64c7f0da7112e4ef72671c746e71  /tmp/vc-scoped-source.zip' | sha256sum -c
           unzip -q /tmp/vc-scoped-source.zip -d captured
