@@ -1,0 +1,23 @@
+name: VersionCompass scoped ITSI source replay
+on:
+  push:
+    branches: [shadow/versioncompass-itsi-source-admission-dec19]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 2, persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: node tools/shadow-itsi/verify-sources.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: advisor-itsi-exact-sources-no-admission
+          path: itsi-source-proof/
+          retention-days: 8
+          if-no-files-found: error
