@@ -35,12 +35,13 @@ function inspect({plan,attempt,checkpoint,checkpointDigest,observedAt,cutoff,rea
     seen.set(row.url,{...row,late:at>end});
   }
   const dispositions=plan.sections.map(s=>{
-    const requirements=plan.fetches.filter(f=>[...f.consumers,...(f.supplementalConsumers ?? [])].some(c=>c.scope===s.scope));
+    const requirements=plan.fetches.filter(f=>[...f.consumers,...(f.supplementalConsumers ?? []),...(f.admissionConsumers ?? [])].some(c=>c.scope===s.scope));
     assert(requirements.length,'scope without fetches');
     const gaps=requirements.flatMap(f=>{
       const row=seen.get(f.url);
       const reason=!row?'not-yet-retrieved':row.late?'after-cutoff':row.status!=='received'?row.status+': '+row.reason:null;
       return reason?[{url:f.url,reason,primary:f.consumers.some(c=>c.scope===s.scope),
+        admissionPins:(f.admissionConsumers ?? []).filter(c=>c.scope===s.scope).map(c=>c.pin),
         supplementalChecks:(f.supplementalConsumers ?? []).filter(c=>c.scope===s.scope).flatMap(c=>c.checkIds)}]:[];
     });
     return {scope:s.scope,owner:s.owner,state:gaps.length?(now>=end?'deferred':'pending'):'collected',

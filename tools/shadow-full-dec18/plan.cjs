@@ -6,7 +6,7 @@ const {coversRoute} = require('../../scripts/lib/reader-review.cjs');
 const owners = ['version-release-watch','es-editions-watch','csp-fedramp-watch'];
 const cmp = (a,b) => a < b ? -1 : a > b ? 1 : 0;
 const digest = x => createHash('sha256').update(JSON.stringify(x)).digest('hex');
-function plan(registry,questions,routes) {
+function plan(registry,questions,routes,advisor) {
   const caps = new Map();
   const sources = new Map();
   const extra = new Map();
@@ -37,6 +37,27 @@ function plan(registry,questions,routes) {
     }
     assert(claims.size && sourceIds.size,'Empty scope: '+c.id);
     caps.set(c.id,{cap:c,sourceIds,checks:[]});
+  }
+  // Advisor's admission pins are additional collection requirements. They do
+  // not become owner claim evidence or relax the registered publisher gate.
+  const admissionDependencies=[];
+  if(advisor){
+    const goalByScope={'advisor.agent-mode':'agent-mode','advisor.itsi-versions':'itsi-versions','advisor.soc-workflow':'soc-workflow'};
+    for(const [scope,goal] of Object.entries(goalByScope)){
+      const row=caps.get(scope), pins=advisor.pins[goal];
+      assert(row&&Array.isArray(pins)&&pins.length,'Missing Advisor source pins: '+scope);
+      assert(new Set(pins).size===pins.length,'Duplicate Advisor pin: '+scope);
+      for(const pin of pins.filter(id=>id.startsWith('source-'))){
+        const sourceId=pin.slice(7), source=advisor.sources[sourceId];
+        assert(typeof source?.url==='string'&&source.section,'Missing approved source: '+pin);
+        const url=source.url; validateUrl(url);
+        if(row.sourceIds.has(sourceId)){
+          assert.equal(row.sourceIds.get(sourceId),url,'Registry/admission URL mismatch: '+pin);
+          continue;
+        }
+        admissionDependencies.push({scope,owner:row.cap.primaryOwner,url,sourceId,pin});
+      }
+    }
   }
   const knownRoutes = new Map(routes.map(r=>[r.id,r]));
   const questionIds = new Set();
@@ -75,20 +96,22 @@ function plan(registry,questions,routes) {
     if (!supplements.has(key)) supplements.set(key,[]);
     supplements.get(key).push(row);
   }
-  const fetches = [...new Set([...sources.keys(),...supplements.keys()])].sort(cmp).map(url=>({
+  const fetches = [...new Set([...sources.keys(),...supplements.keys(),...admissionDependencies.map(r=>validateUrl(r.url))])].sort(cmp).map(url=>({
     url,consumers:(sources.get(url) ?? []).sort((a,b)=>cmp(a.scope,b.scope)||cmp(a.sourceId,b.sourceId)),
-    supplementalConsumers:supplements.get(url) ?? []
+    supplementalConsumers:supplements.get(url) ?? [],
+    admissionConsumers:admissionDependencies.filter(r=>validateUrl(r.url)===url)
   }));
-  return {schema:2,registryVersion:registry.registryVersion,sections,fetches,supplementalOnly,
+  return {schema:2,registryVersion:registry.registryVersion,sections,fetches,supplementalOnly,admissionDependencies,
     reviewCredit:0,publicationAllowed:false};
 }
 if (require.main === module) {
   const expected = process.argv[2];
   assert(/^[a-f0-9]{40}$/.test(expected ?? ''),'Pass the independently verified input commit');
   const paths=['../../content/automation-coverage.json','../../tools/export-verification/owner-questions.json',
-    '../../tools/export-verification/routes.json'];
+    '../../tools/export-verification/routes.json','../../content/advisor-admission.json','../../content/datasets/guidance.json'];
   const raws=paths.map(path=>fs.readFileSync(require.resolve(path)));
-  const out=plan(...raws.map(x=>JSON.parse(x)));
+  const [registry,questions,routes,admission,guidance]=raws.map(x=>JSON.parse(x));
+  const out=plan(registry,questions,routes,{pins:admission.goals,sources:guidance.sources});
   const basis={commit:expected,files:paths.map((relative,i)=>({path:relative.slice(6),sha256:
     createHash('sha256').update(raws[i]).digest('hex')}))};
   const seal={basis, ...out};

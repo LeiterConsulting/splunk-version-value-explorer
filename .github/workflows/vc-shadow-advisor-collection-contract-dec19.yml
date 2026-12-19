@@ -1,0 +1,25 @@
+name: VersionCompass Advisor collection contract
+on:
+  push:
+    branches: [shadow/versioncompass-advisor-plan-dependencies-dec19]
+permissions:
+  contents: read
+jobs:
+  plan-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 2, persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: node --test tools/shadow-full-dec18/checkpoint.test.cjs tools/shadow-full-dec18/retry-delay.test.cjs tools/shadow-full-dec18/advisor-dependencies.test.cjs
+      - run: |
+          mkdir -p plan-proof
+          node tools/shadow-full-dec18/plan.cjs 62a353a5c0f61e5cb5e72138f09f91685a526c5e > plan-proof/plan.json
+          node -e 'const p=require("./plan-proof/plan.json");console.log(JSON.stringify({scopes:p.sections.length,urls:p.fetches.length,admission:p.admissionDependencies.map(({scope,sourceId})=>({scope,sourceId})),reviewCredit:p.reviewCredit,publicationAllowed:p.publicationAllowed}))'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: advisor-collection-contract-no-publish
+          path: plan-proof/
+          retention-days: 8
