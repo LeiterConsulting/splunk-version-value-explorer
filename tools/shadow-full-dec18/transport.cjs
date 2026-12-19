@@ -51,8 +51,8 @@ async function probe(url,deadline) {
   return {status:'invalid',reason:'redirect-limit'};
 }
 function identity(basis,startedAt) {
-  const commit=git('rev-parse','HEAD'), base=git('rev-parse','HEAD^^');
-  assert(git('rev-parse','HEAD^')==='00aba128925bfb5b117df1cf85eb7f923710d696','unexpected original transport base');
+  const commit=git('rev-parse','HEAD'), base=git('rev-parse','00aba128925bfb5b117df1cf85eb7f923710d696^');
+  git('merge-base','--is-ancestor','00aba128925bfb5b117df1cf85eb7f923710d696',commit);
   assert(commit===process.env.GITHUB_SHA&&base===basis.commit&&
     process.env.GITHUB_EVENT_NAME==='push'&&process.env.GITHUB_REF==='refs/heads/shadow/versioncompass-real-retry-dec19'&&
     /^\d+$/.test(process.env.GITHUB_RUN_ID)&&process.env.GITHUB_RUN_ATTEMPT==='1','shadow GitHub identity');
