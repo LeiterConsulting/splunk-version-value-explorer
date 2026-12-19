@@ -81,7 +81,7 @@ test('missing exact-version citation holds only dependent sections, and arrives 
     assert.deepEqual(out.dispositions.filter(x=>x.state===state).map(x=>x.scope).sort(),expected);
     assert(out.dispositions.filter(x=>x.state===state).every(x=>
       x.gaps[0].primary===false&&(admission.includes(x.scope)
-        ? x.gaps[0].admissionPins.includes('source-aiSaiaInstall240') && x.gaps[0].supplementalChecks.length===0
+        ? x.gaps[0].admissionPins.includes('source-aiSaiaRelease240') && x.gaps[0].supplementalChecks.length===0
         : x.gaps[0].supplementalChecks.length===1 && x.gaps[0].admissionPins.length===0)));
   }
   const late=rows.map(r=>r.url===exact?{...r,observedAt:'2026-12-18T10:10:00.000001Z'}:r);
