@@ -1,0 +1,19 @@
+--- a/dist/advisor.js
++++ b/dist/advisor.js
+@@ -73,7 +73,15 @@
+     const admitted=admission(goal),day=new Date(now).toISOString().slice(0,10);
+     if(!admitted.ok)return {status:'changed',ok:false,day,sources:[],assessed:[],checked:[],due:null,rejected:admitted.rejected};
+     const sources=[...new Set(admitted.claims.flatMap(claim=>claim.sources||[]))].map(id=>({id,...ai.source(id)}));
+-    const record=resolve('capability:'+definition(goal).record),checked=sources.map(s=>date(s.checked)),assessed=[date(record?.verified),...sources.map(s=>date(s.reviewed))];
++    const record=resolve('capability:'+definition(goal).record);
++    let checked=sources.map(s=>date(s.checked)),assessed=[date(record?.verified),...sources.map(s=>date(s.reviewed))];
++    if(goal==='itsi-versions'){
++      const evidence=SHADOW_RECEIPT, ids=sources.map(s=>s.id).sort();
++      const exact=ids.length===3&&JSON.stringify(ids)===JSON.stringify(['aiSaiaAbout','aiSaiaAbout240','aiSaiaInstall'])&&evidence.scope==='advisor.itsi-versions'&&evidence.pins.length===3&&new Set(evidence.pins.map(p=>p.id)).size===3&&sources.every(s=>evidence.pins.some(p=>p.id===s.id&&p.url===s.url&&/^[a-f0-9]{64}$/.test(p.digest)&&Number.isFinite(Date.parse(p.checkedAt))&&Date.parse(p.checkedAt)<=Date.parse(evidence.reviewedAt)))&&Number.isFinite(Date.parse(evidence.reviewedAt))&&Date.parse(evidence.reviewedAt)<=Date.parse(now);
++      if(!exact)return {status:'changed',ok:false,day,sources:[],assessed:[],checked:[],due:null};
++      checked=evidence.pins.map(p=>date(p.checkedAt.slice(0,10)));
++      assessed=[date(evidence.reviewedAt.slice(0,10))];
++    }
+     if(checked.includes(null)||assessed.includes(null)||[...checked,...assessed].some(d=>d>day))return {status:'undated',ok:false,day,sources,assessed,checked,due:null};
+     const add=(d,days)=>new Date(Date.parse(d+'T00:00:00Z')+days*86400000).toISOString().slice(0,10);
+     const due=[...checked.map(d=>add(d,registry.reviewPolicy.sourceCheckDays)),...assessed.map(d=>add(d,registry.reviewPolicy.claimAssessmentDays))].sort()[0];

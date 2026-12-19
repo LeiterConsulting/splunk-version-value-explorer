@@ -1,0 +1,48 @@
+name: Shadow ITSI Advisor reader
+on:
+  push:
+    branches: ['shadow/versioncompass-itsi-reader-dec19']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: versioncompass-shadow-itsi-reader-dec19
+  cancel-in-progress: false
+jobs:
+  exact-reader:
+    if: github.repository == 'LeiterConsulting/splunk-version-value-explorer' && github.ref == 'refs/heads/shadow/versioncompass-itsi-reader-dec19'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm ci --prefix tools/export-verification
+      - run: sudo --preserve-env=GITHUB_ACTIONS node scripts/ci-ubuntu-transport.cjs --apply
+      - run: bash scripts/ci-install-playwright.sh tools/export-verification/node_modules/.bin/playwright install --with-deps chromium
+      - name: Build exact baseline and verify original source archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 62a353a5c0f61e5cb5e72138f09f91685a526c5e
+          curl --fail --silent --show-error --location --max-time 75 -H "Authorization: Bearer $GH_TOKEN" -o "$RUNNER_TEMP/itsi-original.zip" "https://api.github.com/repos/LeiterConsulting/splunk-version-value-explorer/actions/artifacts/17319451600/zip"
+          printf '%s  %s\n' 97438fb59506422f5b556da34c450b0f6e320e3766d6ffc5d404532af3caa9a5 "$RUNNER_TEMP/itsi-original.zip" | sha256sum -c
+          npm run build
+          command -v pdftotext || sudo apt-get install -y poppler-utils
+      - name: Run actual browser baseline and scoped candidate
+        run: |
+          node tools/export-verification/shadow-reader/reader.mjs baseline
+          python3 tools/export-verification/shadow-reader/stage.py "$RUNNER_TEMP/itsi-original.zip"
+          node tools/export-verification/shadow-reader/reader.mjs scoped
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: no-write-itsi-reader
+          path: shadow-reader-results/
+          retention-days: 7
