@@ -1,0 +1,24 @@
+name: VersionCompass scoped ES and FedRAMP documentation evidence
+on:
+  push:
+    branches: [shadow/versioncompass-licensing-fedramp-source-dec19]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 3, persist-credentials: false}
+      - name: Read only nine official named URLs with separate claim scopes
+        run: |
+          test "$(git rev-parse HEAD^)" = "62a353a5c0f61e5cb5e72138f09f91685a526c5e"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python tools/shadow-source-dec19/collect.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-scoped-source-evidence
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 8
