@@ -54,7 +54,7 @@ function identity(basis,startedAt) {
   const commit=git('rev-parse','HEAD'), base=git('rev-parse','00aba128925bfb5b117df1cf85eb7f923710d696^');
   git('merge-base','--is-ancestor','00aba128925bfb5b117df1cf85eb7f923710d696',commit);
   assert(commit===process.env.GITHUB_SHA&&base===basis.commit&&
-    process.env.GITHUB_EVENT_NAME==='push'&&process.env.GITHUB_REF==='refs/heads/shadow/versioncompass-real-retry-dec19'&&
+    process.env.GITHUB_EVENT_NAME==='push'&&process.env.GITHUB_REF==='refs/heads/shadow/versioncompass-integrated-rehearsal-dec19'&&
     /^\d+$/.test(process.env.GITHUB_RUN_ID)&&process.env.GITHUB_RUN_ATTEMPT==='1','shadow GitHub identity');
   for(const f of basis.files)assert(sha(fs.readFileSync(f.path))===f.sha256,'basis file mismatch');
   return {base,runId:process.env.GITHUB_RUN_ID,runAttempt:process.env.GITHUB_RUN_ATTEMPT,commit,startedAt};
