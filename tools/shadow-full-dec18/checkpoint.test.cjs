@@ -73,15 +73,19 @@ test('the missing exact-version citation is collected once and linked to two act
   }
 });
 test('missing exact-version citation holds only dependent sections, and arrives without false credit',()=>{
+  const admission=['advisor.agent-mode'];
+  const expected=[...paired,...admission].sort();
   const missing=rows.filter(x=>x.url!==exact);
   const before=check(missing), after=check(missing,{observedAt:cutoff});
   for(const [out,state] of [[before,'pending'],[after,'deferred']]){
-    assert.deepEqual(out.dispositions.filter(x=>x.state===state).map(x=>x.scope).sort(),paired);
+    assert.deepEqual(out.dispositions.filter(x=>x.state===state).map(x=>x.scope).sort(),expected);
     assert(out.dispositions.filter(x=>x.state===state).every(x=>
-      x.gaps[0].primary===false&&x.gaps[0].supplementalChecks.length===1));
+      x.gaps[0].primary===false&&(admission.includes(x.scope)
+        ? x.gaps[0].admissionPins.includes('source-aiSaiaInstall240') && x.gaps[0].supplementalChecks.length===0
+        : x.gaps[0].supplementalChecks.length===1 && x.gaps[0].admissionPins.length===0)));
   }
   const late=rows.map(r=>r.url===exact?{...r,observedAt:'2026-12-18T10:10:00.000001Z'}:r);
   assert.deepEqual(check(late,{observedAt:'2026-12-18T10:15:00Z'}).dispositions
-    .filter(r=>r.gaps.some(g=>g.reason==='after-cutoff')).map(r=>r.scope).sort(),paired);
+    .filter(r=>r.gaps.some(g=>g.reason==='after-cutoff')).map(r=>r.scope).sort(),expected);
   assert.equal(check(rows).reviewCredit,0);
 });
