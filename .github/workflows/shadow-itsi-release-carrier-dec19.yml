@@ -1,0 +1,59 @@
+name: Shadow ITSI release package
+on:
+  push:
+    branches: ['shadow/versioncompass-itsi-release-carrier-dec19']
+permissions:
+  contents: read
+concurrency:
+  group: versioncompass-itsi-release-carrier-dec19
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.repository == 'LeiterConsulting/splunk-version-value-explorer' && github.ref == 'refs/heads/shadow/versioncompass-itsi-release-carrier-dec19'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify default held behavior and standard package build
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 62a353a5c0f61e5cb5e72138f09f91685a526c5e
+          mkdir -p baseline shadow-release-report
+          git show HEAD^:dist/advisor.js > baseline/advisor.js
+          git show HEAD^:dist/advisor-report.js > baseline/advisor-report.js
+          git show HEAD^:content/publication.json > baseline/publication.json
+          git diff --exit-code HEAD^ -- content/datasets content/advisor-admission.json
+          node --test tools/export-verification/itsi-release-carrier.test.cjs
+          node scripts/sync-advisor.cjs --check
+          node scripts/advisor-maintenance.cjs --check > shadow-release-report/advisor.json
+          node scripts/sync-content-revision.cjs
+          node scripts/sync-content.cjs
+          node scripts/sync-content-revision.cjs --check
+          node scripts/sync-content.cjs --check
+          npm run build
+          node - <<'JS'
+          const a=require('node:assert/strict'),fs=require('node:fs');
+          const before=require('./baseline/publication.json'), after=require('./content/publication.json');
+          a.deepEqual(before.datasetHashes,after.datasetHashes);a.equal(before.digest,after.digest);a.equal(before.recordCount,after.recordCount);
+          a.notEqual(before.engineRevision,after.engineRevision);a.notEqual(before.revision,after.revision);
+          const guidance=require('./content/datasets/guidance.json'), admission=require('./content/advisor-admission.json');
+          a.equal(guidance.advisorScopedReviews,undefined);a.equal(admission.scopedReviewDigests,undefined);
+          const gate=require('./shadow-release-report/advisor.json');
+          const it=gate.decisions.find(r=>r.id==='itsi-versions');
+          a.equal(it.status,'overdue');
+          fs.writeFileSync('shadow-release-report/package.json', JSON.stringify({gitSha:process.env.GITHUB_SHA,previous:before.revision,generated:after.revision,recordCount:after.recordCount,unchangedData:true,itsiStillHeld:true,publicationAllowed:false},null,2)+'\n');
+          JS
+          git diff -- content/publication.json dist/content-manifest.json dist/content-bundle.json dist/content-revision.js > shadow-release-report/generated.patch
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: itsi-release-carrier-no-publish
+          path: shadow-release-report/
+          retention-days: 7
