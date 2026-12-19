@@ -1,0 +1,148 @@
+name: VersionCompass 97-source Advisor dependency rehearsal
+on:
+  push:
+    branches: [shadow/versioncompass-integrated-advisor97-dec19]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      initial: ${{ steps.first.outputs.digest }}
+      claim: ${{ steps.first.outputs.claimDigest }}
+      final: ${{ steps.retry.outputs.digest }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 12
+          persist-credentials: false
+      - name: Check pinned registry and retry timing
+        run: |
+          node tools/shadow-full-dec18/plan.cjs 62a353a5c0f61e5cb5e72138f09f91685a526c5e > tools/shadow-full-dec18/roster.json
+          node --test tools/shadow-full-dec18/checkpoint.test.cjs tools/shadow-full-dec18/retry-delay.test.cjs tools/shadow-full-dec18/advisor-dependencies.test.cjs
+          node -e 'const p=require("./tools/shadow-full-dec18/roster.json"); if(p.fetches.length!==97||p.admissionDependencies.length!==12) throw Error("Wrong repaired roster");'
+      - name: Collect original registered bodies, no retries
+        id: first
+        run: node tools/shadow-full-dec18/transport.cjs collect tools/shadow-full-dec18/roster.json captured
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: immutable-claim-and-first-checkpoint
+          path: captured/
+          if-no-files-found: error
+          retention-days: 8
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: immutable-claim-and-first-checkpoint
+          path: readback
+      - name: Permit only persisted eligible retries
+        id: retry
+        env:
+          CLAIM_DIGEST: ${{ steps.first.outputs.claimDigest }}
+          INITIAL_DIGEST: ${{ steps.first.outputs.digest }}
+        run: node tools/shadow-full-dec18/transport.cjs retry tools/shadow-full-dec18/roster.json captured readback/batch.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: widened-original-source-and-retries
+          path: captured/
+          if-no-files-found: error
+          retention-days: 8
+  processor:
+    needs: capture
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 12
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: widened-original-source-and-retries
+          path: captured
+      - name: Compare real-time evidence decisions before and after cutoff
+        env:
+          COLLECTOR_DIGEST: ${{ needs.capture.outputs.final }}
+        run: |
+          node tools/shadow-full-dec18/plan.cjs 62a353a5c0f61e5cb5e72138f09f91685a526c5e > tools/shadow-full-dec18/roster.json
+          export REPLAY_OUT=before-cutoff.json
+          node tools/shadow-full-dec18/transport.cjs replay tools/shadow-full-dec18/roster.json captured
+          sleep "$(node -p 'Math.max(0, Math.ceil((Date.parse(require("./captured/control.json").cutoff)-Date.now())/1000)+1)')"
+          export REPLAY_OUT=after-cutoff.json
+          node tools/shadow-full-dec18/transport.cjs replay tools/shadow-full-dec18/roster.json captured
+          node - <<'JS'
+          const assert=require('node:assert/strict');
+          const a=require('./before-cutoff.json'), b=require('./after-cutoff.json');
+          const trans=require('./captured/retry-transitions.json');
+          assert.equal(a.dispositions.length,42); assert.equal(b.dispositions.length,42);
+          assert(b.observedAt>=b.cutoff,'processor did not observe actual cutoff');
+          assert.deepEqual(a.attempt,b.attempt); assert.equal(a.cutoff,b.cutoff);
+          for(let i=0;i<42;i++){
+            const x=a.dispositions[i],y=b.dispositions[i];
+            if(x.state==='collected')assert.deepEqual(x,y);
+            else {assert.equal(x.scope,y.scope);assert(x.state===(a.observedAt<a.cutoff?'pending':'deferred')&&y.state==='deferred');}
+          }
+          for(const r of trans.records)if(r.dispatchedAt)assert(Date.parse(r.dispatchedAt)>=r.notBeforeMs);
+          console.log(JSON.stringify({from:a.observedAt,cutoff:a.cutoff,to:b.observedAt,scopes:42,
+            deferred:b.dispositions.filter(x=>x.state==='deferred').length,publicationAllowed:false}));
+          JS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: processor-exact-cutoff
+          path: |
+            before-cutoff.json
+            after-cutoff.json
+          if-no-files-found: error
+          retention-days: 8
+  audit:
+    needs: [capture, processor]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 12, persist-credentials: false}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with: {name: widened-original-source-and-retries, path: captured}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with: {name: processor-exact-cutoff, path: processor}
+      - name: Reopen original checkpoint, independently recompute and check scoped outcomes
+        env:
+          COLLECTOR_DIGEST: ${{ needs.capture.outputs.final }}
+        run: |
+          set -euo pipefail
+          node tools/shadow-full-dec18/plan.cjs 62a353a5c0f61e5cb5e72138f09f91685a526c5e > tools/shadow-full-dec18/roster.json
+          node tools/shadow-full-dec18/transport.cjs replay tools/shadow-full-dec18/roster.json captured
+          node tools/shadow-full-dec18/integrated-admission.cjs audit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: independent-exact-collection-audit
+          path: audit.json
+          if-no-files-found: error
+          retention-days: 8
+  admission:
+    needs: [capture, processor, audit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 12, persist-credentials: false}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with: {name: widened-original-source-and-retries, path: captured}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with: {name: processor-exact-cutoff, path: processor}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with: {name: independent-exact-collection-audit, path: audited}
+      - name: Reopen original checkpoint, confirm auditable hold, never publish
+        env:
+          COLLECTOR_DIGEST: ${{ needs.capture.outputs.final }}
+        run: |
+          set -euo pipefail
+          node tools/shadow-full-dec18/plan.cjs 62a353a5c0f61e5cb5e72138f09f91685a526c5e > tools/shadow-full-dec18/roster.json
+          node tools/shadow-full-dec18/transport.cjs replay tools/shadow-full-dec18/roster.json captured
+          node tools/shadow-full-dec18/integrated-admission.cjs admission
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rehearsal-no-write-admission
+          path: admission.json
+          if-no-files-found: error
+          retention-days: 8
