@@ -1,0 +1,60 @@
+name: VersionCompass verify three readers against saved evidence
+on:
+  push:
+    branches: [shadow/versioncompass-reader-from-saved-dec19]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reader:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify reader revision and reopen exact original artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = de97f983d8b214a13bb02eef68d96f251a19f85a
+          test "$(git diff --name-only HEAD^ HEAD)" = "$(printf '%s\n' .github/workflows/vc-reader-saved-dec19.yml scoped-reader-saved.mjs tools/shadow-full-dec18/join_saved.py)"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17290155162/zip" > /tmp/vc-original.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17290220112/zip" > /tmp/vc-cutoff.zip
+          echo 'c4b2da433268ead4ba88b8b566ffb8108e1d42867a6b1d3e01099ec4dce196e7  /tmp/vc-original.zip' | sha256sum -c
+          echo '890b3e460a92b7dfae1d13df22a28b09a2e752dc22dcf1cdc6be7a2c0b2a641f  /tmp/vc-cutoff.zip' | sha256sum -c
+          unzip -q /tmp/vc-original.zip -d captured
+          unzip -q /tmp/vc-cutoff.zip -d cutoff
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/build-worker.cjs
+      - run: npm ci --prefix tools/export-verification
+      - run: sudo --preserve-env=GITHUB_ACTIONS node scripts/ci-ubuntu-transport.cjs --apply
+      - run: bash scripts/ci-install-playwright.sh tools/export-verification/node_modules/.bin/playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: |
+          python3 -m venv /tmp/vc-join
+          /tmp/vc-join/bin/pip install --disable-pip-version-check --no-deps --only-binary=:all: lxml==6.1.1
+      - name: Exercise three production-equivalent reader routes once
+        run: |
+          set -euo pipefail
+          node scripts/preview.cjs --port 4637 > /tmp/vc-scoped-reader-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 --max-time 5 -fsS http://127.0.0.1:4637/ -o /dev/null
+          node scoped-reader-saved.mjs
+      - name: Join reader proofs to original captured bytes and cutoff receipt
+        env:
+          COLLECTOR_DIGEST: 7ce774acfbaf8c1f086f23c63074fba9abe4d107f4040afa55ec34768c1c4f67
+        run: /tmp/vc-join/bin/python tools/shadow-full-dec18/join_saved.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: three-reader-proofs-from-exact-original
+          path: scoped-reader-output/
+          if-no-files-found: warn
+          retention-days: 8
