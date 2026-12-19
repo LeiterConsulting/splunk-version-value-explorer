@@ -8,6 +8,9 @@ const output=path.resolve('shadow-reader-results');
 fs.mkdirSync(output,{recursive:true});
 const browser=await chromium.launch({headless:true});
 const mode=process.argv[2];
+const reviewDay=JSON.parse(fs.readFileSync(new URL('./manifest.json',import.meta.url),'utf8')).reviewedAt.slice(0,10);
+const dateLabels=['ITSI minimums reviewed '+reviewDay,'does not update the older citation records','Checked for this ITSI brief: '+reviewDay,'Earlier citation record: source checked 2026-11-21'];
+const dates=(body)=>{body=body.replace(/\s+/g,' ');for(const label of dateLabels)assert(body.includes(label),label);};
 assert(['baseline','scoped'].includes(mode));
 const port=4173, prefix='http://127.0.0.1:'+port;
 const server=spawn(process.execPath,['scripts/preview.cjs','--port',String(port)],{stdio:['ignore','pipe','pipe']});
@@ -45,6 +48,8 @@ try {
   receipt.assertions.push('ITSI '+(mode==='scoped'?'scoped candidate renders at actual time':'unmodified baseline refuses expired current evidence'));
   if(mode==='scoped'){
     await sameText(await result().innerText(),'screen');
+    await page.locator('.advisor-source-details summary').click();
+    dates(await page.locator('#advisor-sources').innerText());
     const save=page.waitForEvent('download');
     await page.locator('[data-save-snapshot]').click();
     const html=path.join(output,'itsi.html');
@@ -55,11 +60,17 @@ try {
     reopened.on('request',r=>{if(/^https?:/i.test(r.url()))unexpected.push(r.url());});
     await reopened.goto(pathToFileURL(html).href);
     await sameText(await reopened.locator('body').innerText(),'offline saved HTML');
+    dates(await reopened.locator('body').innerText());
     assert.deepEqual(unexpected,[]);
     await offline.close();
     const pdf=path.join(output,'itsi.pdf');
     await page.pdf({path:pdf,format:'A4',printBackground:true,preferCSSPageSize:true});
-    await sameText(execFileSync('pdftotext',['-layout',pdf,'-'],{encoding:'utf8'}),'native PDF');
+    const pdfText=execFileSync('pdftotext',['-layout',pdf,'-'],{encoding:'utf8'});
+    await sameText(pdfText,'native PDF');
+    // Poppler may interleave the three stamp columns; their exact association is checked in both HTML views.
+    for(const label of dateLabels.slice(1))assert(pdfText.replace(/\s+/g,' ').includes(label),label);
+    assert(pdfText.includes('ITSI minimums reviewed'));
+    receipt.assertions.push('Scoped and original dates clearly distinguished in all three reader formats');
   }
   for(const goal of ['agent-mode','soc-workflow'])assert.equal(await choose(goal),'needs_review');
   receipt.assertions.push('Agent Mode and SOC remain paused');
