@@ -1,0 +1,43 @@
+name: Shadow restart after dispatch
+on:
+  push:
+    branches: [shadow/versioncompass-hosted-retry-dec19]
+    paths: ['scripts/shadow/retry-interruption/**', '.github/workflows/shadow-retry-interruption.yml']
+permissions:
+  contents: read
+jobs:
+  interrupt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 scripts/shadow/retry-interruption/retry_restart.py /tmp/vc-restart
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shadow-retry-original
+          path: /tmp/vc-restart/
+          if-no-files-found: error
+          retention-days: 8
+  recover:
+    needs: interrupt
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: shadow-retry-original
+          path: /tmp/vc-restart
+      - run: |
+          set -euo pipefail
+          python3 scripts/shadow/retry-interruption/verify_restart.py /tmp/vc-restart | tee /tmp/vc-recovery.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shadow-retry-recovery
+          path: /tmp/vc-recovery.json
+          if-no-files-found: error
+          retention-days: 8
