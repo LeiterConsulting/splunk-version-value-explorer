@@ -1,0 +1,55 @@
+--- a/content/datasets/editions.json
++++ b/content/datasets/editions.json
+@@ -5,6 +5,7 @@
+   "releaseDate": "2026-11-04",
+   "releaseStage": "General Availability",
+   "sources": {
++    "rn89ThreatAnalysis": {"t": "ES 8.9.0 release notes: Automated Threat Analysis", "u": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security", "reviewed": "2026-12-19", "section": "What’s new in 8.9.0; Automated Threat Analysis", "verificationScope": "Version-specific public release-note review; no tenant entitlement or on-premises and FedRAMP support inferred."},
+     "triageNote88": {
+       "t": "ES 8.8 current Triage and Response aggregate row",
+       "u": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+@@ -655,11 +656,11 @@
+         "v": "yes",
+         "n": "Cloud only, where available"
+       },
+-      "desc": "Automated analysis of suspicious content, powered by Splunk Attack Analyzer. Premier lists it as Cloud only, where available. This does not establish the standalone Attack Analyzer licensing options.",
++      "desc": "The ES 8.8 comparison is for the documented Premier cloud integration, where available. The separate ES 8.9.0 notes extend phishing-email analysis to Essentials on Splunk Cloud Platform, up to 300 samples per day; this Essentials capability is not supported on premises or in FedRAMP. This does not establish standalone Attack Analyzer licensing or tenant entitlement.",
+       "src": [
+-        "editions",
+-        "matrix",
+-        "regions"
++        "matrix88",
++        "rn89ThreatAnalysis",
++        "editions"
+       ],
+       "reviewed": "2026-10-01"
+     },
+@@ -1194,14 +1195,15 @@
+     },
+     {
+       "title": "Understand suspicious activity",
+-      "text": "Premier adds native UEBA for behavioral analysis and Automated Threat Analysis powered by Attack Analyzer. Its Malware Reversing and Phishing Agent summarizes suspicious scripts; that agent is Cloud only and requires paired SOAR.",
++      "text": "The ES 8.8 comparison covers Premier UEBA and Automated Threat Analysis. Starting with ES 8.9.0, the release notes also list Essentials phishing-email analysis on Splunk Cloud Platform; check the version-specific limits in the comparison. The separate Malware Reversing and Phishing Agent is Cloud only and requires paired SOAR.",
+       "ids": [
+         "ueba",
+         "ata",
+         "malware-reversing"
+       ],
+       "src": [
+-        "editions",
++        "matrix88",
++        "rn89ThreatAnalysis",
+         "ueba",
+         "agentic"
+       ]
+--- a/dist/editions.js
++++ b/dist/editions.js
+@@ -50,7 +50,7 @@
+     <p>This report includes all ${data.capabilities.length} capabilities and their qualifications, regardless of screen filters. Numbered citations link to the source directory. History reflects the selected release.</p>
+     <section id="edition-environment-report" class="report-section">${environment.assess(envState).active ? "<h2>Cloud environment</h2>"+printEnvironment() : ""}</section>
+     <section class="report-section"><h2>Decision context</h2><div id="edition-decision-print">${decisionReport()}</div></section><h2>Edition overview</h2><p><strong>Essentials:</strong> the shared SIEM foundation includes Detection Studio, TIM, Exposure Analytics and the ES AI Assistant. Deployment scope varies: Detection Studio and TIM reach on-premises through Cloud Connect; Essentials lists the assistant on Cloud where available. ${refs(['editions','cloudcx'])}</p>
+-    <p><strong>Premier:</strong> adds native SOAR, UEBA and Automated Threat Analysis; extends the assistant to on-premises through Cloud Connect. SOAR-dependent capabilities still require a supported, configured pairing. ${refs(['editions','regions'])}</p>
++    <p><strong>Premier:</strong> adds native SOAR and UEBA in the ES 8.8 comparison and extends the assistant to on-premises through Cloud Connect. Automated Threat Analysis varies by release; see the comparison and its ES 8.9.0 note. SOAR-dependent capabilities still require a supported, configured pairing. ${refs(['editions','regions'])}</p>
+     <h2>What changed in ES ${esc(data.release)}</h2>${data.highlights.map(h=>'<div class="report-block"><h3>'+esc(h.title)+'</h3><p>'+esc(h.text)+' '+refs(h.src)+'</p></div>').join('')}
+     <p class="report-callout"><strong>Availability questions:</strong> Connector Builder has a direct edition conflict. Guided Response has a version-and-enhancement scope ambiguity. Both are explained after the comparison; neither is treated as confirmed Essentials availability.</p>
+     <section class="report-section"><h2>Capability comparison</h2><p>“Included” describes edition scope, not automatic activation. Read deployment and pairing requirements alongside each status.</p>

@@ -1,0 +1,46 @@
+name: VersionCompass shadow ES 8.8 and 8.9 scope
+on:
+  push:
+    branches: [shadow/versioncompass-es89-version-scope-dec19]
+permissions:
+  contents: read
+jobs:
+  source-and-reader:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 2, persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Reconcile exact shadow inputs and fetch registered versions
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 62a353a5c0f61e5cb5e72138f09f91685a526c5e
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git diff --name-only HEAD^ HEAD)" = "$(printf '%s\n' .github/workflows/vc-shadow-es89-scope-dec19.yml tools/shadow-es89/review.mjs tools/shadow-es89/scope.patch)"
+          node tools/shadow-es89/review.mjs source
+          git apply --check tools/shadow-es89/scope.patch
+          git apply tools/shadow-es89/scope.patch
+          node scripts/sync-content.cjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/build-worker.cjs
+      - run: npm ci --prefix tools/export-verification
+      - run: sudo --preserve-env=GITHUB_ACTIONS node scripts/ci-ubuntu-transport.cjs --apply
+      - run: bash scripts/ci-install-playwright.sh tools/export-verification/node_modules/.bin/playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Read the same candidate on screen, offline, and PDF
+        run: |
+          set -euo pipefail
+          node scripts/preview.cjs --port 4637 > /tmp/vc-es89-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 --max-time 5 -fsS http://127.0.0.1:4637/ -o /dev/null
+          node tools/shadow-es89/review.mjs reader
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: es89-exact-source-and-reader-no-publish
+          path: es89-proof/
+          if-no-files-found: error
+          retention-days: 8
