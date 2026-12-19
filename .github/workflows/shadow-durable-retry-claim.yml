@@ -1,0 +1,54 @@
+name: Shadow pre-dispatch claim survives worker loss
+on:
+  push:
+    branches: [shadow/versioncompass-durable-claim-dec19]
+    paths: ['scripts/shadow/retry-interruption/claim_before_dispatch.py', '.github/workflows/shadow-durable-retry-claim.yml']
+permissions:
+  contents: read
+jobs:
+  loss:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    if: github.run_attempt == 1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 scripts/shadow/retry-interruption/claim_before_dispatch.py prepare /tmp/vc-claim
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: immutable-retry-claim
+          path: /tmp/vc-claim/
+          if-no-files-found: error
+          retention-days: 8
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: immutable-retry-claim
+          path: /tmp/vc-claim-readback
+      - name: Dispatch once and inject abrupt loss
+        run: |
+          set -euo pipefail
+          diff -r /tmp/vc-claim /tmp/vc-claim-readback
+          python3 scripts/shadow/retry-interruption/claim_before_dispatch.py dispatch /tmp/vc-claim-readback
+  recover:
+    if: ${{ always() && needs.loss.result == 'failure' && github.run_attempt == 1 }}
+    needs: loss
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: immutable-retry-claim
+          path: /tmp/vc-claim-readback
+      - run: |
+          set -euo pipefail
+          python3 scripts/shadow/retry-interruption/claim_before_dispatch.py recover /tmp/vc-claim-readback | tee /tmp/vc-claim-recovery.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: retry-recovery-without-worker-result
+          path: /tmp/vc-claim-recovery.json
+          if-no-files-found: error
+          retention-days: 8
