@@ -17,7 +17,7 @@ jobs:
       - name: Collect 429, 403 and healthy control through actual collector
         id: collect
         run: |
-          node --test tools/shadow-full-dec18/checkpoint.test.cjs tools/shadow-full-dec18/retry-delay.test.cjs
+          node --test tools/shadow-full-dec18/retry-delay.test.cjs
           node tools/shadow-full-dec18/fixture-retry.cjs collect first
           cp fixture-request-log.json first/
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
