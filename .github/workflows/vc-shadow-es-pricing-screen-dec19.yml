@@ -1,0 +1,50 @@
+name: VersionCompass verify the exact ES pricing statement on screen
+on:
+  push:
+    branches: [shadow/versioncompass-es-screen-pricing-dec19]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reader:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify reader revision and reopen exact original artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 62a353a5c0f61e5cb5e72138f09f91685a526c5e
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git diff --name-only HEAD^ HEAD)" = "$(printf '%s\n' .github/workflows/vc-shadow-es-pricing-screen-dec19.yml scoped-es-pricing-screen.mjs)"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17298747079/zip" > /tmp/vc-scoped-source.zip
+          echo 'f02ad71a8ceecfdbc8f448cca1b3aed7c04e64c7f0da7112e4ef72671c746e71  /tmp/vc-scoped-source.zip' | sha256sum -c
+          unzip -q /tmp/vc-scoped-source.zip -d captured
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/build-worker.cjs
+      - run: npm ci --prefix tools/export-verification
+      - run: sudo --preserve-env=GITHUB_ACTIONS node scripts/ci-ubuntu-transport.cjs --apply
+      - run: bash scripts/ci-install-playwright.sh tools/export-verification/node_modules/.bin/playwright install --with-deps chromium
+      - name: Exercise only the exact ES pricing paragraph on screen
+        run: |
+          set -euo pipefail
+          node scripts/preview.cjs --port 4637 > /tmp/vc-scoped-reader-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 --max-time 5 -fsS http://127.0.0.1:4637/ -o /dev/null
+          node scoped-es-pricing-screen.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-es-screen-pricing
+          path: scoped-reader-output/
+          if-no-files-found: warn
+          retention-days: 8
