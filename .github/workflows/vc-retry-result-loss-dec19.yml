@@ -1,0 +1,94 @@
+name: VersionCompass collector recovery after losing the retry worker
+on:
+  push:
+    branches: [shadow/versioncompass-retry-result-loss-dec19]
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      first: ${{ steps.collect.outputs.digest }}
+      claim: ${{ steps.collect.outputs.claimDigest }}
+      dispatch: ${{ steps.lease.outputs.digest }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 12, persist-credentials: false}
+      - name: Collect 429, 403 and healthy control through actual collector
+        id: collect
+        run: |
+          git cat-file -e 62a353a5c0f61e5cb5e72138f09f91685a526c5e^{commit}
+          node tools/shadow-full-dec18/fixture-retry.cjs collect first
+          cp fixture-request-log.json first/
+      - name: Persist unique dispatch ownership before releasing the claim
+        id: lease
+        env:
+          EXACT_CLAIM: ${{ steps.collect.outputs.claimDigest }}
+        run: |
+          node -e 'const fs=require("node:fs"); fs.writeFileSync("first/dispatch-ownership.json",JSON.stringify({schema:1,exactClaim:process.env.EXACT_CLAIM,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,job:"dispatch",state:"dispatched-or-unknown",publicationAllowed:false}),{flag:"wx"})'
+          printf 'digest=%s\n' "$(sha256sum first/dispatch-ownership.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-claim-and-dispatch-ownership
+          path: first/
+          if-no-files-found: error
+          retention-days: 8
+  dispatch:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 12, persist-credentials: false}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with: {name: original-claim-and-dispatch-ownership, path: captured}
+      - name: Lose the process after the fixture returned 200
+        env:
+          INITIAL_DIGEST: ${{ needs.prepare.outputs.first }}
+          CLAIM_DIGEST: ${{ needs.prepare.outputs.claim }}
+          DISPATCH_DIGEST: ${{ needs.prepare.outputs.dispatch }}
+        run: |
+          set +e
+          node tools/shadow-full-dec18/fixture-retry.cjs retry captured
+          status=$?
+          set -e
+          test "$status" -eq 137
+          test ! -f captured/retry-transitions.json
+          test ! -f captured/initial-checkpoint.json
+          echo "Expected worker loss after dispatch; no result checkpoint uploaded."
+          exit 97
+  audit:
+    needs: [prepare, dispatch]
+    if: ${{ always() && needs.prepare.result == 'success' && needs.dispatch.result == 'failure' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 12, persist-credentials: false}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with: {name: original-claim-and-dispatch-ownership, path: original}
+      - name: Reject redispatch and wait or defer without reopening network
+        env:
+          COLLECTOR_DIGEST: ${{ needs.prepare.outputs.first }}
+          CLAIM_DIGEST: ${{ needs.prepare.outputs.claim }}
+          DISPATCH_DIGEST: ${{ needs.prepare.outputs.dispatch }}
+        run: |
+          if node tools/shadow-full-dec18/fixture-retry.cjs retry original > refused.log 2>&1; then exit 1; fi
+          grep -q 'retry dispatch belongs to the designated job' refused.log
+          test ! -f fixture-request-log.json
+          REPLAY_OUT=before.json node tools/shadow-full-dec18/fixture-retry.cjs replay original
+          rm fixture-plan.json fixture-request-log.json
+          sleep "$(node -p 'Math.max(0, Math.ceil((require("./original/batch.json").cutoffMs-Date.now())/1000)+1)')"
+          REPLAY_OUT=after.json node tools/shadow-full-dec18/fixture-retry.cjs replay original
+          node tools/shadow-full-dec18/fixture-loss-audit.cjs | tee independent-proof.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: independent-no-resend-audit
+          path: |
+            before.json
+            after.json
+            refused.log
+            independent-proof.json
+          if-no-files-found: error
+          retention-days: 8
