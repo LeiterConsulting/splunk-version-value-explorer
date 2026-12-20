@@ -1,0 +1,61 @@
+name: VersionCompass ITSI source handoff
+on:
+  push:
+    branches: [shadow/versioncompass-itsi-source-handoff-dec20]
+permissions:
+  contents: read
+jobs:
+  scoped-source-capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false, fetch-depth: 2}
+      - name: Check the exact repair and preserve publisher source sections
+        run: |
+          test "$(git rev-parse HEAD^)" = 078394986030fec6413ff5550fc03bebee70e7d8
+          mkdir -p itsi-handoff
+          python3 - <<'PY'
+          import concurrent.futures, datetime, hashlib, html, json, os, pathlib, re, urllib.request
+          from urllib.error import HTTPError
+          out=pathlib.Path('itsi-handoff')
+          data=json.loads(pathlib.Path('content/datasets/guidance.json').read_bytes())
+          needles={
+            'aiSaiaAbout':('ITSI', '5.0.0','1.2.1','2.2.0'),
+            'aiSaiaAbout240':('ITSI','5.0.0','1.2.1','2.2.0'),
+            'aiSaiaInstall':('FedRAMP','regions'),
+            'directClientComparator':('5.0.1','1.3.0','tools.conf'),
+          }
+          urls={k:data['sources'][k]['url'] for k in needles if k!='directClientComparator'}
+          urls['directClientComparator']='https://help.splunk.com/en/splunk-it-service-intelligence/splunk-it-service-intelligence/administer/5.0/use-it-service-intelligence-with-splunk-mcp-server/configure-and-validate-itsi-mcp-tools'
+          class Exact(urllib.request.HTTPRedirectHandler):
+           def redirect_request(self,req,fp,code,msg,hdrs,newurl): return None
+          def iso(): return datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00','Z')
+          def read(k):
+           url=urls[k]
+           assert url.startswith('https://help.splunk.com/')
+           start=iso()
+           r={'id':k,'url':url,'startedAt':start,'status':'unavailable'}
+           try:
+            with urllib.request.build_opener(Exact).open(url,timeout=18) as x:
+             b=x.read(7_000_001);r['http']=x.status
+             assert len(b)<=7000000 and x.status==200 and x.geturl()==url
+            r['sha256']=hashlib.sha256(b).hexdigest()
+            (out/(k+'.html')).write_bytes(b)
+            text=html.unescape(re.sub(r'<[^>]*>',' ',b.decode('utf-8','replace')))
+            text=' '.join(text.split())
+            r['requiredLiteralScreen']=all(x.casefold() in text.casefold() for x in needles[k]) and 'site unavailable' not in text[:2000].casefold()
+            r['status']='retrieved' if r['requiredLiteralScreen'] else 'invalid'
+           except HTTPError as e: r['http']=e.code
+           except (TimeoutError, OSError, AssertionError) as e: r['reason']=type(e).__name__
+           r['observedAt']=iso();return r
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+           rows=list(pool.map(read,needles))
+          proof={'schema':1,'candidateParent':'078394986030fec6413ff5550fc03bebee70e7d8','runId':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'commit':os.environ['GITHUB_SHA'],'scope':'advisor.itsi-versions','receipts':rows,'sourceReviewCredit':0,'publishAllowed':False}
+          (out/'receipt.json').write_text(json.dumps(proof,indent=2))
+          print(json.dumps([{k:r[k] for k in ('id','status','observedAt')} for r in rows]))
+          if any(r['status']!='retrieved' for r in rows if r['id']!='directClientComparator'): raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with: {name: narrow-itsi-source-handoff, path: itsi-handoff, if-no-files-found: error, retention-days: 8}
