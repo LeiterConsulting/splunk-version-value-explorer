@@ -101,7 +101,7 @@ async function checkOrigin(target, inputs, expected = manifest) {
       checks.push(result);
       try {
         Object.assign(result,await checkReaderReport(browser,target,route,proofs,directory,before));
-        result.status = 'passed';
+        result.status = result.scopeOutcome === 'overdue-deferral' ? 'deferred' : 'passed';
       } catch (error) {
         result.status = 'failed';
         result.error = error.message;

@@ -18,9 +18,10 @@ const maxAgeDays = 2;
 const receiptPath = /^docs\/audits\/\d{4}-\d{2}-\d{2}-[a-z0-9-]+-coverage\.json$/;
 export function validatePauseShape(proof,p,now=new Date()) {
   const [route,goal,owner,next] = scoped[proof.capabilityId] ?? [];
+  const overdue = p.expires < ET.format(now);
   assert(route && proof.routeId===route && p.goal===goal && p.owner===owner && p.next===next &&
-    isoDay(p.expires) && p.expires >= ET.format(now) && receiptPath.test(p.receipt),
-    'Unrecognized or expired scoped Advisor pause');
+    isoDay(p.expires) && p.overdue === (overdue ? true : undefined) && receiptPath.test(p.receipt),
+    'Unrecognized scoped Advisor pause or incorrect follow-up status');
 }
 export function ownerPause(template, latest, now = new Date()) {
   const [routeId, goal, owner, next] = scoped[template.capabilityId] ?? [];
@@ -31,9 +32,10 @@ export function ownerPause(template, latest, now = new Date()) {
       followUp?.owner !== owner || !followUp.action?.trim() || !isoDay(followUp.reviewBy) ||
       !Number.isFinite(Date.parse(recordedAt)) || Date.parse(recordedAt) > +now) return null;
   const date = ET.format(new Date(recordedAt)), today = ET.format(now);
-  if (followUp.reviewBy < today || followUp.reviewBy < date ||
+  if (followUp.reviewBy < date ||
       Date.parse(followUp.reviewBy)-Date.parse(date) > maxAgeDays * 86400000) return null;
   const p={goal, owner, next, expires:followUp.reviewBy, receipt:latest.file};
+  if (p.expires < today) p.overdue = true;
   validatePauseShape(template,p,now);
   return p;
 }
@@ -60,6 +62,9 @@ export async function verifyPause(page, pause) {
 export function obsoletePauseDuplicate(question, recordedAt, registered, latest, prior) {
   const old = Date.parse(recordedAt);
   if (!latest?.bound || !Number.isFinite(old) || !(old < latest.time)) return false;
+  // An overdue follow-up can describe the current safe screen, but cannot
+  // supersede an affirmative assertion from a historical receipt.
+  if (registered.pause?.overdue) return false;
   const priorDay = ET.format(new Date(old)) < ET.format(new Date(latest.time));
   const a = Date.parse(prior?.startedAt), b = Date.parse(latest.startedAt);
   const retry = prior?.bound && prior.disposition === 'deferred' &&
