@@ -1,0 +1,22 @@
+name: ES 8.9 exact source transport (shadow only)
+on:
+  push:
+    branches: [shadow/versioncompass-es89-transport-dec19]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - run: node scripts/shadow-es89/read.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: es89-shadow-source-observation
+          path: es89-observation/
+          if-no-files-found: error
+          retention-days: 14
