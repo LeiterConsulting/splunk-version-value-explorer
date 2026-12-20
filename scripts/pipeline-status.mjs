@@ -3,8 +3,10 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
+import { isDeepStrictEqual } from 'node:util';
 const require = createRequire(import.meta.url);
 const {readerChecks, proofId, inventory} = require('./lib/reader-review.cjs');
+const {publicReaderDeferrals} = require('./lib/public-reader-deferrals.cjs');
 const {registryForDay} = require('./lib/automation-coverage.cjs');
 const {compareInstants} = require('./lib/task-runtime.cjs');
 const {reviewFollowUps} = require('./lib/review-follow-ups.cjs');
@@ -257,7 +259,7 @@ export function dailyReview(registry, receipts, day, runtime, previous = []) {
 }
 // Independent selected-package observation. This never grants formal Site binding
 // or today's delivered review credit; see summarizeReaderDelivery for those gates.
-export function summarizeSelectedPackageReaderHealth(report, { sourceCommit, deployedAt, selectedInventory, today, now = Date.now(), hostHistory }) {
+export function summarizeSelectedPackageReaderHealth(report, { sourceCommit, deployedAt, selectedInventory, selectedDeferrals = new Map(), siteBinding, publication, today, now = Date.now(), hostHistory }) {
   const unknown = reason => ({status:'unverified', reason});
   if (!report || !commitId(sourceCommit) || !selectedInventory?.date || !validInstant(deployedAt)) return unknown('selected-package-reader-evidence-unavailable');
   const checked = Date.parse(report.checkedAt);
@@ -280,29 +282,46 @@ export function summarizeSelectedPackageReaderHealth(report, { sourceCommit, dep
       publicHosts.some(host => report.hosts.filter(row => row?.host === host).length !== 1)) {
     return unknown('selected-package-reader-inventory-unavailable');
   }
+  const matchesPublication = observed => observed?.delivery === 'bundled' &&
+    observed.revision === publication?.revision && observed.engineRevision === publication?.engineRevision;
+  if (selectedDeferrals.size && (!siteBinding || !validInstant(report.completedAt) || !isDeepStrictEqual(report.releaseBinding,siteBinding) ||
+      (hostStatus === null ? report.redirectEvidence !== undefined :
+        !matchesRedirect(report.redirectEvidence,'reader',siteBinding,hostStatus,Math.max(checked,now-maxProbeAgeMs),finished)))) {
+    return unknown('selected-package-deferral-deployment-unverified');
+  }
   const coverageNotes = new Set(['Incomplete daily coverage','Selected package has no matching review date']);
   const sha256 = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
   const hosts = publicHosts.map(host => {
     const row = report.hosts.find(value => value.host === host);
     const issues = Array.isArray(row.issues) ? row.issues : null;
     const checks = Array.isArray(row.checks) ? row.checks : [];
-    let passed = 0;
+    let passed = 0, deferred = 0;
     for (const [route, keys] of expected) {
       const rows = checks.filter(check => check?.routeId === route);
       const [check] = rows;
       if (rows.length !== 1 || !Array.isArray(check.sections) || check.sections.some(s => !s || typeof s !== 'object') ||
           JSON.stringify(check.sections.map(proofKey).sort()) !== JSON.stringify(keys.slice().sort()) ||
-          !isAffirmativeReaderPass(check) || ![check.screen,check.offlineHtml,check.pdf].every(status => status === 'passed') ||
+          ![check.screen,check.offlineHtml,check.pdf].every(status => status === 'passed') ||
           ![check.htmlSha256,check.pdfSha256].every(sha256) ||
           !(compareInstants(check.checkedAt,report.checkedAt) >= 0) ||
-          !(compareInstants(check.checkedAt,new Date(now).toISOString()) <= 0)) continue;
-      passed++;
+          !(compareInstants(check.checkedAt,new Date(selectedDeferrals.size ? finished : now).toISOString()) <= 0) ||
+          (selectedDeferrals.size && !matchesPublication(check.readerPublication))) continue;
+      const deferral = selectedDeferrals.get(route)?.deferral;
+      if (deferral) {
+        if (check.status === 'deferred' && check.scopeOutcome === 'overdue-deferral' &&
+            check.sourceReviewCredit === false && check.host === host &&
+            isDeepStrictEqual(check.deferral,deferral)) deferred++;
+      } else if (isAffirmativeReaderPass(check)) passed++;
     }
+    const complete = issues && issues.every(issue => coverageNotes.has(issue)) && checks.length === expected.size &&
+      passed + deferred === expected.size && (!selectedDeferrals.size || matchesPublication(row.aboutPublication));
     return {host, expectedRoutes:expected.size, observedRoutes:checks.length, passedRoutes:passed,
-      status:issues && issues.every(issue => coverageNotes.has(issue)) && checks.length === expected.size &&
-        passed === expected.size ? 'passed' : 'incomplete'};
+      ...(selectedDeferrals.size ? { verifiedDeferrals:deferred } : {}),
+      status:complete ? (deferred ? 'passed-with-verified-deferrals' : 'passed') : 'incomplete'};
   });
-  return {status:hosts.every(host => host.status === 'passed') ? 'passed' : 'incomplete',
+  const status = hosts.some(host => host.status === 'incomplete') ? 'incomplete' :
+    (selectedDeferrals.size ? 'passed-with-verified-deferrals' : 'passed');
+  return {status,
     sourceCommit, checkedAt:report.checkedAt, packageReviewDate:selectedInventory.date, reportDate:report.date,
     sameReviewDay:selectedInventory.date === today, hosts,
     qualification:'Selected-package visitor observation only; not formal Site binding, current review delivery, or notification evidence.'};
@@ -404,7 +423,7 @@ async function main(args) {
   const result = summarize(head, runs, publisherEvidence), coverage = require('./lib/automation-coverage.cjs').check();
   const now = Date.now(), today = easternDate.format(now);
   const sourceCommit = sitesEvidence?.steward?.sourceCommit;
-  let publication, projectId, selectedInventory;
+  let publication, projectId, selectedInventory, selectedDeferrals;
   if (commitId(sourceCommit)) {
     try {
       const git = (...args) => execFileSync('git', args, {
@@ -420,8 +439,10 @@ async function main(args) {
       publication = readBlob('content/publication.json');
       projectId = readBlob('.openai/hosting.json').project_id;
       if (readerEvidence && readerEvidence.sha === sourceCommit) {
-        selectedInventory = inventory(undefined,{readBytes,
-          list:dir => git('ls-tree','--name-only','-z',sourceCommit + ':' + dir).toString('utf8').split('\0').filter(Boolean)});
+        const selectedFiles = {readBytes,
+          list:dir => git('ls-tree','--name-only','-z',sourceCommit + ':' + dir).toString('utf8').split('\0').filter(Boolean)};
+        selectedInventory = inventory(undefined,selectedFiles);
+        selectedDeferrals = publicReaderDeferrals(selectedInventory,readerEvidence.checkedAt,selectedFiles);
       }
     } catch {
       // The retained source commit must be available locally to bind its manifest.
@@ -466,7 +487,9 @@ async function main(args) {
     deployment?.project_id === projectId && deployment.type === 'publish' && deployment.status === 'succeeded' &&
     selection.deploymentId && selection.deploymentId === deployment.id && selection.versionId && selection.versionId === deployment.version_id;
   const selectedPackageReaderHealth = summarizeSelectedPackageReaderHealth(readerEvidence,{
-    sourceCommit, deployedAt:nativeSelectionMatches ? deployment.updated_at : null, selectedInventory, today, now,
+    sourceCommit, deployedAt:nativeSelectionMatches ? deployment.updated_at : null, selectedInventory, selectedDeferrals,
+    siteBinding:siteDelivery.status === 'readback-matched' ? releaseBinding(selection,projectId,publication) : null,
+    publication, today, now,
   });
   const advisor = require('./advisor-maintenance.cjs').reviewDecisions(new Date(now).toISOString());
   const readiness = watchReadiness(effectiveRegistry.registryVersion, executions, runtime), operations = operationalReadiness(runtime);
