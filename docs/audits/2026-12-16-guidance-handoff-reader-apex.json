@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "kind": "guidance-public-handoff-readback",
+  "execution": {
+    "taskId": "6aa953b3525c81918e61d1584274573e",
+    "schedulerRunId": "a03c6742-e83c-8331-b0e8-f66794c2e31a",
+    "startedAt": "2026-12-16T11:53:52.275912Z"
+  },
+  "checkedAt": "2026-12-16T12:03:44.623Z",
+  "result": {
+    "origin": "https://versioncompass.com",
+    "revision": "content-26ae937cc5cd599b27e24759",
+    "digest": "7f34a43c5f3de5e1f04628dc0d9b76b9d06cfe233ac3d1e804b9f7de5dcd1603",
+    "checks": [
+      {
+        "routeId": "advisor-conflict",
+        "sections": [
+          "advisor.soc-workflow"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "advisor.soc-workflow",
+            "question": "Can I select the lower Cloud ES minimum when the aggregate and detailed workflow guides disagree?",
+            "routeId": "advisor-conflict",
+            "region": "#advisor-result",
+            "answer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+            "reportAnswer": "The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.",
+            "claimIds": [
+              "ai-es-soc"
+            ],
+            "sourceId": "aiEsAgents88",
+            "registryVersion": "1.5.4",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security"
+          }
+        ],
+        "status": "failed",
+        "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'needs_review'\n- 'conflicting'\n"
+      },
+      {
+        "routeId": "ai-platform-dublin",
+        "sections": [
+          "ai.regional-platform",
+          "ai.regional-platform",
+          "ai.regional-platform"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "ai.regional-platform",
+            "question": "Does the 2.3.6 overview list the Dublin region?",
+            "routeId": "ai-platform-dublin",
+            "region": "#ai-saia-spl",
+            "sourceId": "aiSaiaAbout",
+            "answer": "The SAIA 2.3.6 overview lists AWS Dublin.",
+            "claimIds": [
+              "ai-service-region-mappings"
+            ],
+            "registryVersion": "1.5.4",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant"
+          },
+          {
+            "capabilityId": "ai.regional-platform",
+            "question": "Does the Cloud installer confirm base SPL assistance in Dublin?",
+            "routeId": "ai-platform-dublin",
+            "region": "#ai-saia-spl",
+            "sourceId": "aiSaiaInstall",
+            "answer": "The 2.3.6 Cloud installer omits Dublin from its supported regions. Base SPL assistance in Dublin remains unconfirmed.",
+            "claimIds": [
+              "ai-service-region-mappings"
+            ],
+            "registryVersion": "1.5.4",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers"
+          },
+          {
+            "capabilityId": "ai.regional-platform",
+            "question": "What does the Agent Mode feature guide establish for Dublin?",
+            "routeId": "ai-platform-dublin",
+            "region": "#ai-saia-agent",
+            "sourceId": "aiSaiaAgentMode",
+            "answer": "The selected AWS location is listed specifically for Agent Mode.",
+            "claimIds": [
+              "saia-agent-service-regions"
+            ],
+            "registryVersion": "1.5.4",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant"
+          }
+        ],
+        "checkedAt": "2026-12-16T11:59:59.858Z",
+        "readerPublication": {
+          "delivery": "bundled",
+          "revision": "content-26ae937cc5cd599b27e24759",
+          "engineRevision": "engine-80b5c7daa3891e8e4014"
+        },
+        "htmlSha256": "4d3487bfdbac984ba55b9eb2452ac1c0ba9962131a05a6278656ad2bd9837de3",
+        "pdfSha256": "0a0cf22ab7c289c9e89576322e7b660b42c58258ec20c6901217c2fd9addd1c1",
+        "status": "passed"
+      },
+      {
+        "routeId": "ai-itsi-dublin",
+        "sections": [
+          "ai.regional-platform",
+          "ai.regional-platform"
+        ],
+        "expectations": [
+          {
+            "capabilityId": "ai.regional-platform",
+            "question": "Does the ITSI subagent have its own documented Dublin rollout?",
+            "routeId": "ai-itsi-dublin",
+            "region": "#ai-itsi-subagent",
+            "sourceId": "aiSaiaAbout",
+            "answer": "The ITSI subagent has no separately documented Dublin rollout.",
+            "claimIds": [
+              "itsi-subagent-regional-qualification"
+            ],
+            "registryVersion": "1.5.4",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant"
+          },
+          {
+            "capabilityId": "ai.regional-platform",
+            "question": "What exact MCP compatibility exception does Splunk document for SAIA 2.3.6?",
+            "routeId": "ai-itsi-dublin",
+            "region": "#ai-itsi-subagent",
+            "sourceId": "aiSaiaAbout",
+            "answer": "Splunk documents SAIA 2.3.6 as incompatible with MCP 2.1.0 in SAIA-10157.",
+            "claimIds": [
+              "itsi-subagent-regional-qualification"
+            ],
+            "additionalCitationUrls": [
+              "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues"
+            ],
+            "registryVersion": "1.5.4",
+            "sourceUrl": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant"
+          }
+        ],
+        "checkedAt": "2026-12-16T12:00:06.320Z",
+        "readerPublication": {
+          "delivery": "bundled",
+          "revision": "content-26ae937cc5cd599b27e24759",
+          "engineRevision": "engine-80b5c7daa3891e8e4014"
+        },
+        "htmlSha256": "67d495bc137982f9142daf2bbdbc60ea882e19e945ad121fcd102fe2ef6d9b77",
+        "pdfSha256": "4f5e05638eafc6c73cb95c2febd06ddfa35f36420b29494985d1b7eff18a46e7",
+        "status": "passed"
+      }
+    ],
+    "checkedAt": "2026-12-16T12:00:07.919Z"
+  },
+  "qualification": "Public UI and export exercise only; no new owner source assessment or review-date credit."
+}
