@@ -115,6 +115,24 @@ The diagnostic checks exact-main validation and the latest steward publication
 or no-change reconciliation. Source completeness and scheduled owner credit are
 separate results.
 
+A selected package can have `passed-with-verified-deferrals` reader health when
+each recorded Agent Mode or ES SOC deferral is verified under the active
+public-host policy. The collector requires the steward and native
+deployment input. A deferral must bind to the latest applicable primary-owner
+source audit and overdue follow-up in the selected commit, an intact overdue
+Advisor decision, and the original recorded dates. Verify the safe pause in
+the browser, saved HTML reopened offline, and printed PDF. An affirmative
+assertion in the current scope still requires an affirmative answer. A pause
+earns zero source-review, freshness, or scheduled delivery credit and does not
+produce a clean daily audit. Keep the original reader and pipeline exit codes.
+
+Before qualifying a partial package, confirm #435's affirmative receipt guard
+is included, the real independently reviewed scope is bound to the package,
+and exact-main validation and the signed original export pass. Reconcile the
+selected version and deployment with independent Site evidence. A wrong
+binding, failed required host, missing deferral receipt, or unsafe export holds
+the release review. Apply the existing rollback procedure when needed.
+
 ### Public host cutover and rollback
 
 The 09:00 Eastern steward remains the sole public publisher. A later authorized
