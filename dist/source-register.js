@@ -3686,6 +3686,7 @@ window.VersionCompassSources = {
       ],
       "references": [
         "release.guidance.sources.aiSaiaAbout240.url",
+        "release.guidance.advisorScopedReviews.itsi-versions.sourceChecks.2.url",
         "guidance: guidance.aiAvailability",
         "guidance: guidance.aiAvailability.capabilities.2"
       ],
@@ -8683,6 +8684,7 @@ window.VersionCompassSources = {
       ],
       "references": [
         "release.guidance.sources.aiSaiaAbout.url",
+        "release.guidance.advisorScopedReviews.itsi-versions.sourceChecks.0.url",
         "content-updates.js",
         "guidance: guidance.aiAvailability",
         "guidance: guidance.aiAvailability.capabilities.0",
@@ -8743,6 +8745,7 @@ window.VersionCompassSources = {
       ],
       "references": [
         "release.guidance.sources.aiSaiaInstall.url",
+        "release.guidance.advisorScopedReviews.itsi-versions.sourceChecks.1.url",
         "guidance: guidance.aiAvailability",
         "guidance: guidance.aiAvailability.capabilities.0",
         "guidance: guidance.aiAvailability.capabilities.1",

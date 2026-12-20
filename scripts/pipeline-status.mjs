@@ -3,8 +3,10 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
+import { isDeepStrictEqual } from 'node:util';
 const require = createRequire(import.meta.url);
 const {readerChecks, proofId, inventory} = require('./lib/reader-review.cjs');
+const {publicReaderDeferrals} = require('./lib/public-reader-deferrals.cjs');
 const {registryForDay} = require('./lib/automation-coverage.cjs');
 const {compareInstants} = require('./lib/task-runtime.cjs');
 const {reviewFollowUps} = require('./lib/review-follow-ups.cjs');
@@ -16,7 +18,7 @@ export function registryForNativeObservation(registry, observedAt) {
   if (compareInstants(observedAt,observedAt) !== 0) throw Error('Actual observed task snapshot required');
   return registryForDay(registry,easternDate.format(new Date(observedAt)));
 }
-const {fullHosts,redirectStatusAt,maxProbeAgeMs,releaseBinding,matchesRedirect} = require('./lib/public-host-evidence.cjs');
+const {fullHosts,redirectStatusAt,maxProbeAgeMs,releaseBinding,matchesRedirect,isAffirmativeReaderPass} = require('./lib/public-host-evidence.cjs');
 const {sameHostPolicyWindow} = require('../worker/public-host-routing.cjs');
 const deliveryChecks = ['database-health', 'live-manifest', 'bundle-integrity', 'bounded-record-query', 'read-only-api', 'bundled-fallback-assets'];
 const commitId = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
@@ -257,7 +259,7 @@ export function dailyReview(registry, receipts, day, runtime, previous = []) {
 }
 // Independent selected-package observation. This never grants formal Site binding
 // or today's delivered review credit; see summarizeReaderDelivery for those gates.
-export function summarizeSelectedPackageReaderHealth(report, { sourceCommit, deployedAt, selectedInventory, today, now = Date.now(), hostHistory }) {
+export function summarizeSelectedPackageReaderHealth(report, { sourceCommit, deployedAt, selectedInventory, selectedDeferrals = new Map(), siteBinding, publication, today, now = Date.now(), hostHistory }) {
   const unknown = reason => ({status:'unverified', reason});
   if (!report || !commitId(sourceCommit) || !selectedInventory?.date || !validInstant(deployedAt)) return unknown('selected-package-reader-evidence-unavailable');
   const checked = Date.parse(report.checkedAt);
@@ -280,29 +282,46 @@ export function summarizeSelectedPackageReaderHealth(report, { sourceCommit, dep
       publicHosts.some(host => report.hosts.filter(row => row?.host === host).length !== 1)) {
     return unknown('selected-package-reader-inventory-unavailable');
   }
+  const matchesPublication = observed => observed?.delivery === 'bundled' &&
+    observed.revision === publication?.revision && observed.engineRevision === publication?.engineRevision;
+  if (selectedDeferrals.size && (!siteBinding || !validInstant(report.completedAt) || !isDeepStrictEqual(report.releaseBinding,siteBinding) ||
+      (hostStatus === null ? report.redirectEvidence !== undefined :
+        !matchesRedirect(report.redirectEvidence,'reader',siteBinding,hostStatus,Math.max(checked,now-maxProbeAgeMs),finished)))) {
+    return unknown('selected-package-deferral-deployment-unverified');
+  }
   const coverageNotes = new Set(['Incomplete daily coverage','Selected package has no matching review date']);
   const sha256 = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
   const hosts = publicHosts.map(host => {
     const row = report.hosts.find(value => value.host === host);
     const issues = Array.isArray(row.issues) ? row.issues : null;
     const checks = Array.isArray(row.checks) ? row.checks : [];
-    let passed = 0;
+    let passed = 0, deferred = 0;
     for (const [route, keys] of expected) {
       const rows = checks.filter(check => check?.routeId === route);
       const [check] = rows;
       if (rows.length !== 1 || !Array.isArray(check.sections) || check.sections.some(s => !s || typeof s !== 'object') ||
           JSON.stringify(check.sections.map(proofKey).sort()) !== JSON.stringify(keys.slice().sort()) ||
-          ![check.status,check.screen,check.offlineHtml,check.pdf].every(status => status === 'passed') ||
+          ![check.screen,check.offlineHtml,check.pdf].every(status => status === 'passed') ||
           ![check.htmlSha256,check.pdfSha256].every(sha256) ||
           !(compareInstants(check.checkedAt,report.checkedAt) >= 0) ||
-          !(compareInstants(check.checkedAt,new Date(now).toISOString()) <= 0)) continue;
-      passed++;
+          !(compareInstants(check.checkedAt,new Date(selectedDeferrals.size ? finished : now).toISOString()) <= 0) ||
+          (selectedDeferrals.size && !matchesPublication(check.readerPublication))) continue;
+      const deferral = selectedDeferrals.get(route)?.deferral;
+      if (deferral) {
+        if (check.status === 'deferred' && check.scopeOutcome === 'overdue-deferral' &&
+            check.sourceReviewCredit === false && check.host === host &&
+            isDeepStrictEqual(check.deferral,deferral)) deferred++;
+      } else if (isAffirmativeReaderPass(check)) passed++;
     }
+    const complete = issues && issues.every(issue => coverageNotes.has(issue)) && checks.length === expected.size &&
+      passed + deferred === expected.size && (!selectedDeferrals.size || matchesPublication(row.aboutPublication));
     return {host, expectedRoutes:expected.size, observedRoutes:checks.length, passedRoutes:passed,
-      status:issues && issues.every(issue => coverageNotes.has(issue)) && checks.length === expected.size &&
-        passed === expected.size ? 'passed' : 'incomplete'};
+      ...(selectedDeferrals.size ? { verifiedDeferrals:deferred } : {}),
+      status:complete ? (deferred ? 'passed-with-verified-deferrals' : 'passed') : 'incomplete'};
   });
-  return {status:hosts.every(host => host.status === 'passed') ? 'passed' : 'incomplete',
+  const status = hosts.some(host => host.status === 'incomplete') ? 'incomplete' :
+    (selectedDeferrals.size ? 'passed-with-verified-deferrals' : 'passed');
+  return {status,
     sourceCommit, checkedAt:report.checkedAt, packageReviewDate:selectedInventory.date, reportDate:report.date,
     sameReviewDay:selectedInventory.date === today, hosts,
     qualification:'Selected-package visitor observation only; not formal Site binding, current review delivery, or notification evidence.'};
@@ -334,7 +353,7 @@ export function summarizeReaderDelivery(report, site, daily, now = Date.now(), h
     if (entry.supersededBy || !entry.reviewedToday || !entry.readerChecks?.length) return false;
     if (scheduled && (entry.matchesNativeAttempt !== true || entry.freshSources !== true || entry.readerCheckedDuringAttempt !== true)) return false;
     return entry.readerChecks.every(expected => hosts.every(([host]) => host.checks.some(check =>
-      check.routeId === expected.routeId && check.status === 'passed' &&
+      isAffirmativeReaderPass(check) && check.routeId === expected.routeId &&
       [check.screen,check.offlineHtml,check.pdf].every(result => result === 'passed') &&
       (!scheduled || [check.htmlSha256,check.pdfSha256].every(hash => /^[0-9a-f]{64}$/.test(hash))) &&
       check.sections?.some(proof => proof.capabilityId === section.capabilityId && proof.receipt === entry.receipt &&
@@ -343,7 +362,7 @@ export function summarizeReaderDelivery(report, site, daily, now = Date.now(), h
   const verified = daily.sections.filter(section => section.history.some(entry => verifiedEntry(section,entry)));
   const scheduled = daily.sections.filter(section => section.history.some(entry => verifiedEntry(section,entry,true)));
   const healthy = daily.registered > 0 && verified.length === daily.registered &&
-    hosts.every(([host]) => host.issues.length === 0 && host.checks.every(check => check.status === 'passed'));
+    hosts.every(([host]) => host.issues.length === 0 && host.checks.every(isAffirmativeReaderPass));
   return {status:healthy ? 'verified' : 'partial', verifiedSections:verified.length, scheduledVerifiedSections:scheduled.length, registered:daily.registered,
     gaps:daily.sections.filter(section => !verified.includes(section)).map(section => section.capabilityId)};
 }
@@ -404,7 +423,7 @@ async function main(args) {
   const result = summarize(head, runs, publisherEvidence), coverage = require('./lib/automation-coverage.cjs').check();
   const now = Date.now(), today = easternDate.format(now);
   const sourceCommit = sitesEvidence?.steward?.sourceCommit;
-  let publication, projectId, selectedInventory;
+  let publication, projectId, selectedInventory, selectedDeferrals;
   if (commitId(sourceCommit)) {
     try {
       const git = (...args) => execFileSync('git', args, {
@@ -420,8 +439,10 @@ async function main(args) {
       publication = readBlob('content/publication.json');
       projectId = readBlob('.openai/hosting.json').project_id;
       if (readerEvidence && readerEvidence.sha === sourceCommit) {
-        selectedInventory = inventory(undefined,{readBytes,
-          list:dir => git('ls-tree','--name-only','-z',sourceCommit + ':' + dir).toString('utf8').split('\0').filter(Boolean)});
+        const selectedFiles = {readBytes,
+          list:dir => git('ls-tree','--name-only','-z',sourceCommit + ':' + dir).toString('utf8').split('\0').filter(Boolean)};
+        selectedInventory = inventory(undefined,selectedFiles);
+        selectedDeferrals = publicReaderDeferrals(selectedInventory,readerEvidence.checkedAt,selectedFiles);
       }
     } catch {
       // The retained source commit must be available locally to bind its manifest.
@@ -466,7 +487,9 @@ async function main(args) {
     deployment?.project_id === projectId && deployment.type === 'publish' && deployment.status === 'succeeded' &&
     selection.deploymentId && selection.deploymentId === deployment.id && selection.versionId && selection.versionId === deployment.version_id;
   const selectedPackageReaderHealth = summarizeSelectedPackageReaderHealth(readerEvidence,{
-    sourceCommit, deployedAt:nativeSelectionMatches ? deployment.updated_at : null, selectedInventory, today, now,
+    sourceCommit, deployedAt:nativeSelectionMatches ? deployment.updated_at : null, selectedInventory, selectedDeferrals,
+    siteBinding:siteDelivery.status === 'readback-matched' ? releaseBinding(selection,projectId,publication) : null,
+    publication, today, now,
   });
   const advisor = require('./advisor-maintenance.cjs').reviewDecisions(new Date(now).toISOString());
   const readiness = watchReadiness(effectiveRegistry.registryVersion, executions, runtime), operations = operationalReadiness(runtime);

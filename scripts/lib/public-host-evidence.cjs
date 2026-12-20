@@ -9,6 +9,13 @@ const maxProbeAgeMs = 15*60*1000;
 const fullHosts = status => status === null ? [apex,www] : [apex];
 const outcomeTime = receipt => Math.max(Date.parse(receipt.publishedAt) || 0, Date.parse(receipt.reconciledAt) || 0);
 
+function isAffirmativeReaderPass(check) {
+  // A successful pause render can retain file hashes and the original question.
+  // Its disposition must take precedence over a copied aggregate pass status.
+  return check?.status === 'passed' && check.scopeOutcome === undefined &&
+    check.followUpReviewBy === undefined && (check.sourceReviewCredit === undefined || check.sourceReviewCredit === true);
+}
+
 function releaseBinding(receipt,projectId,publication) {
   return {projectId, sourceCommit:receipt.sourceCommit, validationRunId:receipt.validationRunId, validationRunAttempt:1,
     versionId:receipt.versionId, deploymentId:receipt.deploymentId, revision:publication.revision};
@@ -66,4 +73,4 @@ function matchesRedirect(receipt,purpose,binding,status,earliest,latest) {
     Date.parse(p.checkedAt) >= start && Date.parse(p.checkedAt) <= end));
 }
 
-module.exports = {apex,www,redirectStatusAt,fullHosts,probePaths,maxProbeAgeMs,outcomeTime,releaseBinding,ownerBinding,collectorRelease,collectRedirect,matchesRedirect};
+module.exports = {apex,www,redirectStatusAt,fullHosts,probePaths,maxProbeAgeMs,outcomeTime,releaseBinding,ownerBinding,collectorRelease,collectRedirect,matchesRedirect,isAffirmativeReaderPass};

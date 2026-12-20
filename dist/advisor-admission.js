@@ -389,5 +389,8 @@ window.VersionCompassAdvisorAdmission = {
         "aiEsCloudConnectAgentic88"
       ]
     }
-  ]
+  ],
+  "scopedReviewDigests": {
+    "itsi-versions": "4edcb86eab7d12fc200ee1107170eac0d2690234343a3d2e2f0ab392591fd720"
+  }
 };

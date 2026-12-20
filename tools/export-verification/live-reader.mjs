@@ -8,22 +8,27 @@ import {createRequire} from 'node:module';
 import {chromium} from 'playwright';
 import {requireReaderPublication} from './reader-publication.mjs';
 import {checkReaderReport,gotoReaderPage} from './reader-report.mjs';
+import {checkOverduePublicReport} from './public-overdue-reader.mjs';
 
 const require = createRequire(import.meta.url);
 const {inventory,dayOf} = require('../../scripts/lib/reader-review.cjs');
+const {publicReaderDeferrals} = require('../../scripts/lib/public-reader-deferrals.cjs');
 const {fullHosts,redirectStatusAt,collectorRelease,collectRedirect,matchesRedirect} = require('../../scripts/lib/public-host-evidence.cjs');
 const [sha,date,siteFile,...extra] = process.argv.slice(2);
 assert(!extra.length && /^[a-f0-9]{40}$/.test(sha) && /^\d{4}-\d{2}-\d{2}$/.test(date), 'Usage: node tools/export-verification/live-reader.mjs SELECTED_MAIN_SHA YYYY-MM-DD [STEWARD-AND-DEPLOYMENT.json]');
 const git = (...args) => execFileSync('git',args,{encoding:'utf8'}).trim();
 assert.equal(git('rev-parse','HEAD'),sha,'Check out the exact steward-selected commit');
 assert.equal(git('status','--porcelain'),'','Use a clean selected checkout');
-const {sections,proofs,date:receiptDate} = inventory();
+const selectedInventory = inventory();
+const {sections,proofs,date:receiptDate} = selectedInventory;
 const manifest = require('../../content/publication.json'), routes = require('./routes.json');
 const release = siteFile ? collectorRelease(JSON.parse(fs.readFileSync(siteFile)),sha,require('../../.openai/hosting.json').project_id,manifest) : null;
 const status = redirectStatusAt(Date.now());
 if (status !== null) assert(release,'Supply the steward and native deployment for redirect verification');
 if (release) assert.equal(redirectStatusAt(release.time),status,'Reconcile the steward after the host policy change');
 const receipt = {sha,date,receiptDate,checkedAt:new Date().toISOString(),hosts:[],registered:sections.length};
+const deferrals = release ? publicReaderDeferrals(selectedInventory,receipt.checkedAt) : new Map();
+if (release) receipt.releaseBinding = release.binding;
 const browser = await chromium.launch();
 const directory = fs.mkdtempSync(path.join(os.tmpdir(),'vc-live-reader-'));
 try {
@@ -53,6 +58,11 @@ try {
       const check = {routeId,sections:selected.map(({capabilityId,proofId,receipt,checkedAt}) => ({capabilityId,proofId,receipt,checkedAt})),status:'failed'};
       result.checks.push(check);
       try {
+        const plan = deferrals.get(routeId);
+        if (plan) {
+          Object.assign(check,await checkOverduePublicReport(browser,host,route,plan,directory,manifest));
+          continue;
+        }
         Object.assign(check,await checkReaderReport(browser,host,route,selected,directory,manifest));
         check.screen = check.offlineHtml = check.pdf = 'passed';
         check.status = 'passed';

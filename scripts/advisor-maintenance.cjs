@@ -2,9 +2,8 @@
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
-
-function model() {
+function model(readBytes = file => fs.readFileSync(file)) {
+  const read = file => JSON.parse(readBytes(file));
   const context = {
     window: {
       SPLUNK_DATA: { guidance: read('content/datasets/guidance.json') },
@@ -13,7 +12,7 @@ function model() {
     URLSearchParams, TextEncoder,
   };
   for (const file of ['content-hash.js', 'ai-availability.js', 'advisor-admission.js', 'advisor-goals.js', 'advisor.js']) {
-    vm.runInNewContext(fs.readFileSync('dist/' + file, 'utf8'), context);
+    vm.runInNewContext(readBytes('dist/' + file).toString(), context);
   }
   return context.window;
 }
@@ -53,4 +52,4 @@ if (require.main === module) {
   }
   console.log(JSON.stringify(result, null, 2));
 }
-module.exports = { reviewDecisions };
+module.exports = { model, reviewDecisions };
