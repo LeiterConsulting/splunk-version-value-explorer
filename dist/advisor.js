@@ -69,15 +69,39 @@
     });
   }
   function date(value){return /^\d{4}-\d{2}-\d{2}$/.test(value||'')&&Number.isFinite(Date.parse(value+'T00:00:00Z'))?value:null;}
+  // Optional, narrowly scoped review metadata carried in the normal guidance bundle.
+  // An unaccepted or altered record cannot replace the original review dates.
+  function scopedItsiReview(goal, sources, now){
+    if(goal!=='itsi-versions')return null;
+    const row=window.SPLUNK_DATA?.guidance?.advisorScopedReviews?.['itsi-versions'];
+    const accepted=window.VersionCompassAdvisorAdmission?.scopedReviewDigests?.['itsi-versions'];
+    if(!row || !/^[a-f0-9]{64}$/.test(accepted||'') || !window.VersionCompassHash ||
+      window.VersionCompassHash(JSON.stringify(row))!==accepted)return null;
+    const keys=(o,names)=>o&&typeof o==='object'&&!Array.isArray(o)&&
+      JSON.stringify(Object.keys(o).sort())===JSON.stringify(names);
+    const stamp=t=>typeof t==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(t)&&
+      Number.isFinite(Date.parse(t))&&new Date(t).toISOString()===t;
+    const expected=['aiSaiaAbout','aiSaiaAbout240','aiSaiaInstall'];
+    if(!keys(row,['reviewedAt','schemaVersion','scope','sourceChecks'])||row.schemaVersion!==1||
+      row.scope!=='advisor.itsi-versions'||!stamp(row.reviewedAt)||Date.parse(row.reviewedAt)>Date.parse(now)||
+      !Array.isArray(row.sourceChecks)||row.sourceChecks.length!==3||
+      JSON.stringify(row.sourceChecks.map(pin=>pin?.id).sort())!==JSON.stringify(expected)||
+      JSON.stringify(sources.map(s=>s.id).sort())!==JSON.stringify(expected))return null;
+    if(!row.sourceChecks.every(pin=>keys(pin,['checkedAt','id','url'])&&stamp(pin.checkedAt)&&
+      Date.parse(pin.checkedAt)<=Date.parse(row.reviewedAt)&&sources.some(s=>s.id===pin.id&&s.url===pin.url)))return null;
+    return {assessed:row.reviewedAt.slice(0,10),checks:row.sourceChecks.map(pin=>({id:pin.id,day:pin.checkedAt.slice(0,10)}))};
+  }
   function review(goal,now=new Date().toISOString()){
     const admitted=admission(goal),day=new Date(now).toISOString().slice(0,10);
     if(!admitted.ok)return {status:'changed',ok:false,day,sources:[],assessed:[],checked:[],due:null,rejected:admitted.rejected};
     const sources=[...new Set(admitted.claims.flatMap(claim=>claim.sources||[]))].map(id=>({id,...ai.source(id)}));
-    const record=resolve('capability:'+definition(goal).record),checked=sources.map(s=>date(s.checked)),assessed=[date(record?.verified),...sources.map(s=>date(s.reviewed))];
+    const record=resolve('capability:'+definition(goal).record),itsiReview=scopedItsiReview(goal,sources,now);
+    const checked=itsiReview?itsiReview.checks.map(pin=>date(pin.day)):sources.map(s=>date(s.checked));
+    const assessed=itsiReview?[date(itsiReview.assessed)]:[date(record?.verified),...sources.map(s=>date(s.reviewed))];
     if(checked.includes(null)||assessed.includes(null)||[...checked,...assessed].some(d=>d>day))return {status:'undated',ok:false,day,sources,assessed,checked,due:null};
     const add=(d,days)=>new Date(Date.parse(d+'T00:00:00Z')+days*86400000).toISOString().slice(0,10);
     const due=[...checked.map(d=>add(d,registry.reviewPolicy.sourceCheckDays)),...assessed.map(d=>add(d,registry.reviewPolicy.claimAssessmentDays))].sort()[0];
-    return {status:day>due?'overdue':'recorded',ok:day<=due,day,sources,checked:[...new Set(checked)].sort(),assessed:[...new Set(assessed)].sort(),due,claims:admitted.claims};
+    return {status:day>due?'overdue':'recorded',ok:day<=due,day,sources,checked:[...new Set(checked)].sort(),assessed:[...new Set(assessed)].sort(),due,claims:admitted.claims,...(itsiReview&&day<=due?{itsiReview}:{})};
   }
   function handoff(input,now=new Date().toISOString()){
     const s=normalize(input),line=version(s.platformVersion)?.slice(0,2).join('.');
