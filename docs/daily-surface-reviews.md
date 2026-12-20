@@ -218,6 +218,20 @@ For a recovery run, search today's release note and dated independent source rev
 
 A replay that cannot obtain a native start can still hand off a cited reader correction. Bind its source and coverage files to the same registered task ID, actual editorial work start and source digest. Record it as an implementation review with no native start, scheduler ID, completion claim or delivery claim. The integrator reports the replay separately and still checks the other owners. Crediting a daily section requires a dated owner execution.
 
+For an ITSI-only correction, base the scoped assessment change on the combined
+carrier and reader code. Include the accepted ITSI projection and digest, an
+editorial coverage receipt from the registered Release or independent Guidance
+role, and its bound source audit. The scoped Release preview checks the ITSI
+minimums without claiming a native Release or Guidance occurrence. Under `sourceChecks["advisor.itsi-versions"]`, retain each
+of the three exact source IDs, URL, section and successful attempt, including
+its completion time, response status, final URL, bytes and body digest. The
+first two sources also bind to the registered coverage retrievals. The preview
+requires fresh direct transport for all three. Other Release sources are still
+observed. Their failures remain unresolved with zero credit and do not fail the
+scoped preview unless there is uncertain overlap. Scheduled reviews, the issue
+feed checkpoint, and the full release and public reader checks keep their own
+requirements.
+
 For a same-day owner check, use `node tools/export-verification/owner-reader.mjs --list SECTION` to get valid report IDs and registered source URLs. During the saved owner run, use `node tools/export-verification/owner-reader.mjs ORIGIN CHECKS.json` on each full-report origin in the public host policy. Retain each host’s content revision, check time, HTML hash and PDF hash with the source assessment. For a pending correction, also test the candidate preview and record the production discrepancy. The steward’s post-release readback confirms when the corrected answer reaches both public sites. Supply an array of objects with `capabilityId`, `routeId`, `sourceId`, `region`, `answer`, and optionally `reportAnswer`. The command checks each selected route once, reopens its downloaded HTML offline, and reads the actual PDF text and links. Its output records the completion time and report hashes. Bind the reader check to the same task occurrence as the source assessment. A subsequent operator check establishes public delivery independently. Review every required source family and retain the actual native owner and date before claiming a completed section. Record detailed runtime and provenance diagnostics in the GitHub audit. Keep public maintenance summaries focused on what changed for readers, when it was checked, and what remains open.
 
 For an activated www redirect, run the full owner command on the apex with
