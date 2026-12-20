@@ -1,0 +1,85 @@
+name: VersionCompass receipt restart rehearsal
+on:
+  push:
+    branches: [shadow/versioncompass-receipt-restart-dec20]
+permissions:
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Verify persisted receipt chain from a clean runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for artifact in 17319451600 17318449146 17318943148 17319546664; do
+            gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$artifact.zip"
+          done
+          unset GH_TOKEN
+          sha256sum --strict --check <<'SHA'
+          97438fb59506422f5b556da34c450b0f6e320e3766d6ffc5d404532af3caa9a5  17319451600.zip
+          a1cf81e1378bcc74581b7f95166ba079c68fdf2e2ee59e33357a07dec87e6470  17318449146.zip
+          935c5db2774c94d0ab9b8579bc0dfc6d86bfee47ba0a8bb836b71e325605e81f  17318943148.zip
+          4e3afdc7e365b43363eaa99c6cc1303183c30f654b696f866bdfde2187241654  17319546664.zip
+          SHA
+          python3 -I - <<'PY'
+          from collections import Counter
+          from copy import deepcopy
+          from datetime import datetime
+          from hashlib import sha256
+          import json
+          from pathlib import Path
+          from zipfile import ZipFile
+          H=lambda data: sha256(data).hexdigest()
+          T=datetime.fromisoformat
+          def read(zipfile,name):
+              with ZipFile(zipfile) as z: return z.read(name)
+          capture=Path('17319451600.zip')
+          inputs = [read(capture,'checkpoint.json'),read(capture,'control.json'),read('17319546664.zip','before-cutoff.json'),read('17319546664.zip','after-cutoff.json'),read('17318449146.zip','audit.json'),read('17318943148.zip','admission.json')]
+          def require(x,why):
+              if not x: raise ValueError(why)
+          def verify(blobs):
+              s,c,b,p,a,w=map(json.loads,blobs)
+              require(all(x['attempt']==s['attempt'] for x in (c,b,p,a,w)), 'attempt identity')
+              require(all(x['schema']==1 for x in (s,b,p)), 'schema')
+              require(H(blobs[0])==c['digest']==a['sourceDigest']==w['sourceDigest'], 'source link')
+              require(H(blobs[3])==a['processorDigest']==w['processorDigest'] and H(blobs[4])==w['auditDigest'], 'downstream link')
+              require(s['planDigest']==b['planDigest']==p['planDigest'], 'plan')
+              require(c['cutoff']==b['cutoff']==p['cutoff'], 'cutoff')
+              require(T(s['attempt']['startedAt'])<=T(c['capturedAt'])<=T(b['observedAt'])<T(p['cutoff'])<=T(p['observedAt'])<=T(a['observedAt'])<=T(w['observedAt']), 'time order')
+              old={x['scope']:x for x in b['dispositions']}; new={x['scope']:x for x in p['dispositions']}
+              require(len(old)==len(b['dispositions']) and len(new)==len(p['dispositions']) and old.keys()==new.keys(), 'duplicate or lost scope')
+              for k,x in new.items():
+                  y=old[k]; require(x['owner']==y['owner'], 'owner change')
+                  require((x['state']=='collected' and x==y and not x['gaps']) or (y['state']=='pending' and x['state']=='deferred' and x['gaps'] and x['gaps']==y['gaps']), 'cutoff transition')
+              active=dict(Counter(x['owner'] for x in new.values() if x['state']=='collected'))
+              held={x['scope']:(x['owner'],x['gaps']) for x in new.values() if x['state']=='deferred'}
+              for x,role in ((a,'audit'),(w,'admission')):
+                  require(x['role']==role and x['collected']==active and x['sourceDispositionCount']==len(new), 'scope summary')
+                  require(len(x['held'])==len(held) and {y['scope']:(y['owner'],y['gaps']) for y in x['held']}==held, 'held scopes')
+              require(all(x['publicationAllowed'] is False for x in (c,b,p,a,w)), 'publication')
+              require(all(x['reviewCredit']==0 for x in (b,p,a)) and w['nativeReviewCredit']==0 and w['externalWrites']==0 and w['decision']=='hold' and w['qualifyingCycle'] is False and not any(w['required'].values()), 'false eligibility')
+              return len(new),active,sorted(held)
+          count,active,held=verify(inputs)
+          assert count == 42 and len(held)==3 and sum(active.values())==39
+          print(f'Original shadow run: {count} scopes, {sum(active.values())} collected, {len(held)} deferred; 0 review credit; no publication')
+          tests=[
+           ('reused run, new start',2,lambda x:x['attempt'].update(startedAt='2026-12-19T16:34:40.001Z')),
+           ('wrong collector digest',1,lambda x:x.update(digest='0'*64)),
+           ('altered audit bytes',4,lambda x:x.update(extra=True)),
+           ('duplicate scope',2,lambda x:x['dispositions'].append(deepcopy(x['dispositions'][0]))),
+           ('premature cutoff',2,lambda x:x.update(observedAt='2026-12-19T16:36:01Z')),
+           ('false publication',5,lambda x:x.update(publicationAllowed=True)),
+           ('lost held scope',5,lambda x:x['held'].pop()),
+           ('wrong downstream role',5,lambda x:x.update(role='audit')),
+          ]
+          for name,i,mutate in tests:
+              altered=list(inputs)
+              d=json.loads(altered[i]); mutate(d); altered[i]=json.dumps(d).encode()
+              try: verify(altered)
+              except ValueError as e: print(f'rejected {name}: {e}')
+              else: raise SystemExit(f'incorrectly accepted {name}')
+          print(f'{1+len(tests)} checks passed')
+          PY
