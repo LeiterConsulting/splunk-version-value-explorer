@@ -19,6 +19,31 @@ const guidanceFile = 'content/datasets/guidance.json';
 const admissionFile = 'content/advisor-admission.json';
 const derived = new Set([guidanceFile,admissionFile,'content/publication.json','dist/guidance-data.js',
   'dist/advisor-admission.js','dist/content-bundle.json','dist/content-manifest.json','dist/content-revision.js']);
+// The rehearsed #435 → #436 → #432 carrier tree is the only supported prefix
+// for the initial consolidated PR. Along that prefix allow only owner gate
+// tooling, its narrow tests, and the operating note before the review commit.
+const rehearsedCarrier = '31146d1ab7a34b143331aebaf4bebd7a4ed8b226';
+const ownerGatePaths = new Set(['.github/workflows/owner-review.yml','docs/daily-surface-reviews.md',
+  'tests/owner-itsi-source-scope.test.cjs','tools/export-verification/owner-handoff.mjs',
+  'tools/export-verification/owner-itsi-scope.mjs','tools/export-verification/owner-sources.mjs']);
+
+function changedPaths(git, base, head) {
+  return git('diff','--no-renames','--name-only','-z',base,head).toString().split('\0').filter(Boolean);
+}
+
+function requireEditorialDelta(git, comparison, head, changes, file, auditFile, engineeringBase) {
+  const isEditorial = path => path === file || path === auditFile || derived.has(path);
+  if (changes.every(isEditorial)) return;
+  assert(/^[0-9a-f]{40}$/.test(engineeringBase || '') &&
+    git('merge-base',comparison,engineeringBase).toString().trim() === comparison &&
+    git('merge-base',engineeringBase,head).toString().trim() === engineeringBase,
+  'The consolidated ITSI editorial change needs an exact engineering ancestor');
+  const ancestor = git('log','--first-parent','--format=%H %T',comparison+'..'+engineeringBase)
+    .toString().trim().split('\n').map(line => line.split(' ')).find(([,tree]) => tree === rehearsedCarrier)?.[0];
+  assert(ancestor && changedPaths(git,ancestor,engineeringBase).every(path => ownerGatePaths.has(path)) &&
+    changedPaths(git,engineeringBase,head).every(isEditorial),
+  'ITSI editorial scope overlaps other candidate changes');
+}
 
 export function itsiSourceRequirements(registry, guidance, admission) {
   const admitted = admission.claims.find(claim => claim.id === claimId);
@@ -64,7 +89,7 @@ export function itsiEditorialScope(watchId, base, head) {
   assert([base,head].every(sha => /^[a-f0-9]{40}$/.test(sha)), 'Exact ITSI comparison commits required');
   const git = (...args) => execFileSync('git',args,{maxBuffer:32*1024*1024});
   const comparison = git('merge-base',base,head).toString().trim();
-  const changes = git('diff','--no-renames','--name-only','-z',comparison,head).toString().split('\0').filter(Boolean);
+  const changes = changedPaths(git,comparison,head);
   if (!changes.includes(guidanceFile) && !changes.includes(admissionFile)) return null;
   const readBytes = file => git('show',head+':'+file);
   const read = file => JSON.parse(readBytes(file));
@@ -96,8 +121,8 @@ export function itsiEditorialScope(watchId, base, head) {
   const audit = read(binding.file);
   assert(audit.automationCoverage?.runFile === file && native.reviewDigest(audit) === binding.reviewDigest &&
     coverage.editorialReplay(run,audit), 'ITSI source audit lacks exact editorial provenance');
-  assert(changes.includes(binding.file) && changes.every(path => path === file || path === binding.file || derived.has(path)),
-    'ITSI editorial scope overlaps other candidate changes');
+  assert(changes.includes(binding.file), 'ITSI scoped review requires its changed bound source audit');
+  requireEditorialDelta(git,comparison,head,changes,file,binding.file,audit.editorialAssessment?.engineeringBase);
   const row = run.coverage.find(row => row.capabilityId === capabilityId);
   assert(row && compareInstants(row.assessedAt,review.reviewedAt) === 0 &&
     row.assessments.some(a => a.claimId === claimId && a.outcome !== 'unable-to-verify' &&

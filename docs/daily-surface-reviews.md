@@ -221,8 +221,10 @@ A replay that cannot obtain a native start can still hand off a cited reader cor
 For an ITSI-only correction, base the scoped assessment change on the combined
 carrier and reader code. Include the accepted ITSI projection and digest, an
 editorial coverage receipt from the registered Release or independent Guidance
-role, and its bound source audit. The scoped Release preview checks the ITSI
-minimums without claiming a native Release or Guidance occurrence. Under `sourceChecks["advisor.itsi-versions"]`, retain each
+role, and its bound source audit. A consolidated draft must bind its audit to
+the exact engineering ancestor after the rehearsed carrier and before the
+editorial delta. The scoped Release preview checks the ITSI minimums without
+claiming a native Release or Guidance occurrence. Under `sourceChecks["advisor.itsi-versions"]`, retain each
 of the three exact source IDs, URL, section and successful attempt, including
 its completion time, response status, final URL, bytes and body digest. The
 first two sources also bind to the registered coverage retrievals. The preview
