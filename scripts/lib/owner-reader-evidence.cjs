@@ -3,7 +3,7 @@ const path = require('node:path');
 const {createHash} = require('node:crypto');
 const {readerChecks} = require('./reader-review.cjs');
 const {sameAttemptStart} = require('./task-runtime.cjs');
-const {apex,www,redirectStatusAt,ownerBinding,matchesRedirect} = require('./public-host-evidence.cjs');
+const {apex,www,redirectStatusAt,ownerBinding,matchesRedirect,isAffirmativeReaderPass} = require('./public-host-evidence.cjs');
 const hosts = [apex,www];
 const {select:selectPlatformRetry} = require('./owner-reader-retry.cjs');
 const hash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
@@ -49,7 +49,7 @@ function matches(origin, proof, row, run, cap, record) {
       attempt.taskId !== run.execution.taskId || !sameAttemptStart(attempt.startedAt,run.execution.startedAt)) return false;
   if (report?.origin !== origin.origin || report.revision !== origin.revision || report.digest !== origin.digest) return false;
   const source = cap.sources.find(s => s.id === proof.sourceId);
-  return !!source && Array.isArray(report.checks) && report.checks.some(check => check?.status === 'passed' &&
+  return !!source && Array.isArray(report.checks) && report.checks.some(check => isAffirmativeReaderPass(check) &&
     check.routeId === proof.routeId && check.checkedAt === origin.checkedAt && check.htmlSha256 === origin.htmlSha256 &&
     check.pdfSha256 === origin.pdfSha256 && Array.isArray(check.sections) && check.sections.includes(row.capabilityId) &&
     Array.isArray(check.expectations) && check.expectations.some(q => q?.capabilityId === row.capabilityId && q.routeId === proof.routeId &&

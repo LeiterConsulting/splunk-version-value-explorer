@@ -77,6 +77,12 @@ test('both actual public reports must match the same reviewed section and stewar
   const unboundRetry = {...entry,receipt:'different.json',matchesNativeAttempt:false};
   daily.sections[0].history.unshift(unboundRetry);
   assert.equal(review(evidence).scheduledVerifiedSections,1);
+  const overdue = structuredClone(evidence);
+  Object.assign(overdue.hosts[1].checks[0],{
+    scopeOutcome:'overdue-deferral',sourceReviewCredit:false,followUpReviewBy:'2026-11-24',
+  });
+  assert.equal(review(overdue).verifiedSections,0);
+  assert.equal(review(overdue).scheduledVerifiedSections,0);
   entry.supersededBy = 'new-owner-finding.json';
   assert.equal(review(evidence).scheduledVerifiedSections,0);
   delete entry.supersededBy;
@@ -141,6 +147,14 @@ test('scheduled owner evidence binds the actual host receipts, attempt, selected
   const accepted = (refs,extra={},runIdentity={}) => ownerReaderTimes(root,{execution:attempt,...runIdentity,
     coverage:[{...row,publicOriginEvidence:refs,...extra}]},{capabilities:[cap]});
   assert.deepEqual(accepted([a,b]),{[cap.id]:[checkedAt,checkedAt]});
+  const pause = (suffix, fields) => save(b.origin,suffix,report => ({
+    attempt,ownerReaderResult:{...report,checks:[{...check,...fields}]},
+  }));
+  const overdue = {scopeOutcome:'overdue-deferral',sourceReviewCredit:false,followUpReviewBy:'2026-11-24'};
+  assert.deepEqual(accepted([a,pause('deferred',{status:'deferred',...overdue})]),{});
+  assert.deepEqual(accepted([a,pause('relabeled',overdue)]),{});
+  assert.deepEqual(accepted([a,pause('verified-pause',{scopeOutcome:'verified-pause',sourceReviewCredit:false})]),{});
+  assert.deepEqual(accepted([a,pause('no-credit',{sourceReviewCredit:false})]),{});
   assert.deepEqual(accepted([a,a]),{});
   assert.deepEqual(accepted([a,{...b,pdfSha256:'d'.repeat(64)}]),{});
   assert.deepEqual(accepted([a,{...b,receiptSha256:'e'.repeat(64)}]),{});
@@ -223,6 +237,9 @@ test('an unchanged older selected package can pass visitor checks without formal
   const reportHealth = data => summarizeSelectedPackageReaderHealth(data,{sourceCommit,deployedAt:'2026-11-25T14:00:00Z',selectedInventory:inventory,today,now});
   assert.equal(reportHealth(report).status,'passed');
   assert.equal(reportHealth(report).sameReviewDay,false);
+  const overdue = structuredClone(report);
+  overdue.hosts[1].checks[0].scopeOutcome = 'overdue-deferral';
+  assert.equal(reportHealth(overdue).status,'incomplete');
   const history=[{at:'2026-11-26T14:46:03Z',status:307},{at:'2026-11-26T14:46:04Z',status:null}];
   const withPolicy=(data,hostHistory=history)=>summarizeSelectedPackageReaderHealth(data,{sourceCommit,deployedAt:'2026-11-25T14:00:00Z',selectedInventory:inventory,today,now,hostHistory});
   assert.equal(withPolicy({...report,completedAt:'2026-11-26T14:46:02Z'}).status,'passed');

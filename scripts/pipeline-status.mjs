@@ -16,7 +16,7 @@ export function registryForNativeObservation(registry, observedAt) {
   if (compareInstants(observedAt,observedAt) !== 0) throw Error('Actual observed task snapshot required');
   return registryForDay(registry,easternDate.format(new Date(observedAt)));
 }
-const {fullHosts,redirectStatusAt,maxProbeAgeMs,releaseBinding,matchesRedirect} = require('./lib/public-host-evidence.cjs');
+const {fullHosts,redirectStatusAt,maxProbeAgeMs,releaseBinding,matchesRedirect,isAffirmativeReaderPass} = require('./lib/public-host-evidence.cjs');
 const {sameHostPolicyWindow} = require('../worker/public-host-routing.cjs');
 const deliveryChecks = ['database-health', 'live-manifest', 'bundle-integrity', 'bounded-record-query', 'read-only-api', 'bundled-fallback-assets'];
 const commitId = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
@@ -292,7 +292,7 @@ export function summarizeSelectedPackageReaderHealth(report, { sourceCommit, dep
       const [check] = rows;
       if (rows.length !== 1 || !Array.isArray(check.sections) || check.sections.some(s => !s || typeof s !== 'object') ||
           JSON.stringify(check.sections.map(proofKey).sort()) !== JSON.stringify(keys.slice().sort()) ||
-          ![check.status,check.screen,check.offlineHtml,check.pdf].every(status => status === 'passed') ||
+          !isAffirmativeReaderPass(check) || ![check.screen,check.offlineHtml,check.pdf].every(status => status === 'passed') ||
           ![check.htmlSha256,check.pdfSha256].every(sha256) ||
           !(compareInstants(check.checkedAt,report.checkedAt) >= 0) ||
           !(compareInstants(check.checkedAt,new Date(now).toISOString()) <= 0)) continue;
@@ -334,7 +334,7 @@ export function summarizeReaderDelivery(report, site, daily, now = Date.now(), h
     if (entry.supersededBy || !entry.reviewedToday || !entry.readerChecks?.length) return false;
     if (scheduled && (entry.matchesNativeAttempt !== true || entry.freshSources !== true || entry.readerCheckedDuringAttempt !== true)) return false;
     return entry.readerChecks.every(expected => hosts.every(([host]) => host.checks.some(check =>
-      check.routeId === expected.routeId && check.status === 'passed' &&
+      isAffirmativeReaderPass(check) && check.routeId === expected.routeId &&
       [check.screen,check.offlineHtml,check.pdf].every(result => result === 'passed') &&
       (!scheduled || [check.htmlSha256,check.pdfSha256].every(hash => /^[0-9a-f]{64}$/.test(hash))) &&
       check.sections?.some(proof => proof.capabilityId === section.capabilityId && proof.receipt === entry.receipt &&
@@ -343,7 +343,7 @@ export function summarizeReaderDelivery(report, site, daily, now = Date.now(), h
   const verified = daily.sections.filter(section => section.history.some(entry => verifiedEntry(section,entry)));
   const scheduled = daily.sections.filter(section => section.history.some(entry => verifiedEntry(section,entry,true)));
   const healthy = daily.registered > 0 && verified.length === daily.registered &&
-    hosts.every(([host]) => host.issues.length === 0 && host.checks.every(check => check.status === 'passed'));
+    hosts.every(([host]) => host.issues.length === 0 && host.checks.every(isAffirmativeReaderPass));
   return {status:healthy ? 'verified' : 'partial', verifiedSections:verified.length, scheduledVerifiedSections:scheduled.length, registered:daily.registered,
     gaps:daily.sections.filter(section => !verified.includes(section)).map(section => section.capabilityId)};
 }

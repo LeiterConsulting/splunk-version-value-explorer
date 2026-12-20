@@ -6,6 +6,7 @@ const {isDeepStrictEqual}=require('node:util');
 const {compareInstants,sameAttemptStart}=require('./task-runtime.cjs');
 const {reviewDigest}=require('./native-issue-feed.cjs');
 const {readerChecks}=require('./reader-review.cjs');
+const {isAffirmativeReaderPass}=require('./public-host-evidence.cjs');
 const questions=require('../../tools/export-verification/owner-questions.json');
 const capability='ai.regional-platform', owner='csp-fedramp-watch';
 const hosts=['https://versioncompass.com','https://www.versioncompass.com'];
@@ -65,7 +66,7 @@ function select(root,run,row,cap,getFile,directAt) {
         if (!expected||!source||!range(proof.checkedAt,attempt.startedAt,end)||rows.length!==1) return null;
         const [x]=rows;
         if (!range(x.checkedAt,retry.startedAt,r.checkedAt)||!directAt(x.checkedAt)||!hash(x.htmlSha256)||!hash(x.pdfSha256)) return null;
-        const item=report.checks.find(c=>c.routeId===x.routeId&&c.status==='passed'&&sameAttemptStart(c.checkedAt,x.checkedAt)&&
+        const item=report.checks.find(c=>isAffirmativeReaderPass(c)&&c.routeId===x.routeId&&sameAttemptStart(c.checkedAt,x.checkedAt)&&
             c.htmlSha256===x.htmlSha256&&c.pdfSha256===x.pdfSha256&&c.sections?.includes(capability));
         if (!item?.expectations?.some(q=>match(q)&&q.registryVersion===run.registryVersion&&q.sourceUrl===source.url&&
           (q.reportAnswer||q.answer)===(proof.reportAnswer||proof.answer)&&proof.claimIds.every(id=>q.claimIds?.includes(id))&&
