@@ -15,7 +15,7 @@ function sourceIdentity(url) {
   const parsed = new URL(url);
   return parsed.origin + decodeURI(parsed.pathname).replace(/\/+$/,'');
 }
-async function retrieve(url, allowedHosts, fetchPage, trace) {
+async function retrieve(url, allowedHosts, fetchPage, trace, exact) {
   const signal = AbortSignal.timeout(20000);
   let target = new URL(url);
   for (let redirect = 0; redirect <= 5; redirect++) {
@@ -25,6 +25,7 @@ async function retrieve(url, allowedHosts, fetchPage, trace) {
     if ([301,302,303,307,308].includes(response.status)) {
       trace.redirected = true;
       await response.body?.cancel();
+      if (exact) return {http:response.status, finalUrl:target.href, status:'blocked', reason:'Exact review source redirected'};
       assert(response.headers.has('location'), 'Redirect without a destination');
       target = new URL(response.headers.get('location'),target);
       continue;
@@ -50,12 +51,14 @@ export async function collectOwnerSources(registry, watchId, handoff, scope, fet
   const sections = registry.capabilities.filter(cap => cap.mandatory && cap.primaryOwner === watchId);
   assert(sections.length, 'Choose a registered primary owner');
   const byUrl = new Map();
+  const exactUrls = new Set();
   function register(url, reference) {
     if (!byUrl.has(url)) byUrl.set(url, []);
     byUrl.get(url).push(reference);
   }
   for (const cap of sections) for (const source of cap.sources) {
     register(source.url,{capabilityId:cap.id,sourceId:source.id,section:source.section});
+    if (source.exactReview) exactUrls.add(source.url);
   }
   for (const {url,...reference} of scope?.sources ?? []) {
     if (!byUrl.get(url)?.some(row => isDeepStrictEqual(row,reference))) register(url,reference);
@@ -67,10 +70,11 @@ export async function collectOwnerSources(registry, watchId, handoff, scope, fet
     for (let url; (url=queue.shift());) {
       let record;
       const trace = {urls:[],redirected:false};
-      try { record = await retrieve(url,registry.publicSourceHosts,fetchPage,trace); }
+      const exact = exactUrls.has(url);
+      try { record = await retrieve(url,registry.publicSourceHosts,fetchPage,trace,exact); }
       catch (error) { record = {status:'blocked',reason:error.message}; }
       const row = {url,...record,checkedAt:new Date().toISOString(),requiredBy:byUrl.get(url)};
-      row.resolution = sourceResolution(row,scope ? null : handoff,dayOf(row.checkedAt));
+      row.resolution = sourceResolution(row,scope || exact ? null : handoff,dayOf(row.checkedAt));
       if (scope) {
         // A failed redirect has unresolved overlap. A redirect of a selected
         // source cannot stand in for its exact source URL and reviewed section.

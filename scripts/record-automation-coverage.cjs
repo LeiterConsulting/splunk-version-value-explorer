@@ -21,7 +21,16 @@ try {
   run.recordedAt = new Date().toISOString();
   const start = run.execution?.startedAt || run.recordedAt;
   const effective = coverage.registryForDay(registry, require('./lib/reader-review.cjs').dayOf(start));
-  if (audits.length && run.registryVersion !== effective.registryVersion) throw Error('New watch audit bindings require the current coverage registry for their review day');
+  if (run.registryVersion !== effective.registryVersion && (audits.length || run.kind === 'implementation-review')) {
+    const retained = run.kind === 'implementation-review' && /^\d+\.\d+\.\d+$/.test(run.registryVersion || '') &&
+      fs.existsSync('content/automation-registries/' + run.registryVersion + '.json');
+    const contract = retained ? coverage.resolveRegistry(run.registryVersion, registry, process.cwd()) : null;
+    if (contract?.capabilities.some(cap => cap.sources.some(source => source.exactReview))) {
+      coverage.validateProspectiveEditorialReview(run, contract, audits.map(audit => audit.value));
+    } else if (audits.length) {
+      throw Error('New watch audit bindings require the current coverage registry for their review day');
+    }
+  }
   run.auditBindings = audits.map(a => ({ file: a.file, reviewDigest: native.reviewDigest(a.value) }));
   if (audits.some(a => native.watchFor(a.file) !== run.watchId ||
       (run.kind !== 'saved-task-execution' && !coverage.editorialReplay(run, a.value)))) {
