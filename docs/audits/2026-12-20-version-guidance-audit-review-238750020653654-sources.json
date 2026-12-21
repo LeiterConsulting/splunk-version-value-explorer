@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "watchId": "version-guidance-audit",
+  "kind": "implementation-review",
+  "execution": {
+    "taskId": "6aa953b3525c81918e61d1584274573e",
+    "workStartedAt": "2026-12-21T02:55:23.635Z"
+  },
+  "editorialAssessment": {
+    "disposition": "approved",
+    "assessedAt": "2026-12-21T03:02:16.844Z",
+    "engineeringBase": "a78a0d23105d4b6cb15577e0cb59098553da5a4b"
+  },
+  "scope": {
+    "capabilityId": "es-editions.history",
+    "claimId": "es-editions.history.8.9-essentials-phishing",
+    "pointer": "/history/8.9",
+    "primaryRole": "es-editions-watch",
+    "independentRole": "version-guidance-audit",
+    "route": "/?view=es-editions&release=8.9",
+    "claimText": "ES 8.9.0 reached General Availability on December 14, 2026. On Splunk Cloud Platform, Essentials deployments can analyze up to 300 samples per day with Automated Threat Analysis for phishing email. On-premises and FedRAMP deployments are unsupported for this Essentials capability. The editions matrix lists it among the Essentials features included in Premier. The documented sample limit is for Essentials. Check tenant access separately.",
+    "exclusions": [
+      "Premier-specific sample limits",
+      "Premier deployment scope",
+      "tenant entitlement or enablement",
+      "standalone Attack Analyzer terms",
+      "8.9 upgrade targets or compatibility",
+      "unrelated ES, Agent Mode, Cloud or SOC changes"
+    ]
+  },
+  "sourceChecks": {
+    "es-editions.history": [
+      {
+        "id": "rn89",
+        "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+        "section": "What’s new in 8.9.0, Automated Threat Analysis row",
+        "outcome": "retrieved",
+        "attempts": [
+          {
+            "httpStatus": 200,
+            "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+            "redirects": 0,
+            "startedAt": "2026-12-21T02:33:26.597Z",
+            "completedAt": "2026-12-21T02:33:27.399Z",
+            "bytes": 197871,
+            "sha256": "e797231c813a04123f4718d409080494bd8aa37506f21aefd7efedb4cd28ce66",
+            "provenance": "Original operator capture, before reviewer start; not a new reviewer retrieval."
+          }
+        ]
+      },
+      {
+        "id": "matrix89",
+        "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/splunk-enterprise-security-editions-cloud-capability-matrix",
+        "section": "ES 8.9 row, Essentials (Included in Premier) column",
+        "outcome": "retrieved",
+        "attempts": [
+          {
+            "httpStatus": 200,
+            "finalUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/splunk-enterprise-security-editions-cloud-capability-matrix",
+            "redirects": 0,
+            "startedAt": "2026-12-21T02:33:26.598Z",
+            "completedAt": "2026-12-21T02:33:27.410Z",
+            "bytes": 152968,
+            "sha256": "3a0f777b3ef36253c3702fd525653b0499eb523bd5f9d3a0a2568e8aec9e1860",
+            "provenance": "Original operator capture, before reviewer start; not a new reviewer retrieval."
+          }
+        ]
+      }
+    ]
+  },
+  "readerVerification": {
+    "candidateTree": "e826329e918425806f2dba08780f513fb012acd0",
+    "scope": "Scoped local exact checkout, pinned Playwright 1.56.1 / Chromium headless shell 141.0.7390.37.",
+    "result": {
+      "origin": "http://127.0.0.1:4739",
+      "revision": "content-9abe28ee7ada36fd1b300c64",
+      "digest": "e3bd38a7b18e89acd913288d5c9ee3f7f08b5f7f1af0059c7f85bfe7e6b24e04",
+      "checks": [
+        {
+          "routeId": "editions-history-es89",
+          "sections": [
+            "es-editions.history",
+            "es-editions.history"
+          ],
+          "expectations": [
+            {
+              "capabilityId": "es-editions.history",
+              "routeId": "editions-history-es89",
+              "region": "#edition-timeline",
+              "registryVersion": "1.5.5",
+              "claimIds": [
+                "es-editions.history.8.9-essentials-phishing"
+              ],
+              "sourceId": "rn89",
+              "answer": "ES 8.9.0 reached General Availability on December 14, 2026. On Splunk Cloud Platform, Essentials deployments can analyze up to 300 samples per day with Automated Threat Analysis for phishing email. On-premises and FedRAMP deployments are unsupported for this Essentials capability.",
+              "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security"
+            },
+            {
+              "capabilityId": "es-editions.history",
+              "routeId": "editions-history-es89",
+              "region": "#edition-timeline",
+              "registryVersion": "1.5.5",
+              "claimIds": [
+                "es-editions.history.8.9-essentials-phishing"
+              ],
+              "sourceId": "matrix89",
+              "answer": "The editions matrix lists it among the Essentials features included in Premier. The documented sample limit is for Essentials.",
+              "sourceUrl": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/splunk-enterprise-security-editions-cloud-capability-matrix"
+            }
+          ],
+          "checkedAt": "2026-12-21T03:00:51.399Z",
+          "readerPublication": {
+            "delivery": "bundled",
+            "revision": "content-9abe28ee7ada36fd1b300c64",
+            "engineRevision": "engine-c0e1aaee03afad6d6919"
+          },
+          "htmlSha256": "5dbd7a3653730f964bdc488b45498db7892d92112aaac8cb8b94e2034a4f8314",
+          "pdfSha256": "59de9612a45ed7fe6f53c853e478e77971f84f4a8f8e8442182943662fb44207",
+          "status": "passed"
+        }
+      ],
+      "checkedAt": "2026-12-21T03:00:51.488Z"
+    }
+  },
+  "independentCorroboration": {
+    "start": "2026-12-21T02:55:23.635Z",
+    "reviewDayEastern": "2026-12-20",
+    "directRawAttempt": [
+      {
+        "id": "rn89",
+        "completedAt": "2026-12-21T02:56:13.380763Z",
+        "http": 403
+      },
+      {
+        "id": "matrix89",
+        "completedAt": "2026-12-21T02:56:13.376529Z",
+        "http": 403
+      }
+    ],
+    "exactVendorBrowserObservation": [
+      {
+        "id": "rn89",
+        "observedAt": "2026-12-21T02:56:36.203Z"
+      },
+      {
+        "id": "matrix89",
+        "observedAt": "2026-12-21T02:56:44.034Z"
+      }
+    ],
+    "notes": "Official vendor live browser confirmed exact visible passages. Raw HTTP failure earns no source-retrieval credit. Validated evidence is the unaltered, original operator 200 capture, separately rehashed and reviewed."
+  },
+  "automationCoverage": {
+    "runFile": "docs/audits/2026-12-20-version-guidance-audit-review-238750020653654-coverage.json"
+  },
+  "issueFeed": {
+    "schemaVersion": 1,
+    "watchId": "version-guidance-audit",
+    "status": "no-new-observations",
+    "recordedAt": "2026-12-21T03:04:49.103Z",
+    "reviewDigest": "b4be80e4a451919671999f363450371e8d44b58da68217d898eed5c85c49d634",
+    "publicationId": "vci-04eb44f975f9c46f6a710091b8f9b934060e35d387e237f79d15a838b2b8f097",
+    "recordKeys": [],
+    "notReassessedFindingIds": [
+      "vci-es-malware-phishing-version-floor",
+      "vci-es-soc-analyst-version-floor"
+    ],
+    "deferredConcerns": [],
+    "qualification": "This off-cycle implementation review assessed only the ES 8.9 Essentials phishing-email history entry. It generated no issue-feed observation or publication and reassessed neither the separate agent findings nor any other finding."
+  }
+}
