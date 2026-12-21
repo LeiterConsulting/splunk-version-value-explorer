@@ -38,6 +38,11 @@
   const status = cell => '<strong class="edition-status status-'+esc(cell.v)+'">'+({yes:'Included',no:'Not included',part:'Conditional',review:'Confirm scope'}[cell.v])+'</strong><span>'+esc(cell.n || '')+'</span>';
   const evidence=c=>window.VersionCompassEvidence?.html({claim:c.name+': '+c.desc,scope:'ES '+data.release+' · Essentials / Premier · '+c.lane,urls:c.src.map(k=>data.sources[k].u),qualification:c.flag||'Edition inclusion is separate from deployment, activation and pairing requirements.'})||'';
   const refKeys = Object.keys(data.sources);
+  const sourceRegister = new Map((window.VersionCompassSources?.sources || []).map(source => [source.url, source]));
+  function sourceCheckDate(source) {
+    const entry = sourceRegister.get(source.u);
+    return entry?.reviewedLabel && entry.reviewed === source.reviewed ? entry.reviewedLabel : source.reviewed;
+  }
   const refs = keys => '<span class="report-citations">'+keys.map(key=>'<a href="#report-ref-'+esc(key)+'">['+(refKeys.indexOf(key)+1)+']</a>').join(' ')+'</span>';
   const reportCell = cell => '<strong>'+({yes:'Included',no:'Not included',part:'Conditional',review:'Confirm scope'}[cell.v])+'</strong><br>'+esc(cell.n || '');
   const releaseLabel = () => 'ES '+esc(data.release)+(data.releaseStage?' · '+esc(data.releaseStage):'');
@@ -59,7 +64,7 @@
     <h2>Capabilities in context</h2><p>These workflow groupings are editorial, not entitlement definitions.</p>${data.workflows.map(w=>'<div class="report-block"><h3>'+esc(w.title)+'</h3><p>'+esc(w.text)+' '+refs(w.src)+'</p></div>').join('')}</section>
     <section class="report-section"><h2>Deployment and licensing</h2>${data.notes.map(n=>'<div class="report-block"><h3>'+esc(n.title)+'</h3><p>'+esc(n.text)+'</p><p>'+esc(n.details)+' '+refs(n.src)+'</p></div>').join('')}</section>
     <section class="report-section" id="edition-report-history">${reportHistory()}</section>
-    <section class="report-section report-references"><h2>Public sources</h2><p>Review dates belong to this evidence set. Conflicting or incomplete claims remain qualified. Links are clickable in PDF exports that preserve hyperlinks.</p><ol>${refKeys.map(key=>'<li id="report-ref-'+esc(key)+'"><strong>'+esc(data.sources[key].t)+'</strong> · Checked '+esc(data.sources[key].reviewed)+'<br><a href="'+esc(data.sources[key].u)+'">'+esc(data.sources[key].u)+'</a></li>').join('')}</ol></section>
+    <section class="report-section report-references"><h2>Public sources</h2><p>Review dates belong to this evidence set. Conflicting or incomplete claims remain qualified. Links are clickable in PDF exports that preserve hyperlinks.</p><ol>${refKeys.map(key=>'<li id="report-ref-'+esc(key)+'"><strong>'+esc(data.sources[key].t)+'</strong> · Checked '+esc(sourceCheckDate(data.sources[key]))+'<br><a href="'+esc(data.sources[key].u)+'">'+esc(data.sources[key].u)+'</a></li>').join('')}</ol></section>
   </article>`; }
   document.title = 'Version Compass | ES editions comparison';
   const agentNote = document.querySelector('.agent-note'); if (agentNote) agentNote.hidden = true;
@@ -95,7 +100,7 @@
       <section class="edition-detail-section" id="edition-workflows"><p class="kicker">03 / PUT FEATURES IN CONTEXT</p><h2>How the capabilities fit the work</h2><p>Version Compass groups these capabilities to explain their roles. These groupings are editorial; use the comparison for edition and deployment scope.</p><div class="edition-note-grid">${data.workflows.map(w=>`<article><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p>${sources(w.src)}${jump(w.ids)}</article>`).join('')}</div></section>
       <section class="edition-detail-section" id="edition-deployment"><p class="kicker">04 / DEPLOYMENT & LICENSING</p><h2>The boundaries that matter</h2><div class="edition-note-grid">${data.notes.map(note => `<article id="note-${esc(note.id)}"><h3>${esc(note.title)}</h3><p>${esc(note.text)}</p><details><summary>Read the practical details</summary><p>${esc(note.details)}</p></details>${sources(note.src)}</article>`).join('')}</div></section>
       <section class="edition-history-section"><p class="kicker">05 / RELEASE HISTORY</p><h2 id="edition-history-title">How the editions evolved</h2><p>Release-specific edition highlights from the cited source—not complete entitlements, deployment coverage or a compatibility assessment. Earlier entries use the Cloud matrix. The ES 8.8 history uses its versioned release table and preserves the earlier Controlled Availability milestone. Selecting a release changes only this history panel.</p><label class="edition-history-control">History release<select id="edition-history">${Object.keys(data.history).map(v=>'<option value="'+v+'">ES '+v+'</option>').join('')}</select></label><div id="edition-timeline"></div><p class="edition-qualification">The 8.7 matrix grouping, the 8.8 release table and agent-specific sources have different scopes. The history preserves each cited statement instead of silently converting it into a broader entitlement.</p>${sources(['matrix','agentic','rn87','rn88'])}</section>
-      <details class="edition-provenance"><summary>Public sources and review scope</summary><p>Source checks apply to the edition snapshot above. The header links to the latest site release note; it does not imply every source was rechecked on that date. Unknown or conflicting entitlements remain unresolved.</p><ul>${Object.values(data.sources).map(s=>'<li><a href="'+esc(s.u)+'" target="_blank" rel="noopener noreferrer">'+esc(s.t)+'</a> · checked '+esc(s.reviewed)+'</li>').join('')}</ul></details>
+      <details class="edition-provenance"><summary>Public sources and review scope</summary><p>Source checks apply to the edition snapshot above. The header links to the latest site release note; it does not imply every source was rechecked on that date. Unknown or conflicting entitlements remain unresolved.</p><ul>${Object.values(data.sources).map(s=>'<li><a href="'+esc(s.u)+'" target="_blank" rel="noopener noreferrer">'+esc(s.t)+'</a> · checked '+esc(sourceCheckDate(s))+'</li>').join('')}</ul></details>
       <p class="edition-print-url"></p>
     </div>${report()}`;
   const query = document.getElementById('edition-search'), filter = document.getElementById('edition-filter'), release = document.getElementById('edition-history');
@@ -107,7 +112,15 @@
     data.capabilities.forEach(c=>{const match=(state.filter==='all'||state.filter==='essentials'&&['yes','part'].includes(c.ess.v)||state.filter==='premier'&&c.ess.v==='no'&&c.prem.v!=='no'||state.filter==='changed'&&['new','updated'].includes(c.tag)||state.filter==='review'&&c.ess.v==='review')&&JSON.stringify(c).toLowerCase().includes(state.query.toLowerCase());document.querySelector('[data-id="'+c.id+'"]').hidden=!match;if(match)count++;});
     document.getElementById('edition-count').textContent=count+' of '+data.capabilities.length+' capabilities';document.getElementById('edition-empty').hidden=count>0;syncUrl();
   }
-  function timeline() { document.getElementById('edition-report-history').innerHTML=reportHistory(); const entry=data.history[state.release];document.getElementById('edition-timeline').innerHTML='<h3>ES '+esc(state.release)+' · edition highlights</h3><div class="edition-cards">'+[['Essentials (also in Premier)',entry.e],['Premier column',entry.p]].map(([title,items])=>'<article><h3>'+title+'</h3><ul>'+items.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></article>').join('')+'</div>'+(entry.qualification?'<p class="edition-qualification">'+esc(entry.qualification)+'</p>':'');syncUrl(); }
+  function timeline() {
+    document.getElementById('edition-report-history').innerHTML = reportHistory();
+    const entry = data.history[state.release];
+    const cards = [['Essentials (also in Premier)', entry.e], ['Premier column', entry.p]];
+    const cardHtml = cards.map(([title, items]) => `<article><h3>${title}</h3><ul>${items.map(item => `<li>${esc(item)}</li>`).join('')}</ul></article>`).join('');
+    const qualification = entry.qualification ? `<p class="edition-qualification">${esc(entry.qualification)}</p>` : '';
+    document.getElementById('edition-timeline').innerHTML = `<h3>ES ${esc(state.release)} · edition highlights</h3><div class="edition-cards">${cardHtml}</div>${qualification}${sources(entry.src || ['matrix'])}`;
+    syncUrl();
+  }
   query.addEventListener('input',()=>{state.query=query.value.trim();apply();});filter.addEventListener('change',()=>{state.filter=filter.value;apply();});release.addEventListener('change',()=>{state.release=release.value;timeline();});
   document.getElementById('edition-copy').addEventListener('click',async()=>{const target='https://versioncompass.com'+url();const el=document.getElementById('edition-share-status');try{await navigator.clipboard.writeText(target);el.textContent='Comparison link copied.';}catch(_){el.textContent='Copy this link: '+target;}});
   function printEnvironment(){

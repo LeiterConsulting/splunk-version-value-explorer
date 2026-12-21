@@ -17,6 +17,14 @@ function coversRoute(cap, route) {
   return [...required].every(([key, value]) => selected.get(key) === value);
 }
 
+function coversExactReview(cap, route, proof) {
+  const source = cap.sources.find(source => source.id === proof.sourceId);
+  if (!source?.exactReview) return !route.exactReview;
+  const claims = cap.claimFamilies.filter(family => family.sourceIds.includes(source.id));
+  return route.id === source.exactReview.routeId && claims.length === 1 &&
+    proof.claimIds?.length === 1 && proof.claimIds[0] === claims[0].id;
+}
+
 function readerChecks(row) {
   return row.readerReview ? [row.readerReview, ...(row.additionalReaderReviews || [])] : [];
 }
@@ -25,7 +33,8 @@ function proofId(proof) {
   return createHash('sha256').update(JSON.stringify([fields.map(key => proof[key]), [...proof.claimIds].sort()])).digest('hex');
 }
 function validateProofScope(proof, row, cap, routes) {
-  if (!coversRoute(cap, routes.find(route => route.id === proof?.routeId))) {
+  const route = routes.find(route => route.id === proof?.routeId);
+  if (!coversRoute(cap, route) || !coversExactReview(cap, route, proof)) {
     throw Error('Missing or wrong reader report route: ' + cap.id);
   }
   if (!passage(proof.question) || !passage(proof.sourceSection) || !passage(proof.answer) ||
@@ -209,4 +218,4 @@ function inventory(root = process.cwd(), {readBytes = file => fs.readFileSync(pa
   });
   return {date, sections, proofs};
 }
-module.exports = {validateReader, readerChecks, proofId, inventory, coversRoute, reviewedOn, dayOf};
+module.exports = {validateReader, readerChecks, proofId, inventory, coversRoute, coversExactReview, reviewedOn, dayOf};

@@ -218,6 +218,8 @@ For a recovery run, search today's release note and dated independent source rev
 
 A replay that cannot obtain a native start can still hand off a cited reader correction. Bind its source and coverage files to the same registered task ID, actual editorial work start and source digest. Record it as an implementation review with no native start, scheduler ID, completion claim or delivery claim. The integrator reports the replay separately and still checks the other owners. Crediting a daily section requires a dated owner execution.
 
+For the ES 8.9 Essentials phishing email history correction, select prospective registry `1.5.5` explicitly for the existing independent Version Guidance Audit role. The scheduled registry stays at `1.5.4`. At `editions-history-es89`, use only `es-editions.history.8.9-essentials-phishing` with `rn89` and `matrix89`. A bound source audit must record the reviewer’s actual approval time and exact engineering base under `editorialAssessment`, and retain the successful direct HTTP 200 attempts for both articles under `sourceChecks["es-editions.history"]`. Bind each attempt to its exact URL, section, completion time, byte count and SHA-256, with zero redirects. Keep the broader `es-editions.history` row deferred and include only the scoped assessment and its reader checks. The narrow review does not activate the registry, qualify a native run or use the ITSI-only PR preview. Normal exact-main release qualification and public reader checks still apply.
+
 For an ITSI-only correction, base the scoped assessment change on the combined
 carrier and reader code. Include the accepted ITSI projection and digest, an
 editorial coverage receipt from the registered Release or independent Guidance

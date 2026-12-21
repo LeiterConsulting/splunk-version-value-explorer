@@ -3,9 +3,9 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const {createHash} = require('node:crypto');
 const native = require('./native-issue-feed.cjs');
-const {validateReader, coversRoute, dayOf} = require('./reader-review.cjs');
+const {validateReader, readerChecks, coversRoute, dayOf} = require('./reader-review.cjs');
 const {ownerReaderTimes} = require('./owner-reader-evidence.cjs');
-const { sameAttemptStart } = require('./task-runtime.cjs');
+const { sameAttemptStart, compareInstants } = require('./task-runtime.cjs');
 const statuses = ['changed', 'assessed-no-change', 'deferred', 'blocked', 'failed', 'out-of-scope'];
 const successful = new Set(statuses.slice(0, 2));
 const clocks = ['discoveredAt', 'retrievedAt', 'assessedAt', 'publishedAt', 'liveVerifiedAt'];
@@ -78,6 +78,12 @@ function validateRegistry(registry, root = process.cwd(), historical = false) {
       assert(text(s.section), 'Missing public source section: ' + s.id);
       const url = new URL(s.url);
       assert(url.protocol === 'https:' && !url.username && !url.password && registry.publicSourceHosts.includes(url.hostname), 'Non-public source: ' + s.id);
+      if (s.exactReview && !historical) {
+        const route = readerRoutes?.find(route => route.id === s.exactReview.routeId);
+        assert(coversRoute(c, route) && route.exactReview === true && route.sourceReadback?.urls?.includes(s.url) &&
+          c.claimFamilies?.filter(family => family.sourceIds.includes(s.id)).length === 1,
+        'Exact source needs one mapped claim and citation on its registered route: ' + s.id);
+      }
     }
     assert(Array.isArray(c.claimFamilies) && strings(c.claimFamilies.map(f => f.id)), 'Missing assessed claim families: ' + c.id);
     for (const f of c.claimFamilies) {
@@ -238,6 +244,52 @@ function editorialReplay(run, audit) {
     execution.workStartedAt === source.workStartedAt && Date.parse(execution.workStartedAt) <= Date.parse(run.recordedAt) &&
     [execution, source].every(row => row.startedAt == null && row.schedulerRunId == null && row.completedAt == null);
 }
+
+function validateProspectiveEditorialReview(run, registry, audits, root = process.cwd()) {
+  validateRegistry(registry, root);
+  const scoped = registry.capabilities.filter(cap => cap.sources.some(source => source.exactReview));
+  const [cap] = scoped;
+  const [audit] = audits;
+  assert(run.registryVersion === registry.registryVersion && scoped.length === 1 && audits.length === 1 && editorialReplay(run,audit) &&
+    cap.independentVerification.includes(run.watchId), 'Prospective registry requires one registered independent editorial review');
+  const sources = cap.sources.filter(source => source.exactReview);
+  const families = cap.claimFamilies.filter(family => family.sourceIds.some(id => sources.some(source => source.id === id)));
+  const [family] = families;
+  const row = run.coverage.find(row => row.capabilityId === cap.id);
+  const [assessment] = row?.assessments || [];
+  const approval = audit.editorialAssessment;
+  assert(registry.activation === 'pending-first-executions' && families.length === 1 &&
+    family.sourceIds.length === sources.length && row?.disposition === 'deferred' && row.assessments.length === 1 &&
+    assessment.claimId === family.id && assessment.outcome === 'changed' && approval?.disposition === 'approved' &&
+    timestamp(approval.assessedAt) && compareInstants(approval.assessedAt,assessment.assessedAt) === 0 &&
+    compareInstants(row.assessedAt,assessment.assessedAt) === 0 &&
+    compareInstants(assessment.assessedAt,run.execution.workStartedAt) >= 0 &&
+    run.coverage.every(other => other === row || (!successful.has(other.disposition) && !other.assessments.length &&
+      !other.readerReview && !other.additionalReaderReviews?.length)), 'Prospective registry requires approval of exactly one changed claim');
+  const file = 'content/datasets/' + family.dataset + '.json';
+  assert(/^[a-f0-9]{40}$/.test(approval.engineeringBase || '') &&
+    execFileSync('git',['merge-base',approval.engineeringBase,'HEAD'],{cwd:root,encoding:'utf8'}).trim() === approval.engineeringBase &&
+    execFileSync('git',['show',approval.engineeringBase + ':' + file],{cwd:root}).equals(fs.readFileSync(path.join(root,file))),
+  'Editorial approval must bind the exact engineering dataset');
+  const checks = audit.sourceChecks?.[cap.id];
+  assert(Array.isArray(checks) && checks.length === sources.length && sources.every(source => {
+    const matching = checks.filter(check => check.id === source.id);
+    const [check] = matching;
+    const retrieval = row.retrievals.find(retrieval => retrieval.sourceId === source.id);
+    return matching.length === 1 && check.url === source.url && check.section === source.section && check.outcome === 'retrieved' &&
+      retrieval?.outcome === 'retrieved' && (check.attempts || []).some(attempt =>
+        attempt.httpStatus === 200 && attempt.finalUrl === source.url && attempt.redirects === 0 &&
+        !attempt.error && /^[a-f0-9]{64}$/.test(attempt.sha256 || '') && Number.isSafeInteger(attempt.bytes) && attempt.bytes > 0 &&
+        timestamp(attempt.completedAt) && compareInstants(attempt.completedAt,retrieval.retrievedAt) === 0 &&
+        compareInstants(attempt.completedAt,assessment.assessedAt) <= 0 &&
+        Date.parse(run.recordedAt) - Date.parse(attempt.completedAt) <= cap.freshness.sourceCheckDays * 86400000);
+  }), 'Prospective review requires fresh evidence from every exact source without redirects');
+  validateReader(row,cap,{...run,execution:{startedAt:run.execution.workStartedAt}},
+    read(root,'tools/export-verification/routes.json'),Date.parse(run.recordedAt));
+  assert(sources.every(source => readerChecks(row).some(proof => proof.sourceId === source.id)),
+    'Prospective review requires reader proof for every exact source');
+}
+
 function validateTaskOwner(run, root = process.cwd(), ledger) {
   if (run.execution?.taskId == null || (run.kind !== 'saved-task-execution' && !run.execution.workStartedAt)) return;
   const amendments = ledger || read(root, 'content/automation-amendments.json');
@@ -312,6 +364,15 @@ function check(root = process.cwd()) {
             run.execution.schedulerRunId === audit.execution.schedulerRunId && sameAttemptStart(run.execution.startedAt,audit.execution.startedAt)) boundAttempt = true;
       }
     }
+    const contract = resolveRegistry(run.registryVersion, registry, root);
+    if (contract.capabilities.some(cap => cap.sources.some(source => source.exactReview))) {
+      const audits = (run.auditBindings || []).map(binding => {
+        const audit = read(root, binding.file);
+        assert(audit.automationCoverage?.runFile === file, 'Prospective editorial audit does not bind its coverage receipt');
+        return audit;
+      });
+      validateProspectiveEditorialReview(run, contract, audits, root);
+    }
     return { file, ...result, boundAttempt, ownerReaderTimes:boundAttempt ? ownerReaderTimes(root,run,registry,readerArtifacts) : {} };
   });
   assert(new Set(results.map(row => row.runId)).size === results.length, 'Duplicate public coverage run ID across receipt files');
@@ -358,4 +419,4 @@ function check(root = process.cwd()) {
   }
   return { registryVersion: registry.registryVersion, activation: registry.activation, runs: results };
 }
-module.exports = { receiptPaths, preserveReceiptIdentity, bindSchedulerAttempt, editorialReplay, statuses, clocks, pointer, mappedSource, reviewDigest, resolveRegistry, registryForDay, validateRegistry, validateRun, validateAmendments, validateBoundExecution, validateTaskOwner, check };
+module.exports = { receiptPaths, preserveReceiptIdentity, bindSchedulerAttempt, editorialReplay, statuses, clocks, pointer, mappedSource, reviewDigest, resolveRegistry, registryForDay, validateRegistry, validateRun, validateAmendments, validateBoundExecution, validateProspectiveEditorialReview, validateTaskOwner, check };
