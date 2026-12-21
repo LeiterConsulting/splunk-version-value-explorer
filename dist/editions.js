@@ -107,7 +107,15 @@
     data.capabilities.forEach(c=>{const match=(state.filter==='all'||state.filter==='essentials'&&['yes','part'].includes(c.ess.v)||state.filter==='premier'&&c.ess.v==='no'&&c.prem.v!=='no'||state.filter==='changed'&&['new','updated'].includes(c.tag)||state.filter==='review'&&c.ess.v==='review')&&JSON.stringify(c).toLowerCase().includes(state.query.toLowerCase());document.querySelector('[data-id="'+c.id+'"]').hidden=!match;if(match)count++;});
     document.getElementById('edition-count').textContent=count+' of '+data.capabilities.length+' capabilities';document.getElementById('edition-empty').hidden=count>0;syncUrl();
   }
-  function timeline() { document.getElementById('edition-report-history').innerHTML=reportHistory(); const entry=data.history[state.release];document.getElementById('edition-timeline').innerHTML='<h3>ES '+esc(state.release)+' · edition highlights</h3><div class="edition-cards">'+[['Essentials (also in Premier)',entry.e],['Premier column',entry.p]].map(([title,items])=>'<article><h3>'+title+'</h3><ul>'+items.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></article>').join('')+'</div>'+(entry.qualification?'<p class="edition-qualification">'+esc(entry.qualification)+'</p>':'');syncUrl(); }
+  function timeline() {
+    document.getElementById('edition-report-history').innerHTML = reportHistory();
+    const entry = data.history[state.release];
+    const cards = [['Essentials (also in Premier)', entry.e], ['Premier column', entry.p]];
+    const cardHtml = cards.map(([title, items]) => `<article><h3>${title}</h3><ul>${items.map(item => `<li>${esc(item)}</li>`).join('')}</ul></article>`).join('');
+    const qualification = entry.qualification ? `<p class="edition-qualification">${esc(entry.qualification)}</p>` : '';
+    document.getElementById('edition-timeline').innerHTML = `<h3>ES ${esc(state.release)} · edition highlights</h3><div class="edition-cards">${cardHtml}</div>${qualification}${sources(entry.src || ['matrix'])}`;
+    syncUrl();
+  }
   query.addEventListener('input',()=>{state.query=query.value.trim();apply();});filter.addEventListener('change',()=>{state.filter=filter.value;apply();});release.addEventListener('change',()=>{state.release=release.value;timeline();});
   document.getElementById('edition-copy').addEventListener('click',async()=>{const target='https://versioncompass.com'+url();const el=document.getElementById('edition-share-status');try{await navigator.clipboard.writeText(target);el.textContent='Comparison link copied.';}catch(_){el.textContent='Copy this link: '+target;}});
   function printEnvironment(){

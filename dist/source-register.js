@@ -6001,6 +6001,64 @@ window.VersionCompassSources = {
       ]
     },
     {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+      "title": "ES 8.9 release notes",
+      "areas": [
+        "ES editions"
+      ],
+      "references": [
+        "editions.sources.rn89.u",
+        "editions: editions.history.8.9"
+      ],
+      "reviews": [
+        "2026-12-21"
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-21",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-20",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-20",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/splunk-enterprise-security-editions-cloud-capability-matrix",
+      "title": "ES 8.9 Editions Cloud Capability Matrix",
+      "areas": [
+        "ES editions"
+      ],
+      "references": [
+        "editions.sources.matrix89.u",
+        "editions: editions.history.8.9"
+      ],
+      "reviews": [
+        "2026-12-21"
+      ],
+      "usage": "In use",
+      "reviewed": "2026-12-21",
+      "status": "Reviewed",
+      "firstRecorded": "2026-12-20",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-20",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
       "url": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.6/introduction/licensing-for-splunk-enterprise-security",
       "title": "ES licensing and trials (8.6 documentation)",
       "areas": [
