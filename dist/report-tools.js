@@ -12,7 +12,7 @@ function decorate(html,sourceUrls,options={}){
  const relevant=(window.VersionCompassSources?.sources||[]).filter(r=>sourceUrls?sourceUrls.includes(r.url):html.includes(esc(r.url)));
  const dataset=window.VersionCompassContent;
  const provenance=dataset?.revision?' Dataset '+esc(dataset.revision)+' · Rules '+esc(dataset.engineRevision||'Not recorded')+' · Delivery '+esc(dataset.status)+'.':'';
- const rows=relevant.map(r=>'<li><a href="'+esc(r.url)+'">'+esc(r.title)+'</a> · Last verified '+esc(r.reviewed||'not recorded')+' · '+esc(r.status)+(r.verificationScope?' · '+esc(r.verificationScope):'')+'</li>');
+ const rows=relevant.map(r=>'<li><a href="'+esc(r.url)+'">'+esc(r.title)+'</a> · Last verified '+esc(r.reviewedLabel||r.reviewed||'not recorded')+' · '+esc(r.status)+(r.verificationScope?' · '+esc(r.verificationScope):'')+'</li>');
  const heading='<h2>Verification dates for cited sources</h2><p>Dates apply only to recorded verification scope, not every dependent claim.</p>';
  // Prep11 opts in: WebKit ignores break-after avoidance, so keep the heading,
  // qualification and first actual source together in a normal block.
