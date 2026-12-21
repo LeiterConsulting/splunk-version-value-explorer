@@ -170,6 +170,30 @@
     "invalid": true
   },
   {
+    "id": "es-89-investigation-retention",
+    "query": "product=es&platform=enterprise&host=10.6&from=8.8&to=8.9",
+    "exactReview": true,
+    "sourceReadback": {
+      "phrases": [
+        "Release comparison only",
+        "ES 8.8.0 ships with the global KV Store retention input for investigations enabled.",
+        "ES 8.9.0 ships with that global input disabled.",
+        "With retention enabled and the default 90-day age limit, closed investigations in the default Analyst Queue become eligible for archiving after 90 days without an update.",
+        "A team queue can have a different period.",
+        "Archiving moves eligible records out of the active KV Store and Mission Control queue into kvcollection_retention_archive.",
+        "That index has its own retention settings.",
+        "Check the effective investigation retention input and each team queue override before and after the change.",
+        "The 8.9 upgrade guide gives broader 90-day wording in its version-specific notes"
+      ],
+      "urls": [
+        "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/investigations/review-retention-policy-for-investigations-in-splunk-enterprise-security",
+        "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.9/investigations/review-retention-policy-for-investigations-in-splunk-enterprise-security",
+        "https://help.splunk.com/en/splunk-enterprise-security-8/install/8.9/upgrading/upgrade-splunk-enterprise-security",
+        "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security"
+      ]
+    }
+  },
+  {
     "id": "itsi",
     "query": "product=itsi&platform=enterprise&host=10.4&from=4.20&to=5.0"
   },

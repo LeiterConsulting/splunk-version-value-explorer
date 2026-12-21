@@ -86,7 +86,8 @@ Object.assign(window.SPLUNK_DATA, {
         "8.5",
         "8.6",
         "8.7",
-        "8.8"
+        "8.8",
+        "8.9"
       ],
       "compatibilitySource": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
       "cloudServiceSource": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details",
@@ -677,6 +678,35 @@ Object.assign(window.SPLUNK_DATA, {
               "Validate",
               "https://help.splunk.com/en/splunk-enterprise-security-8/install/8.8/upgrading/upgrade-splunk-enterprise-security",
               true
+            ]
+          ]
+        },
+        "8.9": {
+          "date": "December 14, 2026 · General Availability",
+          "source": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+          "comparisonOnly": true,
+          "features": [],
+          "technicalChanges": [
+            {
+              "component": "ES investigation retention",
+              "domain": "Data & storage",
+              "changeType": "Shipped default changed",
+              "actionLevel": "Review",
+              "from": "ES 8.8.0 ships with the global KV Store retention input for investigations enabled.",
+              "to": "ES 8.9.0 ships with that global input disabled.",
+              "implication": "With retention enabled and the default 90-day age limit, closed investigations in the default Analyst Queue become eligible for archiving after 90 days without an update. A team queue can have a different period. Archiving moves eligible records out of the active KV Store and Mission Control queue into kvcollection_retention_archive. That index has its own retention settings.",
+              "action": "Check the effective investigation retention input and each team queue override before and after the change. On a self-managed deployment, check missioncontrol.investigations under KV Store Collection Retention in Splunk Web. For a managed Cloud deployment, confirm the effective settings and maintenance plan with Splunk.",
+              "source": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.9/investigations/review-retention-policy-for-investigations-in-splunk-enterprise-security",
+              "supportingSource": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/investigations/review-retention-policy-for-investigations-in-splunk-enterprise-security"
+            }
+          ],
+          "requirements": [
+            [
+              "Review investigation retention before upgrading",
+              "The 8.9 upgrade guide gives broader 90-day wording in its version-specific notes and separately calls out the disabled 8.9.0 default in its pre-upgrade guidance. Use the versioned retention policy and your effective settings to determine which investigations are eligible and how long archives are retained.",
+              "Review",
+              "https://help.splunk.com/en/splunk-enterprise-security-8/install/8.9/upgrading/upgrade-splunk-enterprise-security",
+              false
             ]
           ]
         }

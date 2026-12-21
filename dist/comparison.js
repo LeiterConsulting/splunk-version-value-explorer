@@ -105,6 +105,17 @@
       };
     }
 
+    if (track.releasesData[state.to]?.comparisonOnly) {
+      const managed = state.platform === "cloud";
+      return {
+        status: "warning", icon: "!", title: "Release comparison only",
+        detail: managed
+          ? "Confirm the exact managed pairing, stack availability, and rollout with Splunk."
+          : "Verify the exact ES and Splunk Enterprise maintenance releases, host pairing, and supported upgrade sequence before scheduling a change.",
+        source: managed ? track.cloudServiceSource : track.compatibilitySource
+      };
+    }
+
     if (state.platform === "cloud") {
       const cloudCurrent = track.cloudCurrent;
       const hostMajor = state.host.split(".").slice(0, 2).join(".");

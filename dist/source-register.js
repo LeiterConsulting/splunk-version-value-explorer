@@ -5116,6 +5116,32 @@ window.VersionCompassSources = {
       ]
     },
     {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/investigations/review-retention-policy-for-investigations-in-splunk-enterprise-security",
+      "title": "review retention policy for investigations in splunk enterprise security",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.productTracks.es.releasesData.8.9.technicalChanges.0.supportingSource"
+      ],
+      "reviews": [],
+      "usage": "In use",
+      "reviewed": null,
+      "status": "Review date unknown",
+      "firstRecorded": "2026-12-20",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-20",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
       "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/threat-intelligence/add-new-threat-intelligence-sources-in-splunk-enterprise-security",
       "title": "ES 8.8 native threat intelligence feed guide",
       "areas": [
@@ -5141,6 +5167,32 @@ window.VersionCompassSources = {
       "events": [
         {
           "date": "2026-11-11",
+          "event": "First recorded in source register; earlier usage date not established"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.9/investigations/review-retention-policy-for-investigations-in-splunk-enterprise-security",
+      "title": "review retention policy for investigations in splunk enterprise security",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.productTracks.es.releasesData.8.9.technicalChanges.0.source"
+      ],
+      "reviews": [],
+      "usage": "In use",
+      "reviewed": null,
+      "status": "Review date unknown",
+      "firstRecorded": "2026-12-20",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-20",
           "event": "First recorded in source register; earlier usage date not established"
         }
       ]
@@ -5304,6 +5356,32 @@ window.VersionCompassSources = {
         {
           "date": "2026-11-13",
           "event": "Review status updated: Reviewed · 2026-11-13"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/install/8.9/upgrading/upgrade-splunk-enterprise-security",
+      "title": "upgrade splunk enterprise security",
+      "areas": [
+        "Release guide"
+      ],
+      "references": [
+        "release.productTracks.es.releasesData.8.9.requirements.0.3"
+      ],
+      "reviews": [],
+      "usage": "In use",
+      "reviewed": null,
+      "status": "Review date unknown",
+      "firstRecorded": "2026-12-20",
+      "firstUsed": null,
+      "outdatedAsOf": null,
+      "reason": "",
+      "section": "",
+      "verificationScope": "",
+      "events": [
+        {
+          "date": "2026-12-20",
+          "event": "First recorded in source register; earlier usage date not established"
         }
       ]
     },
@@ -6002,11 +6080,13 @@ window.VersionCompassSources = {
     },
     {
       "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
-      "title": "ES 8.9 release notes",
+      "title": "release notes for splunk enterprise security",
       "areas": [
+        "Release guide",
         "ES editions"
       ],
       "references": [
+        "release.productTracks.es.releasesData.8.9.source",
         "editions.sources.rn89.u",
         "editions: editions.history.8.9"
       ],
