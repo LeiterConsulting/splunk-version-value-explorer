@@ -92,9 +92,10 @@ export async function checkReaderReport(browser, host, route, proofs, directory,
     return [proof,...extra.map(sourceUrl => ({...proof,sourceUrl}))];
   });
   mark('browser-context');
-  const context = await browser.newContext(readerOptions.readerContext);
-  const offline = await browser.newContext(readerOptions.reopenContext);
+  let context,offline,readerFailed = false;
   try {
+    context = await browser.newContext(readerOptions.readerContext);
+    offline = await browser.newContext(readerOptions.reopenContext);
     const page = await context.newPage();
     if (decision) observeReaderNetwork(page,host,decision);
     mark('browser-navigation');
@@ -150,8 +151,22 @@ export async function checkReaderReport(browser, host, route, proofs, directory,
     const sha256 = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
     return {checkedAt:new Date().toISOString(), readerPublication, htmlSha256:sha256(html), pdfSha256:sha256(pdf),
       ...(paused ? {scopeOutcome:'verified-pause',sourceReviewCredit:false,receipt:pause.receipt} : {})};
+  } catch (error) {
+    readerFailed = true;
+    throw error;
   } finally {
-    await context.close();
-    await offline.close();
+    const cleanupFailures = [];
+    for (const [resource,opened] of [['reader-context',context],['offline-context',offline]]) {
+      try { await opened?.close(); }
+      catch { cleanupFailures.push(resource); }
+    }
+    if (cleanupFailures.length) {
+      if (decision) decision.cleanupFailures = cleanupFailures;
+      // Keep an earlier reader failure and hold completed proofs if cleanup alone failed.
+      if (!readerFailed) {
+        mark('reader-cleanup');
+        throw Error('Could not close reader contexts');
+      }
+    }
   }
 }

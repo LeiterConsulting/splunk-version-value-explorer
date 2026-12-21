@@ -107,12 +107,9 @@ async function checkOrigin(target, inputs, expected = manifest) {
     if (!groups.has(route)) groups.set(route,[]);
     groups.get(route).push({...proof,registryVersion,sourceUrl:source.url});
   }
-  let stage = 'manifest-before',browser,directory;
+  let stage = 'manifest-before',browser,directory,report;
   const checks = [];
-  const finished = report => {
-    decision.completedAt = new Date().toISOString();
-    return {...report,checkedAt:decision.completedAt,decision};
-  };
+  const failedAt = stage => ({origin:target,status:'failed',error:`Owner reader stopped at ${stage}`,checks:[]});
   try {
     const before = await checkManifest('before');
     if (expected) assert.deepEqual(before, expected, 'Origin must serve the selected checkout');
@@ -152,7 +149,9 @@ async function checkOrigin(target, inputs, expected = manifest) {
         } else if (navigation?.scope === 'origin') {
           originFailure = {...navigation,firstFailedRouteId:route.id};
         }
-        if (navigation || originFailure) result.navigationFailure = {...(navigation ?? originFailure),attempted:true};
+        if (navigation || originFailure && !routeDecision.cleanupFailures) {
+          result.navigationFailure = {...(navigation ?? originFailure),attempted:true};
+        }
         if (result.navigationFailure) Object.assign(routeDecision,result.navigationFailure);
         else if (error?.name === 'TimeoutError') routeDecision.outcome = 'timeout';
         result.error = `Reader check failed at ${routeDecision.stage}`;
@@ -176,7 +175,7 @@ async function checkOrigin(target, inputs, expected = manifest) {
     const after = await checkManifest('after');
     decision.manifest.stable = isDeepStrictEqual(before,after);
     assert.deepEqual(after, before, 'Publication changed during verification');
-    const report = {origin:target,revision:before.revision,digest:before.digest,checks};
+    report = {origin:target,revision:before.revision,digest:before.digest,checks};
     stage = 'host-policy';
     if (target === apex && status !== null) {
       const binding = ownerBinding(before,attempt);
@@ -184,13 +183,24 @@ async function checkOrigin(target, inputs, expected = manifest) {
       if (!matchesRedirect(report.redirectEvidence,'owner',binding,status,collectionStart,Date.now())) process.exitCode=1;
     }
     if (hosts.includes(target)) assert.equal(redirectStatusAt(Date.now()),status,'Host policy changed during verification');
-    return finished(report);
   } catch {
     process.exitCode = 1;
     decision.failureStage = stage;
-    return finished({origin:target,status:'failed',error:`Owner reader stopped at ${stage}`,checks:[]});
+    report = failedAt(stage);
   } finally {
+    const cleanupFailures = [];
     try { await browser?.close(); }
-    finally { if (directory) fs.rmSync(directory,{recursive:true,force:true}); }
+    catch { cleanupFailures.push('browser'); }
+    try { if (directory) fs.rmSync(directory,{recursive:true,force:true}); }
+    catch { cleanupFailures.push('temporary-reports'); }
+    if (cleanupFailures.length) {
+      process.exitCode = 1;
+      decision.cleanupFailures = cleanupFailures;
+      // A held origin keeps its decision, without any proofs a consumer could credit.
+      decision.failureStage ??= 'reader-cleanup';
+      report = failedAt(decision.failureStage);
+    }
   }
+  decision.completedAt = new Date().toISOString();
+  return {...report,checkedAt:decision.completedAt,decision};
 }
