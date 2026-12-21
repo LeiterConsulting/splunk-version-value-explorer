@@ -1,0 +1,39 @@
+name: VersionCompass retained ZIP two-worker rehearsal
+on:
+  push:
+    branches: [shadow/versioncompass-retained-replay-v1]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read:
+    if: github.repository == 'LeiterConsulting/splunk-version-value-explorer' && github.repository_id == '1366223729' && github.ref == 'refs/heads/shadow/versioncompass-retained-replay-v1' && github.event_name == 'push' && github.event.created == true && github.event.deleted == false && github.event.forced == false && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      receipt: ${{ steps.replay.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Hash retained original and emit receipt
+        id: replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -IB retained-replay.py read
+  reread:
+    if: github.repository == 'LeiterConsulting/splunk-version-value-explorer' && github.repository_id == '1366223729' && github.ref == 'refs/heads/shadow/versioncompass-retained-replay-v1' && github.event_name == 'push' && github.event.created == true && github.event.deleted == false && github.event.forced == false && github.run_attempt == '1'
+    needs: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Independently verify retained original and receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FIRST_RECEIPT: ${{ needs.read.outputs.receipt }}
+        run: python3 -IB retained-replay.py reread
