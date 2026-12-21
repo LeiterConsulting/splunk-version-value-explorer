@@ -344,6 +344,46 @@ test('Enterprise Security 8.8 GA preserves feature access and exact matrix scope
   }
 });
 
+test('ES 8.8 to 8.9 compares investigation retention without qualifying an upgrade', async () => {
+  const selection = { product: 'es', platform: 'enterprise', host: '10.6', from: '8.8', to: '8.9' };
+  const rt = await runtime({ selection });
+  assert.deepEqual(plain(rt.window.VersionCompassPage.getSelection()), { ...selection, category: 'All', environment: {}, environmentErrors: [] });
+  assert.equal(rt.elements.get('print-report').disabled, false);
+
+  const result = rt.run('compare_routes', { routes: [selection, { ...selection, platform: 'cloud', host: '10.7' }] });
+  assert.equal(result.ok, true);
+  for (const report of result.reports) {
+    assert.equal(report.path.status, 'planning_milestones');
+    assert.deepEqual(report.path.nodes, ['8.8', '8.9']);
+    assert.equal(report.compatibility.status, 'warning');
+    assert.equal(report.compatibility.title, 'Release comparison only');
+    assert.equal(report.compatibility.actionUrl, undefined);
+    assert.equal(report.features.length, 0);
+    const [retention] = report.technicalChanges;
+    assert.equal(report.technicalChanges.length, 1);
+    assert.match(retention.from, /8\.8\.0 ships .* enabled/);
+    assert.match(retention.to, /8\.9\.0 ships .* disabled/);
+    assert.match(retention.implication, /retention enabled .* closed investigations .* 90 days without an update/);
+    assert.match(retention.implication, /team queue can have a different period/);
+    assert.match(retention.implication, /kvcollection_retention_archive\. That index has its own retention settings/);
+    assert.match(retention.action, /effective investigation retention input and each team queue override before and after/);
+    assert.match(retention.source, /\/administer\/8\.9\/investigations\//);
+    assert.match(retention.supportingSource, /\/administer\/8\.8\/investigations\//);
+    assert.equal(retention.verified, undefined);
+    const manual = report.readiness.find(row => row.title === 'Review investigation retention before upgrading');
+    assert.match(manual.detail, /broader 90-day wording .* disabled 8\.9\.0 default/);
+    assert.match(manual.source, /\/install\/8\.9\/upgrading\//);
+  }
+  assert.match(result.reports[1].compatibility.detail, /Confirm the exact managed pairing, stack availability, and rollout/);
+
+  const prior = rt.run('compare_routes', { routes: [{ ...selection, host: '10.4', from: '8.7', to: '8.8' }] }).reports[0];
+  assert.equal(prior.compatibility.status, 'ok');
+  assert(!prior.technicalChanges.some(row => row.component === 'ES investigation retention'));
+  for (const invalid of [{ ...selection, to: '8.9.0' }, { ...selection, host: '10.6.1.1' }]) {
+    assert.equal(rt.run('compare_routes', { routes: [invalid] }).ok, false);
+  }
+});
+
 test('September Observability additions preserve SaaS, private-runner, and Cloud-route boundaries', async () => {
   const rt = await runtime();
   const selection = { product: 'observability', platform: 'cloud', host: '10.5.2605', from: 'Jul 2026', to: 'Sep 2026' };
