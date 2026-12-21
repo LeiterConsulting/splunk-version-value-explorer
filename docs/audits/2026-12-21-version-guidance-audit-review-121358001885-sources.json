@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "watchId": "version-guidance-audit",
+  "kind": "saved-task-execution",
+  "date": "2026-12-21",
+  "registryVersion": "1.5.4",
+  "execution": {
+    "taskId": "6aa953b3525c81918e61d1584274573e",
+    "schedulerRunId": "cb1fc2e2-f310-8328-b872-7574ba04744b",
+    "scheduledFor": "2026-12-21T11:15:00Z",
+    "startedAt": "2026-12-21T12:13:58.001885Z",
+    "completedAt": null
+  },
+  "base": "cf95e8ba8e2d516f26f92d08f4dc75ddfe407f6c",
+  "outcome": "partial",
+  "claimedComplete": false,
+  "priorResultAccepted": false,
+  "priorResultRunId": "df48b2a1-ca40-8322-b8f8-19f661253f94",
+  "inventoryFile": "docs/audits/2026-12-21-version-guidance-audit-review-121358001885-inventory.json",
+  "sourceChecks": {
+    "advisor.itsi-versions": [
+      {
+        "id": "aiSaiaAbout",
+        "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant",
+        "section": "Requirements; ITSI subagent; where assistant runs",
+        "outcome": "retrieved",
+        "attempts": [
+          {
+            "method": "official-indexed-article-body",
+            "startedAt": "2026-12-21T12:18:17Z",
+            "completedAt": "2026-12-21T12:18:17Z",
+            "qualification": "Fresh body observation from the public retrieval tool. Separate direct HTTPS denials are preserved in inventory. No raw origin-byte digest is asserted for indexed text."
+          }
+        ]
+      },
+      {
+        "id": "aiSaiaInstall",
+        "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+        "section": "FedRAMP deployments; supported regions; version compatibility",
+        "outcome": "retrieved",
+        "attempts": [
+          {
+            "method": "official-indexed-article-body",
+            "startedAt": "2026-12-21T12:18:17Z",
+            "completedAt": "2026-12-21T12:18:17Z",
+            "qualification": "Fresh body observation from the public retrieval tool. Separate direct HTTPS denials are preserved in inventory. No raw origin-byte digest is asserted for indexed text."
+          }
+        ]
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "capabilityId": "advisor.itsi-versions",
+      "claimId": "ai-itsi-subagent",
+      "assessedAt": "2026-12-21T12:22:35.178Z",
+      "scope": "Built-in subagent documented minima and qualification only",
+      "conclusion": "The 2.3.6 and supplemental 2.4.0 ITSI subagent sections retain ITSI 5.0.0+, SAIA 2.2.0+ and MCP Server 1.2.1+. Installer context does not establish tenant eligibility or subagent rollout. Direct-client registration has separate ITSI 5.0.1+/MCP 1.3.0+ requirements; it does not replace the subagent minima.",
+      "canonicalOutcome": "assessed-no-change",
+      "readerOutcome": "Local scoped check passed; public origin navigation failed. Whole section remains deferred.",
+      "sourceUrls": [
+        "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant",
+        "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+        "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/about-splunk-ai-assistant/about-splunk-ai-assistant",
+        "https://help.splunk.com/en/splunk-it-service-intelligence/splunk-it-service-intelligence/administer/5.0/use-it-service-intelligence-with-splunk-mcp-server/configure-and-validate-itsi-mcp-tools"
+      ]
+    },
+    {
+      "capabilityId": "release-guide.es",
+      "assessedAt": "2026-12-21T12:22:35.178Z",
+      "scope": "New ES 8.8.0 versus 8.9.0 investigation retention comparison only",
+      "conclusion": "Versioned policies and 8.9 release note support enabled shipped input for 8.8.0 versus disabled 8.9.0. Effective settings and team overrides remain distinct. Enabled default 90-day policy governs closed default-queue records after 90 days without an update; archive index lifecycle is separate. Upgrade manual retains broader all-investigations wording plus a specific 8.9.0 caveat. Current canonical comparison preserves these qualifications.",
+      "canonicalOutcome": "bounded-no-change",
+      "remaining": "Exact supported upgrade hops, host pairing, managed rollout, effective tenant settings and all registered ES claim families are not established.",
+      "sourceUrls": [
+        "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/investigations/review-retention-policy-for-investigations-in-splunk-enterprise-security",
+        "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.9/investigations/review-retention-policy-for-investigations-in-splunk-enterprise-security",
+        "https://help.splunk.com/en/splunk-enterprise-security-8/install/8.9/upgrading/upgrade-splunk-enterprise-security",
+        "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security"
+      ],
+      "method": "Official indexed article bodies independently read this occurrence; index retrieval start/completion were not captured, so those clocks remain null.",
+      "indexedRetrievedAt": null
+    },
+    {
+      "capabilityId": "es-editions.history",
+      "assessedAt": "2026-12-21T12:22:35.178Z",
+      "scope": "New ES 8.9 Essentials phishing analysis entry only",
+      "conclusion": "The 8.9 release note describes Essentials phishing analysis on Cloud, up to 300 samples/day, excluding on-premises and FedRAMP. The Cloud edition matrix includes Automated Threat Analysis under Essentials, included in Premier. Do not extend the Essentials-specific limit to Premier or infer tenant entitlement.",
+      "canonicalOutcome": "bounded-no-change",
+      "remaining": "Earlier release history and every registered entitlement family remain unassessed.",
+      "method": "Official indexed 8.9 release note and Cloud edition matrix read; original index transport clocks not captured.",
+      "indexedRetrievedAt": null,
+      "sourceUrls": [
+        "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+        "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/splunk-enterprise-security-editions-cloud-capability-matrix"
+      ]
+    }
+  ],
+  "publication": {
+    "claimedDelivered": false
+  },
+  "limits": "One named claim family assessed; two additional bounded changed-guide comparisons. All 42 whole-section outcomes remain deferred. Other source bodies received are retrieval-only. No canonical source/claim/admission dates are refreshed. No first execution or scheduler recovery claimed.",
+  "followUp": {
+    "owner": "version-guidance-audit",
+    "action": "Finish all mapped families and reader/live gates individually, beginning with the remaining Prep11, Advisor Agent Mode/SOC and new ES comparisons; retain historical dates.",
+    "reviewBy": "2026-12-24"
+  },
+  "issueFeed": {
+    "schemaVersion": 1,
+    "watchId": "version-guidance-audit",
+    "status": "no-new-observations",
+    "recordedAt": "2026-12-21T12:23:27.657Z",
+    "reviewDigest": "03aba1af94f6a3e3eba7506f600b9f58a565621fc540386228dc5941b3674295",
+    "publicationId": "vci-04eb44f975f9c46f6a710091b8f9b934060e35d387e237f79d15a838b2b8f097",
+    "recordKeys": [],
+    "notReassessedFindingIds": [
+      "vci-soar-cloud-880-release-stage",
+      "vci-itsi-subagent-region",
+      "vci-es-87-connector-builder-editions",
+      "vci-es-88-triage-editions",
+      "vci-es-guided-response-enhancement-scope",
+      "vci-es-malware-phishing-version-floor",
+      "vci-app-for-soar-es-pairing",
+      "vci-es-activity-pricing-deployment-scope",
+      "vci-saia-high-runtime-scope",
+      "vci-cloud-s3-restricted-scope",
+      "vci-svd-2026-1015-applicability",
+      "vci-enterprise-kv-106-upgrade-bridge",
+      "vci-cloud-107-release-service-pairing",
+      "vci-observability-rca-custom-metric-scope",
+      "vci-es-soc-analyst-version-floor",
+      "vci-ai-report-source-directory",
+      "vci-sok-32-compatibility-scope",
+      "vci-es-editions-ambiguous-link",
+      "vci-saia-agent-runtime-processing-scope",
+      "vci-saia-cloud-connected-agent-mode-scope",
+      "vci-es-security-assistant-runtime-default",
+      "vci-es-security-assistant-runtime-ap-routing",
+      "vci-app-for-soar-88-onprem-matrix-cell",
+      "vci-soar-cmp-88-fixed-issues-label",
+      "vci-fedramp-moderate-certified-services-display",
+      "vci-soar-cmp-88-upgrade-example-destination",
+      "vci-itsi-503-enterprise-102-patch-scope",
+      "vci-itsi-503-service-discovery-46607",
+      "vci-itsi-503-service-discovery-46608",
+      "vci-enterprise-104-legacy-tls-scope",
+      "vci-soar-export-88-tested-pairing-scope",
+      "vci-cloud-107-aws-israel-filter",
+      "vci-soar-broker-870245-maintenance-visibility",
+      "vci-uf-remote-upgrader-route-coverage",
+      "vci-es-taxii-protocol-version-scope",
+      "vci-es-editions-taxii-pdf-heading-split",
+      "vci-enterprise-106-legacy-tls-override-conflict",
+      "vci-es-88-response-agent-rerun-coverage",
+      "vci-o11y-secure-app-dotnet-dual-mode-realms",
+      "vci-forwarder-104-stale-maintenance-wording",
+      "vci-es-88-soc-source-locators",
+      "vci-es-88-premier-uae-service-disruption",
+      "vci-o11y-november-saas-milestone-coverage",
+      "vci-o11y-database-monitoring-us2-conflict",
+      "vci-es-88-ai-regional-mapping-discrepancy",
+      "vci-es-88-enterprise-106-maintenance-pairing-coverage",
+      "vci-acs-fedramp-high-victoria-conflict",
+      "vci-es-88-triage-credit-revision-scope",
+      "vci-es-88-ai-release-stage-copy",
+      "vci-saia-dublin-base-service-listing",
+      "vci-observability-ai-us3-region-mapping",
+      "vci-o11y-november-unmatched-pdf-heading-split",
+      "vci-es-88-sop-upload-format-scope",
+      "vci-es-88-response-deployment-column-conflict",
+      "vci-es-88-guided-response-deployment-copy",
+      "vci-fedramp-high-certified-services-display",
+      "vci-observability-chat-history-scope",
+      "vci-es-88-cloud-connected-trial-entitlement-copy",
+      "vci-es-88-threat-graph-minimum-event-copy",
+      "vci-saia-236-mcp-210-incompatibility",
+      "vci-enterprise-1062-httpclientrequest-issue-scope",
+      "vci-soar-cloud-88-intermittent-blank-pdf",
+      "vci-es-assistant-essentials-cmp-summary"
+    ],
+    "deferredConcerns": [
+      "Known feed findings are outside this bounded current-version minimum/retention corroboration; retain their original assessments."
+    ],
+    "qualification": "Bounded independent corroboration of current ITSI minimums and ES 8.9 retention/Essentials wording; no vendor finding was created, reassessed, closed or appended."
+  },
+  "automationCoverage": {
+    "runFile": "docs/audits/2026-12-21-version-guidance-audit-review-121358001885-coverage.json"
+  }
+}
