@@ -4,7 +4,7 @@ import {chromium} from 'playwright';
 import {checkReaderSurface} from './reader-checks.mjs';
 import {createServer} from 'node:http';
 import {once} from 'node:events';
-import {checkReaderReport,gotoReaderPage} from './reader-report.mjs';
+import {checkReaderReport,gotoReaderPage,verifyReportIdentity} from './reader-report.mjs';
 
 test('reader checks require the quoted text in its visible region and a usable citation', async () => {
   const browser = await chromium.launch();
@@ -48,4 +48,15 @@ test('reader navigation stops at the first redirect, including a bookmarked frag
     assert.equal(await direct.locator('h1').innerText(),'Destination');
     assert.equal(destinationHits,1);
   } finally { await browser.close(); server.closeAllConnections(); server.close(); }
+});
+
+test('both exports require a single complete publication matching the screen',()=>{
+  const loaded={revision:'content-abc',engineRevision:'engine-cafe',delivery:'bundled'};
+  const marker='Dataset content-abc · Rules engine-cafe · Delivery bundled.';
+  verifyReportIdentity('Report '+marker+' More text',loaded);
+  verifyReportIdentity(marker.replace('content-','content-\n'),loaded);
+  for(const text of ['',marker+marker,marker.replace('abc','123'),marker.replace('cafe','beef'),
+      marker.replace('bundled','bundled-fallback'),marker.replace('bundled','database')]){
+    assert.throws(()=>verifyReportIdentity(text,loaded),/publication differs/);
+  }
 });

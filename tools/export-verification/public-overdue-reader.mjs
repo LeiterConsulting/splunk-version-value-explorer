@@ -28,6 +28,29 @@ function pausedText(brief) {
   ].join(' '));
 }
 
+// Poppler can put Chromium's margin box number beside the running
+// header or on its own line. Only strip a known header at the top of
+// a page. An unexpected number or a header in the body remains evidence.
+export function pausedPdfText(raw) {
+  const title='Version Compass · Independent public-source report';
+  return normalize(raw.split('\f').flatMap((page,index)=>{
+    const lines=page.replace(/^\s+/,'').split(/\r?\n/);
+    const n=String(index+1);
+    if (lines[0]===n && lines[1]===title) lines.splice(0,2);
+    else if (lines[0]===title || lines[0]===n+' '+title) lines.shift();
+    return lines.map(line=>line.replace(/^1\. (?=Verify before acting$)|^2\. (?=Request a scoped evidence review$)/,''));
+  }).join(' '));
+}
+
+export function assertPausedBrief(raw,brief) {
+  const printed=pausedPdfText(raw);
+  const marker='evidence review needed', limit='evidence dates and review scope';
+  const start=printed.indexOf(marker),end=printed.indexOf(limit,start);
+  assert(start>=0 && end>start && printed.indexOf(marker,start+1)<0 &&
+    printed.slice(start,end).trim()===pausedText(brief),'PDF changed the paused brief');
+  return printed;
+}
+
 export async function checkOverduePublicReport(browser, host, route, plan, directory, manifest) {
   const { deferral, brief } = plan;
   assert(fullHosts(redirectStatusAt(Date.now())).includes(host), 'Wrong public reader host');
@@ -78,12 +101,7 @@ export async function checkOverduePublicReport(browser, host, route, plan, direc
     await page.emulateMedia({media:'print'});
     await page.evaluate(() => document.fonts.ready.then(() => true));
     await page.pdf({path:pdf,printBackground:true,preferCSSPageSize:true});
-    const printed = normalize(execFileSync('pdftotext',['-raw',pdf,'-'],{encoding:'utf8'})
-      .split(/\r?\n|\f/).filter(line => !/^\d+$|^Version Compass · Independent public-source report$/.test(line))
-      .map(line => line.replace(/^([12])\. (?=Verify before acting|Request a scoped evidence review)/,'')).join(' '));
-    const start = printed.indexOf('evidence review needed');
-    const end = printed.indexOf('evidence dates and review scope',start);
-    assert(start >= 0 && end > start && printed.slice(start,end).trim() === expected, 'PDF changed the paused brief');
+    const printed = assertPausedBrief(execFileSync('pdftotext',['-raw',pdf,'-'],{encoding:'utf8'}),brief);
     assert(printed.includes(dates) && printed.includes(normalize(noSources)) &&
       printed.includes(normalize('Dataset ' + manifest.revision + ' · Rules ' + manifest.engineRevision + ' · Delivery bundled')),
     'PDF lost the selected package, evidence dates or source boundary');

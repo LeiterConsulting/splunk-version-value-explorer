@@ -1,0 +1,3505 @@
+{
+  "basis": {
+    "commit": "beb90c15415d241de90db8fbf12cbfd6a0364e6b",
+    "files": [
+      {
+        "path": "content/automation-coverage.json",
+        "sha256": "b12779b3391b2411fde84741e37000a1d968290b1c5a561bc390d2a30802d17d"
+      },
+      {
+        "path": "tools/export-verification/owner-questions.json",
+        "sha256": "9867ce9a79bac9841ea03b70e75c885192e8543a3fa1dbe6c46074c13f140a1b"
+      },
+      {
+        "path": "tools/export-verification/routes.json",
+        "sha256": "b664605fdda66f7da645853aad48c7640a57d3d93bb58c5395149ea3a0440568"
+      },
+      {
+        "path": "content/advisor-admission.json",
+        "sha256": "66aa0a2071ca3eee14bef429a3c36b5823b9549f5538b14caf4f2aec2c7c0c1c"
+      },
+      {
+        "path": "content/datasets/guidance.json",
+        "sha256": "90307bec5fdcfbadab5a13a63fa68561657e843f80a9a290da2e4f7dab82f46a"
+      }
+    ]
+  },
+  "schema": 2,
+  "registryVersion": "1.5.4",
+  "sections": [
+    {
+      "scope": "advisor.agent-mode",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "aiSaiaAbout",
+        "aiSaiaAgentMode",
+        "aiSaiaCloudConnected",
+        "aiSaiaInstall",
+        "aiSaiaKnownIssues",
+        "aiSaiaModelRuntime"
+      ],
+      "claimIds": [
+        "ai-saia-agent"
+      ],
+      "checks": [
+        {
+          "id": "b6420aee24b56b199c15ac4c85f5fadc88b2eb8d2dc68e9972e7e9eed5473006",
+          "route": "advisor-agent-gap",
+          "sourceId": "aiSaiaModelRuntime",
+          "claimIds": [
+            "ai-saia-agent"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "advisor.itsi-versions",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "aiSaiaAbout",
+        "aiSaiaInstall"
+      ],
+      "claimIds": [
+        "ai-itsi-subagent"
+      ],
+      "checks": [
+        {
+          "id": "507bcd7e9d85cba39b84dd169ac74f1fc52cdb5f1063ca88dec47b6b1ac6a269",
+          "route": "advisor-prerequisites",
+          "sourceId": "aiSaiaInstall",
+          "claimIds": [
+            "ai-itsi-subagent"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "advisor.soc-workflow",
+      "owner": "es-editions-watch",
+      "sourceIds": [
+        "aiEsAgents88",
+        "aiEsEditions",
+        "aiEsRegions88",
+        "aiEsRelease88",
+        "aiEsSocTask87",
+        "aiEsSocTask88",
+        "aiEsTriageNote88",
+        "aiSaiaInstall"
+      ],
+      "claimIds": [
+        "ai-es-soc"
+      ],
+      "checks": [
+        {
+          "id": "9e37721c9467abfaa7ec78165c63a14ef2f47b2a5950a77b1e29ef93bb8d0945",
+          "route": "advisor-conflict",
+          "sourceId": "aiEsAgents88",
+          "claimIds": [
+            "ai-es-soc"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "ai.discovery",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "aiEsAgents88",
+        "aiObsAssistant",
+        "aiObsRca",
+        "aiSaiaAbout"
+      ],
+      "claimIds": [
+        "ai-availability-backlog"
+      ],
+      "checks": [
+        {
+          "id": "81992b20d6f71e8f8d3bfa6addb0e577250f1471d8e08b83f36afea9fa3f764f",
+          "route": "ai-overview",
+          "sourceId": "aiEsAgents88",
+          "claimIds": [
+            "ai-availability-backlog"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "ai.es-capabilities",
+      "owner": "es-editions-watch",
+      "sourceIds": [
+        "aiEsAgents88",
+        "aiEsCloudConnectAgentic88",
+        "aiEsEditions",
+        "aiEsRegions88",
+        "aiEsRelease88",
+        "aiEsSocTask87",
+        "aiEsSocTask88",
+        "aiEsThreatGraph88",
+        "aiEsTriageNote88",
+        "aiSaiaCloudConnected",
+        "aiSaiaInstall"
+      ],
+      "claimIds": [
+        "ai-es-assistant",
+        "ai-es-detection",
+        "ai-es-soc",
+        "ai-es-sop",
+        "ai-es-threat-graph"
+      ],
+      "checks": [
+        {
+          "id": "0df58460c3bbc7c31f69b408a2db8e3569166b7e7987e2e86a41b7c3723d3d3c",
+          "route": "ai-overview",
+          "sourceId": "aiEsThreatGraph88",
+          "claimIds": [
+            "ai-es-threat-graph"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "39f6418284a797c998c7e51265a1911a8f7264e69cd2d50b764a5e2b751b0897",
+          "route": "ai-overview",
+          "sourceId": "aiEsAgents88",
+          "claimIds": [
+            "ai-es-detection"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "48b8a475e52fad637ea0b2463672558ebbb3059fec0b06d3a8b1e2a7d8c91330",
+          "route": "ai-overview",
+          "sourceId": "aiEsSocTask88",
+          "claimIds": [
+            "ai-es-soc"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "6a038914f56de10e43832f56dd1c952099602a4061a435667a3afda720db6eaa",
+          "route": "ai-overview",
+          "sourceId": "aiEsAgents88",
+          "claimIds": [
+            "ai-es-sop"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "9590da79d0f88486442ad1ac27f4aa9625f908bcf9b12b4f53ff569c1d8ab5e2",
+          "route": "ai-overview",
+          "sourceId": "aiEsEditions",
+          "claimIds": [
+            "ai-es-assistant"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "f86a6739fe6dfec0f3af2f1faeb4b54e8351f732dcefd644b67377ae7e8de768",
+          "route": "ai-overview",
+          "sourceId": "aiEsAgents88",
+          "claimIds": [
+            "ai-es-threat-graph"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "ai.observability-capabilities",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "aiObsAssistant",
+        "aiObsJulyRelease",
+        "aiObsRca",
+        "aiObsServiceDetails"
+      ],
+      "claimIds": [
+        "ai-observability-assistant",
+        "ai-observability-rca"
+      ],
+      "checks": [
+        {
+          "id": "90304d941acbb9dd912b372dd7b49e8cae35eb0abe23af855d8fecbd25b1e1e0",
+          "route": "ai-observability-rca",
+          "sourceId": "aiObsRca",
+          "claimIds": [
+            "ai-observability-rca"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "9a25a9134568616b94fc74db2523d678cf9b4d9052b29a731084db7a04a3bbfa",
+          "route": "ai-observability-assistant",
+          "sourceId": "aiObsAssistant",
+          "claimIds": [
+            "ai-observability-assistant"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "ai.regional-es",
+      "owner": "csp-fedramp-watch",
+      "sourceIds": [
+        "aiEsCloudConnectAgentic88",
+        "aiEsEditions",
+        "aiEsRegions88",
+        "aiSaiaCloudConnected"
+      ],
+      "claimIds": [
+        "es-cloud-connect-ai-regions",
+        "es-essentials-ai-regions",
+        "es-premier-ai-regions"
+      ],
+      "checks": [
+        {
+          "id": "1d4df1ee4b927a602432de3ddc27340ba53a1f66c61d5e197bf1712adee58b2f",
+          "route": "ai-es-essentials-connected-calgary",
+          "sourceId": "aiEsEditions",
+          "claimIds": [
+            "es-essentials-ai-regions"
+          ],
+          "supplemental": [
+            "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability"
+          ]
+        },
+        {
+          "id": "f82bea5b20ad709c422b1421a926b0b1843301ee6f6ebef6ba4b680d6a0a10d7",
+          "route": "ai-cmp",
+          "sourceId": "aiEsRegions88",
+          "claimIds": [
+            "es-essentials-ai-regions"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "ai.regional-observability",
+      "owner": "csp-fedramp-watch",
+      "sourceIds": [
+        "aiObsAssistant",
+        "aiObsRca",
+        "aiObsServiceDetails"
+      ],
+      "claimIds": [
+        "observability-ai-realm-conflict",
+        "observability-ai-regions"
+      ],
+      "checks": [
+        {
+          "id": "f3cc3b0725a44fae2587c8d5ae3924ab5059edb2fec1207e71cdc936f683eeee",
+          "route": "ai-observability-assistant",
+          "sourceId": "aiObsAssistant",
+          "claimIds": [
+            "observability-ai-regions"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "ai.regional-platform",
+      "owner": "csp-fedramp-watch",
+      "sourceIds": [
+        "aiEsRegions88",
+        "aiHighAnnouncement20261019",
+        "aiObsAssistant",
+        "aiSaiaAbout",
+        "aiSaiaAgentMode",
+        "aiSaiaCloudConnected",
+        "aiSaiaInstall",
+        "aiSaiaKnownIssues",
+        "aiSaiaModelRuntime"
+      ],
+      "claimIds": [
+        "ai-regulated-boundaries",
+        "ai-service-region-mappings",
+        "itsi-subagent-regional-qualification",
+        "saia-agent-cloud-connected",
+        "saia-agent-service-regions",
+        "saia-spl-service-regions"
+      ],
+      "checks": [
+        {
+          "id": "4898b9bad3911bca4c3a7e884b36860028075450b5a9aef72e56f99f22ad82a7",
+          "route": "ai-platform-dublin",
+          "sourceId": "aiSaiaAgentMode",
+          "claimIds": [
+            "saia-agent-service-regions"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "499008d03fbc649d7eafc48547ff306267360bd671f1728c23024f07c18ab2d0",
+          "route": "ai-platform-dublin",
+          "sourceId": "aiSaiaInstall",
+          "claimIds": [
+            "ai-service-region-mappings"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "54265b697e171a2e0fc7a53d716a0e980f0a16e1272d973463d103781b9536c0",
+          "route": "ai-high",
+          "sourceId": "aiHighAnnouncement20261019",
+          "claimIds": [
+            "saia-spl-service-regions"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "6c04fc1d73c6a9d66e23f2e14c7fb914fb06a09db013eedfd0fc3be556cca65e",
+          "route": "ai-platform-sydney-runtime",
+          "sourceId": "aiSaiaModelRuntime",
+          "claimIds": [
+            "saia-agent-service-regions"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "6f484c98e919526a937258f979a29d4b18aaa59696224ac0d39cb626ea851eaf",
+          "route": "ai-itsi-dublin",
+          "sourceId": "aiSaiaAbout",
+          "claimIds": [
+            "itsi-subagent-regional-qualification"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "b2ebff88f7fd6504ad73ac0bd1330688b8f13dae41fd7e92ebca8a3c1f6dcda4",
+          "route": "ai-platform-dublin",
+          "sourceId": "aiSaiaAbout",
+          "claimIds": [
+            "ai-service-region-mappings"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "cf1e9109fd189a8c5840eaf08fbc26d84a61f98e5c1c7c7a33bec6ee9b802db2",
+          "route": "ai-itsi-dublin",
+          "sourceId": "aiSaiaAbout",
+          "claimIds": [
+            "itsi-subagent-regional-qualification"
+          ],
+          "supplemental": [
+            "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues"
+          ]
+        },
+        {
+          "id": "e700714f4aa9111d6d71f21798d00eb431ab46b3725a316f1039c235851c1354",
+          "route": "ai-high",
+          "sourceId": "aiHighAnnouncement20261019",
+          "claimIds": [
+            "saia-spl-service-regions"
+          ],
+          "supplemental": [
+            "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/whats-new-in-splunk-ai-assistant"
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "ai.saia-itsi",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "aiSaiaAbout",
+        "aiSaiaAgentMode",
+        "aiSaiaCloudConnected",
+        "aiSaiaInstall",
+        "aiSaiaKnownIssues",
+        "aiSaiaModelRuntime"
+      ],
+      "claimIds": [
+        "ai-itsi-subagent",
+        "ai-saia-agent",
+        "ai-saia-spl"
+      ],
+      "checks": [
+        {
+          "id": "d3871e6c6e9df7f4badd8c90609e85e011b45484d2f031408b570a28bcd7b9e9",
+          "route": "ai-itsi",
+          "sourceId": "aiSaiaAbout",
+          "claimIds": [
+            "ai-saia-spl",
+            "ai-saia-agent",
+            "ai-itsi-subagent"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "cloud-environment.experience",
+      "owner": "csp-fedramp-watch",
+      "sourceIds": [
+        "acs",
+        "acsMaintenance",
+        "ingest",
+        "service107"
+      ],
+      "claimIds": [
+        "cloud-environment.experience"
+      ],
+      "checks": [
+        {
+          "id": "656989b6beed63b3fae1d43b2ecd7129ba8823e230e254393d6445d687471332",
+          "route": "cloud-107-fedramp-high",
+          "sourceId": "acs",
+          "claimIds": [
+            "cloud-environment.experience"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "cloud-environment.fedramp",
+      "owner": "csp-fedramp-watch",
+      "sourceIds": [
+        "compliance",
+        "high",
+        "highAnnouncement20261019",
+        "moderate"
+      ],
+      "claimIds": [
+        "cloud-environment.fedramp"
+      ],
+      "checks": [
+        {
+          "id": "0010dd0d41e8784ac409d0fcc013921266a92db708de4e5ef3128ee6494402a6",
+          "route": "cloud-fedramp-high",
+          "sourceId": "highAnnouncement20261019",
+          "claimIds": [
+            "cloud-environment.fedramp"
+          ],
+          "supplemental": [
+            "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/whats-new-in-splunk-ai-assistant"
+          ]
+        },
+        {
+          "id": "675d9e2adc6b5717beb62673be8a1e625a1640e8900f44c67e67333240b368ae",
+          "route": "cloud-fedramp-high",
+          "sourceId": "highAnnouncement20261019",
+          "claimIds": [
+            "cloud-environment.fedramp"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "cloud-environment.product-services",
+      "owner": "csp-fedramp-watch",
+      "sourceIds": [
+        "cloud88Service",
+        "o11yDatabaseRegions",
+        "o11yRealmUs2",
+        "regions88",
+        "service107"
+      ],
+      "claimIds": [
+        "cloud-environment.product-services"
+      ],
+      "checks": [
+        {
+          "id": "afad47973d67eff5838c84487310a5846ba11099a3f23092de3cec80b46a2edf",
+          "route": "observability-november-unknown-region",
+          "sourceId": "o11yDatabaseRegions",
+          "claimIds": [
+            "cloud-environment.product-services"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "cloud-environment.regions",
+      "owner": "csp-fedramp-watch",
+      "sourceIds": [
+        "changes107",
+        "service107"
+      ],
+      "claimIds": [
+        "cloud-environment.regions"
+      ],
+      "checks": [
+        {
+          "id": "4bdce8826e43d7164fd04cd7b85f93ecf6d1626dd8772a9d15114952a66bc4cc",
+          "route": "cloud-107-aws-israel",
+          "sourceId": "service107",
+          "claimIds": [
+            "cloud-environment.regions"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "es-editions.deployment",
+      "owner": "es-editions-watch",
+      "sourceIds": [
+        "cloudcx88",
+        "matrix88",
+        "regions88"
+      ],
+      "claimIds": [
+        "es-editions.deployment"
+      ],
+      "checks": [
+        {
+          "id": "e1209b0e0c4d8d328bbfa1799d450a63e1ca176d2cc9a05343a9ab1989d6b851",
+          "route": "editions",
+          "sourceId": "regions88",
+          "claimIds": [
+            "es-editions.deployment"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "es-editions.history",
+      "owner": "es-editions-watch",
+      "sourceIds": [
+        "rn87",
+        "rn88"
+      ],
+      "claimIds": [
+        "es-editions.history"
+      ],
+      "checks": [
+        {
+          "id": "24dfc119adb8607bdd1111c774f262b9517282eb7b81344e3ba8eda452d69649",
+          "route": "editions",
+          "sourceId": "rn88",
+          "claimIds": [
+            "es-editions.history"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "es-editions.licensing",
+      "owner": "es-editions-watch",
+      "sourceIds": [
+        "editions",
+        "licensing88",
+        "pricing"
+      ],
+      "claimIds": [
+        "es-editions.licensing"
+      ],
+      "checks": [
+        {
+          "id": "26cc1982769994b89aa4522bf7c00e9094567d5f9a2e21dfd0392e8ffe002a5d",
+          "route": "editions",
+          "sourceId": "licensing88",
+          "claimIds": [
+            "es-editions.licensing"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "es-editions.workflows",
+      "owner": "es-editions-watch",
+      "sourceIds": [
+        "agentic88",
+        "appForSoar88",
+        "matrix88",
+        "soarExportCloud88",
+        "soarExportEnterprise88",
+        "ueba"
+      ],
+      "claimIds": [
+        "es-editions.workflows"
+      ],
+      "checks": [
+        {
+          "id": "19280374fe1ae8cd1fcd9e64afa2648cd675d08d5a7fee0ebeaa1aef9d7e9dd1",
+          "route": "editions",
+          "sourceId": "agentic88",
+          "claimIds": [
+            "es-editions.workflows"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "exact.branch-security",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "exactSecurity"
+      ],
+      "claimIds": [
+        "web-affected-10.4",
+        "web-affected-9.4",
+        "web-fixed-10.4",
+        "web-fixed-9.4"
+      ],
+      "checks": [
+        {
+          "id": "789b0f47749eff17ce7ed85991e07280f5a579fc36b1d2e1044fd0a29eaf2c7a",
+          "route": "exact-backport",
+          "sourceId": "exactSecurity",
+          "claimIds": [
+            "web-affected-9.4",
+            "web-fixed-9.4",
+            "web-affected-10.4",
+            "web-fixed-10.4"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "exact.capabilities",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "exact104",
+        "exact94",
+        "exactDeprecated",
+        "exactRemoved"
+      ],
+      "claimIds": [
+        "filter-after",
+        "filter-before",
+        "filter-documentation-correction",
+        "html-deprecated",
+        "html-removed",
+        "tls13-introduced"
+      ],
+      "checks": [
+        {
+          "id": "df3f14157a4b829a2715498d2ef90883082a90d74a6701e202811a767fba4c2c",
+          "route": "exact-docs",
+          "sourceId": "exact94",
+          "claimIds": [
+            "filter-before",
+            "filter-after",
+            "filter-documentation-correction"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "exact.identity",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "exact104",
+        "exact94",
+        "exactSecurity",
+        "exactUF"
+      ],
+      "claimIds": [
+        "exact-ordering-and-backport",
+        "exact-release-catalog"
+      ],
+      "checks": [
+        {
+          "id": "cec0e91a49271c495da89cda8b129b9c38b3e829c841f802e392d7c05b0ac942",
+          "route": "exact-cross-line",
+          "sourceId": "exact94",
+          "claimIds": [
+            "exact-release-catalog",
+            "exact-ordering-and-backport"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "exact.kvstore-defaults",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "exactEnterprise1044Server",
+        "exactEnterprise10605Server",
+        "exactEnterprise10611Server",
+        "exactEnterprise10625Server",
+        "exactEnterprise106KVPreflight"
+      ],
+      "claimIds": [
+        "kvstore-default-type-10.4.4",
+        "kvstore-default-type-10.6.0.5",
+        "kvstore-default-type-10.6.1.1",
+        "kvstore-default-type-10.6.2.5",
+        "kvstore-startup-migration-10.4.4",
+        "kvstore-startup-migration-10.6.0.5",
+        "kvstore-startup-migration-10.6.1.1",
+        "kvstore-startup-migration-10.6.2.5"
+      ],
+      "checks": [
+        {
+          "id": "029a449ac0ef4387004cf36218c85ac32bcba26e1853b1ff8e0ed0935830f33b",
+          "route": "exact-enterprise-kv-defaults",
+          "sourceId": "exactEnterprise10625Server",
+          "claimIds": [
+            "kvstore-default-type-10.6.2.5"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "251c9d8e05d6d690b032b14da2352be24db4225df349a08d418cd461d7c6e94f",
+          "route": "exact-enterprise-kv-defaults",
+          "sourceId": "exactEnterprise1044Server",
+          "claimIds": [
+            "kvstore-startup-migration-10.4.4"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "354c94def4581cae36935c71d8f7ac3ba2a715dc37460926d412681ec761ca21",
+          "route": "exact-enterprise-kv-106-match",
+          "sourceId": "exactEnterprise10605Server",
+          "claimIds": [
+            "kvstore-startup-migration-10.6.0.5"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "707881d1fecdd55f3383b44221a88c3f24f8148036469b7666ba5e2d7fb5dca8",
+          "route": "exact-enterprise-kv-106-match",
+          "sourceId": "exactEnterprise10611Server",
+          "claimIds": [
+            "kvstore-default-type-10.6.1.1"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "8eb23a1e2814a91ab9ea29b91271bef87cc2d656974696ca28bd09a5eece7858",
+          "route": "exact-enterprise-kv-defaults",
+          "sourceId": "exactEnterprise1044Server",
+          "claimIds": [
+            "kvstore-default-type-10.4.4"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "b79078a7a23008b7e33fe7b68f0d511a3b4b01d963e831c2aaba66eaed24950f",
+          "route": "exact-enterprise-kv-106-match",
+          "sourceId": "exactEnterprise10611Server",
+          "claimIds": [
+            "kvstore-startup-migration-10.6.1.1"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "c63fa53d3bd0e715506a3dc8c68039c6dfb14eca1109232c70e6cebe66b6a44b",
+          "route": "exact-enterprise-kv-106-match",
+          "sourceId": "exactEnterprise10605Server",
+          "claimIds": [
+            "kvstore-default-type-10.6.0.5"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "c9811e6e33b8e64d132d80cc0e45d37d7fb56289e78d5171f8d52cd316b51aa4",
+          "route": "exact-enterprise-kv-defaults",
+          "sourceId": "exactEnterprise10625Server",
+          "claimIds": [
+            "kvstore-startup-migration-10.6.2.5"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "exact.uf-useack",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "exactUF"
+      ],
+      "claimIds": [
+        "uf-fixed",
+        "uf-regressed"
+      ],
+      "checks": [
+        {
+          "id": "2fd068eecde1881cb6c3e5884a7fccae72aaf8f113c459568b6a3e37df01415f",
+          "route": "exact-uf",
+          "sourceId": "exactUF",
+          "claimIds": [
+            "uf-regressed",
+            "uf-fixed"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "exact.uf106-useack-default",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "uf106FamilyAck",
+        "ufOutputs10605",
+        "ufOutputs10611"
+      ],
+      "claimIds": [
+        "uf-useack-default-10.6.0.5",
+        "uf-useack-default-10.6.1.1"
+      ],
+      "checks": [
+        {
+          "id": "60259f9c986cc9088267c55692a07f82edfa618ea8ebc49804ec06d94e1450d1",
+          "route": "exact-uf-106-default",
+          "sourceId": "ufOutputs10611",
+          "claimIds": [
+            "uf-useack-default-10.6.1.1"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "e4b221d4d84837483984448b045d4da9f86e315eff352717465a06d1fbf6ae56",
+          "route": "exact-uf-106-default",
+          "sourceId": "ufOutputs10605",
+          "claimIds": [
+            "uf-useack-default-10.6.0.5"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "exact.uncertainty-parity",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "exact104",
+        "exactUpgrade"
+      ],
+      "claimIds": [
+        "exact-evidence-boundary",
+        "tls-removed",
+        "tls-retained"
+      ],
+      "checks": [
+        {
+          "id": "69290a8c7317e8fb4c974600db2e8f2cf4d1ab2a9d15dc127c478ee97a97b879",
+          "route": "exact-conflict",
+          "sourceId": "exactUpgrade",
+          "claimIds": [
+            "tls-removed",
+            "exact-evidence-boundary"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "prep11.app-delivery",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "prep11architecture"
+      ],
+      "claimIds": [
+        "prep11-app-delivery"
+      ],
+      "checks": [
+        {
+          "id": "eb8611978ff1d93326721ec2f69f2997772ff1ece8e80c28cf65f498db377532",
+          "route": "prep11",
+          "sourceId": "prep11architecture",
+          "claimIds": [
+            "prep11-app-delivery"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "prep11.architecture",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "prep11architecture"
+      ],
+      "claimIds": [
+        "prep11-architecture-baseline"
+      ],
+      "checks": [
+        {
+          "id": "bba64f5efef2f6655272cc2d0091262e7383fa7b1673597cdc8c5268c761d745",
+          "route": "prep11",
+          "sourceId": "prep11architecture",
+          "claimIds": [
+            "prep11-architecture-baseline"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "prep11.cloud-option",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "prep11migration"
+      ],
+      "claimIds": [
+        "prep11-cloud-option"
+      ],
+      "checks": [
+        {
+          "id": "0346895db852f10cecab0a607776b782e6106907d3a2bc651cc98cf42d4f15ad",
+          "route": "prep11",
+          "sourceId": "prep11migration",
+          "claimIds": [
+            "prep11-cloud-option"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "prep11.context-ai",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "prep11aiPod10",
+        "prep11aiTier100"
+      ],
+      "claimIds": [
+        "prep11-news-selfmanaged-ai"
+      ],
+      "checks": [
+        {
+          "id": "49ec88fca4665fc55eca3c938485fe7331ee2be46d914733a6614269e50b1eae",
+          "route": "prep11",
+          "sourceId": "prep11aiTier100",
+          "claimIds": [
+            "prep11-news-selfmanaged-ai"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "6c8d5caa8afdeb5433ca4ec016518c98b044981d8b9c297ca766bf7249204b5d",
+          "route": "prep11",
+          "sourceId": "prep11aiPod10",
+          "claimIds": [
+            "prep11-news-selfmanaged-ai"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "prep11.context-versioning",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "prep11platformnews"
+      ],
+      "claimIds": [
+        "prep11-news-versioning"
+      ],
+      "checks": [
+        {
+          "id": "454fe896d3bda72e12a2c78288c36c4ac9e088d983be2d1fa9a65479315c2290",
+          "route": "prep11",
+          "sourceId": "prep11platformnews",
+          "claimIds": [
+            "prep11-news-versioning"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "prep11.discovery",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "prep11enterprise",
+        "prep11platformnews"
+      ],
+      "claimIds": [
+        "prep11.release-scope"
+      ],
+      "checks": [
+        {
+          "id": "9a148632b98d4b20ec470a3248acebf4077b0d099c853a3667633cde118e9872",
+          "route": "prep11",
+          "sourceId": "prep11enterprise",
+          "claimIds": [
+            "prep11.release-scope"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "prep11.operator",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "prep11changelog",
+        "prep11operator"
+      ],
+      "claimIds": [
+        "prep11-operator-baseline"
+      ],
+      "checks": [
+        {
+          "id": "ed66cc18fe19bacdeeb35cb01bd853fd55c9294798558ba93f057ea7d2b24835",
+          "route": "prep11",
+          "sourceId": "prep11operator",
+          "claimIds": [
+            "prep11-operator-baseline"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "prep11.workload",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "prep11workload"
+      ],
+      "claimIds": [
+        "prep11-workload-baseline"
+      ],
+      "checks": [
+        {
+          "id": "35ea495638d48d4c1b858528233e6a5fa353280578692553d8a6c70928269106",
+          "route": "prep11",
+          "sourceId": "prep11workload",
+          "claimIds": [
+            "prep11-workload-baseline"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "release-guide.cloud",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "cloud107Notes",
+        "service107"
+      ],
+      "claimIds": [
+        "release-guide.cloud"
+      ],
+      "checks": [
+        {
+          "id": "17e9db2771f402c03ef155c2d1805b3c46c60d6d199b2484231134da8b64f5f2",
+          "route": "cloud-108-service-table",
+          "sourceId": "service107",
+          "claimIds": [
+            "release-guide.cloud"
+          ],
+          "supplemental": [
+            "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.8/splunk-cloud-platform-release-notes/known-and-fixed-issues-for-splunk-cloud-platform"
+          ]
+        },
+        {
+          "id": "207af068b73528f937e24eb02178044db3d203258e05a8dc3a819b94aaf4b7f7",
+          "route": "cloud-108-service-table",
+          "sourceId": "service107",
+          "claimIds": [
+            "release-guide.cloud"
+          ],
+          "supplemental": [
+            "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.8/splunk-cloud-platform-release-notes/known-and-fixed-issues-for-splunk-cloud-platform"
+          ]
+        },
+        {
+          "id": "d3a7f802c6612211f6bdbfd57fd03546198799c6d5f0e0634447593147eec17a",
+          "route": "cloud-108-service-table",
+          "sourceId": "service107",
+          "claimIds": [
+            "release-guide.cloud"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "release-guide.enterprise",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "enterprise106Notes",
+        "enterprise106Upgrade"
+      ],
+      "claimIds": [
+        "release-guide.enterprise"
+      ],
+      "checks": [
+        {
+          "id": "476032019fda7aca59570eb24a510342a1873c03d43273d1e30ceb779c1523a8",
+          "route": "enterprise",
+          "sourceId": "enterprise106Notes",
+          "claimIds": [
+            "release-guide.enterprise"
+          ],
+          "supplemental": [
+            "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/known-issues-for-this-release/known-issues/splunk-enterprise-10.6.2-known-issues"
+          ]
+        },
+        {
+          "id": "54a34a0defd1f8342cae72f23ed5354cfb8985a6d11820e1ec737f17a9d73b47",
+          "route": "enterprise",
+          "sourceId": "enterprise106Notes",
+          "claimIds": [
+            "release-guide.enterprise"
+          ],
+          "supplemental": [
+            "https://www.splunk.com/en_us/download/splunk-enterprise.html?locale=en_us"
+          ]
+        },
+        {
+          "id": "6b386b122a5428c66584c9abb9050095639f8660cef0df1a465043a980d3af60",
+          "route": "enterprise",
+          "sourceId": "enterprise106Notes",
+          "claimIds": [
+            "release-guide.enterprise"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "d3280fcdb57754f18e8a8bbeb41e9b23d5b30a88df084434bb5bdcc830ec32e1",
+          "route": "enterprise",
+          "sourceId": "enterprise106Notes",
+          "claimIds": [
+            "release-guide.enterprise"
+          ],
+          "supplemental": [
+            "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/fixed-issues/fixed-issues/splunk-enterprise-10.6.2-fixed-issues"
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "release-guide.enterprise-to-cloud",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "migrationOverview",
+        "migrationPrepare",
+        "migrationValidate",
+        "scma"
+      ],
+      "claimIds": [
+        "release-guide.enterprise-to-cloud"
+      ],
+      "checks": [
+        {
+          "id": "df4bc8b971e9586b7ca09e5dd9a05a38803bcfb884c1cb2b48d21c367ce09f1d",
+          "route": "migration",
+          "sourceId": "scma",
+          "claimIds": [
+            "release-guide.enterprise-to-cloud"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "release-guide.es",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "esCompatibility",
+        "rn88",
+        "service107"
+      ],
+      "claimIds": [
+        "release-guide.es"
+      ],
+      "checks": [
+        {
+          "id": "2b3e8042ab6df602ecb00228203ea1785c6e4e5c87515c9e1a47d68fb279c4f4",
+          "route": "es-88-controlled-availability-enterprise",
+          "sourceId": "rn88",
+          "claimIds": [
+            "release-guide.es"
+          ],
+          "supplemental": [
+            "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/fixed-issues"
+          ]
+        },
+        {
+          "id": "47fd52ff4e6ff6e1ba8ebd37f80dbdb3f8b95d97db391dc6ee094e05adcbe3da",
+          "route": "es-88-controlled-availability-enterprise",
+          "sourceId": "esCompatibility",
+          "claimIds": [
+            "release-guide.es"
+          ],
+          "supplemental": []
+        },
+        {
+          "id": "edb40e3c3765c24503f3bb08098ff876f90c0c341feccbf930ea28824221d78a",
+          "route": "es-88-controlled-availability-enterprise",
+          "sourceId": "rn88",
+          "claimIds": [
+            "release-guide.es"
+          ],
+          "supplemental": [
+            "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/known-issues"
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "release-guide.heavy-forwarder",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "cloud107",
+        "enterprise106",
+        "kv106",
+        "os106",
+        "receiver"
+      ],
+      "claimIds": [
+        "release-guide.heavy-forwarder"
+      ],
+      "checks": [
+        {
+          "id": "d23ea96d4cd5f0c6069a4d2f5d70a8798cc638f59f81a4f824c2c8b3b2acf4b3",
+          "route": "hf-hybrid",
+          "sourceId": "receiver",
+          "claimIds": [
+            "release-guide.heavy-forwarder"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "release-guide.itsi",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "itsiCompatibility",
+        "itsiPackage",
+        "itsiRelatedApps",
+        "service107"
+      ],
+      "claimIds": [
+        "release-guide.itsi"
+      ],
+      "checks": [
+        {
+          "id": "63955c7ff45447b32393bf2b84ba06f6da0e86b7dab40f4fc81cfd1909f1b6e5",
+          "route": "itsi-503-enterprise-102-scope",
+          "sourceId": "itsiPackage",
+          "claimIds": [
+            "release-guide.itsi"
+          ],
+          "supplemental": [
+            "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix"
+          ]
+        },
+        {
+          "id": "751d901a057bb0ff92ab6316c1262dfccd9fef340e194dace975cb3d81a94c57",
+          "route": "itsi-503-enterprise-102-scope",
+          "sourceId": "itsiPackage",
+          "claimIds": [
+            "release-guide.itsi"
+          ],
+          "supplemental": [
+            "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix"
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "release-guide.observability",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "collectorDocs",
+        "o11y",
+        "observabilityNotes"
+      ],
+      "claimIds": [
+        "release-guide.observability"
+      ],
+      "checks": [
+        {
+          "id": "263a47f1ddfbeb053cc1588d75be8d559ce496982f513878dc9775651c6efaeb",
+          "route": "observability-november",
+          "sourceId": "observabilityNotes",
+          "claimIds": [
+            "release-guide.observability"
+          ],
+          "supplemental": [
+            "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier"
+          ]
+        },
+        {
+          "id": "5196e32153c1fbe47a6b272c372dd38e103f126e42737ec576c68c65bd386ce9",
+          "route": "observability-november",
+          "sourceId": "observabilityNotes",
+          "claimIds": [
+            "release-guide.observability"
+          ],
+          "supplemental": [
+            "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier"
+          ]
+        },
+        {
+          "id": "d2b35c66fbeddc0dc4eb5facd4571c2d2895267adcb6140ce24cf02e1efe85f4",
+          "route": "observability-november",
+          "sourceId": "collectorDocs",
+          "claimIds": [
+            "release-guide.observability"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "release-guide.soar",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "cloud88Ga",
+        "cloud88Service",
+        "on87",
+        "path87"
+      ],
+      "claimIds": [
+        "release-guide.soar"
+      ],
+      "checks": [
+        {
+          "id": "598a2fffc5c4e68b57fdd9f8514b3d9f29cefd44d727c50f629a39a21d1e0d1c",
+          "route": "soar-cmp88-conditional-bridge",
+          "sourceId": "on87",
+          "claimIds": [
+            "release-guide.soar"
+          ],
+          "supplemental": [
+            "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.8.0/splunk-soar-on-premises-release-notes/fixed-issues-for-splunk-soar-on-premises"
+          ]
+        },
+        {
+          "id": "aad6af95f3fce61fb926ecb245eadd8eb457af1a6bd283bc3db4111801a8451b",
+          "route": "soar-cmp88-conditional-bridge",
+          "sourceId": "on87",
+          "claimIds": [
+            "release-guide.soar"
+          ],
+          "supplemental": [
+            "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.8.0/splunk-soar-on-premises-release-notes/known-issues-for-splunk-soar-on-premises"
+          ]
+        },
+        {
+          "id": "ec1c4c63bf2840eb1410a013f13bd01240a5b8b1729bcb79c0362e77d6fcd71d",
+          "route": "soar-cloud-88",
+          "sourceId": "cloud88Ga",
+          "claimIds": [
+            "release-guide.soar"
+          ],
+          "supplemental": []
+        }
+      ]
+    },
+    {
+      "scope": "release-guide.universal-forwarder",
+      "owner": "version-release-watch",
+      "sourceIds": [
+        "ack",
+        "cloud107",
+        "os106",
+        "receiver",
+        "upgrade106"
+      ],
+      "claimIds": [
+        "release-guide.universal-forwarder"
+      ],
+      "checks": [
+        {
+          "id": "1bc9c3311bd5eb5f2ee4a670784d5d354f30b50e2c38447d4c182d906694db7f",
+          "route": "uf-receiver-93",
+          "sourceId": "receiver",
+          "claimIds": [
+            "release-guide.universal-forwarder"
+          ],
+          "supplemental": []
+        }
+      ]
+    }
+  ],
+  "fetches": [
+    {
+      "url": "https://advisory.splunk.com/advisories/SVD-2026-1007",
+      "consumers": [
+        {
+          "scope": "exact.branch-security",
+          "owner": "version-release-watch",
+          "sourceId": "exactSecurity",
+          "url": "https://advisory.splunk.com/advisories/SVD-2026-1007",
+          "section": "Product Status; CVE-2026-76288 Description and Mitigations. Other CVEs are outside this pilot."
+        },
+        {
+          "scope": "exact.identity",
+          "owner": "version-release-watch",
+          "sourceId": "exactSecurity",
+          "url": "https://advisory.splunk.com/advisories/SVD-2026-1007",
+          "section": "Product Status; CVE-2026-76288 Description and Mitigations. Other CVEs are outside this pilot."
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/data-management/splunk-enterprise-admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store",
+      "consumers": [
+        {
+          "scope": "release-guide.heavy-forwarder",
+          "owner": "version-release-watch",
+          "sourceId": "kv106",
+          "url": "https://help.splunk.com/en/data-management/splunk-enterprise-admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store",
+          "section": "Co-hosted KV store migration requirements and scope"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/administer/admin-config-service-manual/10.6/administer-splunk-cloud-platform-using-the-admin-config-service-acs-api/manage-maintenance-windows-for-splunk-cloud-platform",
+      "consumers": [
+        {
+          "scope": "cloud-environment.experience",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "acsMaintenance",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/administer/admin-config-service-manual/10.6/administer-splunk-cloud-platform-using-the-admin-config-service-acs-api/manage-maintenance-windows-for-splunk-cloud-platform",
+          "section": "Maintenance window requirements and limitations"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/administer/admin-config-service-manual/10.6/using-the-admin-config-service-acs--api/admin-config-service-acs-requirements-and-compatibility-matrix",
+      "consumers": [
+        {
+          "scope": "cloud-environment.experience",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "acs",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/administer/admin-config-service-manual/10.6/using-the-admin-config-service-acs--api/admin-config-service-acs-requirements-and-compatibility-matrix",
+          "section": "Requirements and compatibility matrix"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details",
+      "consumers": [
+        {
+          "scope": "cloud-environment.experience",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "service107",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details",
+          "section": "Classic and Victoria experience, availability and service controls"
+        },
+        {
+          "scope": "cloud-environment.product-services",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "service107",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details",
+          "section": "Premium solutions and availability by service and region"
+        },
+        {
+          "scope": "cloud-environment.regions",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "service107",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details",
+          "section": "Available regions and region differences"
+        },
+        {
+          "scope": "release-guide.cloud",
+          "owner": "version-release-watch",
+          "sourceId": "service107",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details",
+          "section": "Splunk Cloud Platform versions and feature availability"
+        },
+        {
+          "scope": "release-guide.es",
+          "owner": "version-release-watch",
+          "sourceId": "service107",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details",
+          "section": "Premium solutions and Splunk-managed service compatibility"
+        },
+        {
+          "scope": "release-guide.heavy-forwarder",
+          "owner": "version-release-watch",
+          "sourceId": "cloud107",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details#supported-forwarder-versions-0",
+          "section": "Supported forwarder versions for Cloud destinations"
+        },
+        {
+          "scope": "release-guide.itsi",
+          "owner": "version-release-watch",
+          "sourceId": "service107",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details",
+          "section": "Premium solutions and Splunk-managed service compatibility"
+        },
+        {
+          "scope": "release-guide.universal-forwarder",
+          "owner": "version-release-watch",
+          "sourceId": "cloud107",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details#supported-forwarder-versions-0",
+          "section": "Supported forwarder versions and Cloud credentials"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-service-description-change-log",
+      "consumers": [
+        {
+          "scope": "cloud-environment.regions",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "changes107",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-service-description-change-log",
+          "section": "Dated provider and region changes"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/process-data-at-ingest-time/use-ingest-processors/introduction/about-ingest-processor",
+      "consumers": [
+        {
+          "scope": "cloud-environment.experience",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "ingest",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/process-data-at-ingest-time/use-ingest-processors/introduction/about-ingest-processor",
+          "section": "Ingest Processor availability and deployment prerequisites"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.7/splunk-cloud-platform-release-notes/whats-new",
+      "consumers": [
+        {
+          "scope": "release-guide.cloud",
+          "owner": "version-release-watch",
+          "sourceId": "cloud107Notes",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.7/splunk-cloud-platform-release-notes/whats-new",
+          "section": "What’s New and release headings"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.8/splunk-cloud-platform-release-notes/known-and-fixed-issues-for-splunk-cloud-platform",
+      "consumers": [],
+      "supplementalConsumers": [
+        {
+          "scope": "release-guide.cloud",
+          "owner": "version-release-watch",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.8/splunk-cloud-platform-release-notes/known-and-fixed-issues-for-splunk-cloud-platform",
+          "checkIds": [
+            "17e9db2771f402c03ef155c2d1805b3c46c60d6d199b2484231134da8b64f5f2",
+            "207af068b73528f937e24eb02178044db3d203258e05a8dc3a819b94aaf4b7f7"
+          ]
+        }
+      ],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected",
+      "consumers": [
+        {
+          "scope": "advisor.agent-mode",
+          "owner": "version-release-watch",
+          "sourceId": "aiSaiaCloudConnected",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected",
+          "section": "Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data"
+        },
+        {
+          "scope": "ai.es-capabilities",
+          "owner": "es-editions-watch",
+          "sourceId": "aiSaiaCloudConnected",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected",
+          "section": "Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data"
+        },
+        {
+          "scope": "ai.regional-es",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "aiSaiaCloudConnected",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected",
+          "section": "Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data"
+        },
+        {
+          "scope": "ai.regional-platform",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "aiSaiaCloudConnected",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected",
+          "section": "Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data"
+        },
+        {
+          "scope": "ai.saia-itsi",
+          "owner": "version-release-watch",
+          "sourceId": "aiSaiaCloudConnected",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected",
+          "section": "Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": [
+        {
+          "scope": "advisor.soc-workflow",
+          "owner": "es-editions-watch",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected",
+          "sourceId": "aiSaiaCloudConnected",
+          "pin": "source-aiSaiaCloudConnected"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues",
+      "consumers": [
+        {
+          "scope": "advisor.agent-mode",
+          "owner": "version-release-watch",
+          "sourceId": "aiSaiaKnownIssues",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues",
+          "section": "SAIA-9918 Cloud Connected access and 2.1.1 workaround"
+        },
+        {
+          "scope": "ai.regional-platform",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "aiSaiaKnownIssues",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues",
+          "section": "SAIA-9918 Cloud Connected access and 2.1.1 workaround"
+        },
+        {
+          "scope": "ai.saia-itsi",
+          "owner": "version-release-watch",
+          "sourceId": "aiSaiaKnownIssues",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues",
+          "section": "SAIA-9918 Cloud Connected access and 2.1.1 workaround"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/about-splunk-ai-assistant/about-splunk-ai-assistant",
+      "consumers": [],
+      "supplementalConsumers": [],
+      "admissionConsumers": [
+        {
+          "scope": "advisor.itsi-versions",
+          "owner": "version-release-watch",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/about-splunk-ai-assistant/about-splunk-ai-assistant",
+          "sourceId": "aiSaiaAbout240",
+          "pin": "source-aiSaiaAbout240"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+      "consumers": [],
+      "supplementalConsumers": [],
+      "admissionConsumers": [
+        {
+          "scope": "advisor.agent-mode",
+          "owner": "version-release-watch",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+          "sourceId": "aiSaiaInstall240",
+          "pin": "source-aiSaiaInstall240"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-splunk-cloud-connect",
+      "consumers": [],
+      "supplementalConsumers": [],
+      "admissionConsumers": [
+        {
+          "scope": "advisor.agent-mode",
+          "owner": "version-release-watch",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-splunk-cloud-connect",
+          "sourceId": "aiSaiaCloudConnected240",
+          "pin": "source-aiSaiaCloudConnected240"
+        },
+        {
+          "scope": "advisor.soc-workflow",
+          "owner": "es-editions-watch",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-splunk-cloud-connect",
+          "sourceId": "aiSaiaCloudConnected240",
+          "pin": "source-aiSaiaCloudConnected240"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/known-issues",
+      "consumers": [],
+      "supplementalConsumers": [],
+      "admissionConsumers": [
+        {
+          "scope": "advisor.agent-mode",
+          "owner": "version-release-watch",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/known-issues",
+          "sourceId": "aiSaiaKnownIssues240",
+          "pin": "source-aiSaiaKnownIssues240"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/whats-new-in-splunk-ai-assistant",
+      "consumers": [],
+      "supplementalConsumers": [
+        {
+          "scope": "ai.regional-platform",
+          "owner": "csp-fedramp-watch",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/whats-new-in-splunk-ai-assistant",
+          "checkIds": [
+            "e700714f4aa9111d6d71f21798d00eb431ab46b3725a316f1039c235851c1354"
+          ]
+        },
+        {
+          "scope": "cloud-environment.fedramp",
+          "owner": "csp-fedramp-watch",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/whats-new-in-splunk-ai-assistant",
+          "checkIds": [
+            "0010dd0d41e8784ac409d0fcc013921266a92db708de4e5ef3128ee6494402a6"
+          ]
+        }
+      ],
+      "admissionConsumers": [
+        {
+          "scope": "advisor.agent-mode",
+          "owner": "version-release-watch",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/whats-new-in-splunk-ai-assistant",
+          "sourceId": "aiSaiaRelease240",
+          "pin": "source-aiSaiaRelease240"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant",
+      "consumers": [],
+      "supplementalConsumers": [],
+      "admissionConsumers": [
+        {
+          "scope": "advisor.agent-mode",
+          "owner": "version-release-watch",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant",
+          "sourceId": "aiSaiaAgentMode240",
+          "pin": "source-aiSaiaAgentMode240"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant",
+      "consumers": [],
+      "supplementalConsumers": [],
+      "admissionConsumers": [
+        {
+          "scope": "advisor.agent-mode",
+          "owner": "version-release-watch",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant",
+          "sourceId": "aiSaiaModelRuntime240",
+          "pin": "source-aiSaiaModelRuntime240"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.7/ai-assistant-in-security-and-agentic-capabilities/setting-up-the-ai-soc-analyst-agentic-workflow-in-splunk-enterprise-security",
+      "consumers": [
+        {
+          "scope": "advisor.soc-workflow",
+          "owner": "es-editions-watch",
+          "sourceId": "aiEsSocTask87",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.7/ai-assistant-in-security-and-agentic-capabilities/setting-up-the-ai-soc-analyst-agentic-workflow-in-splunk-enterprise-security",
+          "section": "Cloud prerequisites; existing-finding and per-detection/per-tenant limits; model, connector, action and asset-role permissions"
+        },
+        {
+          "scope": "ai.es-capabilities",
+          "owner": "es-editions-watch",
+          "sourceId": "aiEsSocTask87",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.7/ai-assistant-in-security-and-agentic-capabilities/setting-up-the-ai-soc-analyst-agentic-workflow-in-splunk-enterprise-security",
+          "section": "Cloud prerequisites; existing-finding and per-detection/per-tenant limits; model, connector, action and asset-role permissions"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+      "consumers": [
+        {
+          "scope": "advisor.soc-workflow",
+          "owner": "es-editions-watch",
+          "sourceId": "aiEsAgents88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+          "section": "Agent and component edition notes; compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, AI SOC Analyst, Malware/Phishing and SOP agents; agentic chat model note"
+        },
+        {
+          "scope": "advisor.soc-workflow",
+          "owner": "es-editions-watch",
+          "sourceId": "aiEsTriageNote88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+          "section": "SOC analyst Triage/Response note; aggregate AI SOC Analyst availability row"
+        },
+        {
+          "scope": "ai.discovery",
+          "owner": "version-release-watch",
+          "sourceId": "aiEsAgents88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+          "section": "Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage and Response, Malware/Phishing and SOP agents; agentic chat model note"
+        },
+        {
+          "scope": "ai.es-capabilities",
+          "owner": "es-editions-watch",
+          "sourceId": "aiEsAgents88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+          "section": "Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage and Response, Malware/Phishing and SOP agents; agentic chat model note"
+        },
+        {
+          "scope": "ai.es-capabilities",
+          "owner": "es-editions-watch",
+          "sourceId": "aiEsTriageNote88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+          "section": "Triage and Response agent aggregate availability and compatibility row"
+        },
+        {
+          "scope": "es-editions.workflows",
+          "owner": "es-editions-watch",
+          "sourceId": "agentic88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+          "section": "Agentic offerings and their feature-specific scopes"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/set-up-splunk-cloud-connect-to-use-the-agentic-soc",
+      "consumers": [
+        {
+          "scope": "ai.es-capabilities",
+          "owner": "es-editions-watch",
+          "sourceId": "aiEsCloudConnectAgentic88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/set-up-splunk-cloud-connect-to-use-the-agentic-soc",
+          "section": "Platform, ES, Cloud Connect and Splunk AI Assistant floors; installation, service activation and token certificate setup"
+        },
+        {
+          "scope": "ai.regional-es",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "aiEsCloudConnectAgentic88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/set-up-splunk-cloud-connect-to-use-the-agentic-soc",
+          "section": "Platform, ES, Cloud Connect and Splunk AI Assistant floors; installation, service activation and token certificate setup"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": [
+        {
+          "scope": "advisor.soc-workflow",
+          "owner": "es-editions-watch",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/set-up-splunk-cloud-connect-to-use-the-agentic-soc",
+          "sourceId": "aiEsCloudConnectAgentic88",
+          "pin": "source-aiEsCloudConnectAgentic88"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security",
+      "consumers": [
+        {
+          "scope": "advisor.soc-workflow",
+          "owner": "es-editions-watch",
+          "sourceId": "aiEsSocTask88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security",
+          "section": "Cloud and CMP prerequisites; existing-finding and per-detection/per-tenant limits; frontier-model, connector, action and asset-role permissions"
+        },
+        {
+          "scope": "ai.es-capabilities",
+          "owner": "es-editions-watch",
+          "sourceId": "aiEsSocTask88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security",
+          "section": "Cloud and CMP prerequisites; existing-finding and per-detection/per-tenant limits; frontier-model, connector, action and asset-role permissions"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/create-custom-dashboards-for-triage-using-the-triage-agent",
+      "consumers": [],
+      "supplementalConsumers": [],
+      "admissionConsumers": [
+        {
+          "scope": "advisor.soc-workflow",
+          "owner": "es-editions-watch",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/create-custom-dashboards-for-triage-using-the-triage-agent",
+          "sourceId": "aiEsTriageTask88",
+          "pin": "source-aiEsTriageTask88"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/identify-and-run-the-soar-response-actions-on-findings-using-the-autonomous-response-agent-in-splunk-enterprise-security",
+      "consumers": [],
+      "supplementalConsumers": [],
+      "admissionConsumers": [
+        {
+          "scope": "advisor.soc-workflow",
+          "owner": "es-editions-watch",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/identify-and-run-the-soar-response-actions-on-findings-using-the-autonomous-response-agent-in-splunk-enterprise-security",
+          "sourceId": "aiEsAutonomousResponse88",
+          "pin": "source-aiEsAutonomousResponse88"
+        }
+      ]
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/surface-findings-based-on-risk-using-the-ai-threat-graph-detection-agent",
+      "consumers": [
+        {
+          "scope": "ai.es-capabilities",
+          "owner": "es-editions-watch",
+          "sourceId": "aiEsThreatGraph88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/surface-findings-based-on-risk-using-the-ai-threat-graph-detection-agent",
+          "section": "Alpha stage; risk-based detection and event-volume prerequisites; enablement and test mode"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions",
+      "consumers": [
+        {
+          "scope": "advisor.soc-workflow",
+          "owner": "es-editions-watch",
+          "sourceId": "aiEsEditions",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions",
+          "section": "Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings"
+        },
+        {
+          "scope": "ai.es-capabilities",
+          "owner": "es-editions-watch",
+          "sourceId": "aiEsEditions",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions",
+          "section": "Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings"
+        },
+        {
+          "scope": "ai.regional-es",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "aiEsEditions",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions",
+          "section": "Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings"
+        },
+        {
+          "scope": "es-editions.licensing",
+          "owner": "es-editions-watch",
+          "sourceId": "editions",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions",
+          "section": "Edition definitions and capability table"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.7/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+      "consumers": [
+        {
+          "scope": "es-editions.history",
+          "owner": "es-editions-watch",
+          "sourceId": "rn87",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.7/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+          "section": "8.7 release milestones and edition table"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability",
+      "consumers": [
+        {
+          "scope": "advisor.soc-workflow",
+          "owner": "es-editions-watch",
+          "sourceId": "aiEsRegions88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability",
+          "section": "Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility"
+        },
+        {
+          "scope": "ai.es-capabilities",
+          "owner": "es-editions-watch",
+          "sourceId": "aiEsRegions88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability",
+          "section": "Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility"
+        },
+        {
+          "scope": "ai.regional-es",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "aiEsRegions88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability",
+          "section": "Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility"
+        },
+        {
+          "scope": "ai.regional-platform",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "aiEsRegions88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability",
+          "section": "Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility"
+        },
+        {
+          "scope": "cloud-environment.product-services",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "regions88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability",
+          "section": "Regional version and product compatibility"
+        },
+        {
+          "scope": "es-editions.deployment",
+          "owner": "es-editions-watch",
+          "sourceId": "regions88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability",
+          "section": "Compatibility and Regional Availability tables"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/fixed-issues",
+      "consumers": [],
+      "supplementalConsumers": [
+        {
+          "scope": "release-guide.es",
+          "owner": "version-release-watch",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/fixed-issues",
+          "checkIds": [
+            "2b3e8042ab6df602ecb00228203ea1785c6e4e5c87515c9e1a47d68fb279c4f4"
+          ]
+        }
+      ],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/known-issues",
+      "consumers": [],
+      "supplementalConsumers": [
+        {
+          "scope": "release-guide.es",
+          "owner": "version-release-watch",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/known-issues",
+          "checkIds": [
+            "edb40e3c3765c24503f3bb08098ff876f90c0c341feccbf930ea28824221d78a"
+          ]
+        }
+      ],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+      "consumers": [
+        {
+          "scope": "advisor.soc-workflow",
+          "owner": "es-editions-watch",
+          "sourceId": "aiEsRelease88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+          "section": "ES 8.8 Controlled Availability"
+        },
+        {
+          "scope": "ai.es-capabilities",
+          "owner": "es-editions-watch",
+          "sourceId": "aiEsRelease88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+          "section": "What's new in 8.8.0 / November 4 General Availability and edition table"
+        },
+        {
+          "scope": "es-editions.history",
+          "owner": "es-editions-watch",
+          "sourceId": "rn88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+          "section": "8.8 release milestones and edition table"
+        },
+        {
+          "scope": "release-guide.es",
+          "owner": "version-release-watch",
+          "sourceId": "rn88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+          "section": "What’s New, upgrade caveats and release stage"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/splunk-enterprise-security-editions-cloud-capability-matrix",
+      "consumers": [
+        {
+          "scope": "es-editions.deployment",
+          "owner": "es-editions-watch",
+          "sourceId": "matrix88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/splunk-enterprise-security-editions-cloud-capability-matrix",
+          "section": "Edition and Cloud capability rows"
+        },
+        {
+          "scope": "es-editions.workflows",
+          "owner": "es-editions-watch",
+          "sourceId": "matrix88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/splunk-enterprise-security-editions-cloud-capability-matrix",
+          "section": "Workflow and feature availability by edition"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/access-splunk-cloud-connect-in-splunk-enterprise-security-to-access-cloud-extensions",
+      "consumers": [
+        {
+          "scope": "es-editions.deployment",
+          "owner": "es-editions-watch",
+          "sourceId": "cloudcx88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/access-splunk-cloud-connect-in-splunk-enterprise-security-to-access-cloud-extensions",
+          "section": "Cloud Connect scope and access prerequisites"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/licensing-for-splunk-enterprise-security",
+      "consumers": [
+        {
+          "scope": "es-editions.licensing",
+          "owner": "es-editions-watch",
+          "sourceId": "licensing88",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.8/introduction/licensing-for-splunk-enterprise-security",
+          "section": "Licenses, editions and trial prerequisites"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.4/configuration-file-reference/10.4.4-configuration-file-reference/server.conf",
+      "consumers": [
+        {
+          "scope": "exact.kvstore-defaults",
+          "owner": "version-release-watch",
+          "sourceId": "exactEnterprise1044Server",
+          "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.4/configuration-file-reference/10.4.4-configuration-file-reference/server.conf",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store",
+      "consumers": [
+        {
+          "scope": "exact.kvstore-defaults",
+          "owner": "version-release-watch",
+          "sourceId": "exactEnterprise106KVPreflight",
+          "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store",
+          "section": "Upgrade prerequisites, Operator exclusion, migration read-only behavior, and postponement"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/outputs.conf",
+      "consumers": [
+        {
+          "scope": "exact.uf106-useack-default",
+          "owner": "version-release-watch",
+          "sourceId": "ufOutputs10605",
+          "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/outputs.conf",
+          "section": "Exact version header and [tcpout] useACK"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/server.conf",
+      "consumers": [
+        {
+          "scope": "exact.kvstore-defaults",
+          "owner": "version-release-watch",
+          "sourceId": "exactEnterprise10605Server",
+          "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/server.conf",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/outputs.conf",
+      "consumers": [
+        {
+          "scope": "exact.uf106-useack-default",
+          "owner": "version-release-watch",
+          "sourceId": "ufOutputs10611",
+          "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/outputs.conf",
+          "section": "Exact version header and [tcpout] useACK"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/server.conf",
+      "consumers": [
+        {
+          "scope": "exact.kvstore-defaults",
+          "owner": "version-release-watch",
+          "sourceId": "exactEnterprise10611Server",
+          "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/server.conf",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.2-configuration-file-reference/server.conf",
+      "consumers": [
+        {
+          "scope": "exact.kvstore-defaults",
+          "owner": "version-release-watch",
+          "sourceId": "exactEnterprise10625Server",
+          "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.2-configuration-file-reference/server.conf",
+          "section": "Exact spec version header and [kvstore] defaults for defaultKVStoreType and postgresMigrateOnStartup"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/install-and-upgrade/10.4/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.4-read-this-first",
+      "consumers": [
+        {
+          "scope": "exact.uncertainty-parity",
+          "owner": "version-release-watch",
+          "sourceId": "exactUpgrade",
+          "url": "https://help.splunk.com/en/splunk-enterprise/administer/install-and-upgrade/10.4/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.4-read-this-first",
+          "section": "Splunk has removed support for versions 1.0 and 1.1 of TLS; Enterprise component, all operating systems, introduced 10.4"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/manage-workloads/10.6/use-workload-management-on-kubernetes",
+      "consumers": [
+        {
+          "scope": "prep11.workload",
+          "owner": "version-release-watch",
+          "sourceId": "prep11workload",
+          "url": "https://help.splunk.com/en/splunk-enterprise/administer/manage-workloads/10.6/use-workload-management-on-kubernetes",
+          "section": "Workload management modes"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-pod/1.0/use-splunk-ai-capabilities-with-cisco-ai-pod-for-splunk",
+      "consumers": [
+        {
+          "scope": "prep11.context-ai",
+          "owner": "version-release-watch",
+          "sourceId": "prep11aiPod10",
+          "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-pod/1.0/use-splunk-ai-capabilities-with-cisco-ai-pod-for-splunk",
+          "section": "Version compatibility"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier",
+      "consumers": [
+        {
+          "scope": "prep11.context-ai",
+          "owner": "version-release-watch",
+          "sourceId": "prep11aiTier100",
+          "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier",
+          "section": "AI Toolkit and AI Assistant feature limits"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/plan-your-splunk-enterprise-installation/system-requirements-for-use-of-splunk-enterprise-on-premises",
+      "consumers": [
+        {
+          "scope": "release-guide.heavy-forwarder",
+          "owner": "version-release-watch",
+          "sourceId": "os106",
+          "url": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/plan-your-splunk-enterprise-installation/system-requirements-for-use-of-splunk-enterprise-on-premises",
+          "section": "Splunk Enterprise system requirements"
+        },
+        {
+          "scope": "release-guide.universal-forwarder",
+          "owner": "version-release-watch",
+          "sourceId": "os106",
+          "url": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/plan-your-splunk-enterprise-installation/system-requirements-for-use-of-splunk-enterprise-on-premises",
+          "section": "Supported operating systems for Universal Forwarder"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.6-read-this-first",
+      "consumers": [
+        {
+          "scope": "release-guide.universal-forwarder",
+          "owner": "version-release-watch",
+          "sourceId": "upgrade106",
+          "url": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.6-read-this-first",
+          "section": "Universal Forwarder release upgrade paths"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/how-to-upgrade-splunk-enterprise",
+      "consumers": [
+        {
+          "scope": "release-guide.enterprise",
+          "owner": "version-release-watch",
+          "sourceId": "enterprise106Upgrade",
+          "url": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/how-to-upgrade-splunk-enterprise",
+          "section": "Supported upgrade paths and upgrade planning"
+        },
+        {
+          "scope": "release-guide.heavy-forwarder",
+          "owner": "version-release-watch",
+          "sourceId": "enterprise106",
+          "url": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/how-to-upgrade-splunk-enterprise",
+          "section": "Enterprise upgrade path and Heavy Forwarder applicability"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/compatibility-between-forwarders-and-splunk-enterprise-indexers",
+      "consumers": [
+        {
+          "scope": "release-guide.heavy-forwarder",
+          "owner": "version-release-watch",
+          "sourceId": "receiver",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/compatibility-between-forwarders-and-splunk-enterprise-indexers#ariaid-title2",
+          "section": "Forwarding and receiver compatibility"
+        },
+        {
+          "scope": "release-guide.universal-forwarder",
+          "owner": "version-release-watch",
+          "sourceId": "receiver",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/compatibility-between-forwarders-and-splunk-enterprise-indexers#ariaid-title2",
+          "section": "Forwarder-to-indexer compatibility"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
+      "consumers": [
+        {
+          "scope": "release-guide.es",
+          "owner": "version-release-watch",
+          "sourceId": "esCompatibility",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
+          "section": "Enterprise Security compatibility rows"
+        },
+        {
+          "scope": "release-guide.itsi",
+          "owner": "version-release-watch",
+          "sourceId": "itsiCompatibility",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
+          "section": "ITSI compatibility rows"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/deprecated-features/deprecated-and-removed-in-version-10.4",
+      "consumers": [
+        {
+          "scope": "exact.capabilities",
+          "owner": "version-release-watch",
+          "sourceId": "exactRemoved",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/deprecated-features/deprecated-and-removed-in-version-10.4",
+          "section": "Removed features: HTML dashboards"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues",
+      "consumers": [
+        {
+          "scope": "exact.identity",
+          "owner": "version-release-watch",
+          "sourceId": "exactUF",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues",
+          "section": "Important: UF 10.4.2 warning; fixed in UF 10.4.3; receiver acknowledgements"
+        },
+        {
+          "scope": "exact.uf-useack",
+          "owner": "version-release-watch",
+          "sourceId": "exactUF",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues",
+          "section": "Important: UF 10.4.2 warning; fixed in UF 10.4.3; receiver acknowledgements"
+        },
+        {
+          "scope": "release-guide.universal-forwarder",
+          "owner": "version-release-watch",
+          "sourceId": "ack",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/fixed-issues/fixed-issues/splunk-enterprise-10.4.3-fixed-issues",
+          "section": "Universal Forwarder receiver acknowledgment warning and resolution"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4",
+      "consumers": [
+        {
+          "scope": "exact.capabilities",
+          "owner": "version-release-watch",
+          "sourceId": "exact104",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4",
+          "section": "10.4 TLS 1.3 and legacy TLS availability; 10.4.2/10.4.3 UF warning; maintenance release headings"
+        },
+        {
+          "scope": "exact.identity",
+          "owner": "version-release-watch",
+          "sourceId": "exact104",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4",
+          "section": "10.4 TLS 1.3 and legacy TLS availability; 10.4.2/10.4.3 UF warning; maintenance release headings"
+        },
+        {
+          "scope": "exact.uncertainty-parity",
+          "owner": "version-release-watch",
+          "sourceId": "exact104",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.4/whats-new/welcome-to-splunk-enterprise-10.4",
+          "section": "10.4 TLS 1.3 and legacy TLS availability; 10.4.2/10.4.3 UF warning; maintenance release headings"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/fixed-issues/fixed-issues/splunk-enterprise-10.6.2-fixed-issues",
+      "consumers": [],
+      "supplementalConsumers": [
+        {
+          "scope": "release-guide.enterprise",
+          "owner": "version-release-watch",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/fixed-issues/fixed-issues/splunk-enterprise-10.6.2-fixed-issues",
+          "checkIds": [
+            "d3280fcdb57754f18e8a8bbeb41e9b23d5b30a88df084434bb5bdcc830ec32e1"
+          ]
+        }
+      ],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/known-issues-for-this-release/known-issues/splunk-enterprise-10.6.0-known-issues",
+      "consumers": [
+        {
+          "scope": "exact.uf106-useack-default",
+          "owner": "version-release-watch",
+          "sourceId": "uf106FamilyAck",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/known-issues-for-this-release/known-issues/splunk-enterprise-10.6.0-known-issues",
+          "section": "Important Universal Forwarder 10.6.0 acknowledgement warning"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/known-issues-for-this-release/known-issues/splunk-enterprise-10.6.2-known-issues",
+      "consumers": [],
+      "supplementalConsumers": [
+        {
+          "scope": "release-guide.enterprise",
+          "owner": "version-release-watch",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/known-issues-for-this-release/known-issues/splunk-enterprise-10.6.2-known-issues",
+          "checkIds": [
+            "476032019fda7aca59570eb24a510342a1873c03d43273d1e30ceb779c1523a8"
+          ]
+        }
+      ],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6",
+      "consumers": [
+        {
+          "scope": "prep11.discovery",
+          "owner": "version-release-watch",
+          "sourceId": "prep11enterprise",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6",
+          "section": "Release introduction; upgrade and system-requirement links"
+        },
+        {
+          "scope": "release-guide.enterprise",
+          "owner": "version-release-watch",
+          "sourceId": "enterprise106Notes",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6",
+          "section": "What’s New headings and maintenance-release markers"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/deprecated-features/deprecated-and-removed-in-version-9.4",
+      "consumers": [
+        {
+          "scope": "exact.capabilities",
+          "owner": "version-release-watch",
+          "sourceId": "exactDeprecated",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/deprecated-features/deprecated-and-removed-in-version-9.4",
+          "section": "Still deprecated: HTML dashboards"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/whats-new/welcome-to-splunk-enterprise-9.4",
+      "consumers": [
+        {
+          "scope": "exact.capabilities",
+          "owner": "version-release-watch",
+          "sourceId": "exact94",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/whats-new/welcome-to-splunk-enterprise-9.4",
+          "section": "9.4 release headings; 9.4.3 filterType default and later documentation visibility"
+        },
+        {
+          "scope": "exact.identity",
+          "owner": "version-release-watch",
+          "sourceId": "exact94",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/9.4/whats-new/welcome-to-splunk-enterprise-9.4",
+          "section": "9.4 release headings; 9.4.3 filterType default and later documentation visibility"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant",
+      "consumers": [
+        {
+          "scope": "advisor.agent-mode",
+          "owner": "version-release-watch",
+          "sourceId": "aiSaiaAbout",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant",
+          "section": "Requirements; features; ITSI subagent; where the assistant runs"
+        },
+        {
+          "scope": "advisor.itsi-versions",
+          "owner": "version-release-watch",
+          "sourceId": "aiSaiaAbout",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant",
+          "section": "Requirements; features; ITSI subagent; where the assistant runs"
+        },
+        {
+          "scope": "ai.discovery",
+          "owner": "version-release-watch",
+          "sourceId": "aiSaiaAbout",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant",
+          "section": "Requirements; features; ITSI subagent; where the assistant runs"
+        },
+        {
+          "scope": "ai.regional-platform",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "aiSaiaAbout",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant",
+          "section": "Requirements; features; ITSI subagent; where the assistant runs"
+        },
+        {
+          "scope": "ai.saia-itsi",
+          "owner": "version-release-watch",
+          "sourceId": "aiSaiaAbout",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant",
+          "section": "Requirements; features; ITSI subagent; where the assistant runs"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+      "consumers": [
+        {
+          "scope": "advisor.agent-mode",
+          "owner": "version-release-watch",
+          "sourceId": "aiSaiaInstall",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+          "section": "FedRAMP deployments; supported regions; version compatibility"
+        },
+        {
+          "scope": "advisor.itsi-versions",
+          "owner": "version-release-watch",
+          "sourceId": "aiSaiaInstall",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+          "section": "FedRAMP deployments; supported regions; version compatibility"
+        },
+        {
+          "scope": "advisor.soc-workflow",
+          "owner": "es-editions-watch",
+          "sourceId": "aiSaiaInstall",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+          "section": "FedRAMP deployments; supported regions; version compatibility"
+        },
+        {
+          "scope": "ai.es-capabilities",
+          "owner": "es-editions-watch",
+          "sourceId": "aiSaiaInstall",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+          "section": "FedRAMP deployments; supported regions; version compatibility"
+        },
+        {
+          "scope": "ai.regional-platform",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "aiSaiaInstall",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+          "section": "FedRAMP deployments; supported regions; version compatibility"
+        },
+        {
+          "scope": "ai.saia-itsi",
+          "owner": "version-release-watch",
+          "sourceId": "aiSaiaInstall",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+          "section": "FedRAMP deployments; supported regions; version compatibility"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant",
+      "consumers": [
+        {
+          "scope": "advisor.agent-mode",
+          "owner": "version-release-watch",
+          "sourceId": "aiSaiaAgentMode",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant",
+          "section": "Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites"
+        },
+        {
+          "scope": "ai.regional-platform",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "aiSaiaAgentMode",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant",
+          "section": "Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites"
+        },
+        {
+          "scope": "ai.saia-itsi",
+          "owner": "version-release-watch",
+          "sourceId": "aiSaiaAgentMode",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant",
+          "section": "Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant",
+      "consumers": [
+        {
+          "scope": "advisor.agent-mode",
+          "owner": "version-release-watch",
+          "sourceId": "aiSaiaModelRuntime",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant",
+          "section": "Supported regions; Feature availability and region standard; Using Model Runtime; Turn Model Runtime on or off"
+        },
+        {
+          "scope": "ai.regional-platform",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "aiSaiaModelRuntime",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant",
+          "section": "Supported regions; Feature availability and region standard; Using Model Runtime; Turn Model Runtime on or off"
+        },
+        {
+          "scope": "ai.saia-itsi",
+          "owner": "version-release-watch",
+          "sourceId": "aiSaiaModelRuntime",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant",
+          "section": "Supported regions; Feature availability and region standard; Using Model Runtime; Turn Model Runtime on or off"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/splunk-operator-for-kubernetes-guide/3.2/splunk-operator-for-kubernetes-overview/splunk-operator-compatibility-matrix",
+      "consumers": [
+        {
+          "scope": "prep11.operator",
+          "owner": "version-release-watch",
+          "sourceId": "prep11operator",
+          "url": "https://help.splunk.com/en/splunk-enterprise/splunk-operator-for-kubernetes-guide/3.2/splunk-operator-for-kubernetes-overview/splunk-operator-compatibility-matrix",
+          "section": "SOK to Splunk Enterprise version compatibility; Upgrade path guidance"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes",
+      "consumers": [
+        {
+          "scope": "prep11.app-delivery",
+          "owner": "version-release-watch",
+          "sourceId": "prep11architecture",
+          "url": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes",
+          "section": "Deployment Options; Storage Considerations; Application Lifecycle Management / App Framework / Premium Apps; Resilience and Scaling"
+        },
+        {
+          "scope": "prep11.architecture",
+          "owner": "version-release-watch",
+          "sourceId": "prep11architecture",
+          "url": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes",
+          "section": "Deployment Options; Storage Considerations; Application Lifecycle Management / App Framework / Premium Apps; Resilience and Scaling"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-it-service-intelligence/splunk-it-service-intelligence/install-and-upgrade/5.0/planning/itsi-compatibility-with-related-apps-and-add-ons",
+      "consumers": [
+        {
+          "scope": "release-guide.itsi",
+          "owner": "version-release-watch",
+          "sourceId": "itsiRelatedApps",
+          "url": "https://help.splunk.com/en/splunk-it-service-intelligence/splunk-it-service-intelligence/install-and-upgrade/5.0/planning/itsi-compatibility-with-related-apps-and-add-ons",
+          "section": "Related apps and add-ons compatibility"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan",
+      "consumers": [
+        {
+          "scope": "ai.discovery",
+          "owner": "version-release-watch",
+          "sourceId": "aiObsRca",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan",
+          "section": "Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans"
+        },
+        {
+          "scope": "ai.observability-capabilities",
+          "owner": "version-release-watch",
+          "sourceId": "aiObsRca",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan",
+          "section": "Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans"
+        },
+        {
+          "scope": "ai.regional-observability",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "aiObsRca",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan",
+          "section": "Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description",
+      "consumers": [
+        {
+          "scope": "ai.observability-capabilities",
+          "owner": "version-release-watch",
+          "sourceId": "aiObsServiceDetails",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description",
+          "section": "Available regions or realms; realm-to-region equivalence; available components per realm"
+        },
+        {
+          "scope": "ai.regional-observability",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "aiObsServiceDetails",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description",
+          "section": "Available regions or realms; realm-to-region equivalence; available components per realm"
+        },
+        {
+          "scope": "cloud-environment.product-services",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "o11yDatabaseRegions",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description#available-components-per-region-or-realm-0",
+          "section": "Available components per region or realm"
+        },
+        {
+          "scope": "cloud-environment.product-services",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "o11yRealmUs2",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description#realm-to-region-equivalence-0",
+          "section": "Realm-to-region equivalence"
+        },
+        {
+          "scope": "release-guide.observability",
+          "owner": "version-release-watch",
+          "sourceId": "o11y",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description",
+          "section": "Available components, regions and realms"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier",
+      "consumers": [],
+      "supplementalConsumers": [
+        {
+          "scope": "release-guide.observability",
+          "owner": "version-release-watch",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier",
+          "checkIds": [
+            "263a47f1ddfbeb053cc1588d75be8d559ce496982f513878dc9775651c6efaeb",
+            "5196e32153c1fbe47a6b272c372dd38e103f126e42737ec576c68c65bd386ce9"
+          ]
+        }
+      ],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/manage-data/splunk-distribution-of-the-opentelemetry-collector/get-started-with-the-splunk-distribution-of-the-opentelemetry-collector",
+      "consumers": [
+        {
+          "scope": "release-guide.observability",
+          "owner": "version-release-watch",
+          "sourceId": "collectorDocs",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/manage-data/splunk-distribution-of-the-opentelemetry-collector/get-started-with-the-splunk-distribution-of-the-opentelemetry-collector",
+          "section": "Collector installation, deployment and linked component releases"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/july-2026",
+      "consumers": [
+        {
+          "scope": "ai.observability-capabilities",
+          "owner": "version-release-watch",
+          "sourceId": "aiObsJulyRelease",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/july-2026",
+          "section": "July 8 AI troubleshooting agent and remediation plan milestone"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/release-notes-overview",
+      "consumers": [
+        {
+          "scope": "release-guide.observability",
+          "owner": "version-release-watch",
+          "sourceId": "observabilityNotes",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/release-notes-overview",
+          "section": "Latest monthly release-note headings and component changes"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud",
+      "consumers": [
+        {
+          "scope": "ai.discovery",
+          "owner": "version-release-watch",
+          "sourceId": "aiObsAssistant",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud",
+          "section": "Availability; supported realms and product areas; access; context limitations; data sharing and use"
+        },
+        {
+          "scope": "ai.observability-capabilities",
+          "owner": "version-release-watch",
+          "sourceId": "aiObsAssistant",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud",
+          "section": "Availability; supported realms and product areas; access; context limitations; data sharing and use"
+        },
+        {
+          "scope": "ai.regional-observability",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "aiObsAssistant",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud",
+          "section": "Availability; supported realms and product areas; access; context limitations; data sharing and use"
+        },
+        {
+          "scope": "ai.regional-platform",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "aiObsAssistant",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud",
+          "section": "Availability; supported realms and product areas; access; context limitations; data sharing and use"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-soar/soar-cloud/release-notes/splunk-soar-cloud-release-notes/welcome-to-splunk-soar-cloud",
+      "consumers": [
+        {
+          "scope": "release-guide.soar",
+          "owner": "version-release-watch",
+          "sourceId": "cloud88Ga",
+          "url": "https://help.splunk.com/en/splunk-soar/soar-cloud/release-notes/splunk-soar-cloud-release-notes/welcome-to-splunk-soar-cloud",
+          "section": "Current release and Cloud release history"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-soar/soar-cloud/soar-cloud-service-description/the-splunk-soar-service/splunk-soar-cloud-introduction",
+      "consumers": [
+        {
+          "scope": "cloud-environment.product-services",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "cloud88Service",
+          "url": "https://help.splunk.com/en/splunk-soar/soar-cloud/soar-cloud-service-description/the-splunk-soar-service/splunk-soar-cloud-introduction",
+          "section": "SOAR Cloud service scope"
+        },
+        {
+          "scope": "release-guide.soar",
+          "owner": "version-release-watch",
+          "sourceId": "cloud88Service",
+          "url": "https://help.splunk.com/en/splunk-soar/soar-cloud/soar-cloud-service-description/the-splunk-soar-service/splunk-soar-cloud-introduction",
+          "section": "SOAR Cloud service availability and supported versions"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/install-and-upgrade-soar-on-premises/8.7.0/upgrade-splunk-soar-on-premises/upgrade-path-for-splunk-soar-on-premises-unprivileged-installations",
+      "consumers": [
+        {
+          "scope": "release-guide.soar",
+          "owner": "version-release-watch",
+          "sourceId": "path87",
+          "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/install-and-upgrade-soar-on-premises/8.7.0/upgrade-splunk-soar-on-premises/upgrade-path-for-splunk-soar-on-premises-unprivileged-installations",
+          "section": "Supported paths for unprivileged on-premises installations"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.7.0/splunk-soar-on-premises-release-notes/welcome-to-splunk-soar-on-premises",
+      "consumers": [
+        {
+          "scope": "release-guide.soar",
+          "owner": "version-release-watch",
+          "sourceId": "on87",
+          "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.7.0/splunk-soar-on-premises-release-notes/welcome-to-splunk-soar-on-premises",
+          "section": "On-premises release version, changes and prerequisites"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.8.0/splunk-soar-on-premises-release-notes/fixed-issues-for-splunk-soar-on-premises",
+      "consumers": [],
+      "supplementalConsumers": [
+        {
+          "scope": "release-guide.soar",
+          "owner": "version-release-watch",
+          "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.8.0/splunk-soar-on-premises-release-notes/fixed-issues-for-splunk-soar-on-premises",
+          "checkIds": [
+            "598a2fffc5c4e68b57fdd9f8514b3d9f29cefd44d727c50f629a39a21d1e0d1c"
+          ]
+        }
+      ],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.8.0/splunk-soar-on-premises-release-notes/known-issues-for-splunk-soar-on-premises",
+      "consumers": [],
+      "supplementalConsumers": [
+        {
+          "scope": "release-guide.soar",
+          "owner": "version-release-watch",
+          "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.8.0/splunk-soar-on-premises-release-notes/known-issues-for-splunk-soar-on-premises",
+          "checkIds": [
+            "aad6af95f3fce61fb926ecb245eadd8eb457af1a6bd283bc3db4111801a8451b"
+          ]
+        }
+      ],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar-export/8.8.0/install-or-upgrade-the-splunk-app-for-soar-export-on-splunk-cloud-platform/check-prerequisites-for-splunk-app-for-soar-export-on-splunk-cloud-platform",
+      "consumers": [
+        {
+          "scope": "es-editions.workflows",
+          "owner": "es-editions-watch",
+          "sourceId": "soarExportCloud88",
+          "url": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar-export/8.8.0/install-or-upgrade-the-splunk-app-for-soar-export-on-splunk-cloud-platform/check-prerequisites-for-splunk-app-for-soar-export-on-splunk-cloud-platform",
+          "section": "Cloud Platform prerequisites and functionality-tested pairings"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar-export/8.8.0/install-or-upgrade-the-splunk-app-for-soar-export-on-splunk-enterprise/check-prerequisites-for-splunk-app-for-soar-export-on-splunk-enterprise",
+      "consumers": [
+        {
+          "scope": "es-editions.workflows",
+          "owner": "es-editions-watch",
+          "sourceId": "soarExportEnterprise88",
+          "url": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar-export/8.8.0/install-or-upgrade-the-splunk-app-for-soar-export-on-splunk-enterprise/check-prerequisites-for-splunk-app-for-soar-export-on-splunk-enterprise",
+          "section": "Enterprise prerequisites and functionality-tested pairings"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar/install-and-configure/8.8.0/install-splunk-app-for-soar/check-prerequisites-for-splunk-app-for-soar",
+      "consumers": [
+        {
+          "scope": "es-editions.workflows",
+          "owner": "es-editions-watch",
+          "sourceId": "appForSoar88",
+          "url": "https://help.splunk.com/en/splunk-soar/splunk-app-for-soar/install-and-configure/8.8.0/install-splunk-app-for-soar/check-prerequisites-for-splunk-app-for-soar",
+          "section": "App for SOAR prerequisites, compatibility and required ports"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Overview",
+      "consumers": [
+        {
+          "scope": "release-guide.enterprise-to-cloud",
+          "owner": "version-release-watch",
+          "sourceId": "migrationOverview",
+          "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Overview",
+          "section": "Migration phases and transition"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Prepare",
+      "consumers": [
+        {
+          "scope": "release-guide.enterprise-to-cloud",
+          "owner": "version-release-watch",
+          "sourceId": "migrationPrepare",
+          "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Prepare",
+          "section": "Preparation, app and data readiness"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Readiness",
+      "consumers": [
+        {
+          "scope": "prep11.cloud-option",
+          "owner": "version-release-watch",
+          "sourceId": "prep11migration",
+          "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Readiness",
+          "section": "Organizational readiness guide: staffing plan, communications plan and post-migration staffing transition plan"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Validate",
+      "consumers": [
+        {
+          "scope": "release-guide.enterprise-to-cloud",
+          "owner": "version-release-watch",
+          "sourceId": "migrationValidate",
+          "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Validate",
+          "section": "Validation and transition criteria"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://splunk.github.io/splunk-operator/reference/ChangeLog.html",
+      "consumers": [
+        {
+          "scope": "prep11.operator",
+          "owner": "version-release-watch",
+          "sourceId": "prep11changelog",
+          "url": "https://splunk.github.io/splunk-operator/reference/ChangeLog.html",
+          "section": "3.2.0 (2026-09-08); Breaking Changes; Supported Kubernetes and Splunk versions"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://splunkbase.splunk.com/app/1841",
+      "consumers": [
+        {
+          "scope": "release-guide.itsi",
+          "owner": "version-release-watch",
+          "sourceId": "itsiPackage",
+          "url": "https://splunkbase.splunk.com/app/1841",
+          "section": "Release history and Enterprise compatibility"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://splunkbase.splunk.com/app/4974",
+      "consumers": [
+        {
+          "scope": "release-guide.enterprise-to-cloud",
+          "owner": "version-release-watch",
+          "sourceId": "scma",
+          "url": "https://splunkbase.splunk.com/app/4974",
+          "section": "Release history and Splunk Enterprise compatibility"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://www.fedramp.gov/marketplace/products/F1607197917/",
+      "consumers": [
+        {
+          "scope": "cloud-environment.fedramp",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "moderate",
+          "url": "https://www.fedramp.gov/marketplace/products/F1607197917/",
+          "section": "Cloud Platform Moderate product and authorization attributes"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://www.fedramp.gov/marketplace/products/FR2314156865/",
+      "consumers": [
+        {
+          "scope": "cloud-environment.fedramp",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "high",
+          "url": "https://www.fedramp.gov/marketplace/products/FR2314156865/",
+          "section": "Cloud Platform High product and authorization attributes"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://www.splunk.com/en_us/about-splunk/splunk-data-security-and-privacy/compliance-at-splunk.html",
+      "consumers": [
+        {
+          "scope": "cloud-environment.fedramp",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "compliance",
+          "url": "https://www.splunk.com/en_us/about-splunk/splunk-data-security-and-privacy/compliance-at-splunk.html",
+          "section": "FedRAMP scope by product and level"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://www.splunk.com/en_us/blog/industries/edge-and-ingest-processors-with-spl2-and-splunk-ai-assistant-achieve-fedramp-high.html",
+      "consumers": [
+        {
+          "scope": "ai.regional-platform",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "aiHighAnnouncement20261019",
+          "url": "https://www.splunk.com/en_us/blog/industries/edge-and-ingest-processors-with-spl2-and-splunk-ai-assistant-achieve-fedramp-high.html",
+          "section": "Expanding Capabilities in AWS GovCloud with FedRAMP High; SPL authoring and explanation"
+        },
+        {
+          "scope": "cloud-environment.fedramp",
+          "owner": "csp-fedramp-watch",
+          "sourceId": "highAnnouncement20261019",
+          "url": "https://www.splunk.com/en_us/blog/industries/edge-and-ingest-processors-with-spl2-and-splunk-ai-assistant-achieve-fedramp-high.html",
+          "section": "Specifically named features and High scope"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html",
+      "consumers": [
+        {
+          "scope": "prep11.context-versioning",
+          "owner": "version-release-watch",
+          "sourceId": "prep11platformnews",
+          "url": "https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html",
+          "section": "Keep Apps and Integrations Ready for Updated Versioning"
+        },
+        {
+          "scope": "prep11.discovery",
+          "owner": "version-release-watch",
+          "sourceId": "prep11platformnews",
+          "url": "https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html",
+          "section": "Keep Apps and Integrations Ready for Updated Versioning"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://www.splunk.com/en_us/download/splunk-enterprise.html?locale=en_us",
+      "consumers": [],
+      "supplementalConsumers": [
+        {
+          "scope": "release-guide.enterprise",
+          "owner": "version-release-watch",
+          "url": "https://www.splunk.com/en_us/download/splunk-enterprise.html?locale=en_us",
+          "checkIds": [
+            "54a34a0defd1f8342cae72f23ed5354cfb8985a6d11820e1ec737f17a9d73b47"
+          ]
+        }
+      ],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://www.splunk.com/en_us/products/pricing.html",
+      "consumers": [
+        {
+          "scope": "es-editions.licensing",
+          "owner": "es-editions-watch",
+          "sourceId": "pricing",
+          "url": "https://www.splunk.com/en_us/products/pricing.html",
+          "section": "Enterprise Security and SOAR pricing models"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    },
+    {
+      "url": "https://www.splunk.com/en_us/products/user-and-entity-behavior-analytics.html",
+      "consumers": [
+        {
+          "scope": "es-editions.workflows",
+          "owner": "es-editions-watch",
+          "sourceId": "ueba",
+          "url": "https://www.splunk.com/en_us/products/user-and-entity-behavior-analytics.html",
+          "section": "UEBA capabilities and prerequisites"
+        }
+      ],
+      "supplementalConsumers": [],
+      "admissionConsumers": []
+    }
+  ],
+  "supplementalOnly": [
+    {
+      "scope": "ai.regional-platform",
+      "owner": "csp-fedramp-watch",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/whats-new-in-splunk-ai-assistant",
+      "checkIds": [
+        "e700714f4aa9111d6d71f21798d00eb431ab46b3725a316f1039c235851c1354"
+      ]
+    },
+    {
+      "scope": "cloud-environment.fedramp",
+      "owner": "csp-fedramp-watch",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/whats-new-in-splunk-ai-assistant",
+      "checkIds": [
+        "0010dd0d41e8784ac409d0fcc013921266a92db708de4e5ef3128ee6494402a6"
+      ]
+    },
+    {
+      "scope": "release-guide.cloud",
+      "owner": "version-release-watch",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.8/splunk-cloud-platform-release-notes/known-and-fixed-issues-for-splunk-cloud-platform",
+      "checkIds": [
+        "17e9db2771f402c03ef155c2d1805b3c46c60d6d199b2484231134da8b64f5f2",
+        "207af068b73528f937e24eb02178044db3d203258e05a8dc3a819b94aaf4b7f7"
+      ]
+    },
+    {
+      "scope": "release-guide.enterprise",
+      "owner": "version-release-watch",
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/fixed-issues/fixed-issues/splunk-enterprise-10.6.2-fixed-issues",
+      "checkIds": [
+        "d3280fcdb57754f18e8a8bbeb41e9b23d5b30a88df084434bb5bdcc830ec32e1"
+      ]
+    },
+    {
+      "scope": "release-guide.enterprise",
+      "owner": "version-release-watch",
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/known-issues-for-this-release/known-issues/splunk-enterprise-10.6.2-known-issues",
+      "checkIds": [
+        "476032019fda7aca59570eb24a510342a1873c03d43273d1e30ceb779c1523a8"
+      ]
+    },
+    {
+      "scope": "release-guide.enterprise",
+      "owner": "version-release-watch",
+      "url": "https://www.splunk.com/en_us/download/splunk-enterprise.html?locale=en_us",
+      "checkIds": [
+        "54a34a0defd1f8342cae72f23ed5354cfb8985a6d11820e1ec737f17a9d73b47"
+      ]
+    },
+    {
+      "scope": "release-guide.es",
+      "owner": "version-release-watch",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/fixed-issues",
+      "checkIds": [
+        "2b3e8042ab6df602ecb00228203ea1785c6e4e5c87515c9e1a47d68fb279c4f4"
+      ]
+    },
+    {
+      "scope": "release-guide.es",
+      "owner": "version-release-watch",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/known-issues",
+      "checkIds": [
+        "edb40e3c3765c24503f3bb08098ff876f90c0c341feccbf930ea28824221d78a"
+      ]
+    },
+    {
+      "scope": "release-guide.observability",
+      "owner": "version-release-watch",
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier",
+      "checkIds": [
+        "263a47f1ddfbeb053cc1588d75be8d559ce496982f513878dc9775651c6efaeb",
+        "5196e32153c1fbe47a6b272c372dd38e103f126e42737ec576c68c65bd386ce9"
+      ]
+    },
+    {
+      "scope": "release-guide.soar",
+      "owner": "version-release-watch",
+      "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.8.0/splunk-soar-on-premises-release-notes/fixed-issues-for-splunk-soar-on-premises",
+      "checkIds": [
+        "598a2fffc5c4e68b57fdd9f8514b3d9f29cefd44d727c50f629a39a21d1e0d1c"
+      ]
+    },
+    {
+      "scope": "release-guide.soar",
+      "owner": "version-release-watch",
+      "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.8.0/splunk-soar-on-premises-release-notes/known-issues-for-splunk-soar-on-premises",
+      "checkIds": [
+        "aad6af95f3fce61fb926ecb245eadd8eb457af1a6bd283bc3db4111801a8451b"
+      ]
+    }
+  ],
+  "admissionDependencies": [
+    {
+      "scope": "advisor.agent-mode",
+      "owner": "version-release-watch",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/whats-new-in-splunk-ai-assistant",
+      "sourceId": "aiSaiaRelease240",
+      "pin": "source-aiSaiaRelease240"
+    },
+    {
+      "scope": "advisor.agent-mode",
+      "owner": "version-release-watch",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-splunk-cloud-connect",
+      "sourceId": "aiSaiaCloudConnected240",
+      "pin": "source-aiSaiaCloudConnected240"
+    },
+    {
+      "scope": "advisor.agent-mode",
+      "owner": "version-release-watch",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant",
+      "sourceId": "aiSaiaAgentMode240",
+      "pin": "source-aiSaiaAgentMode240"
+    },
+    {
+      "scope": "advisor.agent-mode",
+      "owner": "version-release-watch",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/known-issues",
+      "sourceId": "aiSaiaKnownIssues240",
+      "pin": "source-aiSaiaKnownIssues240"
+    },
+    {
+      "scope": "advisor.agent-mode",
+      "owner": "version-release-watch",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant",
+      "sourceId": "aiSaiaModelRuntime240",
+      "pin": "source-aiSaiaModelRuntime240"
+    },
+    {
+      "scope": "advisor.agent-mode",
+      "owner": "version-release-watch",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+      "sourceId": "aiSaiaInstall240",
+      "pin": "source-aiSaiaInstall240"
+    },
+    {
+      "scope": "advisor.itsi-versions",
+      "owner": "version-release-watch",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/about-splunk-ai-assistant/about-splunk-ai-assistant",
+      "sourceId": "aiSaiaAbout240",
+      "pin": "source-aiSaiaAbout240"
+    },
+    {
+      "scope": "advisor.soc-workflow",
+      "owner": "es-editions-watch",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/create-custom-dashboards-for-triage-using-the-triage-agent",
+      "sourceId": "aiEsTriageTask88",
+      "pin": "source-aiEsTriageTask88"
+    },
+    {
+      "scope": "advisor.soc-workflow",
+      "owner": "es-editions-watch",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/identify-and-run-the-soar-response-actions-on-findings-using-the-autonomous-response-agent-in-splunk-enterprise-security",
+      "sourceId": "aiEsAutonomousResponse88",
+      "pin": "source-aiEsAutonomousResponse88"
+    },
+    {
+      "scope": "advisor.soc-workflow",
+      "owner": "es-editions-watch",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/set-up-splunk-cloud-connect-to-use-the-agentic-soc",
+      "sourceId": "aiEsCloudConnectAgentic88",
+      "pin": "source-aiEsCloudConnectAgentic88"
+    },
+    {
+      "scope": "advisor.soc-workflow",
+      "owner": "es-editions-watch",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected",
+      "sourceId": "aiSaiaCloudConnected",
+      "pin": "source-aiSaiaCloudConnected"
+    },
+    {
+      "scope": "advisor.soc-workflow",
+      "owner": "es-editions-watch",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-splunk-cloud-connect",
+      "sourceId": "aiSaiaCloudConnected240",
+      "pin": "source-aiSaiaCloudConnected240"
+    }
+  ],
+  "reviewCredit": 0,
+  "publicationAllowed": false,
+  "planDigest": "30c7587306176e19278163fe58b038ae92b5ebaab548825923661de46bbb8e72"
+}

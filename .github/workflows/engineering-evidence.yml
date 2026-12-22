@@ -1,0 +1,94 @@
+name: Bounded maintenance evidence check
+on:
+  push:
+    branches: [engineering/vc-source-review-20261222]
+permissions:
+  contents: read
+jobs:
+  observe:
+    if: github.run_attempt == 1 && github.repository == 'LeiterConsulting/splunk-version-value-explorer'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bind input roster and read public sources
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor beb90c15415d241de90db8fbf12cbfd6a0364e6b HEAD
+          node tools/release-coordination/shadow-collection-plan.cjs beb90c15415d241de90db8fbf12cbfd6a0364e6b | cmp tools/maintenance-shadow/plan.json -
+          node tools/maintenance-shadow/collect.mjs "$RUNNER_TEMP/evidence"
+      - name: Preserve first-attempt transport receipt without source bodies
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: transport-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/evidence/checkpoint.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Prepare isolated browser
+        run: |
+          set -euo pipefail
+          npm ci --prefix tools/export-verification --ignore-scripts --no-audit --no-fund
+          sudo --preserve-env=GITHUB_ACTIONS node scripts/ci-ubuntu-transport.cjs --apply
+          bash scripts/ci-install-playwright.sh tools/export-verification/node_modules/.bin/playwright install --with-deps --only-shell chromium
+          sudo apt-get install -y poppler-utils
+      - name: Reopen stored source bytes offline and inspect issue articles
+        run: |
+          set -euo pipefail
+          node tools/maintenance-shadow/extract.mjs "$RUNNER_TEMP/evidence" tools/export-verification
+          node tools/maintenance-shadow/issues.mjs "$RUNNER_TEMP/evidence/issues.json"
+      - name: Check the apex reader against the independent historical input
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/reference" cf95e8ba8e2d516f26f92d08f4dc75ddfe407f6c
+          node tools/export-verification/diagnose-public-readers.mjs "$RUNNER_TEMP/reference" cf95e8ba8e2d516f26f92d08f4dc75ddfe407f6c > "$RUNNER_TEMP/evidence/apex.json"
+      - name: Preserve even incomplete observations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: observations-${{ github.run_id }}-1
+          path: |
+            ${{ runner.temp }}/evidence/collection.json
+            ${{ runner.temp }}/evidence/index.json
+            ${{ runner.temp }}/evidence/issues.json
+            ${{ runner.temp }}/evidence/apex.json
+          if-no-files-found: error
+          retention-days: 14
+  reconcile:
+    needs: observe
+    if: always() && !cancelled() && github.run_attempt == 1 && github.repository == 'LeiterConsulting/splunk-version-value-explorer'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: transport-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/readback
+      - uses: actions/download-artifact@v4
+        with:
+          name: observations-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/readback
+      - name: Hold unresolved sources, tables or reader failures
+        run: |
+          npm ci --prefix tools/export-verification --ignore-scripts --no-audit --no-fund
+          node tools/maintenance-shadow/audit.mjs "$RUNNER_TEMP/readback" "$RUNNER_TEMP/review.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reconciliation-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/review.json
+          if-no-files-found: error
+          retention-days: 14

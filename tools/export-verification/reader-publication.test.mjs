@@ -12,14 +12,17 @@ const require=createRequire(import.meta.url), manifest=require('../../content/pu
 const origin='http://127.0.0.1:4173';
 
 test('same code path rejects a real bundled fallback even when legacy answer and citation survive',async()=>{
- const server=spawn(process.execPath,['scripts/preview.cjs'],{stdio:['ignore','pipe','inherit']});
- const browser=await chromium.launch();
+ assert.ok(fs.existsSync('dist/server/index.js'),'Run npm run build before the bundled Worker test');
+ let browser;
  const output=fs.mkdtempSync(path.join(os.tmpdir(),'vc-reader-pub-'));
+ const server=spawn(process.execPath,['scripts/preview.cjs'],{stdio:['ignore','pipe','inherit']});
  try {
   await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('preview startup timeout')),10000);
-   server.on('exit',code=>{clearTimeout(t);reject(Error('preview exited '+code));});
+   server.once('error',error=>{clearTimeout(t);reject(error);});
+   server.once('exit',code=>{clearTimeout(t);reject(Error('preview exited '+code));});
    server.stdout.on('data',v=>{if(v.includes('Static preview ready')){clearTimeout(t);resolve();}});
   });
+  browser=await chromium.launch();
   const route=require('./routes.json').find(r=>r.id==='enterprise');
   const url=origin+'/?'+route.query;
   const proofs=[{capabilityId:'release-guide.enterprise',routeId:route.id,region:'#technical-content',
@@ -56,7 +59,7 @@ test('same code path rejects a real bundled fallback even when legacy answer and
   await about.goto(origin+'/?view=about');
   assert.equal((await requireReaderPublication(about,manifest)).revision,manifest.revision);
   await about.close();
- } finally {await browser.close();server.kill();fs.rmSync(output,{force:true,recursive:true});}
+ } finally {try{await browser?.close();}finally{server.kill();fs.rmSync(output,{force:true,recursive:true});}}
 });
 
 test('loading, missing identity and mismatched delivery markers cannot yield proof',async()=>{
