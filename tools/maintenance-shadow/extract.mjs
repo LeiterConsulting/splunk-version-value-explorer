@@ -1,3 +1,4 @@
+import {focus} from './focus.mjs';
 // Inert offline extraction only. Do not execute page scripts or fetch subresources.
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
@@ -33,7 +34,9 @@ try{
   },body.toString('utf8'));
   const plain=e.lines.join('\n')+'\n';
   writeFileSync(path.join(out,r.i+'.txt'),plain,{mode:0o600,flag:'wx'});
-  entries.push({i:r.i,url:r.url,finalUrl:r.finalUrl,sha256:r.sha256,checkedAt:r.observedAt,container:e.container,chars:plain.length,lines:e.lines.length,widgets:e.widgets,tables:e.tables.length,textHash:sha(plain)});
+  let focusHash=null;
+  try{focusHash=focus(r.i,plain,body)}catch{ /* unknown article shape stays held */ }
+  entries.push({focusHash,i:r.i,url:r.url,finalUrl:r.finalUrl,sha256:r.sha256,checkedAt:r.observedAt,container:e.container,chars:plain.length,lines:e.lines.length,widgets:e.widgets,tables:e.tables.length,textHash:sha(plain)});
  }
 }finally{await browser.close()}
 writeFileSync(path.join(ROOT,'index.json'),JSON.stringify({run:x.id,entries},null,2),{flag:'wx'});

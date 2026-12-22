@@ -23,13 +23,22 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git merge-base --is-ancestor beb90c15415d241de90db8fbf12cbfd6a0364e6b HEAD
           node tools/release-coordination/shadow-collection-plan.cjs beb90c15415d241de90db8fbf12cbfd6a0364e6b | cmp tools/maintenance-shadow/plan.json -
-          node tools/maintenance-shadow/collect.mjs "$RUNNER_TEMP/evidence"
+          status=0
+          node tools/maintenance-shadow/collect.mjs "$RUNNER_TEMP/evidence" first || status=$?
+          test "$status" = 75
+          echo "START_SHA=$(sha256sum "$RUNNER_TEMP/evidence/initial.json" | cut -d' ' -f1)" >> "$GITHUB_ENV"
+      - name: Resume after a controlled stop with a fresh process
+        run: |
+          set -euo pipefail
+          node tools/maintenance-shadow/collect.mjs "$RUNNER_TEMP/evidence" resume "$START_SHA"
       - name: Preserve first-attempt transport receipt without source bodies
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: transport-${{ github.run_id }}-1
-          path: ${{ runner.temp }}/evidence/checkpoint.json
+          path: |
+            ${{ runner.temp }}/evidence/initial.json
+            ${{ runner.temp }}/evidence/checkpoint.json
           if-no-files-found: error
           retention-days: 14
       - name: Prepare isolated browser

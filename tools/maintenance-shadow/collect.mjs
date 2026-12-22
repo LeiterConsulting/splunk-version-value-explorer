@@ -18,11 +18,46 @@ const editions='https://help.splunk.com/en/splunk-enterprise-security-8/enterpri
 const moved=editions+'/overview-of-splunk-enterprise-security-editions';
 const ua='VersionCompass public documentation review';
 const out=path.resolve(process.argv[2]);
-mkdirSync(out,{mode:0o700});mkdirSync(path.join(out,'bodies'),{mode:0o700});
-const run={id:randomUUID(),start:now(),planDigest,base:plan.basis.commit,runId:process.env.GITHUB_RUN_ID??null,attempt:process.env.GITHUB_RUN_ATTEMPT??null,head:process.env.GITHUB_SHA??null,reviewCredit:0,publicationAllowed:false};
 function save(file,obj){const p=path.join(out,file);writeFileSync(p+'.tmp',JSON.stringify(obj,null,2),{mode:0o600,flag:'wx',flush:true});renameSync(p+'.tmp',p)}
-save('start.json',run);
-const queue=plan.fetches.map((f,i)=>({url:f.url,i})), rows=[];
+const mode=process.argv[3];
+assert(['first','resume'].includes(mode));
+const keys={planDigest,base:plan.basis.commit,runId:process.env.GITHUB_RUN_ID,
+ attempt:process.env.GITHUB_RUN_ATTEMPT,head:process.env.GITHUB_SHA,reviewCredit:0,publicationAllowed:false};
+assert(keys.head && keys.runId && keys.attempt==='1');
+const file=name=>path.join(out,name);
+const read=name=>readFileSync(file(name));
+const boundary=31;
+let run,rows=[],recovery=null;
+if(mode==='first'){
+ mkdirSync(out,{mode:0o700});mkdirSync(file('bodies'),{mode:0o700});
+ run={id:randomUUID(),start:now(),planDigest,base:plan.basis.commit,runId:process.env.GITHUB_RUN_ID??null,attempt:process.env.GITHUB_RUN_ATTEMPT??null,head:process.env.GITHUB_SHA??null,reviewCredit:0,publicationAllowed:false};
+ save('start.json',run);
+}else{
+ const expected=process.argv[4];
+ assert(!existsSync(file('collection.json')) && !existsSync(file('resumed.json')));
+ const initial=read('initial.json');
+ assert.equal(digest(initial),expected);
+ assert(initial.equals(read('checkpoint.json')));
+ const {rows:first,...metadata}=JSON.parse(initial);
+ run=JSON.parse(read('start.json'));
+ assert.deepEqual(metadata,run);
+ assert.deepEqual(run,{id:run.id,start:run.start,...keys});
+ assert(Date.parse(now())-Date.parse(run.start)<600000 && now()>=run.start);
+ assert.equal(first.length,boundary);
+ for(const [i,row]of first.entries()){
+  assert(row.i===i && row.url===plan.fetches[i].url && row.started>=run.start && row.started<=row.observedAt && row.observedAt<=now());
+  assert(row.state==='held'||row.state==='received');
+  if(row.state==='received'||row.sha256){
+   assert(/^[0-9a-f]{64}$/.test(row.sha256));
+   const body=read('bodies/'+row.sha256);
+   assert(row.bytes===body.length && digest(body)===row.sha256);
+  }
+ }
+ rows=first;
+ recovery={preserved:rows.length,remaining:plan.fetches.length-rows.length,resumedAt:now(),initialSha256:expected};
+ writeFileSync(file('resumed.json'),JSON.stringify(recovery),{flag:'wx',mode:0o600});
+}
+const queue=plan.fetches.map((f,i)=>({url:f.url,i})).slice(rows.length,mode==='first'?boundary:plan.fetches.length);
 async function worker(){
  while(queue.length){
   const {url,i}=queue.shift();check(url);
@@ -55,7 +90,16 @@ async function worker(){
  }
 }
 await Promise.all([worker(),worker(),worker()]);
+if(mode==='first'){
+ assert.equal(rows.length,boundary);
+ const initial=read('checkpoint.json');
+ writeFileSync(file('initial.json'),initial,{flag:'wx',mode:0o600,flush:true});
+ console.log('Controlled process stop after',boundary,'receipts');
+ process.exitCode=75;
+}else{
 assert.equal(rows.length,97);
-const result={...run,completed:now(),rows:rows.sort((a,b)=>a.i-b.i),received:rows.filter(r=>r.state==='received').length};
+assert.equal(new Set(rows.map(r=>r.i)).size,97);
+const result={...run,recovery,completed:now(),rows:rows.sort((a,b)=>a.i-b.i),received:rows.filter(r=>r.state==='received').length};
 save('collection.json',result);
 console.log(JSON.stringify({id:run.id,received:result.received,held:rows.filter(r=>r.state!=='received').map(r=>[r.i,r.reason])}));
+}
