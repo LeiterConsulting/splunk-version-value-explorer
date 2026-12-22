@@ -2946,10 +2946,10 @@ window.VersionCompassMaintenance = {
     {
       "id": "version-guidance-audit",
       "name": "Version Guidance Audit",
-      "lastAttempt": "2026-12-13T12:43:50.972671Z",
+      "lastAttempt": "2026-12-21T12:23:48.332Z",
       "lastSuccess": "2026-12-03T11:57:48.943Z",
       "outcome": "blocked",
-      "summary": "Prepared Release and CSP integration; ES source access remains blocked.",
+      "summary": "Reviewed ITSI subagent minimums and ES retention guidance; public report verification remains incomplete.",
       "history": [
         {
           "at": "2026-09-24T12:45:24.855849+00:00",
@@ -3399,9 +3399,21 @@ window.VersionCompassMaintenance = {
           "outcome": "blocked",
           "summary": "Prepared Release and CSP integration; ES source access remains blocked.",
           "scope": "Sunday handoff only. Seven CSP reviews retained; Release deferrals and missing ES review remain explicit. Source review, repository qualification and live delivery remain separate."
+        },
+        {
+          "at": "2026-12-21T12:23:48.332Z",
+          "outcome": "running",
+          "summary": "Reviewed ITSI subagent minimums and ES retention guidance; public report verification remains incomplete.",
+          "scope": "Bounded ITSI dependency and ES 8.9 comparison review. Other assigned sections remain incomplete."
+        },
+        {
+          "at": "2026-12-21T12:23:48.457Z",
+          "outcome": "blocked",
+          "summary": "Reviewed ITSI subagent minimums and ES retention guidance; public report verification remains incomplete.",
+          "scope": "Bounded ITSI dependency and ES 8.9 comparison review. Other assigned sections remain incomplete."
         }
       ],
-      "scope": "Sunday handoff only. Seven CSP reviews retained; Release deferrals and missing ES review remain explicit. Source review, repository qualification and live delivery remain separate."
+      "scope": "Bounded ITSI dependency and ES 8.9 comparison review. Other assigned sections remain incomplete."
     }
   ]
 };
