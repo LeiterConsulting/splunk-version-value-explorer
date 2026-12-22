@@ -14,7 +14,7 @@
   "registryVersion": "1.5.4",
   "coverageFile": "docs/audits/2026-12-22-version-guidance-audit-review-115442690249-coverage.json",
   "sourceAudit": null,
-  "sourceAuditQualification": "Tuesday handoff only. Original December 21 independent source audit remains immutable at its original commit and dates; no new Guidance assessment.",
+  "sourceAuditQualification": "Tuesday handoff only; the bound execution accounting audit expressly performs no source review. December 21 source evidence remains immutable at its original commit and dates.",
   "integrated": [
     {
       "number": 440,
@@ -127,7 +127,15 @@
     "sha256": "b9ec5fbe10bf8170c262dec5f7a8f5504c7ed1ebcee7780a3a84505a9cc51532",
     "status": "delivery-checks-passed",
     "evaluatedAt": "2026-12-22T11:59:58.626Z",
-    "qualification": "Read-only bundled storage, manifest, bundle, pagination, write rejection and seven fallback adapters passed. No production D1 or archived D1 claim."
+    "qualification": "Read-only bundled storage, manifest, bundle, pagination, write rejection and seven fallback adapters passed. No production D1 or archived D1 claim.",
+    "additionalOrigin": {
+      "origin": "https://www.versioncompass.com",
+      "file": "docs/audits/2026-12-22-version-guidance-audit-review-115442690249-bundled-api-www.json",
+      "sha256": "c7b9eb0f223b481a6f9de782b8ea49cd4829786e1fa2970d2a979f7efe80c91d",
+      "evaluatedAt": "2026-12-22T12:08:51.699Z",
+      "status": "delivery-checks-passed",
+      "qualification": "Separate www bundled API probe passed; no browser, export or D1 credit."
+    }
   },
   "exactMainQualification": {
     "commit": "beb90c15415d241de90db8fbf12cbfd6a0364e6b",
@@ -161,5 +169,12 @@
     "owner": "version-guidance-audit",
     "action": "Complete new handoff candidate checks and original exact-main archive/signing readback. Preserve current browser failures and queued independent source/admission work. Sole 09:00 steward selects and publishes; no Site/D1 writes here.",
     "reviewBy": "2026-12-24"
+  },
+  "executionAudit": "docs/audits/2026-12-22-version-guidance-audit-review-115442690249-sources.json",
+  "handoffGate": {
+    "earlierCandidate": "a5de8190353298c17498e4216899c6fa7f8e448e",
+    "outcome": "failed-input-validation",
+    "error": "Missing owner or source binding: docs/audits/2026-12-22-version-guidance-audit-review-115442690249-coverage.json",
+    "resolution": "Add an explicitly uncredited execution accounting audit and native no-new-observations declaration, then bind it through the canonical recorder. No source claim is invented."
   }
 }
