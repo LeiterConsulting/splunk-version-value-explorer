@@ -4,8 +4,14 @@
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 function hash(t){return createHash('sha256').update(t).digest('hex')}
-export function focus(i,text,bytes){
+export function focus(i,text,bytes,symbols){
   let material=text;
+  if(i===91){
+    // Text alone loses the meaning of this specific icon table. Unknown shapes stay held.
+    assert(symbols?.length===44 && symbols.every(cells=>cells.length===7));
+    assert(symbols.some(row=>row[1][0]==='Admin Config Service' && row[4][1].includes('icon-check')));
+    material+=JSON.stringify(symbols);
+  }
   if(i===93){
     const before='\nSort Category Shuffle Order\ntrue\nRelated Articles\n';
     const after='\n/en_us/blog/fragments/about-splunk\n';

@@ -27,6 +27,10 @@ assert.equal(baseRows.length,31);
 assert.deepEqual(baseRows,rows.slice(0,31));
 assert.equal(recovery.preserved,31);assert.equal(recovery.remaining,66);
 assert.equal(recovery.initialSha256,createHash('sha256').update(readFileSync(path.join(dir,'initial.json'))).digest('hex'));
+const partial=input('initial-index');
+assert(recovery.freshWorkspace===true && partial.run===run.id);
+assert.equal(recovery.initialIndexSha256,createHash('sha256').update(readFileSync(path.join(dir,'initial-index.json'))).digest('hex'));
+assert.deepEqual(partial.entries,index.entries.filter(e=>e.i<31));
 assert(baseRows.every(r=>r.observedAt<=recovery.resumedAt));
 assert(rows.slice(31).every(r=>r.started>=recovery.resumedAt));
 assert(apex.routeCount===37 && apex.questions===78 && apex.sections===42);
@@ -56,7 +60,7 @@ for(const target of targets){
  const [r]=rows;
  assert(r.started>=run.completed && r.completed>=r.started && r.completed<=apex.started);
  assert(r.url===target.url && r.release===target.release && r.widget===target.widget);
- if(!r.read)missingTables.push(r.id);
+ if(!r.read || !r.expectedRowsPresent || r.introductionConflict)missingTables.push(r.id);
  else assert(r.articleStatus===200 && r.rowCount>0 && digest(r.hash));
 }
 const h=apex.hosts[0];
@@ -81,7 +85,11 @@ const scopes=plan.sections.map(s=>{
  return {scope:s.scope,owner:s.owner,claims:s.claimIds,blocked:filter(held),changed:filter(different),
   unreadTables:missing,failed:matches(failed),paused:matches(paused),assessment:'requires-owner-review',reviewCredit:0};
 });
-const report={kind:'engineering-observation',runId:run.runId,attempt:run.attempt,recovery,commit:run.head,planDigest,
+const exceptions=scopes.filter(s=>s.failed.length||s.blocked.length||s.changed.length||s.unreadTables.length);
+const disposition={requestCount:rows.length,scopes:scopes.length,exceptionScopes:exceptions.length,
+ pendingEditorialReview:scopes.length-exceptions.length,firstAttemptOnly:true,reviewCredit:0};
+assert.equal(new Set(scopes.map(s=>s.scope)).size,42);
+const report={disposition,kind:'engineering-observation',runId:run.runId,attempt:run.attempt,recovery,commit:run.head,planDigest,
  start:run.start,completed:new Date().toISOString(),received:run.received,held,different,missingTables,displayed,failed,paused,
  scopes,publicationAllowed:false,reviewCredit:0,qualified:false};
 writeFileSync(output,JSON.stringify(report,null,2),{flag:'wx'});

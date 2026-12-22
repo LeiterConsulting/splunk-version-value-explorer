@@ -5,10 +5,13 @@ on:
 permissions:
   contents: read
 jobs:
-  observe:
+  checkpoint:
     if: github.run_attempt == 1 && github.repository == 'LeiterConsulting/splunk-version-value-explorer'
     runs-on: ubuntu-24.04
     timeout-minutes: 16
+    outputs:
+      receipt: ${{ steps.initial.outputs.receipt }}
+      index: ${{ steps.initial.outputs.index }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,19 +29,65 @@ jobs:
           status=0
           node tools/maintenance-shadow/collect.mjs "$RUNNER_TEMP/evidence" first || status=$?
           test "$status" = 75
-          echo "START_SHA=$(sha256sum "$RUNNER_TEMP/evidence/initial.json" | cut -d' ' -f1)" >> "$GITHUB_ENV"
-      - name: Resume after a controlled stop with a fresh process
+      - name: Prepare isolated browser
         run: |
           set -euo pipefail
-          node tools/maintenance-shadow/collect.mjs "$RUNNER_TEMP/evidence" resume "$START_SHA"
-      - name: Preserve first-attempt transport receipt without source bodies
+          npm ci --prefix tools/export-verification --ignore-scripts --no-audit --no-fund
+          sudo --preserve-env=GITHUB_ACTIONS node scripts/ci-ubuntu-transport.cjs --apply
+          bash scripts/ci-install-playwright.sh tools/export-verification/node_modules/.bin/playwright install --with-deps --only-shell chromium
+          sudo apt-get install -y poppler-utils
+      - name: Bind source digests on the original runner
+        id: initial
+        run: |
+          set -euo pipefail
+          node tools/maintenance-shadow/extract.mjs "$RUNNER_TEMP/evidence" tools/export-verification initial
+          cd "$RUNNER_TEMP/evidence"
+          echo "receipt=$(sha256sum initial.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "index=$(sha256sum initial-index.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: initial-${{ github.run_id }}-1
+          path: |
+            ${{ runner.temp }}/evidence/initial.json
+            ${{ runner.temp }}/evidence/initial-index.json
+          if-no-files-found: error
+          retention-days: 14
+  observe:
+    needs: checkpoint
+    if: github.run_attempt == 1 && github.repository == 'LeiterConsulting/splunk-version-value-explorer'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bind input roster and read public sources
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor beb90c15415d241de90db8fbf12cbfd6a0364e6b HEAD
+          node tools/release-coordination/shadow-collection-plan.cjs beb90c15415d241de90db8fbf12cbfd6a0364e6b | cmp tools/maintenance-shadow/plan.json -
+      - uses: actions/download-artifact@v4
+        with:
+          name: initial-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/evidence
+      - name: Verify the recovered checkpoint before starting on a new worker
+        env:
+          RECEIPT: ${{ needs.checkpoint.outputs.receipt }}
+          INDEX: ${{ needs.checkpoint.outputs.index }}
+        run: |
+          set -euo pipefail
+          node tools/maintenance-shadow/collect.mjs "$RUNNER_TEMP/evidence" resume "$RECEIPT" "$INDEX"
+      - name: Preserve transport receipt without source bodies
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: transport-${{ github.run_id }}-1
-          path: |
-            ${{ runner.temp }}/evidence/initial.json
-            ${{ runner.temp }}/evidence/checkpoint.json
+          path: ${{ runner.temp }}/evidence/checkpoint.json
           if-no-files-found: error
           retention-days: 14
       - name: Prepare isolated browser
@@ -82,6 +131,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: initial-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/readback
       - uses: actions/download-artifact@v4
         with:
           name: transport-${{ github.run_id }}-1

@@ -37,24 +37,31 @@ if(mode==='first'){
  assert(!existsSync(file('collection.json')) && !existsSync(file('resumed.json')));
  const initial=read('initial.json');
  assert.equal(digest(initial),expected);
- assert(initial.equals(read('checkpoint.json')));
  const {rows:first,...metadata}=JSON.parse(initial);
- run=JSON.parse(read('start.json'));
- assert.deepEqual(metadata,run);
+ assert(!existsSync(file('bodies')) && !existsSync(file('checkpoint.json')));
+ run=metadata;
+ const saved=read('initial-index.json');
+ assert.equal(digest(saved),process.argv[5]);
+ const index=JSON.parse(saved);
+ assert.equal(index.run,run.id);
+ assert.equal(index.entries.length,first.filter(r=>r.state==='received').length);
  assert.deepEqual(run,{id:run.id,start:run.start,...keys});
  assert(Date.parse(now())-Date.parse(run.start)<600000 && now()>=run.start);
  assert.equal(first.length,boundary);
  for(const [i,row]of first.entries()){
   assert(row.i===i && row.url===plan.fetches[i].url && row.started>=run.start && row.started<=row.observedAt && row.observedAt<=now());
   assert(row.state==='held'||row.state==='received');
-  if(row.state==='received'||row.sha256){
-   assert(/^[0-9a-f]{64}$/.test(row.sha256));
-   const body=read('bodies/'+row.sha256);
-   assert(row.bytes===body.length && digest(body)===row.sha256);
-  }
+  const matches=index.entries.filter(e=>e.i===i);
+  if(row.state==='received'){
+   assert.equal(matches.length,1);
+   const [e]=matches;
+   assert(row.http===200 && row.bytes>0 && /^[a-f0-9]{64}$/.test(row.sha256));
+   assert(e.sha256===row.sha256 && e.url===row.url && e.checkedAt===row.observedAt);
+  }else assert.equal(matches.length,0);
  }
+ mkdirSync(file('bodies'),{mode:0o700});
  rows=first;
- recovery={preserved:rows.length,remaining:plan.fetches.length-rows.length,resumedAt:now(),initialSha256:expected};
+ recovery={preserved:rows.length,remaining:plan.fetches.length-rows.length,resumedAt:now(),initialSha256:expected,initialIndexSha256:digest(saved),freshWorkspace:true};
  writeFileSync(file('resumed.json'),JSON.stringify(recovery),{flag:'wx',mode:0o600});
 }
 const queue=plan.fetches.map((f,i)=>({url:f.url,i})).slice(rows.length,mode==='first'?boundary:plan.fetches.length);
