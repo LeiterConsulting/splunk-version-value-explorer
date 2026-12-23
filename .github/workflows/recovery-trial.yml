@@ -1,0 +1,65 @@
+name: Isolated source recovery and claim routing
+'on':
+  push:
+    branches: [engineering/vc-claim-recovery-20261222]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  checkpoint:
+    if: github.repository == 'LeiterConsulting/splunk-version-value-explorer' && github.event.created && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    outputs:
+      artifact: ${{ steps.keep.outputs.artifact-id }}
+      receipt: ${{ steps.check.outputs.checkpoint }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Interrupt after saving 4 observations
+        shell: bash
+        run: |
+          rc=0
+          python3 -B tools/recovery-trial/recover.py interrupt || rc=$?
+          test "$rc" = 75
+      - id: check
+        run: python3 -B tools/recovery-trial/recover.py check
+      - id: keep
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: vc-checkpoint-${{ github.run_id }}
+          path: receipts/checkpoint.json
+          if-no-files-found: error
+          retention-days: 1
+  resume:
+    needs: checkpoint
+    if: success() && github.run_attempt == 1 && needs.checkpoint.outputs.artifact != '' && needs.checkpoint.outputs.receipt != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.checkpoint.outputs.artifact }}
+          merge-multiple: true
+          digest-mismatch: error
+          path: receipts
+      - id: recover
+        env:
+          EXPECTED_CHECKPOINT: ${{ needs.checkpoint.outputs.receipt }}
+        run: python3 -B tools/recovery-trial/recover.py resume
+      - if: "!cancelled() && steps.recover.outcome != 'skipped' && hashFiles('receipts/final.json') != ''"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: vc-result-${{ github.run_id }}
+          path: |
+            receipts/final.json
+            receipts/routing.json
+          if-no-files-found: error
+          retention-days: 1
