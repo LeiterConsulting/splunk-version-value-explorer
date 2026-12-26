@@ -183,6 +183,14 @@ test('scheduled owner evidence binds the actual host receipts, attempt, selected
     execution:{...attempt,completedAt:null},...identity,...overrides});
   const flatA = save(a.origin,'flat-apex',flat), flatB = save(b.origin,'flat-www',flat);
   assert.deepEqual(accepted([flatA,flatB],{},identity),{[cap.id]:[checkedAt,checkedAt]});
+  const decision = {schemaVersion:1,origin:b.origin,routes:[{routeId:check.routeId,stage:'complete',outcome:'passed'}]};
+  const withDecision = (suffix, status) => save(b.origin,suffix,report => ({
+    attempt,ownerReaderResult:{...report,checks:[{...check,status}],decision},
+  }));
+  assert.deepEqual(accepted([a,withDecision('nested-decision','passed')]),{[cap.id]:[checkedAt,checkedAt]});
+  assert.deepEqual(accepted([a,withDecision('failed-with-positive-decision','failed')]),{});
+  const alteredFlat = save(b.origin,'flat-with-extra-field',report => flat(report,{decision}));
+  assert.deepEqual(accepted([flatA,alteredFlat],{},identity),{});
   assert.deepEqual(accepted([flatA,flatB],{},{...identity,watchId:'csp-fedramp-watch'}),{});
   assert.deepEqual(accepted([flatA,flatA],{},identity),{});
   assert.deepEqual(accepted([flatA,{...flatB,receiptSha256:'e'.repeat(64)}],{},identity),{});
