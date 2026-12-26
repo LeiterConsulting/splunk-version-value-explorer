@@ -271,5 +271,8 @@ A claimed fresh reader answer in a receipt never receives a pause alternative.
 A qualified pause must show the exact decision, original evidence deadline,
 decision-specific next step and absence of a current recommendation on screen,
 downloaded HTML and printed PDF. It earns no source-review credit and the
-original section remains deferred. Other owner checks, live-reader verification,
-the exact-main export attestation and sole publisher stay unchanged.
+original section remains deferred. After a missed follow-up, the same verified
+reader behavior is reported as `deferred` with the original `followUpReviewBy`
+date. The overdue disposition leaves the follow-up open and cannot replace an
+affirmative receipt assertion. Live verification still requires public readback,
+and release admission still requires the exact-main export attestation.

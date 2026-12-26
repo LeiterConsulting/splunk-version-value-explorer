@@ -15,9 +15,19 @@ test('only the exact deferred primary-owner route gets a bounded alternative',as
   assert.equal(ownerPause(template,{...r,bound:false},now),null);
   assert.equal(ownerPause(template,{...r,recordedAt:'2026-12-06T16:31:00Z'},now),null);
   assert.equal(ownerPause(template,{...r,recordedAt:'2026-12-01T16:30:00Z'},now),null);
-  assert.equal(ownerPause(template,r,new Date('2026-12-08T05:01:00Z')),null);
   assert.equal(ownerPause(template,{...r,row:{...r.row,disposition:'changed'}},now),null);
   assert.equal(ownerPause(template,{...r,row:{...r.row,readerReview:{}}},now),null);
+});
+test('a missed follow-up keeps its original deadline and cannot supersede an exact assertion',async()=>{
+  const {ownerPause,validatePauseShape,obsoletePauseDuplicate}=await load();
+  const r=good(), tomorrow=new Date('2026-12-08T05:01:00Z');
+  r.time=Date.parse(r.recordedAt);
+  const current=ownerPause(template,r,now);
+  const overdue=ownerPause(template,r,tomorrow);
+  assert.deepEqual(overdue,{...current,overdue:true});
+  assert.throws(()=>validatePauseShape(template,current,tomorrow),/incorrect follow-up status/);
+  assert.throws(()=>validatePauseShape(template,overdue,now),/incorrect follow-up status/);
+  assert.equal(obsoletePauseDuplicate(template,'2026-12-05T09:00:00Z',{...template,pause:overdue},r),false);
 });
 test('changed evidence, a false pause, or missing due date cannot pass',async()=>{
   const {verifyPause}=await load(), p={goal:'agent-mode',next:'Model Runtime policy'};

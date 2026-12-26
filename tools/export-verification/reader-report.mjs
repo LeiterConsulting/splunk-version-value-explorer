@@ -83,8 +83,12 @@ export async function checkReaderReport(browser, host, route, proofs, directory,
       assert(urls.includes(proof.sourceUrl),'Printed citation missing for ' + proof.capabilityId + ' on ' + route.id + ': ' + proof.sourceUrl);
     }
     const sha256 = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
-    return {checkedAt:new Date().toISOString(), readerPublication, htmlSha256:sha256(html), pdfSha256:sha256(pdf),
-      ...(paused ? {scopeOutcome:'verified-pause',sourceReviewCredit:false,receipt:pause.receipt} : {})};
+    const pauseEvidence = paused ? {
+      scopeOutcome:pause.overdue ? 'overdue-deferral' : 'verified-pause',
+      sourceReviewCredit:false, receipt:pause.receipt,
+      ...(pause.overdue ? {followUpReviewBy:pause.expires} : {})
+    } : {};
+    return {checkedAt:new Date().toISOString(), readerPublication, htmlSha256:sha256(html), pdfSha256:sha256(pdf), ...pauseEvidence};
   } finally {
     await context.close();
     await offline.close();
