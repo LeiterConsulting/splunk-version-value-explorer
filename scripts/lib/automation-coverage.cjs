@@ -430,7 +430,9 @@ function check(root = process.cwd()) {
     const run = read(root, binding.runFile);
     assert((run.kind === 'saved-task-execution' || editorialReplay(run, audit)) && run.watchId === native.watchFor(file) && run.auditBindings?.some(b => b.file === file && b.reviewDigest === native.reviewDigest(audit)), 'Watch coverage is not bound to the actual review: ' + file);
   }
+  const editorial = archives.length ? history.reviewStatus(root) : {pending:[],assessment:null};
   return { registryVersion: registry.registryVersion, activation: registry.activation, runs: results,
-    retainedAssessments:archives.map(a => a.summary), independentReviewPending:archives.length ? history.outstanding(root) : [] };
+    retainedAssessments:archives.map(a => a.summary), independentReviewPending:editorial.pending,
+    qualifiedEditorialReview:editorial.assessment };
 }
 module.exports = { receiptPaths, preserveReceiptIdentity, bindSchedulerAttempt, editorialReplay, statuses, clocks, pointer, mappedSource, reviewDigest, resolveRegistry, registryForDay, validateRegistry, validateRun, validateAmendments, validateBoundExecution, validateProspectiveEditorialReview, validateTaskOwner, check };

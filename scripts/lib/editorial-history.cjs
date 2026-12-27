@@ -83,8 +83,20 @@ function outstanding(root) {
   compare('tools/export-verification/owner-questions.json', a => a.filter(r => routes.has(r.routeId)));
   return differences;
 }
-function requireIndependentReview(root = process.cwd()) {
-  const pending = outstanding(root);
-  requireMatch(!pending.length, 'fresh independent assessment required for ' + pending.join(', '));
+// Keep the historical delta observable, including after a qualified review.
+function reviewStatus(root = process.cwd()) {
+  const differences = outstanding(root);
+  const rc2 = require('./rc2-review.cjs');
+  if (!fs.existsSync(path.join(root,rc2.record))) return {pending:differences,assessment:null};
+  try {
+    return {pending:[],assessment:rc2.recognize(root,differences)};
+  } catch {
+    return {pending:differences.length ? differences : [rc2.record],assessment:null};
+  }
 }
-module.exports = {retained,inventory,outstanding,requireIndependentReview};
+function requireIndependentReview(root = process.cwd()) {
+  const {pending,assessment} = reviewStatus(root);
+  requireMatch(!pending.length, 'fresh independent assessment required for ' + pending.join(', '));
+  return assessment;
+}
+module.exports = {retained,inventory,outstanding,reviewStatus,requireIndependentReview};

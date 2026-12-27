@@ -5,6 +5,9 @@ import { pathToFileURL } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
+import { checkAdvisorSaved, checkAdvisorPdf } from './advisor-scoped.mjs';
+import { citedQuestions, rejectWithdrawn } from './qualified-questions.mjs';
+import { checkSnapshot } from './snapshot-check.mjs';
 import { chromium } from 'playwright';
 import { watchExportReader } from './reader-publication.mjs';
 import { checkReaderSurface } from './reader-checks.mjs';
@@ -14,11 +17,14 @@ import { verifyAdvisor, configureAdvisorRoute, setAdvisorFixtureTime } from './a
 import { prepareReadOnlyTools, soarReadOnlyRecord, esMaintenanceRoute, verifyExact } from './exact-releases.mjs';
 import { verifyPrep11Oversized } from './prep11-print.mjs';
 import { verifyAdvisorOversized } from './advisor-print.mjs';
-const require = createRequire(import.meta.url), { target, hash, verify, exportReader, assertDelivery } = require('../../scripts/export-evidence.cjs');
+const require = createRequire(import.meta.url), { hash, verify, verifyLocal, reviewedInputs, exportReader, assertDelivery } = require('../../scripts/export-evidence.cjs');
 if (process.env.SITES_MANAGED_LINUX_CONTAINER === '1') throw Error('Run export verification in dedicated application CI, not managed Sites preview.');
 const root = process.cwd(), output = path.resolve('export-artifacts');
-fs.rmSync(output, { recursive: true, force: true }); fs.mkdirSync(output);
-const receipt = { schemaVersion: 1, outcome: 'failed', target: target(),
+const hosted = process.env.GITHUB_ACTIONS === 'true';
+if (hosted !== Boolean(process.env.GITHUB_RUN_ID)) throw Error('Inconsistent run identity');
+const {proofs,editorial,expected:target} = reviewedInputs(root);
+fs.mkdirSync(output);
+const receipt = { schemaVersion: hosted ? 1 : 'local-rc2-v1', outcome: 'failed', target, editorial, publicationAllowed:false,
   commit: execFileSync('git', ['rev-parse', 'HEAD'], {encoding:'utf8'}).trim(),
   tree: execFileSync('git', ['rev-parse', 'HEAD^{tree}'], {encoding:'utf8'}).trim(),
   runId: process.env.GITHUB_RUN_ID || null, startedAt: new Date().toISOString(), cases: [], artifacts: [] };
@@ -126,7 +132,6 @@ try {
   receipt.advisor = await verifyAdvisor(browser,path.join(output,'advisor'));
   const reader = exportReader(root);
   const routes = JSON.parse(fs.readFileSync('tools/export-verification/routes.json'));
-  const {proofs} = require('../../scripts/lib/reader-review.cjs').inventory(root);
   for (const route of routes) for (const theme of ['default', 'cisco']) {
     const id = route.id + '-' + theme, directory = path.join(output, id); fs.mkdirSync(directory);
     const entry = { id, outcome: 'failed', publications: [] };
@@ -154,9 +159,12 @@ try {
       entry.mainNavigation={passed:true};
     }
     await page.goto(url); await settled('selection');
-    await configureAdvisorRoute(page,route);
+    const advisorPause = await configureAdvisorRoute(page,route,{verifyScopedPause:true});
+    if(advisorPause?.receipt)entry.advisorPause=advisorPause.receipt;
     const routeProofs = proofs.filter(proof => proof.routeId === route.id);
-    await checkReaderSurface(page, routeProofs);
+    const citations=citedQuestions(routeProofs);
+    await checkReaderSurface(page, citations);
+    if(routeProofs.some(p=>p.forbid?.length))rejectWithdrawn(await page.locator('main').textContent(),routeProofs);
     await verifyExact(page,route,theme,()=>settled('reload'));
     if(route.id==='forwarder-invalid-enterprise-107'){
       assert.equal(new URL(page.url()).searchParams.get('receiver'),'10.7');
@@ -617,7 +625,7 @@ try {
       }
       if (routeProofs.length) {
         (expected.requiredText ??= []).push(...routeProofs.map(proof => proof.reportAnswer || proof.answer));
-        expected.readerSourceUrls = [...new Set([...(expected.readerSourceUrls || []), ...routeProofs.map(proof => proof.sourceUrl)])];
+        expected.readerSourceUrls = [...new Set([...(expected.readerSourceUrls || []), ...citations.map(proof => proof.sourceUrl)])];
         entry.readerChecks = routeProofs.map(({capabilityId, proofId, receipt, checkedAt}) => ({capabilityId, proofId, receipt, checkedAt}));
       }
       const printTabs = await keyboardReach(page, print);
@@ -635,14 +643,16 @@ try {
         requests.push(r.request().url()); return r.abort();
       });
       await reopened.goto(pathToFileURL(htmlFile).href);
-      await checkReaderSurface(reopened, routeProofs, true);
+      await checkReaderSurface(reopened, citations, true);
+      await checkAdvisorSaved(reopened,advisorPause);
       const reopenedText = normalize(await reopened.locator('body').textContent());
+      rejectWithdrawn(reopenedText,routeProofs);
       if (esMaintenanceRoute(route) && new URLSearchParams(route.query).get('platform') === 'cloud') assert.doesNotMatch(reopenedText, esSelfManagedOnly);
       if (route.sourceReadback) {
         const links = await reopened.locator('a[href]').evaluateAll(anchors => anchors.map(anchor => anchor.href));
         for (const url of route.sourceReadback.urls) assert(links.includes(url), 'Downloaded report missing ' + url);
       }
-      assert(reopenedText.includes(normalize(expected.text)), 'Saved HTML lost report content');
+      entry.snapshotComparison=await checkSnapshot(page,reopened,expected,htmlFile);
       assert.equal(await reopened.locator('script,iframe,object,embed').count(), 0);
       if(route.id==='hf-inherited-runtime') assert.equal(await reopened.locator('.forwarder-technical '+tlsGuideSelector).count(),1);
       const citationFailures=await reopened.evaluate(()=>[...document.querySelectorAll('a[href^="#ai-ref-"]')].filter(a=>a.textContent.trim()==='[0]'||!document.getElementById(a.getAttribute('href').slice(1))).map(a=>({label:a.textContent,href:a.getAttribute('href')})));
@@ -656,6 +666,8 @@ try {
       const pdf = path.join(directory,'report.pdf');
       await page.pdf({path:pdf,format:'A4',printBackground:true,preferCSSPageSize:true});
       const inspected = JSON.parse(execFileSync('python3',['tools/export-verification/inspect-pdf.py',pdf,directory,path.join(directory,'expected.json')],{encoding:'utf8'}));
+      checkAdvisorPdf(pdf,advisorPause);
+      rejectWithdrawn(fs.readFileSync(path.join(directory,'content.txt'),'utf8'),routeProofs);
       entry.pdf = {...inspected,file:relative(pdf),inspection:relative(path.join(directory,'inspection.json')),pages:inspected.pages.map(p=>({...p,file:relative(p.file)}))};
       if(expected.paginationCoverage)entry.prep11PaginationCoverage={...expected.paginationCoverage,passed:true};
       if(expected.advisorPaginationCoverage)entry.advisorPaginationCoverage={...expected.advisorPaginationCoverage,passed:true};
@@ -709,11 +721,15 @@ try {
     } finally { observer?.dispose(); await context.close(); }
   }
   receipt.outcome=receipt.cases.every(c=>c.outcome==='passed')?'passed':'failed';
+  if (receipt.outcome==='passed' && !hosted) receipt.outcome='local-passed';
 } catch (error) { receipt.error = error.stack; console.error(error.stack); process.exitCode=1; }
 finally {
   await browser?.close(); server.kill(); fs.writeFileSync(path.join(output,'server.log'),serverLog);
   const collect = dir => fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?collect(path.join(dir,e.name)):[path.join(dir,e.name)]);
   receipt.artifacts=collect(output).filter(f=>!f.endsWith('/evidence.json')).map(file=>({file:relative(file),sha256:hash(fs.readFileSync(file))}));
   receipt.completedAt=new Date().toISOString(); fs.writeFileSync(path.join(output,'evidence.json'),JSON.stringify(receipt,null,2)+'\n');
-  if(receipt.outcome==='passed') { verify(output); console.log('Verified '+receipt.cases.length+' rendered export cases: '+receipt.target.fingerprint); }
+  if (receipt.outcome!=='failed') {
+    if (hosted) verify(output); else verifyLocal(output);
+    console.log('Verified '+receipt.cases.length+' rendered export cases ('+(hosted?'CI':'local only')+'): '+receipt.target.fingerprint);
+  }
 }

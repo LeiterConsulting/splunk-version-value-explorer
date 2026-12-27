@@ -1,16 +1,27 @@
 const { test } = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
-const { target, verify, hash, gates, assertReaderAssertions, exportReader, deliverySteps } = require('../scripts/export-evidence.cjs');
+const { target, verify, verifyLocal, reviewedInputs, hash, gates, assertReaderAssertions, exportReader, deliverySteps } = require('../scripts/export-evidence.cjs');
 const { assess } = require('../scripts/check-soak.cjs');
 const policy = JSON.parse(fs.readFileSync('content/soak-policy.json'));
 function fixture(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vc-export-evidence-')); t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   const routes = JSON.parse(fs.readFileSync('tools/export-verification/routes.json'));
   fs.writeFileSync(path.join(dir,'fixture.txt'),'Synthetic integrity fixture, not browser verification');
-  const receipt = {schemaVersion:1,outcome:'passed',target:target(),commit:'a'.repeat(40),tree:'b'.repeat(40),completedAt:'2026-10-08T12:00:00Z',
+  const {proofs,editorial}=reviewedInputs();
+  const scope=require('../tools/export-verification/rc2-review.json');
+  const [commit,tree]=require('node:child_process').execFileSync('git',['show','-s','--format=%H %T','HEAD'],{encoding:'utf8'}).trim().split(' ');
+  const cases=widths=>['default','cisco'].flatMap(t=>widths.map(w=>({id:t+'-'+w,passed:true})));
+  const receipt = {schemaVersion:1,outcome:'passed',target:target(),commit,tree,runId:'123',editorial,publicationAllowed:false,
+    completedAt:'2026-10-08T12:00:00Z',
+    navigation:{outcome:'passed',cases:cases([390,768,1220])},
+    rippleScroll:{outcome:'passed',cases:cases(['1220x900','1440x560','768x900','390x844'])},
+    advisor:{outcome:'passed',modelControls:scope.modelControls,cases:cases([390,768,1220]).map(c=>({...c,keyboard:true,privacy:true,
+      handoffBlocked:true,conflictHeld:true,evidenceChangeFailClosed:true,overdueEvidenceFailClosed:true,scopedPauses:scope.interactionPauses}))},
     artifacts:[{file:'fixture.txt',sha256:hash(fs.readFileSync(path.join(dir,'fixture.txt')))}],
     cases:routes.flatMap(r=>['default','cisco'].map(theme=>({id:r.id+'-'+theme,outcome:'passed',screen:'fixture.txt',narrow:{passed:true,file:'fixture.txt'},
       ...(r.invalid||r.exportsBlocked?{exportsBlocked:true}:{html:{file:'fixture.txt',offlineReopened:true,complete:true,networkRequestsBlocked:true},pdf:{passed:true,file:'fixture.txt',inspection:'fixture.txt',pageCount:1,pages:[{file:'fixture.txt',passed:true}]}})})))};
   for(const c of receipt.cases.filter(c=>c.id.startsWith('advisor')&&!c.exportsBlocked)) {
+    const id=c.id.replace(/-(default|cisco)$/,'');
+    c.advisorPause=id==='advisor-evidence-changed'?scope.interactionPauses.at(-1):scope.pauses[id].fixture;
     c.advisorPaginationCoverage={passed:true,sections:4,pairs:5};c.pdf.pagination=Array.from({length:5},()=>({passed:true}));c.paginationRegression={passed:true,oldNativePdf:'fixture.txt'};
     if(c.id.startsWith('advisor-agent-known-'))c.advisorOversized={passed:true,complete:true,firstPageHasContent:true,syntheticUnits:2,syntheticParagraphs:96,endMarkers:2,printThemeParity:{passed:true},pageCount:3,pages:Array.from({length:3},()=>({file:'fixture.txt',passed:true})),file:'fixture.txt',inspection:'fixture.txt'};
   }
@@ -19,7 +30,7 @@ function fixture(t) {
     const route=routes.find(r=>c.id===r.id+'-default'||c.id===r.id+'-cisco');
     c.publications=deliverySteps(route).map(step=>({caseId:c.id,step,...reader,delivery:'bundled',representation:'compact'}));
   }
-  const proofs = require('../scripts/lib/reader-review.cjs').inventory().proofs;
+  for(const c of receipt.cases) if(c.html)c.snapshotComparison={units:1,uses:0,entries:0};
   for (const c of receipt.cases) c.readerChecks = proofs.filter(p => c.id === p.routeId+'-default' || c.id === p.routeId+'-cisco');
   const save = ()=>fs.writeFileSync(path.join(dir,'evidence.json'),JSON.stringify(receipt)); save(); return {dir,receipt,save};
 }
@@ -83,4 +94,40 @@ test('an export cannot drop, duplicate or replace a source-bound reader assertio
   for (const rows of [[],[proof,proof],[{...proof,proofId:'b'.repeat(64)}],[{...proof,receipt:'other'}]]) {
     assert.throws(() => assertReaderAssertions([proof],rows), /reader assertions differ/);
   }
+});
+
+test('RC2 separates real local results, hosted provenance and the reviewed proof identities',t=>{
+  const {dir,receipt,save}=fixture(t);
+  const scope=require('../tools/export-verification/rc2-review.json');
+  const files=new Set(receipt.target.inputs.map(x=>x.file));
+  for(const file of [...scope.receipts,'scripts/lib/rc2-review.cjs','tools/export-verification/rc2-review.json',
+    'tools/export-verification/rc2-questions.json','content/source-health/policy.json'])assert(files.has(file));
+  const checks=receipt.cases.flatMap(c=>c.readerChecks);
+  assert.equal(checks.length,156);
+  const revised=checks.filter(x=>x.priorProofId);
+  assert.equal(revised.length,22);
+  assert(revised.every(x=>x.checkedAt===null && x.receipt===null && x.proofId!==x.priorProofId));
+  const original=require('../scripts/lib/reader-review.cjs').inventory().proofs;
+  const prior=original.find(x=>x.proofId===revised[0].priorProofId);
+  const change=r=>r.cases.flatMap(c=>c.readerChecks).find(x=>x.priorProofId);
+  const pause=r=>r.cases.find(c=>c.advisorPause?.reason==='source-hold').advisorPause;
+  const baseline=JSON.stringify(receipt);
+  for(const mutate of [
+    r=>r.editorial.revised.pop(),r=>r.editorial.holds--,r=>r.editorial.guidanceAuditSHA256='0'.repeat(64),
+    r=>r.tree='0'.repeat(40),r=>r.commit='0'.repeat(40),r=>r.runId=null,r=>r.publicationAllowed=true,
+    r=>delete change(r).receipt,r=>delete change(r).checkedAt,r=>Object.assign(change(r),prior),
+    r=>change(r).receipt=prior.receipt,r=>change(r).checkedAt=prior.checkedAt,
+    r=>pause(r).recommendation=true,r=>pause(r).handoff=true,r=>pause(r).reason='overdue',
+    r=>r.advisor.modelControls.releaseEvidence=true,r=>r.advisor.cases[0].overdueEvidenceFailClosed=false,
+    r=>r.advisor.cases[0].scopedPauses.pop(),r=>delete r.cases.find(c=>c.html).snapshotComparison
+  ]){
+    const copy=JSON.parse(baseline);
+    mutate(copy);fs.writeFileSync(path.join(dir,'evidence.json'),JSON.stringify(copy));
+    assert.throws(()=>verify(dir),undefined,mutate.toString());
+  }
+  save();assert.throws(()=>verifyLocal(dir),/execution identity/);
+  Object.assign(receipt,{schemaVersion:'local-rc2-v1',outcome:'local-passed',runId:null});save();
+  assert.throws(()=>verify(dir),/execution identity/);
+  const local=verifyLocal(dir);
+  assert(local.localOnly && local.publicationAllowed===false && !local.checks);
 });
