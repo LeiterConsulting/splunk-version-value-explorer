@@ -118,14 +118,27 @@ export async function checkAdvisorSaved(page,pause){
 export function checkAdvisorPdf(pdf,pause){
   if(pause===undefined)return;
   const extract=(tool,...args)=>execFileSync(tool,args,{encoding:'utf8'});
+  checkAdvisorPdfContent(extract('pdftotext','-raw',pdf,'-'),extract('pdfinfo','-url',pdf),pause);
+}
+
+export function checkAdvisorPdfContent(raw,urlTable,pause){
+  // Poppler emits the printed footer first on each page, with the number
+  // on the same or the preceding line. Never remove a match in the body.
+  const pages=raw.split('\f');
+  assert.equal(pages.pop(),'','Missing Advisor PDF page terminator');
+  const body=pages.map((page,i)=>{
+    const footer=/^(\d+)(?: |\r?\n)Version Compass · Independent public-source report\r?\n/.exec(page);
+    assert.equal(footer?.[1],String(i+1),'Invalid Advisor PDF footer on page '+(i+1));
+    return page.slice(footer[0].length);
+  });
   const clean=s=>s.normalize('NFKC').replace(/\s+/g,'').toLowerCase();
-  const text=clean(extract('pdftotext','-raw',pdf,'-').replace(/\d+ Version Compass · Independent public-source report\r?\n/g,''));
+  const text=clean(body.join('\f'));
   const start=clean('this preserved brief deliberately includes them.'),end=clean('Current coverage and exclusions');
   assert.equal(text.split(start).length,2);assert.equal(text.split(end).length,2);
   assert.equal(text.slice(text.indexOf(start)+start.length,text.indexOf(end)),clean(pause.pdfText),'Advisor PDF decision or evidence mismatch');
   assert.doesNotMatch(text,/unassessed_|reportedversionsagainstdocumentedminimums|notarecommendedtarget|advisorrecommendation/);
   for(const value of pause.required)assert(text.includes(clean(value)),'Missing Advisor PDF evidence: '+value);
-  const links=extract('pdfinfo','-url',pdf).trim().split('\n').slice(1).map(line=>line.trim().split(/\s+/).at(-1));
+  const links=urlTable.trim().split('\n').slice(1).map(line=>line.trim().split(/\s+/).at(-1));
   assert.deepEqual([...new Set(links)].sort(),pause.urls,'Advisor PDF links drifted');
 }
 

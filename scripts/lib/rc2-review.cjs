@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const sha = data => createHash('sha256').update(data).digest('hex');
 const record = 'tools/export-verification/rc2-review.json';
 const questions = 'tools/export-verification/rc2-questions.json';
-const pin = '0198820459abf1977eafbb9b92e4cdd71e03fc31717795489ba94d81b871d151';
+const pin = '6aae96915c4d630ae3a5d37f6b3f3dea577f92ebcc70c2e66138a6cfde532e5a';
 function bytes(root, file) {
   const p = path.resolve(root,file);
   assert(fs.lstatSync(p).isFile() && fs.realpathSync(p) === path.join(fs.realpathSync(root),file), file);
