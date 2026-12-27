@@ -63,19 +63,20 @@ function decorate(html,sourceUrls,options={}){
   :heading+'<ul>'+rows.join('')+'</ul>';
  return '<p class="report-revision"><strong>Content revision '+esc(window.VersionCompassRevision?.id||'Not recorded')+'</strong> · Publication '+esc(window.VersionCompassRevision?.publication||'Not recorded')+'.'+provenance+' Live links show evolving guidance; a saved snapshot preserves this report.</p>'+html+'<section class="report-section">'+verification+'</section>';
 }
-function snapshotDocument(html,url,captured){
- // A browser fragment or extra query value can contain private context.
- // Derive Advisor backlinks only from the captured decision and theme.
- if(window.VersionCompassAdvisor?.briefUrl)url=window.VersionCompassAdvisor.briefUrl();
- else {
+function selectionUrl(url){
    // Keep shareable structured filters, never private search text or free-form fragments.
    const target=new URL(url);
-   if(['ai-availability','es-editions','splunk-11','exact-releases'].includes(target.searchParams.get('view'))){
-     target.searchParams.delete('q');
+   if(target.searchParams.has('q'))target.searchParams.delete('q');
+   // A shared comparison may link to a known heading. Freeform fragments,
+   // including browser text selections, do not belong in a preserved file.
+   if(target.searchParams.has('view') ||
+      !/^#(?:path|approach|value|technical|breaking|readiness|source|compatibility)-title$/.test(target.hash))
      target.hash='';
-     url=target.href;
-   }
- }
+   return target.href;
+}
+function snapshotDocument(html,url,captured){
+ // Derive Advisor backlinks only from the captured decision and theme.
+ url=window.VersionCompassAdvisor?.briefUrl?window.VersionCompassAdvisor.briefUrl():selectionUrl(url);
  const revision=window.VersionCompassRevision?.id||'unknown';
  const cisco=document.documentElement.classList.contains('theme-cisco');
  const theme=cisco?'body{background:#05070e;color:#e9edf6}a{color:#8ed9ff}.report-revision,aside{background:#14213a}td,th{border-color:#526c91}':'';
@@ -301,7 +302,7 @@ function paper(root,snapshot=false){
    }
  }
 }
-window.VersionCompassReports={decorate,snapshotDocument,paper,clearSnapshot};
+window.VersionCompassReports={decorate,selectionUrl,snapshotDocument,paper,clearSnapshot};
 // Chromium can offset named destinations by the screen scroll position at
 // print time. Use a single origin for native reports, including browser print.
 // Keep the saved HTML path and the reader's selection and fragment untouched.

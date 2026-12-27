@@ -67,6 +67,12 @@
     .advisor-source-entry a { display: block; }
     .advisor-source-entry,.advisor-source-entry :is(a,p,p *),
     .advisor-fineprint,.advisor-review-stamps p,.advisor-review-stamps p * { font-size: 8pt !important; }
-    article > .report-section:last-child { break-after: avoid; }
+    /* The final evidence qualification belongs with its heading even when
+       the previous section exactly fills a page. */
+    > .report-section:last-child > .advisor-section-lead {
+      display: inline-block;
+      vertical-align: top;
+      width: 100%;
+    }
   }
 }

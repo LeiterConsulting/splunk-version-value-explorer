@@ -79,6 +79,13 @@ test('saved reports keep structured choices without copying a search or an arbit
  const context={window:{},document:{documentElement:{classList:{contains:()=>false}},addEventListener(){}},URL,
    DOMParser:class{parseFromString(html){return {body:{innerHTML:html},querySelector:()=>null,querySelectorAll:()=>[]}}}};
  vm.runInNewContext(fs.readFileSync('dist/report-tools.js','utf8'),context);
+ for(const fragment of ['#PERSONAL_NOTE','#technical-title:~:text=PRIVATE','#technical-title','#compatibility-title']){
+   const url='https://versioncompass.com/?product=es&host=10.6&q=PRIVATE_SEARCH&theme=cisco'+fragment;
+   const saved=context.window.VersionCompassReports.snapshotDocument('<h1>ES</h1>',url,'2026-12-27');
+   assert(!/PERSONAL_NOTE|PRIVATE/.test(saved));
+   const kept=['#technical-title','#compatibility-title'].includes(fragment)?fragment:'';
+   assert(saved.includes('href="https://versioncompass.com/?product=es&amp;host=10.6&amp;theme=cisco'+kept+'"'));
+ }
  for(const view of ['ai-availability','exact-releases','es-editions','splunk-11']){
    const url='https://versioncompass.com/?view='+view+'&q=PRIVATE_SEARCH&theme=cisco#PERSONAL_NOTE';
    const saved=context.window.VersionCompassReports.snapshotDocument('<h1>Inventory</h1>',url,'2026-12-27');

@@ -44,6 +44,8 @@ function lessRepetition(source) {
   return {html:Object.values(record).some(Boolean)?doc.body.innerHTML:source,record};
 }
   window.VersionCompassReleasePrint = { build(document, url) {
+    // The PDF and the saved report body share the snapshot's privacy boundary.
+    url=window.VersionCompassReports?.selectionUrl?.(url)||'/';
     // A same-page URL ending in a fragment becomes a PDF destination in
     // Chromium. Make the return link external while retaining the exact
     // section and every selection. Move only the unique product parameter.

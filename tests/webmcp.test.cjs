@@ -717,6 +717,9 @@ test('release print return link preserves a live section without a same-document
   {product:'observability',platform:'cloud',host:'10.6',from:'Sep 2026',to:'Oct 2026'}
  ]){
   const rt=await runtime({selection,hash:'#technical-title'});
+  // The comparison router loads this required script before release-print.js.
+  // Exercise both return links with the real shared URL filter.
+  vm.runInContext(read('dist/report-tools.js'),rt.context,{filename:'report-tools.js'});
   const address=rt.window.location.href;
   await rt.dispatch('beforeprint');
   const report=rt.elements.get('release-report').innerHTML;
@@ -727,6 +730,15 @@ test('release print return link preserves a live section without a same-document
   assert.equal(actual.href,original.href);
   assert.equal(actual.hash,'#technical-title');
   assert.equal(rt.window.location.href,address);
+  const privateInput=await runtime({selection,hash:'#PRIVATE_FRAGMENT'});
+  vm.runInContext(read('dist/report-tools.js'),privateInput.context,{filename:'report-tools.js'});
+  const originalPrivate=privateInput.window.location.href;
+  await privateInput.dispatch('beforeprint');
+  const printed=privateInput.elements.get('release-report').innerHTML;
+  assert(!printed.includes('PRIVATE_FRAGMENT'));
+  const safe=new URL(printed.match(/<p class="report-online"><a href="([^"]+)"/)[1].replaceAll('&amp;','&'));
+  assert.equal(safe.href,originalPrivate.split('#')[0]);
+  assert.equal(privateInput.window.location.href,originalPrivate);
  }
 });
 
