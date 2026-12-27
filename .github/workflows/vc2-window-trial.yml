@@ -1,0 +1,95 @@
+name: VC2 isolated maintenance window
+'on':
+  push:
+    branches: [engineering/vc2-window-20261227]
+permissions:
+  contents: read
+jobs:
+  checkpoint:
+    if: >-
+      github.repository == 'LeiterConsulting/splunk-version-value-explorer' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/engineering/vc2-window-20261227' &&
+      github.event.created && !github.event.deleted && !github.event.forced &&
+      github.event.before == '0000000000000000000000000000000000000000' &&
+      github.event.after == github.sha && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      artifact: ${{ steps.keep.outputs.artifact-id }}
+      digest: ${{ steps.keep.outputs.artifact-digest }}
+      seal: ${{ steps.check.outputs.seal }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - run: python3 -I -B tools/vc2-window/preflight.py
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.16.0'
+      - name: Require a controlled interruption
+        shell: bash
+        run: |
+          rc=0
+          python3 -I -B tools/vc2-window/trial.py interrupt || rc=$?
+          test "$rc" = 75
+      - id: check
+        run: python3 -I -B tools/vc2-window/trial.py seal
+      - run: python3 -I -B tools/vc2-window/preflight.py checkpoint
+        env:
+          CHECKPOINT_SHA256: ${{ steps.check.outputs.seal }}
+      - id: keep
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: vc2-checkpoint-${{ github.run_id }}
+          path: public/checkpoint.json
+          if-no-files-found: error
+          retention-days: 1
+  resume:
+    needs: checkpoint
+    if: >-
+      success() && github.repository == 'LeiterConsulting/splunk-version-value-explorer' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/engineering/vc2-window-20261227' &&
+      github.event.created && !github.event.deleted && !github.event.forced &&
+      github.event.before == '0000000000000000000000000000000000000000' &&
+      github.event.after == github.sha && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CHECKPOINT_ID: ${{ needs.checkpoint.outputs.artifact }}
+      CHECKPOINT_DIGEST: ${{ needs.checkpoint.outputs.digest }}
+      CHECKPOINT_SHA256: ${{ needs.checkpoint.outputs.seal }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - run: python3 -I -B tools/vc2-window/preflight.py
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.16.0'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.checkpoint.outputs.artifact }}
+          merge-multiple: true
+          digest-mismatch: error
+          path: public
+      - run: python3 -I -B tools/vc2-window/preflight.py checkpoint
+      - run: python3 -I -B tools/vc2-window/trial.py resume
+      - name: Install locked Playwright and its WebKit build
+        working-directory: tools/export-verification
+        run: |
+          npm ci --ignore-scripts --no-fund --no-audit
+          ./node_modules/.bin/playwright install --with-deps webkit
+      - id: sample
+        run: python3 -I -B tools/vc2-window/trial.py sample
+      - id: inspect
+        if: "!cancelled() && (steps.sample.outcome == 'success' || steps.sample.outcome == 'failure')"
+        run: python3 -I -B tools/vc2-window/preflight.py result
+      - if: "!cancelled() && steps.inspect.outcome == 'success'"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: vc2-result-${{ github.run_id }}
+          path: public/result.json
+          if-no-files-found: error
+          retention-days: 1

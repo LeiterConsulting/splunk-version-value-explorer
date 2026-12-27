@@ -43,15 +43,19 @@ def archive_document():
 def fetch(u):
  if u==ARCHIVE and (DOCUMENT.parent/'node_modules/playwright').is_dir():return archive_document()
  # No redirects, credentials, cookies, subresource loading, free-form input or retries.
- cmd=['/usr/bin/curl','--disable','--silent','--max-time','15','--connect-timeout','6','--max-filesize','8388608','--proto','=https','--header','Accept: text/html','--header','Accept-Encoding: identity','--user-agent','VersionCompass public documentation review','--write-out','\n%{http_code}|%{content_type}|%{redirect_url}',u]
+ cmd=['/usr/bin/curl','--disable','--silent','--max-time','15','--connect-timeout','6','--max-filesize','8388608','--proto','=https','--header','Accept: text/html','--header','Accept-Encoding: identity','--user-agent','VersionCompass public documentation review','--write-out','\n%header{retry-after}\n%{http_code}|%{content_type}|%{redirect_url}',u]
  try:r=subprocess.run(cmd,capture_output=True,timeout=18)
  except subprocess.TimeoutExpired:return {'error':'timeout'},b''
  if r.returncode:return {'error':'timeout' if r.returncode==28 else 'transport'},b''
  data,_,end=r.stdout.rpartition(b'\n');code,_,tail=end.decode('ascii','replace').partition('|')
+ data,separator,delay=data.rpartition(b'\n')
+ if not separator:return {'error':'transport'},b''
  mime,_,target=tail.partition('|')
  if not code.isdigit():return {'error':'transport'},b''
  keep=code=='200' and len(data)<=8388608 and mime.lower().split(';')[0] in ('text/html','application/xhtml+xml')
  info=dict(status=int(code),contentType=mime[:100],complete=keep)
+ # Keep this field in memory only. The journal receives a sanitized time floor.
+ if delay:info['retryAfter']=delay[:65].decode('ascii','replace')
  if target and int(code) in (301,302,307,308):
   for route in inventory()['locations']:
    if route=={'original':u,'checked':target}:info['verifiedTarget']=target
@@ -77,6 +81,33 @@ def response(u,result,g):
   return info,body if keep and info['contentType'] else b''
  except (TypeError,KeyError,ValueError):
   return {'error':'transport'},b''
+def retry_not_before(value,at):
+ # Keep only a canonical UTC boundary. Ambiguous instructions need review.
+ from email.utils import parsedate_to_datetime,format_datetime
+ if type(value) is not str or len(value)>64:return 'review'
+ now=dt.datetime.strptime(at,'%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=dt.timezone.utc)
+ try:
+  if re.fullmatch('[0-9]{1,9}',value):
+   until=now+dt.timedelta(seconds=int(value))
+  else:
+   until=parsedate_to_datetime(value)
+   if format_datetime(until,usegmt=True)!=value:return 'review'
+  return until.strftime('%Y-%m-%dT%H:%M:%SZ') if until>now else 'review'
+ except (TypeError,ValueError,OverflowError,AttributeError,IndexError):
+  return 'review'
+
+def provider_paused(previous):
+ # Only same-provider results from this run. An uncertain reservation
+ # withholds that document but is not evidence the provider failed.
+ if not previous:return False
+ last=previous[-1]
+ if last.get('status')==429 or last.get('retryNotBefore'):return True
+ if last.get('error')=='provider-deferred':return not last.get('indeterminate')
+ if len(previous)<3:return False
+ tail=previous[-3:]
+ return all(r.get('status') in (401,403) for r in tail) or all(
+  r.get('error') in ('timeout','transport') or 500<=r.get('status',0)<600 for r in tail)
+
 def validate_time(at):
  require(type(at)==str and dt.datetime.strptime(at,'%Y-%m-%dT%H:%M:%SZ').strftime('%Y-%m-%dT%H:%M:%SZ')==at and at<=stamp(),'invalid UTC time')
  return at
@@ -100,12 +131,34 @@ class Run:
   if experiment is not None:self.as_of=validate_time(experiment.ticket['at'])
   self.retained=dict(retained or {})
   require(ROOT not in self.dir.parents and not self.dir.is_symlink(),'use separate evidence store')
-  self.dir.mkdir(parents=True,exist_ok=True,mode=0o700)
-  self.lock=(self.dir/'lock').open('a')
-  fcntl.flock(self.lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-  self.path=self.dir/'state.db'
-  require(not self.path.is_symlink(),'invalid state path')
-  self.db=sqlite3.connect(self.path,timeout=2)
+  # A pre-existing run ID is a resume, even if its checkpoint is absent.
+  # Never turn partial recovery into a fresh collection under the same ID.
+  try:
+   self.dir.mkdir(parents=True,exist_ok=False,mode=0o700)
+   fresh=True
+  except FileExistsError:
+   require(self.dir.is_dir(),'invalid run directory')
+   fresh=False
+  lock=self.dir/'lock'
+  require(not lock.is_symlink(),'invalid lock path')
+  self.lock=lock.open('a')
+  try:
+   fcntl.flock(self.lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+   self.path=self.dir/'state.db'
+   require(not self.path.is_symlink(),'invalid state path')
+   if fresh:
+    with self.path.open('xb'):pass
+   else:
+    require(self.path.is_file() and self.path.stat().st_size>0,'lost run checkpoint')
+   # SQLite can recover a hot journal, but cannot create a replacement file.
+   self.db=sqlite3.connect(self.path.as_uri()+'?mode=rw',uri=True,timeout=2)
+   if not fresh:
+    require(self.db.execute("SELECT count(*) FROM sqlite_master WHERE type='table' AND name='identity'").fetchone()==(1,)
+            and self.db.execute('SELECT singleton FROM identity').fetchall()==[(1,)],'lost run identity')
+  except BaseException:
+   if hasattr(self,'db'):self.db.close()
+   self.lock.close()
+   raise
   self.db.execute('PRAGMA synchronous=FULL')
   self.db.executescript("""
    CREATE TABLE IF NOT EXISTS identity(singleton integer primary key check(singleton=1),name text,mode text,manifest text,started text);
@@ -228,7 +281,7 @@ class Run:
     info,body={'error':'provider-deferred','indeterminate':True},b''
     at=reserved
     pending=None
-   elif not retained and previous and (previous[-1].get('status')==429 or previous[-1].get('error')=='provider-deferred' or (len(previous)>=3 and all(v.get('status') in (401,403) for v in previous[-3:]))):
+   elif not retained and provider_paused(previous):
     info,body={'error':'provider-deferred'},b''
    else:
     try:
@@ -242,7 +295,14 @@ class Run:
       at=validate_time(original['at'])
       require(at<=self.as_of,'receipt after replay point')
      info,body=response(u,result,self.g)
-     if retained:require(body==raw,'retained body rejected')
+     if self.ordinary and 'status' in info and 'retryAfter' in result[0]:
+      at=stamp()
+      info['retryNotBefore']=retry_not_before(result[0]['retryAfter'],at)
+     if retained:
+      require(body==raw,'retained body rejected')
+      if original.get('indeterminate') is True:
+       require(info=={'error':'provider-deferred'},'indeterminate response has a result')
+       info['indeterminate']=True
     except (OSError,TimeoutError):
      if retained:raise
      info,body={'error':'transport'},b''
