@@ -163,9 +163,9 @@
     "esKv106": {
       "title": "10.6 customer-managed ES and KV Store boundary",
       "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
-      "section": "Splunk Enterprise version 10.x: 10.6.0 cohosted KV Store 1.0 footnote; 10.6.1 / exact 10.6.1.1-and-higher qualification",
-      "checked": "2026-10-26",
-      "reviewed": "2026-10-26"
+      "section": "Customer-managed Enterprise 10.6.0 ES pairings, exclusions of 10.6.1 and 10.6.2 and the cohosted KV Store 1.0 restriction",
+      "checked": null,
+      "reviewed": null
     },
     "novemberAdvance": {
       "title": "November 18 Splunk security advisory advance notice",
@@ -176,7 +176,13 @@
       "section": "Description — Splunk Enterprise and Universal Forwarder versions; November 12 changelog correction for 10.0.12"
     }
   },
-  "cloud107ForwarderLines": ["9.4", "10.0", "10.2", "10.4", "10.6"],
+  "cloud107ForwarderLines": [
+    "9.4",
+    "10.0",
+    "10.2",
+    "10.4",
+    "10.6"
+  ],
   "claimSources": {
     "technical.hf-kv-store-10.6": {
       "title": "HF 10.6 KV Store database engine",
@@ -216,7 +222,10 @@
     },
     "receiver.cloud": {
       "title": "Direct Universal and Heavy Forwarder to Cloud stack compatibility",
-      "sources": ["cloud", "cloud107"]
+      "sources": [
+        "cloud",
+        "cloud107"
+      ]
     },
     "topology.enterprise-intermediate": {
       "title": "Intermediate forwarding tier to Enterprise",
@@ -224,7 +233,10 @@
     },
     "topology.cloud-intermediate": {
       "title": "Cloud-facing intermediate forwarding tier",
-      "sources": ["cloud", "cloud107"]
+      "sources": [
+        "cloud",
+        "cloud107"
+      ]
     },
     "topology.multiple-target-groups": {
       "title": "Hybrid output groups, routing and data cloning",
@@ -540,19 +552,25 @@
     "nodeUf": {
       "title": "Universal Forwarder · SVD-2026-1015",
       "source": "nodeOctober",
-      "types": ["uf"],
+      "types": [
+        "uf"
+      ],
       "detail": "Splunk lists Universal Forwarder as unaffected by this advisory. This is limited to the four vulnerabilities in SVD-2026-1015."
     },
     "nodeHf": {
       "title": "Enterprise-package components · SVD-2026-1015",
       "source": "nodeOctober",
-      "types": ["hf"],
+      "types": [
+        "hf"
+      ],
       "detail": "Splunk identifies the bundled Enterprise 10.0 Node.js runtime as affected and recommends 10.2 or later for that component. Enterprise 9.4 and 10.2 or later are listed as unaffected by the bundled-runtime issue. Visual Exporter is a separate exposure across Enterprise versions. Splunk lists disabling or removing the app as a possible mitigation and warns that disabling it may break scheduled dashboard exports. Check the exact installed Heavy Forwarder components and apps before applying either action."
     },
     "october21": {
       "title": "October 21 Enterprise security advisory",
       "source": "securityOctober",
-      "types": ["hf"],
+      "types": [
+        "hf"
+      ],
       "versions": {
         "9.4": "9.4.16",
         "10.0": "10.0.11",
@@ -564,7 +582,10 @@
     "novemberAdvance": {
       "title": "November 18 advisory advance notice · SVD-2026-1101",
       "source": "novemberAdvance",
-      "types": ["uf", "hf"],
+      "types": [
+        "uf",
+        "hf"
+      ],
       "detail": "Splunk’s advance notice names Enterprise and Universal Forwarder 10.6.1, 10.4.5, 10.2.9, 10.0.12 and 9.4.17. It schedules details for November 18, 2026. The listed builds are advance remediation targets. CVE-level applicability, component exposure, and receiver compatibility require separate evidence. For Heavy Forwarder, check the applicable Enterprise package and installed components."
     }
   },

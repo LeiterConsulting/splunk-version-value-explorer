@@ -92,3 +92,43 @@ test('current SOC briefs expose component-specific conflicts and all supporting 
 test('private handoff carries no target, while shared links contain only the decision and theme',()=>{const a=model().VersionCompassAdvisor,r=evaluate(a,{...agent,platformVersion:'9.4'});assert.equal(r.handoff.reportedVersion,'9.4');assert.equal(r.handoff.documentedMinimum,'10.4.x+');assert.equal(Object.hasOwn(r.handoff,'target'),false);assert.equal(a.url(r.state,'cisco'),'/?view=advisor&goal=agent-mode&theme=cisco');assert.equal(Date.parse(r.handoff.expiresAt)-Date.parse(NOW),600000);assert.equal(evaluate(a,{...agent,platformVersion:'9.4',compliance:'fr-h'}).handoff,undefined);});
 test('legacy links preserve original intent; invalid, private and duplicate fields block decoding',()=>{const a=model().VersionCompassAdvisor;for(const id of ['agent-mode','itsi-versions','soc-workflow','itsi-assistant','ingest-pressure','stay'])assert.equal(a.read('?view=advisor&goal='+id).errors.length,0);for(const query of ['?view=advisor&goal=stay&goal=stay','?view=advisor&platformVersion=9.4','?view=advisor&goal=bad','?view=advisor&goal=constructor','?view=advisor&goal=__proto__','?view=advisor&view=about','?view=advisor&theme=bad'])assert(a.read(query).errors.length,query);});
 test('briefs retain captured dates, relevant inputs, source scope and every citation target',()=>{const a=model().VersionCompassAdvisor,r=evaluate(a,{...itsi,platformVersion:'<img src=x>'}),html=a.report(r);assert(!html.includes('<img'));assert(!html.includes('platformVersion'));assert(html.includes(NOW));for(const source of r.sources){assert(html.includes('Source checked '+source.checked));assert(html.includes('Section assessed '+source.reviewed));}assert.match(html,/does not recheck Splunk pages/);assert.match(html,/Licensing, sizing/);for(const match of html.matchAll(/href="#(advisor-source-[^"]+)"/g))assert(html.includes('id="'+match[1]+'"'));assert(!html.includes('[0]'));});
+test('the SAIA-10157 pair cannot inherit a no-change verdict even with current floors',()=>{
+ const w=model(),a=w.VersionCompassAdvisor;
+ const bad={...itsi,saiaVersion:'2.3.6',mcpVersion:'2.1.0'};
+ const verified='2026-12-22T17:00:00Z';
+ const r=evaluate(a,bad,verified);
+ assert.equal(r.status,'needs_review');assert.equal(r.review.status,'pair-hold');
+ assert.equal(r.checks.length,0);
+ assert.equal(r.sources[0].id,'aiSaiaMcp236');
+ for(const html of [a.resultHTML(r),a.report(r)]){
+   assert(html.includes('SAIA-10157'));
+   assert(html.includes('Historical warning assessed 2026-11-26'));
+   assert(!html.includes('2026-12-20'));assert(!html.includes('2027-01-03'));
+   assert(!html.includes('No version uplift'));
+   assert(!html.includes('[0]'));
+ }
+ for(const variant of [{mcpVersion:'2.1'},{mcpVersion:'2.1.0.0'},{saiaVersion:'2.3.6.0'},{mcpVersion:'2.01.0'}]){
+   const pending=evaluate(a,{...bad,...variant},verified);
+   assert.equal(pending.status,'needs_facts');assert.equal(pending.checks.length,0);
+   for(const html of [a.resultHTML(pending),a.report(pending)]){
+     assert(html.includes('major.minor.patch'));assert(!html.includes('No version uplift'));assert(!html.includes('SAIA-10157'));
+   }
+ }
+ const other=evaluate(a,{...bad,mcpVersion:'2.1.1'},verified);
+ assert.equal(other.status,'no_change');
+ assert(other.missingEvidence.some(row=>row.text.includes('complete app/Platform pairing')));
+ assert.equal(evaluate(a,{...bad,mcpVersion:''},verified).status,'needs_facts');
+ w.VersionCompassHealth={pauses:()=>['Independent verification required']};
+ assert.equal(evaluate(a,bad,verified).review.status,'source-hold');
+});
+
+test('Triage and Autonomous Response task screen cannot grant the workflow',()=>{
+ const a=model().VersionCompassAdvisor;
+ for(const [v,expected] of [['8.6','below'],['8.7','meets'],['8.8','meets'],['8.9','meets']]){
+   const r=evaluate(a,{goal:'soc-workflow',deployment:'cloud',edition:'premier',platformVersion:'10.4',compliance:'commercial',access:'yes',esVersion:v});
+   const c=r.checks.find(x=>x.field==='esVersion');
+   assert.equal(r.status,'conflicting');assert.equal(c.taskFloor,expected);
+   assert(c.sourceIds.includes('aiEsAutonomousResponse88'));
+   assert(JSON.stringify(r).includes(expected==='below'?'Withhold this Cloud workflow':'Verify the exact task before enabling it'));
+ }
+});

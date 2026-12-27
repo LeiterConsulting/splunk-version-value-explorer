@@ -2,6 +2,7 @@
 
 [2026](../README.md) · [All years](../../README.md)
 
+- [December 27, 2026](2026-12-27.md)
 - [December 22, 2026](2026-12-22.md)
 - [December 13, 2026](2026-12-13.md)
 - [December 9, 2026](2026-12-09.md)

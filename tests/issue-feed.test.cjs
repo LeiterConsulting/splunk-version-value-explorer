@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-const { build, validateLedger, sha256, key, sync, encodeProductionIndex } = require('../scripts/lib/issue-feed.cjs');
+const { build, validateLedger, sha256, key, sync, encodeProductionIndex, verifyRetainedObjects } = require('../scripts/lib/issue-feed.cjs');
 const { readIssueFeed } = require('../scripts/read-issue-feed.cjs');
 const real = JSON.parse(fs.readFileSync('content/issue-feed.json'));
 const example = JSON.parse(fs.readFileSync('content/issue-feed-examples.json'));
@@ -125,6 +125,95 @@ test('CI history check rejects an already-committed rewrite against the parent',
     git(['add', '.']); git(['-c', 'user.name=Feed test', '-c', 'user.email=feed@example.invalid', 'commit', '-m', 'Invalid rewritten ledger']);
     assert.throws(() => sync(root, true), /immutable/);
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+test('fork snapshot reuse preserves exact coverage, ordering and branch ancestry', () => {
+  const { reconcileForks } = require('../scripts/lib/issue-feed.cjs');
+  const first = clone(example);
+  for (const sequence of [3, 4]) first.publications.push({ ...clone(example.publications.at(-1)), sequence });
+  const order = clone(first), coverage = clone(first), time = clone(first);
+  order.publications[2].recordKeys.reverse();
+  coverage.publications[2].coverage.futureField = { note: 'Additional scope · 東京' };
+  time.publications[2].publishedAt = '2026-10-02T13:00:00Z';
+  for (const fork of [first, order, coverage, time]) fork.publications[3].publishedAt = '2026-10-02T14:00:00Z';
+  const forks = [first, order, coverage, time, clone(first)];
+  const outputs = reconcileForks(first, forks.map(fork => ({fork, baseline:example})));
+  outputs.forEach(({built}, i) => assert.deepEqual(built, build(forks[i])));
+  for (const i of [0, 1, 2, 3]) {
+    const ids = outputs.map(x => x.built.index.publications[i].publicationId);
+    assert.equal(new Set(ids).size, i < 2 ? 1 : 4);
+    assert.equal(ids[0], ids.at(-1));
+  }
+  // Consumers can change their own result without mutating another result.
+  outputs[0].built.index.latest.path = 'local edit';
+  outputs[0].built.files.clear();
+  assert.deepEqual(outputs.at(-1).built, build(first));
+});
+test('fork snapshot reuse rejects changed records and rechecks every baseline', () => {
+  const { reconcileForks } = require('../scripts/lib/issue-feed.cjs');
+  const original = clone(example), changed = clone(original);
+  changed.records[0].title += ' changed';
+  const start = { fork: original, baseline: original };
+  assert.throws(() => reconcileForks(original, [start, {fork:changed, baseline:null}]), /Fork record history/);
+  assert.throws(() => reconcileForks(original, [start, {fork:original, baseline:changed}]), /immutable/);
+  const invalid = clone(original); invalid.records[0].evidence = [];
+  assert.throws(() => reconcileForks(original, [start, {fork:invalid, baseline:original}]), /evidence/);
+  const separate = reconcileForks(changed, [{fork:changed, baseline:changed}])[0].built;
+  assert.deepEqual(separate, build(changed));
+  assert.notEqual(separate.index.latest.publicationId, build(original).index.latest.publicationId);
+  const moving = clone(original);
+  function* swap() {
+    yield start;
+    moving.records = changed.records;
+    yield {fork:original, baseline:null};
+  }
+  assert.throws(() => reconcileForks(moving, swap()), /Canonical record history changed/);
+});
+test('immutable feed batches verify exact paths, ordered identities and raw UTF-8 bytes', () => {
+  const objects = ['{\n  "label": "café"\n}\n', '{"snapshot":1}\n'].map((value, i) => {
+    const file = (i ? 'snapshots/' : 'records/') + sha256(value) + '.json';
+    const oid = (i ? 'b' : 'a').repeat(40);
+    const row = '100644 blob ' + oid + '\tfeeds/issues/v1/' + file + '\0';
+    const frame = oid + ' blob ' + Buffer.byteLength(value) + '\n' + value + '\n';
+    return { value, file, oid, row, frame };
+  });
+  const [a, b] = objects, tree = a.row + b.row, response = a.frame + b.frame;
+  const generated = new Map(objects.map(o => [o.file, o.value]));
+  const check = (entries, data, files = generated) => verifyRetainedObjects(Buffer.from(entries), files, input => {
+    assert.deepEqual(input, Buffer.from(a.oid + '\n' + b.oid + '\n'));
+    return Buffer.from(data);
+  });
+  check(tree, response);
+  for (const bad of ['', tree.slice(0, -1), a.row + a.row, tree.replace('100644', '120000'),
+    tree.replace('records/', 'records/other/'), tree.replace(' blob ', ' tree ')]) {
+    assert.throws(() => check(bad, response), /immutable feed tree/);
+  }
+  assert.throws(() => check(tree, response, new Map([[a.file, a.value]])), /retain every immutable/);
+  for (const bad of ['', a.frame, b.frame + a.frame, a.frame + b.oid + ' missing\n',
+    response.replace(a.oid, b.oid), response.replace(' blob ', ' tree '),
+    response.replace(' blob ', ' blob 0'), response.replace('café', 'cafè'),
+    response.slice(0, -2), response.slice(0, -1), response + b.frame]) {
+    assert.throws(() => check(tree, bad), /immutable/);
+  }
+});
+test('immutable feed batches split large histories without dropping any object', () => {
+  const rows = [], frames = new Map(), files = new Map();
+  for (let i = 0; i < 5; i++) {
+    const value = i + 'x'.repeat(2 * 1024 * 1024 - 1), file = 'records/' + sha256(value) + '.json';
+    const oid = String(i + 1).repeat(40);
+    rows.push('100644 blob ' + oid + '\tfeeds/issues/v1/' + file + '\0');
+    files.set(file, value);
+    frames.set(oid, oid + ' blob ' + value.length + '\n' + value + '\n');
+  }
+  const reads = [];
+  verifyRetainedObjects(Buffer.from(rows.join('')), files, input => {
+    const ids = input.toString().trim().split('\n');
+    const result = Buffer.from(ids.map(id => frames.get(id)).join(''));
+    assert(result.length <= 8 * 1024 * 1024);
+    reads.push(ids);
+    return result;
+  });
+  assert(reads.length > 1);
+  assert.deepEqual(reads.flat(), [...frames.keys()]);
 });
 test('malformed parent recovery requires exact incident bytes, a valid immediate baseline and every public object', t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vc-issue-repair-')); t.after(() => fs.rmSync(root, { recursive: true, force: true }));

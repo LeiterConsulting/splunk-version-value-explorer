@@ -5,6 +5,10 @@ if (esbuild.version !== '0.25.12') throw Error('Worker bundler version differs f
 async function buildWorker() {
 require('node:child_process').execFileSync(process.execPath, ['scripts/sync-content.cjs', '--check'], { stdio: 'inherit' });
 const bundle = JSON.parse(fs.readFileSync('dist/content-bundle.json', 'utf8'));
+// Validate the *complete* publication before offering either representation.
+const { validateBundle } = await import('../worker/publication-core.mjs');
+await validateBundle(bundle, bundle.manifest.engineRevision);
+require('node:child_process').execFileSync(process.execPath, ['scripts/sync-content-revision.cjs', '--check'], { stdio: 'inherit' });
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
 const assets = {};
 require('./check-ripple.cjs').checkRipple();
@@ -16,8 +20,7 @@ for (const file of fs.readdirSync('dist').sort()) {
   const type = types[path.extname(file)];
   if (type) assets['/' + file] = { type: type + '; charset=utf-8', body: fs.readFileSync('dist/' + file, 'utf8') };
 }
-// Keep the established public loader byte-identical until actual browser/export
-// verification permits selecting the independently active reader at runtime.
+// Independently active delivery retains its own full-bundle loader and runtime gate.
 assets['/content-client-active.js'] = { type: 'text/javascript; charset=utf-8', body: fs.readFileSync('client/content-client-active.js', 'utf8') };
 fs.mkdirSync('dist/server', { recursive: true });
 fs.mkdirSync('dist/.openai', { recursive: true });

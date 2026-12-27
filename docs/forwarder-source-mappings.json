@@ -324,13 +324,19 @@
       "environment": "customer-managed Enterprise package with applicable KV Store / ES dependency",
       "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
       "sections": [
-        "Splunk Enterprise version 10.x: 10.6.0 ES cohosted KV Store 1.0 footnote",
-        "Splunk Enterprise version 10.x: 10.6.1 row and exact 10.6.1.1-and-higher qualification"
+        "Enterprise 10.x matrix, ES at 10.6.0 and exclusion of 10.6.1 and 10.6.2",
+        "ES 8.7 and earlier cohosted KV Store 1.0 incompatibility"
       ],
-      "sourceCheckDate": "2026-10-26",
-      "claimVerificationDate": "2026-10-26",
-      "outcome": "maintenance-qualified-scope-confirmed",
-      "qualification": "October 26 bounded semantic recheck: the matrix marks ES 8.7 and lower incompatible with cohosted KV Store 1.0 on Enterprise 10.6.0, then says ES 8.4.x and higher are compatible with Enterprise 10.6.1.1 and higher. The displayed 10.6.1 row enumerates only through ES 8.7.x, so retain exact-package and exact-pairing qualification. This does not declare ES installed on every HF, equate 10.6.1 with 10.6.1.1, or establish UF, Cloud, entitlement or authorization scope."
+      "sourceCheckDate": null,
+      "claimVerificationDate": null,
+      "outcome": "independent-review-pending",
+      "qualification": "The October interpretation is historical. No patch exception is listed. Hold packages such as 10.6.1.1 and 10.6.2.5 unless Splunk confirms support. Applies only where the customer-managed deployment has the corresponding ES and KV Store dependency.",
+      "supportingSources": [
+        {
+          "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store",
+          "section": "Postpone the automatic database upgrade before upgrading Enterprise"
+        }
+      ]
     },
     {
       "claimId": "technical.hf.10.6.windows-bundled-python-ssl",

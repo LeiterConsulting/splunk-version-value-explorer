@@ -11,12 +11,22 @@ const dependencies = argument('--dependencies-root', client);
 const localRequire = createRequire(path.join(dependencies, 'package.json'));
 const esbuild = args.includes('--esbuild-module') ? require(argument('--esbuild-module')) : localRequire('esbuild');
 if (esbuild.version !== '0.28.0') throw Error('Ripple requires the pinned esbuild 0.28.0');
+// nodePaths alone is a fallback. A parent installation can silently
+// combine a different React runtime with the selected component library.
+const pins = JSON.parse(fs.readFileSync(path.join(client,'package.json'),'utf8')).devDependencies;
+const alias = {};
+for (const name of ['react','react-dom','lucide-react']) {
+  const folder = path.join(dependencies, 'node_modules', name);
+  const info = JSON.parse(fs.readFileSync(path.join(folder,'package.json'),'utf8'));
+  if (info.name !== name || info.version !== pins[name]) throw Error('Ripple dependency differs from its pin: '+name);
+  alias[name] = fs.realpathSync(folder);
+}
 const output = path.join(root, 'dist/ripple');
 fs.mkdirSync(output, { recursive: true });
 esbuild.buildSync({
   entryPoints: [path.join(client, 'entry.tsx')], outfile: path.join(output, 'app.js'),
   bundle: true, minify: true, platform: 'browser', format: 'esm', target: ['es2022'],
-  jsx: 'automatic', nodePaths: [path.join(dependencies, 'node_modules')],
+  jsx: 'automatic', alias, nodePaths: [path.join(dependencies, 'node_modules')],
   define: { 'process.env.NODE_ENV': '"production"' }, legalComments: 'eof',
 });
 fs.writeFileSync(path.join(output, 'app.css'), esbuild.transformSync(fs.readFileSync(path.join(client, 'ripple.css'), 'utf8')+'\n'+fs.readFileSync(path.join(client, 'chrome.css'), 'utf8'), { loader: 'css', minify: true }).code);

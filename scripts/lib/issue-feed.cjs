@@ -76,11 +76,19 @@ function validateLedger(ledger, previous = null) {
     revisions.push(r.revision); identities.set(identity, revisions);
   }
   for (const revisions of identities.values()) assert(revisions.sort((a, b) => a - b).every((n, i) => n === i + 1), 'Revision history must start at one and remain consecutive');
-  for (const r of ledger.records.filter(r => r.kind === 'assessment')) assert(ledger.records.filter(a => a.kind === 'assessment' && a.assessmentId === r.assessmentId).every(a => a.findingId === r.findingId), 'An assessment identity cannot move between findings');
+  // Index all revisions, including revisions appearing later in file order.
+  // A comparison may rely on an earlier date than the latest revision.
+  const assessments = new Map();
+  for (const r of ledger.records) if (r.kind === 'assessment') {
+    const revisions = assessments.get(r.assessmentId) || [];
+    assert(!revisions.length || revisions[0].findingId === r.findingId, 'An assessment identity cannot move between findings');
+    revisions.push(r);
+    assessments.set(r.assessmentId, revisions);
+  }
   for (const r of ledger.records) {
     if (r.kind === 'assessment') {
       assert(identities.has(`finding:${r.findingId}`), 'Assessment refers to an unknown finding');
-      for (const compared of r.comparedAssessmentIds) assert(compared !== r.assessmentId && ledger.records.some(a => a.kind === 'assessment' && a.assessmentId === compared && a.findingId === r.findingId && a.assessedAt && (!r.assessedAt || a.assessedAt <= r.assessedAt)), 'Compared assessment must belong to the same finding and precede this review');
+      for (const compared of r.comparedAssessmentIds) assert(compared !== r.assessmentId && assessments.get(compared)?.some(a => a.findingId === r.findingId && a.assessedAt && (!r.assessedAt || a.assessedAt <= r.assessedAt)), 'Compared assessment must belong to the same finding and precede this review');
     } else for (const targets of Object.values(r.relationships)) for (const target of targets) assert(target !== r.findingId && identities.has(`finding:${target}`), 'Unknown or self-related finding identity');
   }
   assert(Array.isArray(ledger.publications) && ledger.publications.length > 0 && ledger.publications.length <= 1000, 'Invalid publication history');
@@ -89,13 +97,21 @@ function validateLedger(ledger, previous = null) {
   for (const [i, publication] of ledger.publications.entries()) {
     assert(publication.sequence === i + 1 && date(publication.publishedAt) && publication.publishedAt >= lastPublishedAt, 'Publication sequence/time must be monotonic');
     lastPublishedAt = publication.publishedAt;
-    assert(Array.isArray(publication.recordKeys) && publication.recordKeys.length <= 2000 && new Set(publication.recordKeys).size === publication.recordKeys.length && publication.recordKeys.every(k => records.has(k)), 'Invalid snapshot record references');
-    assert([...published].every(k => publication.recordKeys.includes(k)), 'Snapshots must retain all previously published records');
-    publication.recordKeys.forEach(k => published.add(k));
+    assert(Array.isArray(publication.recordKeys) && publication.recordKeys.length <= 2000, 'Invalid snapshot record references');
+    const keys = new Set(publication.recordKeys);
+    assert(keys.size === publication.recordKeys.length && publication.recordKeys.every(k => records.has(k)), 'Invalid snapshot record references');
+    assert([...published].every(k => keys.has(k)), 'Snapshots must retain all previously published records');
+    // Never borrow a finding from another snapshot or a retained fork.
+    const includedFindings = new Set();
+    for (const k of keys) {
+      const r = records.get(k);
+      if (r.kind === 'finding') includedFindings.add(r.findingId);
+      published.add(k);
+    }
     for (const k of publication.recordKeys) {
       const r = records.get(k);
       assert(r.recordedAt <= publication.publishedAt, 'A record cannot be published before it was recorded');
-      if (r.kind === 'assessment') assert(publication.recordKeys.some(other => records.get(other).kind === 'finding' && records.get(other).findingId === r.findingId), 'Snapshot omits assessed finding');
+      if (r.kind === 'assessment') assert(includedFindings.has(r.findingId), 'Snapshot omits assessed finding');
     }
     assert(publication.coverage && publication.coverage.mode === 'bounded-pilot' && list(publication.coverage.watchFamilies) && text(publication.coverage.completeness) && list(publication.coverage.exclusions) && date(publication.coverage.evidenceThrough), 'Coverage must be bounded and explicit');
   }
@@ -107,19 +123,39 @@ function validateLedger(ledger, previous = null) {
   return ledger;
 }
 function build(ledger, policy = null) {
+  return render(ledger, policy);
+}
+function render(ledger, policy, series) {
   validateLedger(ledger);
   const files = new Map(), descriptors = new Map();
   for (const record of ledger.records) {
-    const bytes = encode(record), digest = sha256(bytes), file = `records/${digest}.json`;
+    const bytes = series ? series.records.get(key(record)) : encode(record);
+    const digest = sha256(bytes), file = `records/${digest}.json`;
     files.set(file, bytes);
     descriptors.set(key(record), { kind: record.kind, id: record.kind === 'finding' ? record.findingId : record.assessmentId, revision: record.revision, path: file, sha256: digest, byteLength: Buffer.byteLength(bytes) });
   }
   const publications = [];
   for (const publication of ledger.publications) {
-    const snapshot = { schemaVersion: VERSION, kind: 'snapshot', synthetic: ledger.synthetic, sequence: publication.sequence, publishedAt: publication.publishedAt, previousPublicationId: publications.at(-1)?.publicationId || null, coverage: publication.coverage, records: publication.recordKeys.map(k => descriptors.get(k)) };
-    const bytes = encode(snapshot), digest = sha256(bytes), file = `snapshots/${digest}.json`;
+    const header = { schemaVersion: VERSION, kind: 'snapshot', synthetic: ledger.synthetic, sequence: publication.sequence, publishedAt: publication.publishedAt, previousPublicationId: publications.at(-1)?.publicationId || null, coverage: publication.coverage };
+    // Every record key in this series was checked against one exact canonical
+    // encoding. All other snapshot inputs, including predecessor and order,
+    // must match before sharing a serialized snapshot across fork histories.
+    const signature = series && JSON.stringify([header, publication.recordKeys]);
+    let saved = series?.snapshots.get(signature);
+    if (!saved) {
+      const bytes = encode({ ...header, records: publication.recordKeys.map(k => descriptors.get(k)) });
+      saved = { bytes, digest: sha256(bytes) };
+      if (series && series.snapshots.size < 1000) {
+        const cost = Buffer.byteLength(signature) + Buffer.byteLength(bytes) + saved.digest.length;
+        if (cost <= series.remaining) {
+          series.snapshots.set(signature, saved);
+          series.remaining -= cost;
+        }
+      }
+    }
+    const { bytes, digest } = saved, file = `snapshots/${digest}.json`;
     files.set(file, bytes);
-    publications.push({ publicationId: `vci-${digest}`, sequence: snapshot.sequence, publishedAt: snapshot.publishedAt, path: file, sha256: digest, byteLength: Buffer.byteLength(bytes) });
+    publications.push({ publicationId: `vci-${digest}`, sequence: header.sequence, publishedAt: header.publishedAt, path: file, sha256: digest, byteLength: Buffer.byteLength(bytes) });
   }
   const index = { schemaVersion: VERSION, publicationVersion: VERSION, kind: 'index', feedId: ledger.synthetic ? 'versioncompass-issues-examples' : 'versioncompass-issues', synthetic: ledger.synthetic, latest: publications.at(-1), publications, cadence: { mode: 'existing-watch-publications', fixedFeedInterval: null, qualification: 'Issue-level review follows the existing watches. No fresh assessment, SLA or exhaustive coverage is implied by an index update.' }, repositoryPublication: { transport: 'commit-pinned-static-json', qualification: 'Resolve one full Git commit and read all paths at that commit. publishedAt is the producer timestamp; Git commit availability is repository publication evidence.' }, liveSiteDelivery: { status: 'not-designated', endpoint: null, qualification: 'This feed is published in the repository. Website deployment or D1 health does not establish feed delivery.' } };
   if (policy) {
@@ -134,11 +170,21 @@ function build(ledger, policy = null) {
 // A concurrent owner stream keeps its original snapshot lineage and bytes.
 // Admission pins the complete public ledger and its shared canonical prefix.
 function reconcileFork(ledger, fork, baseline) {
-  validateLedger(fork, baseline);
-  validateLedger(ledger, baseline);
-  const current = new Map(ledger.records.map(record => [key(record), encode(record)]));
-  for (const record of fork.records) assert(current.get(key(record)) === encode(record), 'Fork record history differs from canonical ledger');
-  return build(fork);
+  return reconcileForks(ledger, [{fork, baseline}])[0].built;
+}
+function reconcileForks(ledger, entries) {
+  // Discard the index at the end of this one synchronous reconciliation.
+  // Nothing from a previous repository, candidate or baseline is trusted.
+  const series = { records: null, snapshots: new Map(), remaining: 96 * 1024 * 1024 };
+  return Array.from(entries, ({row, fork, baseline}) => {
+    validateLedger(fork, baseline);
+    validateLedger(ledger, baseline);
+    if (!series.records) series.records = new Map(ledger.records.map(record => [key(record), encode(record)]));
+    else assert(ledger.records.length === series.records.size && ledger.records.every(record => series.records.get(key(record)) === encode(record)),
+      'Canonical record history changed during fork reconciliation');
+    for (const record of fork.records) assert(series.records.get(key(record)) === encode(record), 'Fork record history differs from canonical ledger');
+    return {row, built: render(fork, null, series)};
+  });
 }
 function retainedForks(root, ledger) {
   const file = path.join(root, 'content/issue-feed-forks.json');
@@ -146,7 +192,7 @@ function retainedForks(root, ledger) {
   const registry = JSON.parse(fs.readFileSync(file));
   assert(registry.schemaVersion === 1 && text(registry.reason) && Array.isArray(registry.forks), 'Invalid retained fork registry');
   const commits = new Set();
-  return registry.forks.map(row => {
+  function readEntry(row) {
     assert(/^[a-f0-9]{40}$/.test(row.commit) && /^[a-f0-9]{40}$/.test(row.baseCommit) &&
       /^[a-f0-9]{64}$/.test(row.sha256) && /^[a-f0-9]{64}$/.test(row.baseSha256) &&
       row.source === 'content/issue-feed.json' && !commits.has(row.commit), 'Invalid or duplicate retained fork');
@@ -154,9 +200,11 @@ function retainedForks(root, ledger) {
     const read = commit => execFileSync('git', ['show', commit + ':' + row.source], {cwd:root, maxBuffer:ledgerReadLimit});
     const original = read(row.commit), base = read(row.baseCommit);
     assert(sha256(original) === row.sha256 && sha256(base) === row.baseSha256, 'Retained fork byte digest differs');
-    const built = reconcileFork(ledger, JSON.parse(original), JSON.parse(base));
-    return {row, built};
-  });
+    return {row, fork:JSON.parse(original), baseline:JSON.parse(base)};
+  }
+  // Read one pair at a time rather than retaining all parsed ledgers.
+  function* entries() { for (const row of registry.forks) yield readEntry(row); }
+  return reconcileForks(ledger, entries());
 }
 // Only the mutable production index changes encoding. Immutable records,
 // snapshots and the synthetic example keep their original byte representation.
@@ -164,6 +212,43 @@ function encodeProductionIndex(index) {
   const bytes = JSON.stringify(index) + '\n';
   assert(Buffer.byteLength(bytes) <= 2 * 1024 * 1024, 'Final issue feed index exceeds 2 MiB');
   return bytes;
+}
+// The damaged commit can contain publications newer than the recovery baseline.
+// Compare every path in that commit with the candidate, including those additions.
+function verifyRetainedObjects(tree, generated, readBatch) {
+  const rows = tree.toString('latin1').split('\0');
+  assert(rows.pop() === '' && rows.length > 0, 'Missing or truncated immutable feed tree');
+  const seen = new Set();
+  let batch = [], size = 0;
+  function flush() {
+    if (!batch.length) return;
+    const result = readBatch(Buffer.from(batch.map(entry => entry.oid + '\n').join('')));
+    let offset = 0;
+    for (const { oid, file, bytes } of batch) {
+      // Compare Git's entire binary frame, never split the UTF-8 JSON on newlines.
+      const header = Buffer.from(oid + ' blob ' + bytes.length + '\n');
+      assert(result.subarray(offset, offset + header.length).equals(header), 'Missing or malformed immutable feed object: ' + file);
+      offset += header.length;
+      assert(result.subarray(offset, offset + bytes.length).equals(bytes), 'Repair must retain every immutable published feed object: ' + file);
+      offset += bytes.length;
+      assert(result[offset++] === 10, 'Invalid immutable feed object delimiter: ' + file);
+    }
+    assert(offset === result.length, 'Unexpected data after immutable feed objects');
+    batch = []; size = 0;
+  }
+  for (const row of rows) {
+    const match = /^100(?:644|755) blob ([a-f0-9]{40})\tfeeds\/issues\/v1\/((?:records|snapshots)\/[a-f0-9]{64}\.json)$/.exec(row);
+    assert(match && !seen.has(match[2]), 'Invalid or duplicate immutable feed tree entry');
+    const [, oid, file] = match;
+    seen.add(file);
+    assert(generated.has(file), 'Repair must retain every immutable published feed object: ' + file);
+    const bytes = Buffer.from(generated.get(file));
+    // build() limits each object to 2 MiB. Keep total output below the Git buffer cap.
+    if (size + bytes.length + 80 > ledgerReadLimit / 2) flush();
+    batch.push({ oid, file, bytes });
+    size += bytes.length + 80;
+  }
+  flush();
 }
 function sync(root = process.cwd(), check = false) {
   const source = 'content/issue-feed.json';
@@ -195,10 +280,9 @@ function sync(root = process.cwd(), check = false) {
       assert(sha256(validBytes) === repair.baselineSha256, 'Repair baseline byte digest mismatch');
       baseline = JSON.parse(validBytes); validateLedger(baseline);
       const generated = build(ledger).files;
-      for (const file of git(['ls-tree', '-r', '--name-only', commit, 'feeds/issues/v1/records', 'feeds/issues/v1/snapshots']).split('\n').filter(Boolean)) {
-        const retained = execFileSync('git', ['show', commit + ':' + file], { ...gitOptions, encoding: 'utf8' });
-        assert(generated.get(file.replace(/^feeds\/issues\/v1\//, '')) === retained, 'Repair must retain every immutable published feed object: ' + file);
-      }
+      const tree = execFileSync('git', ['ls-tree', '-r', '-z', commit, '--', 'feeds/issues/v1/records', 'feeds/issues/v1/snapshots'], gitOptions);
+      verifyRetainedObjects(tree, generated, input =>
+        execFileSync('git', ['cat-file', '--batch', '--buffer'], { ...gitOptions, stdio: ['pipe', 'pipe', 'ignore'], input }));
     }
     const admitted = forks.some(fork => fork.row.commit === revision && fork.row.sha256 === sha256(old));
     if (!admitted) validateLedger(ledger, baseline);
@@ -237,4 +321,4 @@ function sync(root = process.cwd(), check = false) {
   }
   return { files: count, publications: ledger.publications.length, findings: ledger.records.filter(r => r.kind === 'finding').length, assessments: ledger.records.filter(r => r.kind === 'assessment').length };
 }
-module.exports = { VERSION, outcomes, concernTypes, sha256, encode, key, validateRecord, validateLedger, build, reconcileFork, retainedForks, encodeProductionIndex, sync };
+module.exports = { VERSION, outcomes, concernTypes, sha256, encode, key, validateRecord, validateLedger, build, reconcileFork, reconcileForks, retainedForks, encodeProductionIndex, verifyRetainedObjects, sync };

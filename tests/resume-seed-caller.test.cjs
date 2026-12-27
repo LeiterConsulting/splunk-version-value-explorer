@@ -15,9 +15,9 @@ function token(){
  const c={iss:'https://token.actions.githubusercontent.com',aud:'https://versioncompass.com',repository:repo,repository_id:'1366223729',repository_owner_id:'152733483',repository_visibility:'public',ref:'refs/heads/main',ref_type:'branch',workflow_ref:repo+'/.github/workflows/publish-content.yml@refs/heads/main',sha:commit,runner_environment:'github-hosted',event_name:'workflow_dispatch',sub:'repo:'+repo+':ref:refs/heads/main',iat:now/1000,nbf:now/1000,exp:now/1000+300};
  return 'e30.'+Buffer.from(JSON.stringify(c)).toString('base64url')+'.signature';
 }
-async function run(options={},reply){
+async function run(options={},reply,onGet=()=>{}){
  const calls=[],f=fixture();Object.assign(f,options);
- f.fetcher=async(url,opts)=>{calls.push({url:String(url),opts});if(calls.length===1)return new Response(JSON.stringify({value:token()}));return reply?reply(url,opts):new Response(JSON.stringify({status:'complete',revision,engineRevision:engine,present:1,missing:0,attemptedRows:1,integrity:'all-rows-exact'}));};
+ f.fetcher=async(url,opts)=>{calls.push({url:String(url),opts});if(calls.length===1){onGet();return new Response(JSON.stringify({value:token()}));}return reply?reply(url,opts):new Response(JSON.stringify({status:'complete',revision,engineRevision:engine,present:1,missing:0,attemptedRows:1,integrity:'all-rows-exact'}));};
  const r=await(await import('../scripts/resume-seed.mjs')).resumeSeed(f);return {r,calls};
 }
 test('manual exact seed sends only credential GET and one stable resume POST',async()=>{
@@ -34,8 +34,20 @@ test('rejection and malformed POST results stop uncertain without retry or raw e
  for(const reply of [()=>new Response('{"private":"secret"}',{status:409}),()=>new Response('{"status":"initialized"}'),()=>{throw Error('PRIVATE secret');}]){
  const {r,calls}=await run({},reply);assert.equal(r.status,'failed');assert.equal(calls.length,2);assert.equal(r.mutationOutcome,'uncertain-read-back-before-retry');assert.equal(r.operationId,undefined);assert.doesNotMatch(JSON.stringify(r),/PRIVATE|secret/);}
 });
+test('credential deadline stops before POST even if a credential arrives',async()=>{
+ let tick=0;
+ const {r,calls}=await run({timeoutMs:25,monotonic:()=>tick},undefined,()=>{tick=25;});
+ assert.equal(r.reason,'request-timeout');assert.equal(r.mutationAttempted,false);
+ assert.equal(calls.length,1);assert.equal(calls[0].opts.method,'GET');
+});
 test('POST timeout stops without later calls',async()=>{
- const {r,calls}=await run({timeoutMs:25},()=>new Promise(()=>{}));assert.equal(r.reason,'request-timeout');assert.equal(r.mutationAttempted,true);assert.equal(calls.length,2);
+ // Only charge elapsed time to the hanging mock POST. Its real abort timer still runs.
+ let started;
+ const {r,calls}=await run({timeoutMs:25,monotonic:()=>started===undefined?0:performance.now()-started},()=>{
+   started=performance.now();return new Promise(()=>{});
+ });
+ assert.equal(calls[1].opts.method,'POST');assert.equal(calls[1].opts.signal.aborted,true);
+ assert.equal(r.reason,'request-timeout');assert.equal(r.mutationAttempted,true);assert.equal(calls.length,2);
 });
 test('dirty checkout rejection precedes file reads',async()=>{
  const {loadResumeInputs}=await import('../scripts/resume-seed.mjs');let calls=0;

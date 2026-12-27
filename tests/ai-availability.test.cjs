@@ -165,7 +165,7 @@ test('ES provider exclusion remains a Cloud rule and Essentials uses its own reg
 });
 test('filtering, comparison and complete selected report share the same evidence and escape search',()=>{
  const a=model(),s=state(a,{aiProduct:'platform',mode:'compare',q:'<script>bad()</script>'});
- assert.equal(a.matching(s).length,0);const empty=a.report(s);assert(!empty.includes('<script>'));assert(empty.includes('&lt;script&gt;'));
+ assert.equal(a.matching(s).length,0);const empty=a.report(s);assert(!empty.includes('<script>'));assert(!empty.includes('&lt;script&gt;'));assert(!empty.includes('bad()'));assert(empty.includes('Search text omitted'));
  const selected=state(a,{aiProduct:'itsi',aiVersion:'5.0',mode:'compare'}),rows=a.matching(selected),report=a.report(selected);
  assert.equal(rows.length,1);assert(report.includes('Environment comparison'));assert(report.includes('ITSI 5.0+'));assert(!report.includes('<h3>ES ·'));
  for(const id of a.data().sourceIds)assert(report.includes('id="ai-ref-'+id+'"'));

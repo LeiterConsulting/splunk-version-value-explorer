@@ -1,9 +1,26 @@
+import { sha256 } from './publication-core.mjs';
+
 /* Public content is read-only; publisher requests have a separate secret boundary. */
 export function createWorker(seed, assets, { rippleFetch = (...args) => globalThis.fetch(...args) } = {}) {
   const headers = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' };
   const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(body), { status, headers: { ...headers, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extra } });
   const rippleHeaders = { 'X-Robots-Tag': 'noindex, nofollow' };
-  let bundledRecords;
+  const readerType = 'application/vnd.versioncompass.reader.v1+json';
+  // Only the immutable deployment seed is eligible. Keep one verified string
+  // per worker instance. Never share a request promise or cache database reads.
+  let bundledRecords, readerText;
+  async function readerBundle() {
+    if (readerText !== undefined) return readerText;
+    const { manifest, globals, catalog } = seed;
+    const text = JSON.stringify({ manifest, globals });
+    const { digest, engineRevision, datasetHashes, revision } = manifest;
+    const identity = { digest, engineRevision, datasetHashes };
+    if (manifest.schemaVersion !== 1 || catalog.schemaVersion !== 1 || !Array.isArray(catalog.records) || catalog.records.length !== manifest.recordCount ||
+        await sha256({schemaVersion: 1, globals, catalog}) !== digest ||
+        'content-' + (await sha256(identity)).slice(0,24) !== revision) throw Error('Bundled catalog mismatch');
+    readerText = text;
+    return text;
+  }
   const rippleJson = (request, body, status = 200, extra = {}) => {
     const response = json(body, status, { ...rippleHeaders, ...extra });
     return request.method === 'HEAD' ? new Response(null, response) : response;
@@ -104,6 +121,14 @@ export function createWorker(seed, assets, { rippleFetch = (...args) => globalTh
           const storage = bundled ? 'bundled' : 'd1';
           const extra = { 'X-VersionCompass-Content': revision, 'X-VersionCompass-Engine': bundle.manifest.engineRevision, 'X-VersionCompass-Storage': storage };
           if (request.method === 'HEAD') return new Response(null, { status: 200, headers: { ...headers, ...extra } });
+          // The health endpoint must not report a corrupt deployment as ready.
+          // The immutable seed is verified once before any bundled GET is served.
+          if (bundled) {
+            try { await readerBundle(); }
+            catch {
+              return json({status: 'unavailable', storage, revision, error: 'Bundled content verification failed'}, 503, extra);
+            }
+          }
           if (url.pathname.endsWith('/health')) return json({ status: 'ready', storage, revision, engineRevision: bundle.manifest.engineRevision, recordCount: bundle.manifest.recordCount }, 200, extra);
           if (url.pathname.endsWith('/manifest')) return json(bundle.manifest, 200, extra);
           if (url.pathname.endsWith('/records')) {
@@ -114,6 +139,13 @@ export function createWorker(seed, assets, { rippleFetch = (...args) => globalTh
               return json({ revision, offset, limit, records: records.slice(offset, offset + limit) }, 200, extra);
             }
             return json({ revision, offset, limit, records: await readRecords(env.DB, revision, kind, dataset, offset, limit) }, 200, extra);
+          }
+          if (bundled && params.get('revision') === revision) {
+            extra.Vary = 'Accept';
+            if (request.headers.get('Accept') === readerType) {
+              return new Response(readerText, { headers: { ...headers, ...extra,
+                'Cache-Control': 'no-store', 'Content-Type': readerType + '; charset=utf-8' } });
+            }
           }
           return json(bundle, 200, extra);
         } catch {

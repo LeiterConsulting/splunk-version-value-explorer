@@ -154,6 +154,7 @@ test('content API restricts client methods, validates filters and reports databa
 });
 async function client(bundle, { fail = false, expected = seed.manifest, storage } = {}) {
   const c = { window: {}, document: { documentElement: { dataset: {} } }, AbortController, TextEncoder, Uint8Array, crypto: crypto.webcrypto, setTimeout, clearTimeout, fetch: async url => ({ ok: !fail, headers: new Headers(storage ? { 'X-VersionCompass-Storage': storage } : {}), json: async () => url === 'content-manifest.json' ? expected : bundle }) };
+  vm.runInNewContext(fs.readFileSync('dist/content-revision.js', 'utf8'), c);
   vm.runInNewContext(fs.readFileSync('dist/content-client.js', 'utf8'), c);
   const loaded = await c.window.VersionCompassContent.load(); return { c, loaded };
 }
@@ -217,4 +218,299 @@ test('database transport preserves representative comparisons and exact scope qu
       for (const method of ['selectedPath','selectedFeatures','selectedTechnicalChanges']) assert.deepEqual(clone(a[method]()), clone(b[method]()));
     }
   } finally { db.sql.close(); }
+});
+
+test('reader proves the loaded identity across the API, fallback and repeated calls', async () => {
+  for (const [storage,status] of [['d1','database'],['bundled','bundled'],[null,'unreported'],['other','unreported']]) {
+    const { c,loaded }=await client(seed,{storage});
+    const reader=c.window.VersionCompassContent;
+    assert(loaded);assert.equal(reader.status,status);
+    assert.equal(reader.revision,seed.manifest.revision);
+    assert.equal(reader.engineRevision,seed.manifest.engineRevision);
+    c.fetch=async()=>{throw Error('no extra request allowed')};
+    assert.equal(await reader.load(),true);
+  }
+  const stale=clone(seed);
+  stale.manifest.engineRevision='engine-'+'0'.repeat(20);
+  stale.manifest.revision='content-'+hash({ digest:stale.manifest.digest,engineRevision:stale.manifest.engineRevision,datasetHashes:stale.manifest.datasetHashes }).slice(0,24);
+  for (const [bundle,opts] of [[seed,{fail:true}],[stale,{expected:stale.manifest}],[stale,{}],[seed,{expected:{...seed.manifest,recordCount:1}}],[null,{}]]) {
+    const { c,loaded }=await client(bundle,opts);
+    const reader=c.window.VersionCompassContent;
+    assert.equal(loaded,false);
+    assert.equal(reader.status,'bundled-fallback');
+    assert.equal(reader.revision,null);assert.equal(reader.engineRevision,null);
+    assert.equal(c.document.documentElement.dataset.contentRevision,undefined);
+    assert.equal(await reader.load(),false);
+    assert.equal(c.window.SPLUNK_DATA,undefined);
+  }
+});
+
+test('concurrent callers share one request and never see the pending manifest as loaded', async () => {
+  let count=0,release;
+  const gate=new Promise(resolve=>{release=resolve});
+  const c={window:{},document:{documentElement:{dataset:{contentRevision:'stale'}}},AbortController,TextEncoder,Uint8Array,crypto:crypto.webcrypto,setTimeout,clearTimeout,
+    fetch:async url=>{count++;if(url==='content-manifest.json')return {ok:true,json:async()=>seed.manifest};
+      await gate;return {ok:false};}};
+  for (const file of ['content-revision','content-client']) vm.runInNewContext(fs.readFileSync('dist/'+file+'.js','utf8'),c);
+  const r=c.window.VersionCompassContent;
+  const tasks=[r.load(),r.load()];
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(count,2);assert.equal(r.revision,null);assert.equal(r.engineRevision,null);
+  release();assert.deepEqual(await Promise.all(tasks),[false,false]);
+  assert.equal(c.document.documentElement.dataset.contentRevision,undefined);
+});
+
+test('the selected script queue binds file bytes and preserves ordered failure even with preload', async()=>{
+  const env={window:{}};
+  vm.runInNewContext(fs.readFileSync('dist/content-revision.js','utf8'),env);
+  const selected=env.window.VersionCompassRevision;
+  for (const file of fs.readdirSync('dist').filter(f=>f.endsWith('.js')&&f!=='content-revision.js')){
+    assert.equal(selected.scripts[file],'sha256-'+crypto.createHash('sha256').update(fs.readFileSync('dist/'+file)).digest('base64'));
+  }
+  async function boot({hint=true,loaded=true,stop,rev=selected}={}){
+    const events=[],hints=[],scripts=[];
+    const main={replaceChildren(){events.push('blocked')}};
+    const document={currentScript:{},querySelector:()=>main,querySelectorAll:()=>[],
+      createElement:()=>({relList:{supports:x=>hint&&x==='preload'},setAttribute(){}}),
+      head:{appendChild(x){if(x.rel==='preload'){hints.push(x);events.push('hint')}}},
+      body:{appendChild(x){scripts.push(x);events.push('execute');x.src.startsWith(stop+'?')?x.onerror():x.onload()}}};
+    const window={location:{search:'?product=es'},VersionCompassRevision:rev,VersionCompassContent:{
+      loaded,status:loaded?'bundled':'bundled-fallback',load:async()=>{}},VersionCompassAnswers:{mount(){events.push('mounted')}}};
+    await vm.runInNewContext(fs.readFileSync('dist/site-router.js','utf8'),{document,window,URLSearchParams});
+    return {scripts,hints,events};
+  }
+  for(const loaded of [true,false]){
+    const {hints,scripts,events}=await boot({loaded});
+    assert(hints.length>5 && events.lastIndexOf('hint')<events.indexOf('execute'));
+    // The selected dependencies overlap the bundle check. Fallback adapters
+    // are hinted last, but still execute before their original consumers.
+    const ordered=xs=>xs.map(x=>[x.src||x.href,x.integrity]).sort(([a],[b])=>a.localeCompare(b));
+    assert.equal(hints[0].href,scripts[0].src);
+    assert.deepEqual(ordered(hints),ordered(scripts));
+    assert.equal(new Set(hints.map(h=>h.href)).size,hints.length);
+    assert.equal(events.filter(e=>e==='mounted').length,1);
+    assert.equal(scripts.some(s=>s.src.startsWith('data.js?')),!loaded);
+    for(const {src,integrity} of scripts){
+      const [f,id]=src.split('?vc=');
+      assert.equal(id,selected.id);assert.equal(integrity,selected.scripts[f]);
+    }
+    const bare=await boot({loaded,hint:false});
+    assert.deepEqual(bare.scripts.map(s=>s.src),scripts.map(s=>s.src));assert(!bare.hints.length);
+    const first=await boot({loaded,stop:'source-register.js'});
+    assert.equal(first.events.at(-1),'blocked');
+    assert(!first.events.includes('mounted'));
+    assert.equal(first.scripts.length,2);
+    assert(first.scripts.every(x=>x.integrity===selected.scripts['source-register.js']));
+    assert.deepEqual(scripts.slice(0,3).map(x=>x.src.split('?')[0]),['source-register.js','answer-core.js','route-brief.js']);
+    for(const stop of ['answer-core.js','route-brief.js']){
+      const interrupted=await boot({loaded,stop});
+      assert.equal(interrupted.events.at(-1),'blocked');
+      assert(!interrupted.events.includes('mounted'));
+      assert(!interrupted.scripts.some(s=>s.src.startsWith('app.js')||s.src.startsWith('decision-support.js')));
+      const attempts=interrupted.scripts.filter(x=>x.src.startsWith(stop+'?'));
+      assert.equal(attempts.length,2);
+      assert.equal(attempts[1].src,attempts[0].src+'&direct=1');
+      assert(attempts.every(a=>a.integrity===selected.scripts[stop]));
+    }
+    const denied=await boot({loaded,stop:'comparison.js'});
+    assert.equal(denied.events.at(-1),'blocked');assert(!denied.events.includes('mounted'));
+    assert(!denied.scripts.some(s=>s.src.startsWith('app.js')));
+    const attempts=denied.scripts.filter(s=>s.src.startsWith('comparison.js?'));
+    assert.equal(attempts.length,2);
+    assert.equal(attempts[1].src,attempts[0].src+'&direct=1');
+    assert(attempts.every(a=>a.integrity===selected.scripts['comparison.js']));
+    const serialFailure=await boot({loaded,hint:false,stop:'comparison.js'});
+    assert.equal(serialFailure.scripts.filter(s=>s.src.startsWith('comparison.js?')).length,1);
+  }
+  const partial=clone(selected);delete partial.scripts['comparison.js'];
+  for(const rev of [null,partial,{id:selected.id}])assert.deepEqual((await boot({rev})).events,['blocked']);
+});
+
+test('the browser only fetches shared pinned scripts while content is pending',async()=>{
+  const code=fs.readFileSync('dist/site-router.js','utf8');
+  for (const product of ['platform','soar','forwarders'])for(const mode of ['bundled','bundled-fallback','redirect']){
+    const window={location:{search:'?product='+product}},hints=[],loaded=[];
+    vm.runInNewContext(fs.readFileSync('dist/content-revision.js','utf8'),{window});
+    let finish,onProduct;
+    const gate=new Promise(ok=>finish=ok);
+    const control={value:'platform',addEventListener(k,f){onProduct=f},removeEventListener(){onProduct=null}};
+    const document={currentScript:{},querySelector:()=>({outerHTML:'',innerHTML:''}),querySelectorAll:()=>[control],
+       createElement:()=>({relList:{supports:x=>x==='preload'}}),
+       head:{appendChild(x){if(x.rel==='preload')hints.push(x)}},
+       body:{appendChild(x){loaded.push(x.src);x.onload()}}};
+    const content=window.VersionCompassContent={loaded:false,load:()=>gate};
+    const ready=vm.runInNewContext(code,{window,document,URLSearchParams});
+    assert(hints.length>3);
+    assert(!hints.some(h=>/\/?([\w-]+-)?data\.js\?/.test(h.href)));
+    assert.equal(loaded.length,0);
+    assert(hints.every(h=>h.as==='script'&&h.integrity===window.VersionCompassRevision.scripts[h.href.split('?')[0]]));
+    if(mode==='redirect')onProduct({target:{value:'itsi'}});
+    content.loaded=mode==='bundled';content.status=mode;
+    finish(content.loaded);await ready;
+    if(mode==='redirect'){
+      assert.equal(loaded.length,0);
+      assert.equal(window.location.href,'?product=itsi');
+      continue;
+    }
+    assert.equal(loaded.length,hints.length);
+    assert.equal(new Set(loaded).size,loaded.length);
+    assert.equal(loaded.some(h=>h.startsWith('data.js?')),mode==='bundled-fallback');
+    assert(loaded[0].startsWith('source-register.js?'));
+    assert(loaded.at(-1).startsWith('navigation.js?'));
+    assert(loaded.indexOf(loaded.find(h=>h.startsWith('comparison.js?')))>0);
+  }
+});
+
+const readerMedia = 'application/vnd.versioncompass.reader.v1+json';
+const readerType = readerMedia + '; charset=utf-8';
+const bundlePath = '/api/content/bundle';
+const pinnedPath = bundlePath + '?revision=' + seed.manifest.revision;
+const projection = { manifest: seed.manifest, globals: seed.globals };
+const readerHeaders = {
+  'Content-Type': readerType,
+  'X-VersionCompass-Storage': 'bundled',
+  'X-VersionCompass-Content': seed.manifest.revision,
+  'X-VersionCompass-Engine': seed.manifest.engineRevision,
+};
+function bundleRequest(url = pinnedPath, accept = readerMedia, method = 'GET') {
+  return new Request('https://reader.invalid' + url, { method, headers: accept ? { Accept: accept } : {} });
+}
+
+test('only an explicit bundled revision and reader GET negotiate the pinned projection', async () => {
+  const m = await modules(), worker = m.createWorker(seed, {});
+  const get = (...args) => worker.fetch(bundleRequest(...args), { VC_ACTIVE_DELIVERY: '0' });
+  const response = await get();
+  assert.equal(response.status, 200);
+  for (const [name, value] of Object.entries(readerHeaders)) assert.equal(response.headers.get(name), value, name);
+  assert.equal(response.headers.get('Vary'), 'Accept');
+  assert.equal(response.headers.get('Cache-Control'), 'no-store');
+  const body = await response.json();
+  assert.deepEqual(body, projection);
+  const c = { window: {} };
+  vm.runInNewContext(fs.readFileSync('dist/content-revision.js', 'utf8'), c);
+  const revision = c.window.VersionCompassRevision;
+  assert.equal(revision.readerDigest, hash(body));
+  assert.equal(revision.pin.digest, seed.manifest.digest);
+  assert.notEqual(revision.readerDigest, revision.pin.digest);
+  for (const [url, accept] of [
+    [bundlePath, readerMedia], [bundlePath + '?revision=', readerMedia],
+    [pinnedPath, null], [pinnedPath, '*/*'], [pinnedPath, 'application/json'], [pinnedPath, readerMedia + ';q=0'],
+  ]) {
+    const full = await get(url, accept);
+    assert.equal(full.status, 200);
+    assert.equal(full.headers.get('Content-Type'), 'application/json; charset=utf-8');
+    if (url === pinnedPath) assert.equal(full.headers.get('Vary'), 'Accept');
+    assert.deepEqual(await full.json(), seed);
+  }
+  const head = await get(pinnedPath, readerMedia, 'HEAD');
+  assert.equal(head.status, 200);
+  assert.equal(head.body, null);
+  assert.equal(head.headers.get('Content-Type'), null);
+  assert.deepEqual([...head.headers], [...(await get(pinnedPath, null, 'HEAD')).headers]);
+  assert.equal((await get(pinnedPath + '&revision=' + seed.manifest.revision)).status, 400);
+  assert.equal((await get(pinnedPath + '&engine=wrong')).status, 409);
+});
+
+test('the reader media type never bypasses D1 validation or hides the stored catalog', async () => {
+  const m = await modules(), db = database(), worker = m.createWorker(seed, {});
+  const read = () => worker.fetch(bundleRequest(), { DB: db, VC_ACTIVE_DELIVERY: '1' });
+  try {
+    await m.ensureRevision(db, seed);
+    const response = await read();
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('X-VersionCompass-Storage'), 'd1');
+    assert.equal(response.headers.get('Content-Type'), 'application/json; charset=utf-8');
+    assert.deepEqual(await response.json(), seed);
+    db.sql.prepare("UPDATE content_revisions SET bundle_json='{}' WHERE id=?").run(seed.manifest.revision);
+    assert.equal((await read()).status, 503);
+  } finally { db.sql.close(); }
+});
+
+test('a corrupt catalog cannot yield a valid-looking projection even with the original record count', async () => {
+  const m = await modules(), damaged = clone(seed);
+  damaged.catalog.records.find(r => r.kind !== 'source').payload = { changed: true };
+  assert.equal(hash({ manifest: damaged.manifest, globals: damaged.globals }), hash(projection));
+  for (const invalid of [damaged, { ...seed, manifest: { ...seed.manifest, engineRevision: 'engine-'+'0'.repeat(20) } }]) {
+    const worker = m.createWorker(invalid, {});
+    for (const request of [bundleRequest(), ...['health','records','bundle','manifest'].map(n =>
+        new Request(new URL('/api/content/'+n+'?revision='+seed.manifest.revision,bundleRequest().url)))]) {
+      const response = await worker.fetch(request, { VC_ACTIVE_DELIVERY: '0' });
+      assert.equal(response.status, 503);
+      assert.equal(response.headers.get('Content-Type'), 'application/json; charset=utf-8');
+      assert.deepEqual(await response.json(), { status:'unavailable', storage:'bundled', revision:seed.manifest.revision,
+        error:'Bundled content verification failed' });
+    }
+  }
+});
+
+// Run the generated client with real Response parsing, without a network or adapter scripts.
+async function readNegotiated(response, editRevision) {
+  const requests = [], c = {
+    window: {}, document: { documentElement: { dataset: { contentRevision: 'stale' } } },
+    AbortController, TextEncoder, Uint8Array, crypto: crypto.webcrypto, setTimeout, clearTimeout,
+    fetch: async (url, options) => {
+      requests.push([url, new Headers(options?.headers).get('Accept')]);
+      return url === 'content-manifest.json' ? Response.json(seed.manifest) : response;
+    },
+  };
+  vm.runInNewContext(fs.readFileSync('dist/content-revision.js', 'utf8'), c);
+  if (editRevision) editRevision(c.window.VersionCompassRevision);
+  vm.runInNewContext(fs.readFileSync('dist/content-client.js', 'utf8'), c);
+  const reader = c.window.VersionCompassContent, loaded = await reader.load();
+  return { reader, loaded, requests, window: c.window, dataset: c.document.documentElement.dataset };
+}
+
+test('the shipped client negotiates once and adopts either a proven projection or a full legacy response', async () => {
+  const m = await modules(), worker = m.createWorker(seed, {});
+  for (const response of [
+    await worker.fetch(bundleRequest(), {}),
+    Response.json(seed, { headers: { 'X-VersionCompass-Storage': 'bundled' } }),
+  ]) {
+    const result = await readNegotiated(response);
+    assert.equal(result.loaded, true);
+    assert.equal(await result.reader.load(), true);
+    assert.equal(result.requests.length, 2);
+    assert.equal(result.requests[0][0], 'content-manifest.json');
+    assert.deepEqual(result.requests[1], [pinnedPath, readerMedia]);
+    assert.equal(result.reader.status, 'bundled');
+    assert.equal(result.reader.revision, seed.manifest.revision);
+    assert.equal(result.reader.engineRevision, seed.manifest.engineRevision);
+    assert.equal(result.dataset.contentRevision, seed.manifest.revision);
+    for (const [key, value] of Object.entries(seed.globals)) assert.deepEqual(clone(result.window[key]), value);
+  }
+});
+
+test('a malformed projection or mismatched transport identity never installs even one global', async () => {
+  const json = JSON.stringify(projection);
+  async function reject(label, body = json, headers = readerHeaders, editRevision) {
+    const result = await readNegotiated(new Response(body, { headers }), editRevision);
+    assert.equal(result.loaded, false, label);
+    assert.equal(result.reader.loaded, false, label);
+    assert.equal(result.reader.status, 'bundled-fallback', label);
+    assert.equal(result.reader.revision, null, label);
+    assert.equal(result.reader.engineRevision, null, label);
+    assert.equal(result.dataset.contentRevision, undefined, label);
+    for (const key of Object.keys(seed.globals)) assert.equal(result.window[key], undefined, label + ' ' + key);
+  }
+  for (const [header, wrong] of [
+    ['Content-Type', 'application/json'], ['X-VersionCompass-Storage', 'd1'],
+    ['X-VersionCompass-Content', 'content-' + '0'.repeat(24)], ['X-VersionCompass-Engine', 'engine-' + '0'.repeat(20)],
+  ]) {
+    const missing = new Headers(readerHeaders);
+    missing.delete(header);
+    await reject('missing ' + header, json, missing);
+    await reject('wrong ' + header, json, { ...readerHeaders, [header]: wrong });
+  }
+  await reject('truncated', json.slice(0, -1));
+  await reject('missing manifest', JSON.stringify({ globals: seed.globals }));
+  await reject('missing globals', JSON.stringify({ manifest: seed.manifest }));
+  await reject('full bundle mislabeled as projection', JSON.stringify(seed));
+  const altered = clone(projection);
+  altered.globals.SPLUNK_DATA.enterprise.latest = 'unsupported';
+  await reject('altered release', JSON.stringify(altered));
+  const partial = clone(projection);
+  delete partial.globals.VersionCompassSOARData;
+  await reject('partial globals', JSON.stringify(partial));
+  await reject('missing reader digest', json, readerHeaders, r => { delete r.readerDigest; });
+  await reject('incorrect reader digest', json, readerHeaders, r => { r.readerDigest = '0'.repeat(64); });
 });

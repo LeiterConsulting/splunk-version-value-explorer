@@ -18,7 +18,16 @@ test('ambiguous or comparison inputs retain original input and cannot become a r
 test('filtered prep screen leaves full citation-bearing report intact and escapes arbitrary search',()=>{
  const a=model(),d=a.data(),state={area:'apps',updates:'announcement',q:'<script>bad()</script>',theme:''};
  assert.equal(a.matching(d.baseline,state).length,0);const report=a.report(state);
- assert(!report.includes('<script>'));assert(report.includes('&lt;script&gt;'));for(const r of d.baseline)assert(report.includes(a.esc(r.title)));for(const q of d.questions)assert(report.includes(a.esc(q.title)));for(const id of d.sourceIds)assert(report.includes('id="prep11-ref-'+id+'"'));
+ assert(!report.includes('<script>'));assert(!report.includes('&lt;script&gt;'));assert(!report.includes('bad()'));assert(report.includes('Search text omitted'));for(const r of d.baseline)assert(report.includes(a.esc(r.title)));for(const q of d.questions)assert(report.includes(a.esc(q.title)));for(const id of d.sourceIds){
+   const screen='prep11-ref-'+id, printed='report-'+screen;
+   assert(a.directory().includes('id="'+screen+'"'));
+   assert(!a.directory().includes('id="'+printed+'"'));
+   assert(!report.includes('id="'+screen+'"'));
+   assert.equal(report.split('id="'+printed+'"').length,2);
+ }
+ for(const row of [...d.announcements,...d.contextUpdates,...d.baseline]){
+   for(const id of row.src)assert(report.includes('href="#report-prep11-ref-'+id+'"'));
+ }
  for(const r of d.contextUpdates)assert(report.includes(r.sourceDate));assert(report.includes('complete public update inventory'));
 });
 test('prep route loads its bounded model and renderer without exposing new browser agent tools',()=>{

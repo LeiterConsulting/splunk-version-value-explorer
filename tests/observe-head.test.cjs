@@ -65,17 +65,36 @@ test('redirects and HTTP rejection never retry or follow another origin', async 
   assert.equal(receipt.reason, 'observation-http-rejected'); assert.equal(calls.length, 2); assert.equal(JSON.stringify(receipt).includes('secret-token-injection'), false);
 });
 
-test('per-request deadline covers stalled fetch and body, cancels client and never retries', async () => {
+test('per-request deadline covers stalled fetch and body, cancels client and never retries', async t => {
+  // A cold Response construction can consume an entire 15 ms before the intended stall.
+  // Advance the monotonic clock and the deadline timer together, only after the stall.
+  t.mock.timers.enable({ apis: ['setTimeout'] });
   for (const phase of ['headers', 'body']) for (const at of [1, 2]) {
-    let signal, cancelled = false;
-    const { receipt, calls } = await execute({ timeoutMs: 15, handler: (url, init, n) => {
+    let signal, cancelled = false, elapsed = 0, ready;
+    const stalled = new Promise(resolve => { ready = resolve; });
+    const pending = execute({ timeoutMs: 15, monotonic: () => elapsed, handler: (url, init, n) => {
       if (n !== at) return json({ value: token() });
       signal = init.signal;
+      ready();
       return phase === 'headers' ? new Promise(() => {}) : new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('{')); }, cancel() { cancelled = true; return new Promise(() => {}); } }));
     } });
+    await Promise.race([stalled, pending.then(() => assert.ok(signal, 'expected stall'))]);
+    await new Promise(resolve => setImmediate(resolve)); // Allow the stream to enter read().
+    elapsed = 14; t.mock.timers.tick(14);
+    assert.equal(signal.aborted, false); assert.equal(cancelled, false);
+    elapsed = 15; t.mock.timers.tick(1);
+    assert.equal(signal.aborted, true);
+    const { receipt, calls } = await pending;
     assert.equal(receipt.reason, 'request-timeout'); assert.equal(calls.length, at); assert.equal(signal.aborted, true);
     if (phase === 'body') assert.equal(cancelled, true);
   }
+});
+
+test('real timer aborts a stalled first request without retry', async () => {
+  const { receipt, calls } = await execute({ timeoutMs: 15, handler: () => new Promise(() => {}) });
+  assert.equal(receipt.reason, 'request-timeout');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].init.signal.aborted, true);
 });
 
 test('bounded body bytes, malformed JSON and transport errors never expose raw data', async () => {

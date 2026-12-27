@@ -317,7 +317,7 @@ window.VersionCompassSOARData = {
       "qualification": "Release milestone and Broker activation wording only. Tenant rollout, region, entitlement, pairing and authorization require separate evidence."
     },
     "cloud88Service": {
-      "title": "SOAR Cloud current supported version",
+      "title": "SOAR Cloud supported version · November 2026 evidence",
       "url": "https://help.splunk.com/en/splunk-soar/soar-cloud/soar-cloud-service-description/the-splunk-soar-service/splunk-soar-cloud-introduction",
       "section": "Supported versions / Current Splunk SOAR (Cloud) version and Supported Python version",
       "checked": "2026-11-05",
@@ -412,7 +412,7 @@ window.VersionCompassSOARData = {
     {
       "id": "cloud88-stage",
       "title": "Cloud 8.8 General Availability milestone",
-      "detail": "Splunk documents November 4, 2026 General Availability for SOAR Cloud 8.8.0 after its October 21 Controlled Availability milestone. The earlier entry mixed CA and GA wording. The current service table lists 8.8.0 for November 2026 and Python 3.13. Tenant rollout, entitlement, region, pairing and authorization require separate evidence.",
+      "detail": "Splunk documents November 4, 2026 General Availability for SOAR Cloud 8.8.0 after its October 21 Controlled Availability milestone. The earlier entry mixed CA and GA wording. The November 2026 service table listed 8.8.0 and Python 3.13. Tenant rollout, entitlement, region, pairing and authorization require separate evidence.",
       "kind": "requirement",
       "release": "8.8.0",
       "src": [
@@ -982,8 +982,8 @@ window.VersionCompassSOARData = {
     },
     {
       "id": "cmp88-watchdog-stall",
-      "title": "Watchdog stall fixed in 8.8",
-      "detail": "The SOAR 8.8 fixed-issues table lists a watchdog process that could stay alive while stalled. The row for PSAAS-36070 and PSAAS-36084 names both Cloud and on-premises. Other rows in the same table have different deployment labels. Version Compass last confirmed these deployment labels on November 24, 2026, at 2:29 p.m. Eastern. A later check that day could read the release heading only.",
+      "title": "Watchdog stall · fix version unconfirmed",
+      "detail": "The November 24, 2026 table listed PSAAS-36070 and PSAAS-36084 for Cloud and on-premises. The 8.8.0 heading and issue feed label disagree with the 8.7.0 introduction. The itemized rows are unavailable. Do not treat either version as a verified fix. Confirm the issue IDs, deployment and exact build with Splunk before relying on the fix.",
       "kind": "technical",
       "release": "8.8.0",
       "src": [
@@ -992,7 +992,7 @@ window.VersionCompassSOARData = {
       "deployments": [
         "cmp"
       ],
-      "status": "Fixed issue",
+      "status": "Historical evidence only",
       "verified": "2026-11-24",
       "target": true
     }
@@ -1189,5 +1189,11 @@ window.VersionCompassSOARData = {
       "8.7.0",
       "8.8.0"
     ]
+  },
+  "cloudCoverage": {
+    "detail": "Splunk released SOAR Cloud 8.9.0 for general availability on December 14, 2026. The December service table lists 8.9.0. This guide compares Cloud milestones through 8.8.0. Verify the tenant version and integrations separately.",
+    "source": "https://help.splunk.com/en/splunk-soar/soar-cloud/release-notes/splunk-soar-cloud-release-notes/welcome-to-splunk-soar-cloud",
+    "related": "https://help.splunk.com/en/splunk-soar/soar-cloud/soar-cloud-service-description/the-splunk-soar-service/splunk-soar-cloud-introduction",
+    "section": "Cloud 8.9.0 GA and December service version only"
   }
 };

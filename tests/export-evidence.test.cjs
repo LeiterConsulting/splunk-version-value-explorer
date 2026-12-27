@@ -1,5 +1,5 @@
 const { test } = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
-const { target, verify, hash, gates, assertReaderAssertions } = require('../scripts/export-evidence.cjs');
+const { target, verify, hash, gates, assertReaderAssertions, exportReader, deliverySteps } = require('../scripts/export-evidence.cjs');
 const { assess } = require('../scripts/check-soak.cjs');
 const policy = JSON.parse(fs.readFileSync('content/soak-policy.json'));
 function fixture(t) {
@@ -13,6 +13,11 @@ function fixture(t) {
   for(const c of receipt.cases.filter(c=>c.id.startsWith('advisor')&&!c.exportsBlocked)) {
     c.advisorPaginationCoverage={passed:true,sections:4,pairs:5};c.pdf.pagination=Array.from({length:5},()=>({passed:true}));c.paginationRegression={passed:true,oldNativePdf:'fixture.txt'};
     if(c.id.startsWith('advisor-agent-known-'))c.advisorOversized={passed:true,complete:true,firstPageHasContent:true,syntheticUnits:2,syntheticParagraphs:96,endMarkers:2,printThemeParity:{passed:true},pageCount:3,pages:Array.from({length:3},()=>({file:'fixture.txt',passed:true})),file:'fixture.txt',inspection:'fixture.txt'};
+  }
+  const reader=exportReader();
+  for(const c of receipt.cases) {
+    const route=routes.find(r=>c.id===r.id+'-default'||c.id===r.id+'-cisco');
+    c.publications=deliverySteps(route).map(step=>({caseId:c.id,step,...reader,delivery:'bundled',representation:'compact'}));
   }
   const proofs = require('../scripts/lib/reader-review.cjs').inventory().proofs;
   for (const c of receipt.cases) c.readerChecks = proofs.filter(p => c.id === p.routeId+'-default' || c.id === p.routeId+'-cisco');
@@ -40,6 +45,27 @@ test('an invalid SOAR route cannot borrow validation from a shorter valid route 
   assert.doesNotThrow(()=>verify(f.dir));
   bad.exportsBlocked=false;f.save();
   assert.throws(()=>verify(f.dir),/Invalid route exports were not blocked/);
+});
+test('export evidence binds every selection, navigation, reload and refused report to the compact preview',t=>{
+ const {receipt,dir,save}=fixture(t);
+ const get=id=>receipt.cases.find(c=>c.id===id);
+ const exact=get('exact-backport-cisco'),recovery=get('editions-history-environment-recovery-default'),menu=get('ai-overview-default');
+ assert.deepEqual(exact.publications.map(p=>p.step),['selection','reload']);
+ assert.deepEqual(recovery.publications.map(p=>p.step),['selection','recovery']);
+ assert.deepEqual(menu.publications.map(p=>p.step),['home','menu','selection']);
+ assert(verify(dir).receipt.target.inputs.some(row=>row.file==='scripts/preview.cjs'));
+ for(const mutate of [
+   ()=>delete recovery.publications,()=>exact.publications.pop(),()=>menu.publications.reverse(),
+   ()=>get('soar-invalid-cisco').publications=[],
+   ()=>exact.publications[0]=get('exact-backport-default').publications[0],
+   ...['reader','revision','engineRevision','step','delivery','representation'].map(k=>()=>exact.publications[1][k]='wrong'),
+   ()=>menu.publications[1].delivery='bundled-fallback',()=>recovery.publications[1].delivery='database',
+   ()=>exact.publications[0].raw='private'
+ ]) {
+   const saved=structuredClone(receipt.cases);
+   mutate();save();assert.throws(()=>verify(dir),/browser publication evidence/);
+   receipt.cases.forEach((c,i)=>Object.assign(c,saved[i]));
+ }
 });
 test('publisher provenance requires the successful rendered-export CI step',async()=>{
   const {REQUIRED_STEPS}=await import('../worker/publication-core.mjs'); assert(REQUIRED_STEPS.includes('node tools/export-verification/verify.mjs'));

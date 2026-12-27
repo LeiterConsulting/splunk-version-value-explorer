@@ -23,10 +23,40 @@ function target(root = process.cwd(), proofs = readerExpectations(root)) {
     readerFiles.add('scripts/lib/reader-review.cjs');
   }
   const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: root, encoding: 'utf8' }).trim().split('\n')
-    .filter(f => readerFiles.has(f) || /^(dist\/(?:ripple\/)?[^/]+\.(?:html|js|css|json|svg)|client\/.*\.js|worker\/.*\.mjs|content\/(?:advisor-(?:admission|goals)\.json|datasets\/.*\.json|publication\.json)|tools\/export-verification\/[^/]+\.(?:mjs|cjs|py|json)|tools\/ripple\/.*\.(?:tsx|ts|css|html|json|svg)|scripts\/(?:export-evidence|sync-advisor|advisor-maintenance|build-ripple|check-ripple)\.cjs)$/.test(f)).sort();
+    .filter(f => readerFiles.has(f) || /^drizzle\/[^/]+\.sql$/.test(f) || /^(dist\/(?:ripple\/)?[^/]+\.(?:html|js|css|json|svg)|client\/.*\.js|worker\/.*\.mjs|content\/(?:advisor-(?:admission|goals)\.json|datasets\/.*\.json|publication\.json)|tools\/export-verification\/[^/]+\.(?:mjs|cjs|py|json)|tools\/ripple\/.*\.(?:tsx|ts|css|html|json|svg)|scripts\/(?:export-evidence|preview|local-content-db|build-worker|sync-advisor|advisor-maintenance|build-ripple|check-ripple)\.cjs)$/.test(f)).sort();
   const inputs = [...new Set(files)].map(file => ({ file, sha256: hash(fs.readFileSync(path.join(root, file))) }));
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'content/publication.json')));
   return { fingerprint: hash(JSON.stringify(inputs)), contentRevision: manifest.revision, engineRevision: manifest.engineRevision, inputs };
+}
+// The API target and the app actually used for a report are separate checks.
+function exportReader(root = process.cwd()) {
+  const text = fs.readFileSync(path.join(root,'dist/content-revision.js'),'utf8').trim();
+  const prefix = 'window.VersionCompassRevision = ';
+  if (!text.startsWith(prefix) || !text.endsWith(';')) throw Error('Missing reader pin');
+  const {id: reader, pin, readerDigest} = JSON.parse(text.slice(prefix.length,-1));
+  const manifest = JSON.parse(fs.readFileSync(path.join(root,'content/publication.json')));
+  if (!/^vc-[a-f0-9]{16}$/.test(reader) || !/^[a-f0-9]{64}$/.test(readerDigest) ||
+      !/^content-[a-f0-9]{24}$/.test(pin?.revision) || !/^engine-[a-f0-9]{20}$/.test(pin.engineRevision) ||
+      !['schemaVersion','revision','engineRevision','digest','recordCount'].every(k=>pin[k]===manifest[k])) {
+    throw Error('Inconsistent export reader and publication');
+  }
+  return {reader,revision:pin.revision,engineRevision:pin.engineRevision};
+}
+function deliverySteps(route) {
+  if (route.id === 'ai-overview') return ['home','menu','selection'];
+  if (route.id === 'editions-history-environment-recovery') return ['selection','recovery'];
+  if (route.id.startsWith('exact-') && !route.invalid) return ['selection','reload'];
+  return ['selection'];
+}
+function assertDelivery(entry, route, expected) {
+  const steps = deliverySteps(route);
+  if (!Array.isArray(entry.publications) || entry.publications.length !== steps.length ||
+      !steps.every((step,i) => {
+        const p=entry.publications[i];
+        return p?.step === step && p.caseId === entry.id && p.reader === expected.reader &&
+          p.revision === expected.revision && p.engineRevision === expected.engineRevision &&
+          p.delivery === 'bundled' && p.representation === 'compact' && Object.keys(p).length === 7;
+      })) throw Error('Missing or mismatched browser publication evidence');
 }
 function verify(directory, root = process.cwd()) {
   const receipt = JSON.parse(fs.readFileSync(path.join(directory, 'evidence.json')));
@@ -47,8 +77,10 @@ function verify(directory, root = process.cwd()) {
     if (!real.startsWith(base) || hash(fs.readFileSync(full)) !== artifact.sha256) throw Error('Export artifact digest mismatch');
     verifiedArtifacts.add(artifact.file);
   }
+  const reader = exportReader(root);
   for (const c of receipt.cases) {
     const route = routes.find(r => c.id === r.id + '-default' || c.id === r.id + '-cisco');
+    assertDelivery(c, route, reader);
     assertReaderAssertions(proofs.filter(proof => proof.routeId === route.id), c.readerChecks);
     const invalid = route?.invalid || route?.exportsBlocked;
     if (!c.narrow?.passed || !verifiedArtifacts.has(c.screen) || !verifiedArtifacts.has(c.narrow.file)) throw Error('Missing rendered viewport evidence');
@@ -78,4 +110,4 @@ if (require.main === module) {
   try { const args = process.argv.slice(2); console.log(JSON.stringify(args[0] === 'target' ? target() : verify(args[0]), null, 2)); }
   catch (error) { console.error(error.message); process.exitCode = 1; }
 }
-module.exports = { target, verify, hash, gates, assertReaderAssertions };
+module.exports = { target, verify, hash, gates, assertReaderAssertions, exportReader, deliverySteps, assertDelivery };

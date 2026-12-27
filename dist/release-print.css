@@ -1,5 +1,6 @@
 .release-report{display:none}
 @media print{
+  .release-report .compatibility-copy .evidence-context li > p{break-inside:avoid-page;page-break-inside:avoid}
   @page{size:auto;margin:16mm 14mm 17mm;@bottom-left{content:"Version Compass · Independent release guide";font:8pt Arial,sans-serif;color:#53645b}@bottom-right{content:counter(page);font:8pt Arial,sans-serif;color:#53645b}}
   body:not(.editions-preview){margin:0!important;background:#fff!important}
   body:not(.editions-preview) main{margin:0!important;padding:0!important;max-width:none!important}
@@ -98,4 +99,82 @@
  .release-report .lifecycle-grid p{font-size:8.5pt;line-height:1.4}
  .release-report .report-section>.guidance-note{break-after:avoid}
  .theme-cisco .release-report .lifecycle-grid>div{border-color:#34405a;background:#111a2a}
+}
+
+/* Release print uses a small set of text sizes. Grouping compatible faces avoids
+   embedding a second copy of a font for each screen-only size in Chromium. */
+@media print {
+  /* Chromium may embed another font subset for each foreground color.
+     Keep one ink and one link color per theme. Retain labels and borders
+     so risk and verification states remain legible without backgrounds. */
+  #release-report {
+    --report-ink:#182d28; --report-link:#085747; --report-note:#eef5f2; --report-edge:#98ada6;
+  }
+  .theme-cisco #release-report {
+    --report-ink:#edf2ff; --report-link:#9fd5ff; --report-note:#15243b; --report-edge:#67809d;
+  }
+  #release-report, #release-report * {color:var(--report-ink)!important}
+  #release-report * {background:transparent!important}
+  #release-report :is(a,a *) {color:var(--report-link)!important}
+  #release-report a {text-decoration:underline;text-underline-offset:1.3pt}
+  #release-report :is(.technical-context,.route-brief,.technical-transition>div,.lifecycle-grid>div,.report-callout) {
+    background:var(--report-note)!important;border-color:var(--report-edge)
+  }
+  #release-report :is(.health-badge,.health-indicator,.impact,.level,.action-level) {border:.7pt solid currentColor}
+  #release-report .route-brief {border-left:3pt solid var(--report-link)}
+  #release-report .report-title {border-color:var(--report-link)}
+  .theme-cisco #release-report .report-title {border-color:#f0057c}
+  .release-report .report-title {margin-bottom:8pt;padding-bottom:6pt}
+  .release-report .report-title h1 {margin:4pt 0}
+  .release-report .report-section {margin-top:9pt}
+  .release-report h2 {margin:10pt 0 5pt;padding-bottom:4pt}
+  .release-report .report-section>h2 {font-size:16pt}
+  .release-report h3,.release-report .technical-item h4 {font-size:11pt;margin:6pt 0 3pt}
+  .release-report p {margin:3pt 0 4pt}
+  .release-report ul {margin:3pt 0 6pt}
+  .release-report li {margin:2pt 0}
+  .release-report .report-block {margin-bottom:6pt}
+  .release-report :is(.benefit-card,.approach-card,.technical-item,.breaking-item,.readiness-item,.route-takeaway,.empty-state) {padding:4pt 0;margin-bottom:4pt}
+  .theme-cisco .release-report :is(.benefit-card,.approach-card,.technical-item,.breaking-item,.readiness-item,.route-takeaway) {padding:5pt 8pt}
+  .release-report :is(.claim-evidence,.evidence-context[hidden]) {margin:3pt 0}
+  .release-report .evidence-context :is(p,li,ul,ol) {margin:2pt 0}
+  .release-report .health-context {padding-top:3pt;margin-top:3pt}
+  .release-report .health-note {font-size:10pt;line-height:1.4;margin:2pt 0}
+  .release-report .evidence-context .health-note {font-size:9pt}
+  .release-report :is(.health-badge,.health-indicator,.route-brief .brief-eyebrow) {font-size:10pt}
+  .release-report :is(.health-badge,.health-indicator) {padding:1pt 4pt}
+  /* Screen opacity puts a claim in a later paint layer than its evidence.
+     Print it in normal flow, next to its heading and before the source. */
+  .release-report .compatibility-copy span {opacity:1}
+  .release-report .compatibility-copy .evidence-context strong {display:inline}
+  .release-report .compatibility-copy>strong,.release-report .compatibility-copy>span {display:block;break-after:avoid}
+  .release-report .report-references>p {break-after:avoid}
+  .release-report .report-references ol {margin-top:3pt;break-before:avoid;columns:auto}
+  .release-report .report-references li:first-child {break-before:avoid}
+  .release-report .report-references li {font-size:9pt;margin-bottom:5pt}
+  .release-report .report-references li a {font-size:9pt}
+  .release-report .lifecycle-grid {display:inline-grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+  .release-report .lifecycle-grid>div {display:block;min-width:0}
+  .release-report .lifecycle-grid p {font-size:9pt}
+  .release-report .approach-card ul {display:block;list-style:disc;padding-left:14pt}
+  .release-report .approach-card li {display:list-item;position:static;padding:0}
+  .release-report .approach-card li::before {content:none}
+  .forwarders-view #release-report {--report-link:var(--report-ink);font-family:Arial,Helvetica,sans-serif}
+  .forwarders-view #release-report .section {padding:9pt 0}
+  .forwarders-view #release-report :is(p,li) {margin:3pt 0}
+  .release-report .route-brief {margin:7pt 0;padding:7pt 9pt}
+  .release-report .brief-pair {margin:4pt 0;gap:10pt}
+  .release-report .route-brief ul {padding-top:3pt}
+  .release-report .route-brief a {padding:0}
+  .release-report .decision-question h4 {margin:6pt 0 3pt}
+  .release-report .decision-question {break-inside:avoid}
+  .release-report .technical-context {margin:5pt 0;padding:5pt}
+  .release-report .technical-transition {margin:5pt 0}
+  .release-report .technical-transition>div {padding:5pt}
+  .release-report .technical-explanation p {margin:4pt 0}
+  .release-report :is(.detail,.breaking-copy p,.readiness-copy p,.technical-explanation p) {font-size:10pt}
+  .release-report :is(.node-label,.change-type,.action-level,.impact,.level,.technical-domain,.technical-group-head span,.benefit-top span) {font-family:Arial,Helvetica,sans-serif;font-size:9pt}
+  .release-report :is(.report-citations,.outcome) {font-size:9pt}
+  /* Put a short section heading and its first complete row in this group. */
+  .vc-report-lead {break-inside:avoid;page-break-inside:avoid}
 }

@@ -13,15 +13,22 @@
   ].map(Object.freeze));
   function selected(url) {
     if (/^\/ripple(?:\/|$)/.test(url.pathname)) return 'ripple';
-    const view = url.searchParams.get('view') || url.searchParams.get('preview');
-    return destinations.some(item => item.id === view && !item.planned) ? view : 'release-guide';
+    return selectedView(url.searchParams);
+  }
+  // The active navigation and the loader must agree even for ambiguous URLs.
+  // Destination-specific parsers still receive the original, unmodified query.
+  function selectedView(params) {
+    const views=params.getAll('view');
+    if(views.includes('es-editions')||params.getAll('preview').includes('es-editions'))return 'es-editions';
+    for(const key of ['exact-releases','advisor','ai-availability','splunk-11'])if(views.includes(key))return key;
+    return views.length===1&&views[0]==='about'?'about':'release-guide';
   }
   function href(item, url) {
     const target = new URL(item.href, url);
     if (url.searchParams.getAll('theme').length === 1 && url.searchParams.get('theme') === 'cisco') target.searchParams.set('theme', 'cisco');
     return target.pathname + target.search + target.hash;
   }
-  const api = { destinations, selected, href };
+  const api = { destinations, selected, selectedView, href };
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (!root.document) return;
   root.VersionCompassNavigation = api;

@@ -36,6 +36,7 @@
       datasetRevision: window.VersionCompassContent?.revision || null,
       engineRevision: window.VersionCompassContent?.engineRevision || null,
       delivery: window.VersionCompassContent?.status || null,
+      ...(window.VersionCompassDelivery || {}),
       siteUpdatedDate: date ? date[1] : null,
       dateSemantics: "reviewedDate is a legacy alias for siteUpdatedDate, not source verification. Source and claim dates are independent.",
       releaseNotesUrl: releaseNotesUrl,
@@ -74,13 +75,66 @@
     return state;
   }
 
+  // The optional arrays are a presentation choice. Keep the scoped engine
+  // checks from the selected route even when the caller requests no arrays.
+  // Never infer a supported build from a path through release lines.
+  function kvStoreSafety(state, technical, breaking, readiness, compatibility) {
+    if (state.platform !== "enterprise") return null;
+    const checks = [];
+    if (state.product === "platform" && state.to === "10.6") {
+      const components = new Set(["KV Store database engine", "KV Store source-version prerequisite", "ES cohosted KV Store boundary"]);
+      for (const item of technical) {
+        if (item.milestone === "Enterprise 10.6" && components.has(item.componentKey || item.component)) {
+          // Preserve implications, actions, qualifications and both source URLs.
+          checks.push(item);
+        }
+      }
+      checks.push(...breaking.filter(item => item.release === "10.6" && item.title === "Plan for ES 8.8 migration impact"));
+    } else if (["es", "itsi"].includes(state.product) && state.host === "10.6") {
+      // Use the assessed blocker, including any withdrawal, rather than the
+      // raw matrix. The applicability of each engine check is route-specific.
+      checks.push(...breaking.filter(item => item.milestone === "Platform prerequisite"));
+      checks.push(...readiness.filter(item => item.title === "Check the KV Store migration state" && item.release === state.to));
+    } else {
+      return null;
+    }
+    // An 8.9 comparison may cross 8.8. Keep the exact 8.8 release on each
+    // applicable blocker, including backup, CLI and migration requirements.
+    // Never turn it into a pairing assessment for a later release.
+    if (state.product === "es") {
+      // The comparison engine already applies withdrawals for this exact
+      // product and deployment. Do not ask a second service for a second
+      // verdict. Unavailable health must not erase the recorded safety limits.
+      if (compatibility?.title !== "Pairing guidance withdrawn") {
+        checks.push(...breaking.filter(item => item.release === "8.8" && item.level === "Blocker"));
+      }
+    }
+    return { scope: "Customer-managed Enterprise 10.6", clearance: false, checks };
+  }
+
   function report(state, include) {
-    if(state.product==="soar")return Object.assign(window.VersionCompassSOAR.assess(state),{reportUrl:"https://versioncompass.com/"+window.VersionCompassSOAR.url(state),includedSections:include});
+    if(state.product==="soar"){
+      const result=window.VersionCompassSOAR.assess(state);
+      if(window.VersionCompassBrief) result.decision=window.VersionCompassBrief.brief(state,null,result);
+      // SOAR has native field names. Keep issue gaps and safety notices in
+      // the compact result even when all optional detail arrays are omitted.
+      const fields={features:'features',technicalChanges:'technical',readiness:'requirements'};
+      result.counts={features:result.features.length,technicalChanges:result.technical.length,
+        readiness:result.requirements.length,issues:result.issues.length};
+      for(const [section,field] of Object.entries(fields))if(!include.includes(section))delete result[field];
+      const used=window.VersionCompassSOAR.sourceIds(result);
+      result.sources=Object.fromEntries(used.map(key=>[key,result.sources[key]]));
+      const urls=Object.values(result.sources).map(s=>s.url);
+      for(const ref of result.decision?.sources||[])urls.push(ref.url);
+      if(result.cloudCoverage)urls.push(result.cloudCoverage.source,result.cloudCoverage.related);
+      if(window.VersionCompassAnswers)result.sourceHealth=window.VersionCompassAnswers.sourceHealth(urls);
+      return Object.assign(result,{reportUrl:"https://versioncompass.com/"+window.VersionCompassSOAR.url(state),includedSections:include});
+    }
     const engine = window.VersionCompassComparison.create(data, state);
     const track = engine.isMigration() ? data.cloud : engine.activeTrack();
     const guidance = window.VersionCompassGuidance;
     const features = engine.selectedFeatures();
-    const technicalChanges = engine.selectedTechnicalChanges();
+    const technicalChanges = engine.selectedTechnicalChanges().map(item=>window.VersionCompassTechnical.structured(item,state));
     const breakingChanges = engine.selectedBreakingChanges();
     const readiness = engine.selectedReadinessItems();
     const compatibility = engine.compatibilityAssessment();
@@ -107,23 +161,73 @@
       counts: { features: features.length, technicalChanges: technicalChanges.length, breakingChanges: breakingChanges.length, readiness: readiness.length },
       includedSections: include.slice()
     };
+    if (window.VersionCompassBrief) result.decision=window.VersionCompassBrief.brief(state,engine);
+    const route = engine.enterpriseRoute(path);
+    if (route) {
+      result.path.source=route.source;
+      // Keep the graph status for consumers that distinguish graph membership
+      // from a supported transition. Explicitly qualify every candidate path.
+      if(route.kind==='candidate')result.path.status='candidate_only';
+      result.path.evidenceScope=route.kind;
+      result.path.clearance=false;
+      result.path.note=route.scope;
+    }
+    const condition = engine.routeCondition(path);
+    if (condition) {
+      result.path.condition = condition;
+      if(!route) result.path.note = condition.detail + ' ' + result.path.note;
+    }
     if (enterprise) result.path.intermediateReleases = path.slice(1, -1);
     const sections = { features: features, technicalChanges: technicalChanges, breakingChanges: breakingChanges, readiness: readiness,
       migrationApproaches: migration ? data.migration.approaches.map(function (item) { return Object.assign({ source: data.migration.sources.approaches }, item); }) : [] };
-    include.forEach(function (key) { result[key] = sections[key]; });
+    // Preserve technical bindings. Add the same qualification as the
+    // displayed card only after resolving each original record.
+    const citationScopes={};
+    include.forEach(function (key) {
+      result[key]=sections[key];
+      if(key!=='migrationApproaches')citationScopes[key]=sections[key].map((item,index)=>
+        item.held?{index,held:true,clearance:false}:{index,...engine.citationScope(item,key)});
+    });
+    if(Object.keys(citationScopes).length)result.citationScopes=citationScopes;
+    if((state.product==='es'||state.product==='itsi')&&state.platform==='cloud')
+      result.managedActionLimit=engine.citationScope({},'readiness').responsibility;
     const sources = new Set([result.path.source, track.releasesData[state.to].source]);
+    for(const row of result.technicalChanges||[])for(const ref of row.technicalEvidence.sources)sources.add(ref.url);
+    const safety = kvStoreSafety(state, technicalChanges, breakingChanges, readiness, compatibility);
+    if (safety) {
+      result.kvStoreSafety = safety;
+      for (const item of safety.checks) {
+        if(item.source)sources.add(item.source);
+        if (item.supportingSource) sources.add(item.supportingSource);
+      }
+    }
+    if (condition?.supportingSource) sources.add(condition.supportingSource);
+    for (const ref of result.decision?.sources || []) sources.add(ref.url);
+    const update=result.takeaway.coverageUpdate;
+    if(update){sources.add(update.source);if(update.related)sources.add(update.related);}
     if (compatibility) sources.add(compatibility.source);
+    if (compatibility?.matrix) sources.add(compatibility.matrix.source);
     result.lifecycle.forEach(function (row) { sources.add(row.source); });
+    if(result.takeaway.featureLimitSource)sources.add(result.takeaway.featureLimitSource);
     result.takeaway.highlights.concat([result.takeaway.prerequisite, result.takeaway.risk]).forEach(function (item) { if (item) sources.add(item.source); });
-    include.forEach(function (key) { sections[key].forEach(function (item) { if (item.source) sources.add(item.source); }); });
+    include.forEach(function (key) { sections[key].forEach(function (item) { if (item.source) sources.add(item.source); if (item.supportingSource) sources.add(item.supportingSource); }); });
     result.environment.sources.forEach(s=>sources.add(s.url));
     if(result.features)result.features=result.features.map(f=>Object.assign({},f,{environment:window.VersionCompassEnvironment.featureRecords(state,f)}));
     result.sources = Array.from(sources).filter(Boolean);
+    if (window.VersionCompassAnswers) result.sourceHealth=window.VersionCompassAnswers.sourceHealth(result.sources);
+    else if (window.VersionCompassHealth) result.sourceHealth = result.sources.map(url => {
+      let record;
+      try{record=window.VersionCompassHealth.describe(url);}catch{
+        return {url,status:['Source health unavailable'],checkedAt:null,notes:['Check this source before relying on the claim.'],grantsApproval:false};
+      }
+      return {url, status:record?.labels||['No register entry'], checkedAt:record?.check?.at||null,
+        notes:record?.descriptions||[], grantsApproval:false};
+    });
     return result;
   }
 
   const includeSchema = { type: "array", items: { type: "string", enum: sectionNames }, uniqueItems: true, maxItems: sectionNames.length,
-    description: "Sections to return. Omit for all details; [] returns takeaway, lifecycle, path, compatibility, counts, and core sources only." };
+    description: "Omit for all details. [] keeps decision, safety limits and core evidence. SOAR always includes issues and target requirements. technicalChanges selects technical, readiness selects requirements and features selects features." };
   const routeSchema = {
     type: "object", additionalProperties: false, required: ["product", "platform", "from", "to"],
     properties: {

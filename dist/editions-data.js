@@ -355,6 +355,13 @@ window.VersionCompassEditions = {
       "reviewed": "2026-12-21",
       "section": "ES 8.9 row, Essentials (Included in Premier) column",
       "verificationScope": "Edition assignment for Automated Threat Analysis. The table gives no Premier sample limit or customer entitlement."
+    },
+    "detectionTask88": {
+      "t": "ES 8.8 Detection Builder authoring guide",
+      "u": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/author-detections-using-the-detection-builder-agent-in-splunk-enterprise-security",
+      "reviewed": "2026-12-25",
+      "section": "ES 8.8 event-based authoring, Cloud and connected prerequisites, agentic chat and the finding-based exclusion",
+      "verificationScope": "Authoring task only. This section check grants no edition, entitlement or deployment approval."
     }
   },
   "capabilities": [
@@ -562,7 +569,7 @@ window.VersionCompassEditions = {
         "v": "yes",
         "n": "Cloud and Cloud Connected CMP"
       },
-      "desc": "Assists event-based detection authoring and troubleshooting; the 8.8 guide says it is turned off for finding-based detections. Cloud requires Platform 10.1.x+ and ES 8.6+. The documented Cloud Connected CMP path requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. The current SAIA 2.4.0 installer supplies that Cloud Connect path with additional license, network, certificate, administrator, email and supported-commercial-region conditions. Edition inclusion and installation prerequisites remain separate from regional rollout, entitlement, feature enablement and customer authorization.",
+      "desc": "Use agentic chat in the detection editor for event-based detections. Detection Builder is turned off for finding-based detections in ES 8.8. Cloud requires Platform 10.1.x+ and ES 8.6+. The documented Cloud Connected CMP path requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. The current SAIA 2.4.0 installer supplies that Cloud Connect path with additional license, network, certificate, administrator, email and supported-commercial-region conditions. Edition inclusion and installation prerequisites remain separate from regional rollout, entitlement, feature enablement and customer authorization.",
       "src": [
         "agentic88",
         "agentic",
@@ -570,7 +577,8 @@ window.VersionCompassEditions = {
         "rn88",
         "cloudcxAgentic88",
         "cloudcx88",
-        "saiaCloudConnect240"
+        "saiaCloudConnect240",
+        "detectionTask88"
       ],
       "reviewed": "2026-11-20",
       "tag": "updated"

@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-test('About search, combined filters, sorting, empty results and reset retain theme and route',()=>{
+function setupAbout(change){
  const nodes=new Map(),node=id=>{if(!nodes.has(id))nodes.set(id,{value:'',innerHTML:'',textContent:'',listeners:{},addEventListener(k,fn){this.listeners[k]=fn;},append(){},querySelectorAll(selector){if(selector!=='.is-paged-out')return [];if(!this.paged)this.paged=Array.from({length:(this.innerHTML.match(/ is-paged-out/g)||[]).length},()=>({classList:{remove(k){this.removed=k;}}}));return this.paged.filter(x=>!x.classList.removed);},getBoundingClientRect(){return {height:90}}});return nodes.get(id);};
  const document={querySelector:node,getElementById:node,createElement:()=>node('created'+nodes.size),head:{append(){}},documentElement:{classList:{add(){}},style:{setProperty(){}}}};
  const location={href:'https://versioncompass.com/?view=about&theme=cisco',search:'?view=about&theme=cisco'};
@@ -14,7 +14,12 @@ test('About search, combined filters, sorting, empty results and reset retain th
  ]};
  let dailySummary;
  node('maintenance-outcomes').insertAdjacentHTML=(_,html)=>{dailySummary=html;};
+ change?.(context);
  vm.runInNewContext(fs.readFileSync('dist/about.js','utf8'),context);
+ return {node,dailySummary,window,location};
+}
+test('About search, combined filters, sorting, empty results and reset retain theme and route',()=>{
+ const {node,dailySummary,window,location}=setupAbout();
  assert.match(dailySummary,/1 of 2 latest source reviews complete/);
  assert.match(dailySummary,/Deferred \(reviewed earlier that day\)/);
  assert.match(node('main').innerHTML,/owner reviews into GitHub daily at 6:15 a\.m\./);
@@ -36,6 +41,76 @@ test('About search, combined filters, sorting, empty results and reset retain th
  assert.equal(new URL(location.href).searchParams.get('view'),'about');
  node('source-reset').listeners.click();assert.equal(node('source-search').value,'');assert.equal(node('source-status').value,'');assert.equal(node('source-count').textContent,'Showing 20 of '+window.VersionCompassSources.sources.length+' sources');
  node('source-sort').value='review-old';node('source-sort').listeners.change();assert.equal(new URL(location.href).searchParams.get('source_sort'),'review-old');assert.equal(node('source-refine-summary').textContent,'More filters · active');
+});
+test('source history, exact holds and scope links remain searchable during a health interruption',()=>{
+ const baseline=setupAbout().node('source-list').innerHTML;
+ const load=c=>vm.runInNewContext(fs.readFileSync('dist/answer-core.js','utf8'),c);
+ assert.equal(setupAbout(load).node('source-list').innerHTML,baseline);
+ for(const all of [true,false]){
+  let url;
+  const {node,window}=setupAbout(c=>{
+   if(!all)load(c);
+   const w=c.window,h=w.VersionCompassHealth;
+   url=w.VersionCompassSources.health.questions.cards.find(q=>q.id==='es.host-106').heldAt[0];
+   w.VersionCompassHealth=all?undefined:{...h,describe(u){if(u===url)throw Error('one unavailable');return h.describe(u);}};
+  });
+  const health=node('source-health'),search=node('source-search'),html=()=>node('source-list').innerHTML;
+  assert.equal((html().match(/class="source-entry/g)||[]).length,window.VersionCompassSources.sources.length);
+  assert.match(html(),/#conflict-triage-edition-88/);
+  health.value='unavailable';health.listeners.change();
+  assert.equal((html().match(/class="source-entry/g)||[]).length,all?window.VersionCompassSources.sources.length:1);
+  health.value='held';health.listeners.change();search.value=url;search.listeners.input();
+  assert.match(html(),/Guidance on hold · Customer-managed builds/);
+  assert.match(html(),/Source health unavailable/);
+  assert.match(html(),/Decisions using this source/);
+  assert.doesNotMatch(html(),/Last verified/);
+ }
+});
+test('source pagination moves to the first newly revealed link, including the final partial page',()=>{
+ const {node,window}=setupAbout();
+ const list=node('source-list'),more=node('source-more');
+ const pages=list.querySelectorAll('.is-paged-out'),seen=[];
+ pages.forEach((row,i)=>row.querySelector=selector=>{
+   assert.equal(selector,'h3 a');
+   return {focus(){assert(row.classList.removed);seen.push(i)},scrollIntoView(o){assert.equal(o.block,'center')}};
+ });
+ for(let i=0;i<pages.length;i+=20){
+   more.listeners.click();
+   assert.equal(seen.at(-1),i);
+   assert.equal(list.querySelectorAll('.is-paged-out').length,Math.max(0,pages.length-i-20));
+ }
+ assert.equal(seen.length,Math.ceil((window.VersionCompassSources.sources.length-20)/20));
+ assert.equal(more.hidden,true);
+});
+test('skip navigation preserves the selected URL and uses the active warning when the comparison is withheld',()=>{
+ const body={},skip={hash:'#results',addEventListener(k,f){this[k]=f}};
+ const main={before(){},querySelector:()=>null,addEventListener(k,f){this[k]=f}};
+ const doc={body,activeElement:body,querySelector:s=>s==='main'?main:s==='.skip-link'?skip:null,
+   createElement:()=>({setAttribute(){},addEventListener(){},querySelectorAll:()=>[],getBoundingClientRect:()=>({bottom:99})})};
+ const destination=id=>({id,hidden:true,textContent:id,closest(){return this.hidden?this:null},getClientRects:()=>[{}],
+   hasAttribute(k){return k in this},setAttribute(k,v){this[k]=v},getAttribute(k){return this[k]},
+   removeAttribute(k){delete this[k]},addEventListener(k,f){this[k]=f},
+   focus(){doc.activeElement=this},scrollIntoView(o){assert.equal(o.block,'start')}});
+ const results=destination('results'),warning=destination('link-notice');
+ doc.getElementById=id=>id===results.id?results:id===warning.id?warning:null;
+ const location=Object.freeze({search:'?product=platform',hash:'#technical-title'});
+ vm.runInNewContext(fs.readFileSync('dist/navigation.js','utf8'),{document:doc,window:{addEventListener(){}},location,URLSearchParams,
+   getComputedStyle:()=>({display:'block'}),ResizeObserver:class{observe(){}},MutationObserver:class{observe(){}}});
+ let handled=0;const click={preventDefault(){handled++}};
+ warning.hidden=false;
+ skip.click({...click,ctrlKey:true});assert.equal(handled,0);
+ skip.click(click);assert.equal(handled,1);assert.equal(doc.activeElement,warning);assert(results.hidden);
+ assert.equal(warning.tabindex,'-1');warning.blur();assert(!('tabindex'in warning));
+ results.hidden=false;warning.hidden=true;
+ const confirm={target:{id:'accept-link-selections',isConnected:false}};
+ main.click(confirm);assert.equal(doc.activeElement,warning,'do not steal focus');
+ for(const id of ['accept-link-selections','confirm-forwarder','soar-reset','soar-confirm']){
+   doc.activeElement=body;
+   main.click({target:{id,isConnected:false}});
+   assert.equal(doc.activeElement,results,id);
+ }
+ results.tabindex='0';results.blur();assert.equal(results.tabindex,'0','preserve later updates');
+ assert.equal(location.hash,'#technical-title');
 });
 test('About section tabs scroll to headings and follow the active section',()=>{
  const headings=new Map([['about-title',210],['automation-title',510],['maintenance-title',810],['sources-title',1110]].map(([id,top])=>[id,{id,top,closest:()=>null,getBoundingClientRect(){return {top:this.top}},setAttribute(k,v){this[k]=v},focus(){this.focused=true},scrollIntoView(opts){this.scrolled=opts}}]));

@@ -48,8 +48,8 @@
   },
   "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix": {
     "reviewed": "2026-10-22",
-    "section": "Splunk Enterprise version 10.x: exact ES 8.8 rows for 10.2.x and 10.4.x; 10.6.x ES cohosted KV Store 1.0 footnote",
-    "verificationScope": "The matrix explicitly lists ES 8.8 in the Enterprise 10.2.x and 10.4.x rows. The separate 10.6.1 footnote states ES 8.4.x and higher are compatible with Enterprise 10.6.1.1 and higher. This does not certify generic 10.6, 10.6.0 or 10.6.1. The 10.6.0 cohosted-KV-Store warning for ES 8.7 and lower remains. Cloud pairing, rollout, entitlement and authorization are independent.",
+    "section": "Customer-managed ES in the Enterprise 10.x matrix, including the 10.6.0 row, exclusions and cohosted KV Store restriction",
+    "verificationScope": "Historical review date retained. The current customer-managed 10.6.0 row names ES 8.4.1, 8.5.1, 8.7.x and 8.8. Splunk excludes 10.6.1 and 10.6.2. The matrix gives no separate ruling for 10.6.1.0 or 10.6.1.1. No patch exception is listed. Hold packages such as 10.6.1.1 and 10.6.2.5 unless Splunk confirms support. ES 8.7 and lower cannot use cohosted KV Store 1.0. Independent review pending.",
     "reason": "Preserve exact row and patch-footnote scope without inventing a 10.6 alias or extending broad 9.2+ prose. The linked KV Store procedure and matrix retain separate qualifications.",
     "conflict": true
   },
@@ -555,8 +555,8 @@
   },
   "https://help.splunk.com/en/splunk-soar/soar-cloud/soar-cloud-service-description/the-splunk-soar-service/splunk-soar-cloud-introduction": {
     "reviewed": "2026-10-02",
-    "section": "Available regions; supported versions. The current-version table retains an inconsistent April date label.",
-    "verificationScope": "Confirmed the exact current AWS, GCP and Azure region lists, SOAR-specific FedRAMP Moderate subscription language and the September 2026 current-version heading. The table still labels 8.7.0 as April 2026, so the service-date discrepancy remains unresolved. No FedRAMP High SOAR offering or feature scope is inferred."
+    "section": "Available regions; supported versions. The October 2, 2026 review recorded a discrepancy in the Cloud 8.7.0 table.",
+    "verificationScope": "The October 2 check covered the AWS, GCP and Azure region lists, SOAR-specific FedRAMP Moderate subscription language and September 2026 heading. The earlier April label for 8.7.0 is historical. On October 22, the prose and table both said September 2026. No FedRAMP High SOAR offering or feature scope is inferred."
   },
   "https://help.splunk.com/en/splunk-soar/soar-cloud/administer-soar-cloud/introduction-to-splunk-soar-cloud/splunk-soar-cloud-in-restricted-environments": {
     "reviewed": "2026-10-02",
@@ -771,7 +771,7 @@
   "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability": {
     "reviewed": "2026-11-01",
     "section": "Compatibility lead-in; Splunk SOAR compatibility; SSL certificates supported for hybrid pairing",
-    "verificationScope": "Verified the 8.8 private/public CA boundary for documented Cloud ES to on-premises SOAR hybrid pairing. Broad Enterprise 9.2+ prose is not extended beyond the exact matrix rows and separate 10.6.1.1+ footnote; generic 10.6 is not an exact-patch alias.",
+    "verificationScope": "Verified the 8.8 private/public CA boundary for documented Cloud ES to on-premises SOAR hybrid pairing. Use the current Enterprise compatibility matrix for exact host pairings.",
     "conflict": true,
     "reason": "Keep Enterprise row and exact-patch scope separate from ES-SOAR pairing, Cloud rollout, Controlled Availability, entitlement and authorization. No implicit patch alias or universal 9.2+ certification."
   },
@@ -784,8 +784,9 @@
   "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/fixed-issues": {
     "reviewed": "2026-11-24",
     "section": "Splunk Enterprise Security 8.8.0 fixed issues",
-    "verificationScope": "The public ES 8.8.0 article lists BLUERIDGE-26142 and ARI-619.",
-    "reason": "The article identifies two fixes for this release."
+    "verificationScope": "The dated review covered BLUERIDGE-26142 and ARI-619. The current table also lists BLUERIDGE-26180. Independent acceptance of the revised list is pending.",
+    "reason": "The earlier review identified two fixes. The current article adds a third item and does not establish a shipped retention default.",
+    "conflict": true
   },
   "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/known-issues": {
     "reviewed": "2026-11-24",

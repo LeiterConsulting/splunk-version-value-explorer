@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '../dist');
 const types = {'.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg'};
 const db = require('./local-content-db.cjs')();
 const worker = import('data:text/javascript;base64,' + Buffer.from(fs.readFileSync('dist/server/index.js', 'utf8')).toString('base64'));
-const server = http.createServer(async (req, res) => {
+async function previewRequest(req, res) {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
   catch { res.writeHead(400).end(); return; }
@@ -18,7 +18,11 @@ const server = http.createServer(async (req, res) => {
     res.end('<!doctype html><html><head><meta charset="utf-8"><title>VersionCompass phone preview</title></head><body><iframe title="390px VersionCompass preview" src="/'+query+'" style="width:390px;height:844px;border:0"></iframe></body></html>'); return;
   }
   if (pathname.startsWith('/api/content/') || /^\/ripple(?:\/?|\/updates\/?|\/api\/.*)$/.test(pathname)) {
-    const response = await (await worker).default.fetch(new Request('http://localhost' + req.url, { method: req.method }), { DB: db });
+    // Let the reader negotiate the same pinned representation as the deployed
+    // worker. Do not forward cookies, referrer or unrelated request headers.
+    const headers = pathname === '/api/content/bundle' && req.headers.accept
+      ? { Accept: req.headers.accept } : {};
+    const response = await (await worker).default.fetch(new Request('http://localhost' + req.url, { method: req.method, headers }), { DB: db });
     res.writeHead(response.status, Object.fromEntries(response.headers)); res.end(Buffer.from(await response.arrayBuffer())); return;
   }
   const file = path.resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
@@ -28,5 +32,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, {'Content-Type':(types[path.extname(file)] || 'application/octet-stream') + '; charset=utf-8','Cache-Control':'no-store'});
     res.end(content);
   });
-});
-server.listen(Number(option('--port', 4173)), option('--host', '127.0.0.1'), () => console.log('Static preview ready'));
+}
+// Fixture runners can exercise the identical handler in process with networking disabled.
+module.exports = previewRequest;
+if (require.main === module) http.createServer(previewRequest).listen(Number(option('--port', 4173)), option('--host', '127.0.0.1'), () => console.log('Static preview ready'));

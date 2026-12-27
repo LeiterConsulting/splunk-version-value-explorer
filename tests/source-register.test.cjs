@@ -12,6 +12,10 @@ test('source register retains removed sources without declaring them inaccurate;
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'source-ledger-'));
  try{
   for(const d of ['scripts','docs','dist'])fs.mkdirSync(path.join(dir,d));
+  // Run the complete generator against the real registry and the isolated citation fixture.
+  for(const path of ['scripts/lib/source-health.cjs','scripts/lib/issue-bindings.cjs','scripts/section-expectations.json','scripts/lib/public-health.cjs','scripts/lib/reader-questions.cjs','client/source-health.js','content/automation-coverage.json','content/source-health','content/datasets']) {
+    fs.cpSync(path,dir+'/'+path,{recursive:true});
+  }
   fs.copyFileSync('scripts/sync-source-register.cjs',path.join(dir,'scripts/sync-source-register.cjs'));
   fs.copyFileSync('docs/forwarder-source-mappings.json',path.join(dir,'docs/forwarder-source-mappings.json'));
   for(const f of ['data.js','product-data.js','guidance-data.js','environment-data.js','editions-data.js','forwarders-data.js','soar-data.js','source-register.js'])fs.copyFileSync('dist/'+f,path.join(dir,'dist',f));

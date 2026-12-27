@@ -8,6 +8,14 @@ function version(v){if(typeof v!=='string'||!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1
 function order(a,b){const x=version(a),y=version(b);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)?1:-1;}return 0;}
 const key=r=>r.product+':'+r.component+':'+r.version;
 const validDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+// The directory is pilot-wide. A dated result needs both records in scope.
+// An undated directory is an inventory only and does not establish support.
+function directorySources(sources,asOf){
+ if(asOf!==undefined&&!validDate(asOf))throw Error('Assessment date required');
+ return Object.entries(sources).filter(([id,s])=>
+   (id.startsWith('exact')||['uf106FamilyAck','ufOutputs10605','ufOutputs10611'].includes(id))&&
+   (asOf===undefined||[s.checked,s.reviewed].every(day=>validDate(day)&&day<=asOf)));
+}
 function scopeMatches(scope,r){return scope.product===r.product&&scope.component===r.component&&scope.branch===r.branch&&(scope.versions?scope.versions.includes(r.version):order(r.version,scope.from)>=0&&order(r.version,scope.through)<=0);}
 function validate(g,sources){
  if(g.schemaVersion!==1)throw Error('Unsupported exact-release schema');
@@ -57,12 +65,27 @@ function compare(g,sources,input){
  const route=input.route;
  let path={status:'unknown',nodes:[],events:[],reason:'No exact supported upgrade route has been assessed in this pilot. The timeline is a release catalog, not installation instructions.'};
  if(route){if(!Array.isArray(route)||route.length<2||route.length>30||route[0]!==input.from||route.at(-1)!==input.to||new Set(route).size!==route.length)throw Error('Invalid or cyclic route');for(let i=1;i<route.length;i++){if(!g.relationships.some(e=>e.type==='supported-upgrade'&&e.assessed<=input.asOf&&e.from===route[i-1]&&e.to===route[i]))throw Error('Unsupported exact upgrade edge');}path={status:'assessed-edges',nodes:route,events:g.events.filter(e=>eventAvailable(e)&&e.softwareChange!==false&&e.type!=='documentation-correction'&&route.slice(1).includes(e.release)).sort((a,b)=>route.indexOf(a.release)-route.indexOf(b.release)||a.id.localeCompare(b.id)),reason:'Only the explicitly evidenced edges are represented; environment prerequisites remain outside this pilot.'};}
- return {schemaVersion:1,from,to,rows,intervalEvents,path,boundary:g.boundary};
+ // Project the selected date only. A partial event cannot carry shared prose.
+ const projectEvent=e=>{
+  const evidence=eventClaims(g,e,input.asOf).map(({id,text,qualification,assessment})=>({id,text,qualification,assessment}));
+  const complete=evidence.length===e.claims.length;
+  const row={...e,claims:evidence.map(c=>c.id),evidence,complete};
+  if(!complete)delete row.detail;
+  return row;
+ };
+ path.events=path.events.map(projectEvent);
+ const documentationCorrections=g.events.filter(e=>e.type==='documentation-correction'&&eventAvailable(e)&&relevant.some(r=>r.id===e.release))
+   .map(projectEvent);
+ return {schemaVersion:1,from,to,rows,intervalEvents:intervalEvents.map(projectEvent),documentationCorrections,path,boundary:coverage(g)};
 }
 function read(search,g){const p=new URLSearchParams(search),errors=[],allowed=['view','from','to','component','theme','asOf'];for(const [k]of p){if(!allowed.includes(k))errors.push('Unknown parameter: '+k);if(p.getAll(k).length>1&&!errors.includes('Repeated parameter: '+k))errors.push('Repeated parameter: '+k);}for(const k of ['component','from','to','asOf'])if(p.has(k)&&p.get(k)==='')errors.push('Empty parameter: '+k);if(p.get('view')!=='exact-releases')errors.push('Exact release view required');const component=p.get('component')||'enterprise';if(!['enterprise','universal-forwarder'].includes(component))errors.push('Component is outside this pilot');if(p.has('theme')&&p.get('theme')!=='cisco')errors.push('Unknown theme');const state={component,from:p.get('from')||(component==='enterprise'?'9.4.15':'10.4.2'),to:p.get('to')||(component==='enterprise'?'10.4.4':'10.4.3'),asOf:p.get('asOf')||new Date().toISOString().slice(0,10),theme:p.get('theme')||''};for(const v of [state.from,state.to]){try{version(v);if(!g.releases.some(r=>r.component===component&&r.version===v))errors.push('Release outside pilot: '+v);}catch(e){errors.push(e.message);}}return {state,errors};}
 function url(s){const p=new URLSearchParams({view:'exact-releases',component:s.component,from:s.from,to:s.to,asOf:s.asOf});if(s.theme)p.set('theme',s.theme);return '/?'+p;}
+function coverage(g){
+ const ack=g.claims.some(c=>c.entity==='uf-useack-default');
+ return ack?g.boundary+' The selected Universal Forwarder 10.6 entries also cover the useACK default.':g.boundary;
+}
 function input(s){return {from:'splunk:'+s.component+':'+s.from,to:'splunk:'+s.component+':'+s.to,asOf:s.asOf};}
-const api={version,order,key,scopeMatches,validate,eventClaims,snapshot,compare,read,url,input,esc,types,relations};
+const api={coverage,version,order,key,scopeMatches,validate,eventClaims,snapshot,compare,read,url,input,esc,types,relations,directorySources};
 if(typeof module==='object'&&module.exports)module.exports=api;
 root.VersionCompassExactReleases=api;
 }(typeof window==='object'?window:globalThis));

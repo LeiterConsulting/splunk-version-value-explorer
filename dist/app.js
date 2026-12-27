@@ -77,7 +77,7 @@
 
   const state = { product: "platform", platform: "enterprise", host: "", from: "9.4", to: "10.4", category: "All" };
 
-  const { isCore, isMigration, isObservability, activeTrack, trackReleases, targetReleases, hostReleases, releasesBetween, shortestPath, selectedPath, selectedFeatures, selectedTechnicalChanges, compatibilityAssessment, selectedRequirements, selectedBreakingChanges, baselineReadiness, selectedReadinessItems } = window.VersionCompassComparison.create(data, state);
+  const { isCore, isMigration, isObservability, activeTrack, trackReleases, targetReleases, hostReleases, releasesBetween, shortestPath, selectedPath, enterpriseRoute, routeCondition, selectedFeatures, selectedTechnicalChanges, compatibilityAssessment, selectedRequirements, selectedBreakingChanges, baselineReadiness, selectedReadinessItems, citationScope } = window.VersionCompassComparison.create(data, state);
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>'"]/g, function (char) {
@@ -85,11 +85,107 @@
     });
   }
 
-  function evidence(claim,urls,qualification='',verified=null) {
-    return window.VersionCompassEvidence?.html({claim,urls,qualification,verified,scope:[state.product,state.platform,state.from+' → '+state.to,state.host?'Host '+state.host:''].filter(Boolean).join(' · ')})||'';
+  function evidenceScope() { return [state.product,state.platform,state.from+' → '+state.to,state.host?'Host '+state.host:''].filter(Boolean).join(' · '); }
+
+  // Generate every answer anew. Only the DOM parse and layout of identical
+  // contiguous rows can be reused. The evidence dialog contains the current
+  // route, which must also be correct in the immediate print and HTML reports.
+  const lists = new WeakMap();
+  const scopeFields = new WeakMap();
+  function renderList(box, rows, scope = "") {
+    const html = () => rows.join("");
+    const answers = window.VersionCompassAnswers;
+    if (typeof MutationObserver !== "function" || !box.insertAdjacentHTML || !answers?.reviewUrls) {
+      box.innerHTML = html();
+      return;
+    }
+    let list = lists.get(box);
+    if (!list) {
+      list = { rows: null };
+      list.watch = new MutationObserver(() => { list.rows = null; });
+      lists.set(box, list);
+    }
+    // The shared observer can also mark links outside the list template.
+    // Invalidate those when any registration needs a different warning.
+    const warnings = JSON.stringify([...answers.reviewUrls()]);
+    const clean = !list.watch.takeRecords().length && warnings === list.warnings;
+    list.watch.disconnect();
+    const old = clean && list.rows;
+    list.rows = null;
+    const nodes = box.children;
+    let left = 0, right = 0;
+    const edits = [];
+    const marker = value => "<strong>Applies to:</strong> " + escapeHtml(value) + "<br>";
+    const from = marker(list.scope), to = marker(scope);
+    const matches = (i, j) => {
+      if (old[i] === rows[j]) return true;
+      if (!scope || !list.scope || !old[i].includes(from)) return false;
+      const parts = old[i].split(from);
+      if (parts.join(to) !== rows[j]) return false;
+      const node = nodes[i];
+      let fields = scopeFields.get(node);
+      if (!fields) {
+        fields = [];
+        for (const label of node.querySelectorAll(".evidence-context > strong")) {
+          if (label.textContent === "Applies to:") fields.push(label.nextSibling);
+        }
+        scopeFields.set(node, fields);
+      }
+      if (fields.length !== parts.length - 1 ||
+          fields.some(text => text?.nodeType !== 3 || text.data !== " " + list.scope)) return false;
+      edits.push(...fields);
+      return true;
+    };
+    if (old && nodes.length === old.length && box.childNodes.length === old.length) {
+      const n = Math.min(old.length, rows.length);
+      while (left < n && matches(left, left)) left++;
+      while (left + right < n && matches(old.length - right - 1, rows.length - right - 1)) right++;
+    }
+    if (left || right) {
+      for (const text of edits) text.data = " " + scope;
+      const next = nodes[old.length - right];
+      for (let i = old.length - right; i > left; i--) nodes[left].remove();
+      const middle = rows.slice(left, rows.length - right).join("");
+      if (middle) {
+        if (next) next.insertAdjacentHTML("beforebegin", middle);
+        else box.insertAdjacentHTML("beforeend", middle);
+      }
+    } else box.innerHTML = html();
+    list.rows = rows;
+    list.scope = scope;
+    list.warnings = warnings;
+    list.watch.observe(box, { childList: true, subtree: true, attributes: true, characterData: true });
   }
-  function externalLink(url, label, className) {
-    return '<a class="' + (className || "source-link") + '" href="' + escapeHtml(url) + '" target="_blank" rel="noreferrer">' + escapeHtml(label) + ' <span aria-hidden="true">↗</span></a>';
+
+  function evidence(claim,urls,qualification='',technicalRecord=null) {
+    return window.VersionCompassEvidence?.html({claim,urls,qualification,technicalRecord,selection:state,scope:evidenceScope()})||'';
+  }
+  // Render the same labels as the screen observer before attaching a row.
+  // Otherwise the observer itself would invalidate each newly drawn list.
+  function stepContext(item,kind) {
+    const use=citationScope(item,kind);
+    const urls=[...new Set([item.source,item.supportingSource].filter(Boolean))];
+    if(!urls.length)return '<p class="step-limit">Evidence missing. Keep this step on hold.</p>';
+    return window.VersionCompassEvidence?.html({claim:item.title+' · '+use.scope,scope:evidenceScope(),
+      selection:state,urls,sourceBeside:true,qualification:use.qualification})||
+      '<p class="step-limit">Source context unavailable. Confirm this step before acting.</p>';
+  }
+  function stepLimit(item,kind) {
+    const note=citationScope(item,kind).responsibility;
+    return note?'<p class="step-limit">'+escapeHtml(note)+'</p>':'';
+  }
+  function stepLinks(item,label,link) {
+    const second=item.supportingSource&&item.supportingSource!==item.source?
+      link(item.supportingSource,item.title==='Confirm Enterprise Security 8.7 edition and eligibility'?'Agent table':'Supporting source','guidance-link'):'';
+    return '<div class="step-links">'+link(item.source,label,'guidance-link')+second+'</div>';
+  }
+  function listLink() {
+    const labelFor = window.VersionCompassAnswers?.reviewLabels?.();
+    return (url, label, kind) => externalLink(url, label, kind, labelFor?.(url));
+  }
+  function externalLink(url, label, className, review = "") {
+    if(!url)return "";
+    return '<a class="' + (className || "source-link") + '" href="' + escapeHtml(url) + '" target="_blank" rel="noreferrer">' + escapeHtml(label) + ' <span aria-hidden="true">↗</span>' + review + '</a>';
   }
 
   function themedUrl(url) {
@@ -133,7 +229,7 @@
   function readUrlState() {
     linkResolution = guidance.resolveUrl(window.location.search, defaults);
     Object.assign(state, linkResolution.state);
-    if(!linkResolution.hasRoute && Object.keys(state.environment||{}).length){state.platform="cloud";useDefaults();}
+    if(!linkResolution.hasRoute && (Object.keys(state.environment||{}).length||state.environmentErrors?.length)){state.platform="cloud";useDefaults();}
   }
   function writeUrlState() {
     if ((linkResolution && linkResolution.needsConfirmation)||state.environmentErrors?.length) return;
@@ -153,14 +249,23 @@
     document.getElementById("print-link-notice").innerHTML = blocked ? "" : "<strong>Shared-link context</strong><ul>" + items.map(function (item) { return "<li>" + escapeHtml(item.text) + "</li>"; }).join("") + "</ul>";
     if (blocked) document.getElementById("accept-link-selections").addEventListener("click", function () { clearLinkContext(); renderAll(); });
   }
-  function renderRouteGuidance() {
-    const summary = guidance.takeaway(state);
+  function renderRouteGuidance(report) {
+    const box = report || document.getElementById('route-takeaway');
+    const view = window.VersionCompassDecision?.mount('route-takeaway',state,window.VersionCompassComparison.create(data,state),null,report);
+    const summary = view?.summary || guidance.takeaway(state);
     const point = function (item) { return escapeHtml(item.text) + ' ' + externalLink(item.source, 'Source'); };
-    document.getElementById("route-takeaway").innerHTML = '<h2 id="takeaway-title">This route at a glance</h2><div class="takeaway-grid"><div><h3>What you gain</h3>' + (summary.highlights.length ? '<ul>' + summary.highlights.map(function (item) { return '<li>' + point(item) + '</li>'; }).join('') + '</ul>' : '<p>No curated capability milestone in this interval.</p>') + '</div><div><h3>Before moving</h3><p>' + (summary.prerequisite ? point(summary.prerequisite) : 'Review the official upgrade guidance.') + '</p></div><div><h3>Watch for</h3><p>' + point(summary.risk) + '</p></div></div><p class="guidance-note">' + escapeHtml(summary.note) + '</p>';
-    window.VersionCompassDecision?.mount('route-takeaway',state,window.VersionCompassComparison.create(data,state));
+    if (!view) box.innerHTML = '<h2 id="takeaway-title">This route at a glance</h2><div class="takeaway-grid"><div><h3>Release highlights</h3>' + (summary.highlights.length ? '<ul>' + summary.highlights.map(function (item) { return '<li>' + point(item) + '</li>'; }).join('') + '</ul>' : '<p>No curated capability milestone in this interval.</p>') + '</div><div><h3>Before moving</h3><p>' + (summary.prerequisite ? point(summary.prerequisite) : 'Review the official upgrade guidance.') + '</p></div><div><h3>Watch for</h3><p>' + point(summary.risk) + '</p></div></div><p class="guidance-note">' + escapeHtml(summary.note) + '</p>';
+    if (summary.featureLimit) {
+      box.insertAdjacentHTML('beforeend', '<p class="guidance-note" data-feature-limit><strong>Deployment scope</strong> ' + escapeHtml(summary.featureLimit) + (summary.featureLimitSource?' '+externalLink(summary.featureLimitSource,'Release notes'):'') + '</p>');
+    }
+    if (summary.coverageUpdate) {
+      const u=summary.coverageUpdate;
+      box.insertAdjacentHTML('beforeend', '<p class="guidance-note"><strong>Coverage update</strong> ' + escapeHtml(u.detail) + ' ' + externalLink(u.source, u.related ? '10.6 notes' : 'December notes') + (u.related ? ' '+externalLink(u.related,'10.9 notes') : '') + '</p>');
+    }
     const rows = guidance.routeLifecycle(state);
     document.getElementById("lifecycle-summary").innerHTML = '<span>Support lifecycle</span>' + rows.map(function (row) { return '<span class="lifecycle-status ' + row.status + '">' + escapeHtml(row.role + ' · ' + row.label + (row.endOfSupport ? ' · ' + row.endOfSupport : '')) + '</span>'; }).join('');
     document.getElementById("lifecycle-content").innerHTML = '<p class="guidance-note">Evaluated ' + escapeHtml(rows[0].asOf) + ' (Eastern date). Policy dates verified ' + escapeHtml(data.guidance.lifecycle.reviewed) + '.</p><div class="lifecycle-grid">' + rows.map(function (row) { return '<div><h3>' + escapeHtml(row.role + ' · ' + row.release) + '</h3><p>' + escapeHtml(row.label + (row.endOfSupport ? ': ' + row.endOfSupport : '')) + '</p><p>' + escapeHtml(row.detail) + '</p>' + externalLink(row.source, 'Support guidance') + '</div>'; }).join('') + '</div>';
+    return view;
   }
   function fillJourneyOptions() {
     const copy = isCore()
@@ -203,7 +308,7 @@
     if (isMigration()) {
       if (!releases.includes(state.to)) state.to = data.cloud.latest;
       toSelect.innerHTML = releases.map(function (release) {
-        const latest = release === data.cloud.latest ? " · latest documented" : "";
+        const latest = release === data.cloud.latest ? " · last covered here" : "";
         return '<option value="' + escapeHtml(release) + '">' + escapeHtml(release + latest) + '</option>';
       }).join("");
       toSelect.value = state.to;
@@ -214,7 +319,7 @@
     if (!validTargets.includes(state.to)) state.to = validTargets[validTargets.length - 1];
     const latestValue = activeTrack().latest;
     toSelect.innerHTML = validTargets.map(function (release) {
-      const latest = release === latestValue ? (isObservability() ? " · latest milestone" : " · latest") : "";
+      const latest = release === latestValue ? " · last covered here" : "";
       return '<option value="' + escapeHtml(release) + '">' + escapeHtml(release + latest) + '</option>';
     }).join("");
     toSelect.value = state.to;
@@ -230,31 +335,37 @@
     }
     compatibilityGate.className = "compatibility-gate " + assessment.status;
     compatibilityGate.innerHTML = '<span class="compatibility-icon" aria-hidden="true">' + escapeHtml(assessment.icon) + '</span><div class="compatibility-copy"><strong>' + escapeHtml(assessment.title) + '</strong><span>' + escapeHtml(assessment.detail) + '</span></div>' + (assessment.actionUrl ? internalLink(assessment.actionUrl, assessment.actionLabel) : externalLink(assessment.source, "Verify"));
-    compatibilityGate.innerHTML = compatibilityGate.innerHTML.replace('</span></div>', '</span>'+evidence(assessment.title+': '+assessment.detail,[assessment.source],'Release-line guidance; verify exact maintenance versions and separate Cloud service pairing.')+'</div>');
+    const citations = [...new Set([assessment.source, assessment.matrix?.source].filter(Boolean))];
+    compatibilityGate.innerHTML = compatibilityGate.innerHTML.replace('</span></div>', '</span>'+evidence(assessment.title+': '+assessment.detail,citations,'Release-line guidance. Check exact builds and managed Cloud separately.')+(window.VersionCompassAnswers?.contextLink?.('pairing',state,assessment)||'')+'</div>');
     printCompatibility.innerHTML = '<strong>' + escapeHtml(assessment.title) + '</strong> ' + escapeHtml(assessment.detail);
   }
 
   function renderPath() {
     const path = selectedPath();
-    const upgradeSource = data.enterprise.upgradeSources?.[state.to] || data.enterprise.upgradeSource;
+    const condition = routeCondition(path);
+    const route = enterpriseRoute(path);
     const pathEvidence=document.getElementById('path-evidence');
-    if(pathEvidence)pathEvidence.innerHTML=isCore()&&state.platform==='enterprise'?evidence('Upgrade route: '+path.join(' → '),[upgradeSource],state.to==='10.6'?'The 10.6 table was checked for 9.4, 10.0, 10.2 and 10.4 origins. Earlier historical edges remain separately scoped.':'The maintained 10.4 table was checked for 9.3, 9.4, 10.0 and 10.2 origins. Earlier historical edges have not been reverified in this pass.') : '';
-    if (isCore() && state.platform === "enterprise") {
-      const steps = Math.max(0, path.length - 2);
-      pathIntro.textContent = !path.length ? "No supported upgrade path is recorded for this selection. Verify the official upgrade guide before proceeding." : steps ? "This combination needs " + steps + " intermediate release" + (steps > 1 ? "s" : "") + " before the target." : "The selected releases support a direct upgrade route.";
-      pathCaption.innerHTML = "Supported route based on the Enterprise upgrade-path table. Always move to the latest maintenance release in each version line. " + externalLink(upgradeSource, "Verify the path");
+    if(pathEvidence)pathEvidence.innerHTML=route?evidence(path.length?'Route to check · '+path.join(' → '):'No route recorded',
+      [route.source,condition?.source],route.scope):'';
+    if (route) {
+      pathIntro.textContent = route.scope;
+      const label=route.role==='context'?'Background guide':'Target upgrade table';
+      pathCaption.innerHTML = (condition ? 'General table only. ' : '') + externalLink(route.source,label) +
+        (condition?.source ? ' · ' + externalLink(condition.source,'KV Store instructions') : '');
     } else if (isCore() && state.platform === "cloud") {
       pathIntro.textContent = "Splunk operates the platform upgrade; these are the capability milestones between your two selections.";
       pathCaption.textContent = "Cloud features can arrive progressively and availability can vary by environment, topology, region, and entitlement. Confirm timing with your Splunk team.";
     } else if (isMigration()) {
       pathIntro.textContent = "This is a migration program—not a direct version jump. Assess first, remove blockers, prove the target, and cut over only after acceptance.";
-      pathCaption.innerHTML = "Splunk recommends a current source platform and supported forwarders, but the exact sequence depends on your apps, data history, connectivity, compliance, and migration motion. " + externalLink(data.migration.sources.overview, "Open the guided path");
+      pathCaption.innerHTML = escapeHtml(condition.detail) + " Splunk recommends a current source platform and supported forwarders, but the exact sequence depends on your apps, data history, connectivity, compliance, and migration motion. " + externalLink(data.migration.sources.overview, "Open the guided path");
     } else if (isObservability()) {
       pathIntro.textContent = "Observability Cloud is a rolling SaaS service. The route shows dated capability milestones, while collectors and instrumentation remain separately versioned.";
       pathCaption.innerHTML = "Milestones are curated from Splunk's dated release notes; they are not a tenant build number or an exhaustive change log. " + externalLink(activeTrack().releaseOverview, "Release-note index");
     } else {
       pathIntro.textContent = "These product milestones sit on top of the selected Splunk platform context. The compatibility gate identifies whether the target pairing is listed or needs another step.";
-      pathCaption.innerHTML = "Use the latest supported maintenance release in each line and review every intermediate upgrade note. " + externalLink(activeTrack().compatibilitySource, "Compatibility matrix");
+      if (state.product === "es" && state.platform === "cloud") {
+        pathCaption.innerHTML = "Confirm managed versions, access and timing with Splunk. " + externalLink(activeTrack().cloudServiceSource, "Cloud service versions");
+      } else pathCaption.innerHTML = "Use the latest supported maintenance release in each line and review every intermediate upgrade note. " + externalLink(activeTrack().compatibilitySource, "Compatibility matrix");
     }
 
     if (isMigration()) {
@@ -287,11 +398,11 @@
     }).join("");
   }
 
-  function renderValue() {
-    const features = selectedFeatures();
-    const requirements = selectedReadinessItems();
-    const breakingChanges = selectedBreakingChanges();
-    const technicalChanges = selectedTechnicalChanges();
+  function renderValue(view) {
+    const features = view?.features || selectedFeatures();
+    const requirements = view?.readiness || selectedReadinessItems();
+    const breakingChanges = view?.risks || selectedBreakingChanges();
+    const technicalChanges = view?.technical || selectedTechnicalChanges();
     const categories = Array.from(new Set(features.map(function (feature) { return feature.category; })));
     const metrics = isMigration() ? [
       [features.length, "destination advantages"],
@@ -313,17 +424,23 @@
     }).join("");
 
     const visible = state.category === "All" ? features : features.filter(function (feature) { return feature.category === state.category; });
-    benefitGrid.innerHTML = visible.length ? visible.map(function (feature) {
+    const rowLink = listLink();
+    renderList(benefitGrid, visible.length ? visible.map(function (feature) {
       const category = data.categories[feature.category] || { icon: "•" };
       const milestone = feature.milestone || "Introduced in " + feature.release;
-      return '<article class="benefit-card"><div class="benefit-top"><span class="benefit-icon" aria-hidden="true">' + category.icon + '</span><span>' + escapeHtml(feature.category) + '</span></div><p class="outcome">' + escapeHtml(feature.outcome) + '</p><h3>' + escapeHtml(feature.title) + (window.VersionCompassUpdates?.html('feature:'+state.product+':'+feature.title,feature)||'') + '</h3><p class="detail">' + escapeHtml(feature.detail) + '</p><div class="benefit-foot"><span>' + escapeHtml(milestone) + '</span>' + externalLink(feature.source, "Source") + '</div>' + evidence(feature.title+': '+feature.detail,[feature.source]) + '</article>';
-    }).join("") : '<div class="empty-state"><span>i</span><div><h3>No curated capability milestone in this interval</h3><p>The release remains in the route for compatibility context. Open the official source for maintenance-level detail.</p></div></div>';
+      return '<article class="benefit-card"><div class="benefit-top"><span class="benefit-icon" aria-hidden="true">' + category.icon + '</span><span>' + escapeHtml(feature.category) + '</span></div><p class="outcome">' + escapeHtml(feature.outcome) + '</p><h3>' + escapeHtml(feature.title) + (window.VersionCompassUpdates?.html('feature:'+state.product+':'+feature.title,feature)||'') + '</h3><p class="detail">' + escapeHtml(feature.detail) + '</p><div class="benefit-foot"><span>' + escapeHtml(milestone) + '</span>' + rowLink(feature.source, "Source") + (feature.supportingSource ? rowLink(feature.supportingSource, "Agent table") : '') + '</div>' + evidence(feature.title+': '+feature.detail,[feature.source,feature.supportingSource],citationScope(feature,'features').qualification) + '</article>';
+    }) : ['<div class="empty-state"><span>i</span><div><h3>No curated capability milestone in this interval</h3><p>The release remains in the route for compatibility context. Open the official source for maintenance-level detail.</p></div></div>'], evidenceScope());
 
     filters.querySelectorAll("button").forEach(function (button) {
       button.addEventListener("click", function () {
+        const restoreFocus = document.activeElement === button;
         state.category = button.dataset.category;
         renderValue();
         writeUrlState();
+        if (restoreFocus) {
+          const replacement = [...filters.querySelectorAll("button")].find(item => item.dataset.category === state.category);
+          replacement?.focus({preventScroll:true});
+        }
       });
     });
 
@@ -335,8 +452,8 @@
     }
   }
 
-  function renderTechnicalChanges() {
-    const changes = selectedTechnicalChanges();
+  function renderTechnicalChanges(view) {
+    const changes = view?.technical || selectedTechnicalChanges().map(item=>window.VersionCompassTechnical.present(item,state));
     const requiredCount = changes.filter(function (item) { return item.actionLevel === "Required"; }).length;
     const reviewCount = changes.filter(function (item) { return item.actionLevel === "Review"; }).length;
 
@@ -372,17 +489,19 @@
     technicalSummaryMeta.textContent = summaryParts.join(" · ");
 
     const milestones = Array.from(new Set(changes.map(function (item) { return item.milestone; })));
-    technicalContent.innerHTML = '<p class="technical-context"><strong>How to read this:</strong> “From” and “to” describe the documented state change—not necessarily an in-place conversion. Required actions and compatibility reviews should be reconciled with the readiness and potential-breaking-change sections.</p>' + milestones.map(function (milestone) {
+    const rowLink = listLink();
+    renderList(technicalContent, ['<p class="technical-context"><strong>How to read this:</strong> “From” and “to” describe the documented state change—not necessarily an in-place conversion. Required actions and compatibility reviews should be reconciled with the readiness and potential-breaking-change sections.</p>', ...milestones.map(function (milestone) {
       const items = changes.filter(function (item) { return item.milestone === milestone; });
       return '<section class="technical-group" aria-label="' + escapeHtml(milestone) + '"><div class="technical-group-head"><h3>' + escapeHtml(milestone) + '</h3><span>' + plural(items.length, "change") + '</span></div><div class="technical-items">' + items.map(function (item) {
+        if(item.held)return '<article class="technical-item"><h4>'+escapeHtml(item.component)+'</h4><p><strong>Guidance withheld</strong> · '+escapeHtml(item.action)+'</p></article>';
         const actionClass = item.actionLevel.toLowerCase();
-        return '<article class="technical-item"><div class="technical-item-head"><div><span class="technical-domain">' + escapeHtml(item.domain) + '</span><h4>' + escapeHtml(item.component) + (window.VersionCompassUpdates?.html('technical:'+state.product+':'+item.component,item)||'') + '</h4></div><div class="technical-badges"><span class="change-type">' + escapeHtml(item.changeType) + '</span><span class="action-level ' + actionClass + '">' + escapeHtml(item.actionLevel) + '</span></div></div><div class="technical-transition"><div><span>From</span><strong>' + escapeHtml(item.from) + '</strong></div><span class="technical-arrow" aria-hidden="true">→</span><div><span>To</span><strong>' + escapeHtml(item.to) + '</strong></div></div><div class="technical-explanation"><p><strong>Why it matters</strong>' + escapeHtml(item.implication) + '</p><p><strong>Recommended action</strong>' + escapeHtml(item.action) + '</p></div><div class="technical-item-foot">' + externalLink(item.source, "Official source") + (item.supportingSource ? ' ' + externalLink(item.supportingSource, "Configuration guide") : '') + '</div>' + evidence(item.component+': '+item.implication,[item.source, item.supportingSource].filter(Boolean),item.action,item.verified) + '</article>';
+        return '<article class="technical-item"><div class="technical-item-head"><div><span class="technical-domain">' + escapeHtml(item.domain) + '</span><h4>' + escapeHtml(item.displayName || item.component) + (window.VersionCompassUpdates?.html('technical:'+state.product+':'+item.component,item)||'') + '</h4></div><div class="technical-badges"><span class="change-type">' + escapeHtml(item.changeType) + '</span><span class="action-level ' + actionClass + '">' + escapeHtml(item.actionLevel) + '</span></div></div><div class="technical-transition"><div><span>From</span><strong>' + escapeHtml(item.from) + '</strong></div><span class="technical-arrow" aria-hidden="true">→</span><div><span>To</span><strong>' + escapeHtml(item.to) + '</strong></div></div><div class="technical-explanation"><p><strong>Why it matters</strong>' + escapeHtml(item.implication) + '</p>' + stepLimit(item,'technicalChanges') + '<p><strong>Recommended action</strong>' + escapeHtml(item.action) + '</p></div><div class="technical-item-foot">' + rowLink(item.source, "Official source") + (item.supportingSource ? ' ' + rowLink(item.supportingSource, "Supporting source") : '') + '</div>' + evidence((item.displayName||item.component)+': '+item.implication,[item.source, item.supportingSource].filter(Boolean),item.action,item) + (window.VersionCompassAnswers?.contextLink?.('service',state,item)||'') + '</article>';
       }).join("") + '</div></section>';
-    }).join("");
+    })], evidenceScope());
   }
 
-  function renderBreakingChanges() {
-    const changes = selectedBreakingChanges();
+  function renderBreakingChanges(view) {
+    const changes = view?.risks || selectedBreakingChanges();
     if (isCore() && state.platform === "enterprise") {
       breakingTitle.textContent = "Changes Splunk says could break an upgrade";
       breakingIntro.textContent = "A concise view of high-priority items from Splunk's potential-breaking-change guidance for every release line on this route. It is not an exhaustive substitute for each READ THIS FIRST page.";
@@ -404,14 +523,15 @@
       breakingList.innerHTML = '<div class="empty-state breaking-empty"><span>✓</span><div><h3>No potential breaking change highlighted</h3><p>This summary is selective. Review the official guidance and validate apps, integrations, access, and critical workflows for your environment.</p></div></div>';
       return;
     }
-    breakingList.innerHTML = changes.map(function (item, index) {
+    const rowLink = listLink();
+    renderList(breakingList, changes.map(function (item, index) {
       const milestone = item.milestone || "Release " + item.release;
-      return '<article class="breaking-item"><div class="breaking-marker" aria-hidden="true">' + String(index + 1).padStart(2, "0") + '</div><div class="breaking-copy"><div class="breaking-meta"><span class="impact ' + item.level.toLowerCase().replace(/\s+/g, "-") + '">' + escapeHtml(item.level) + '</span><span>' + escapeHtml(milestone) + '</span></div><h3>' + escapeHtml(item.title) + '</h3><p>' + escapeHtml(item.detail) + '</p></div>' + externalLink(item.source, "Review official callout", "guidance-link") + '</article>';
-    }).join("");
+      return '<article class="breaking-item"><div class="breaking-marker" aria-hidden="true">' + String(index + 1).padStart(2, "0") + '</div><div class="breaking-copy"><div class="breaking-meta"><span class="impact ' + item.level.toLowerCase().replace(/\s+/g, "-") + '">' + escapeHtml(item.level) + '</span><span>' + escapeHtml(milestone) + '</span></div><h3>' + escapeHtml(item.title) + '</h3><p>' + escapeHtml(item.detail) + '</p>' + stepLimit(item,'breakingChanges') + stepContext(item,'breakingChanges') + '</div>' + stepLinks(item,"Review official callout",rowLink) + '</article>';
+    }), evidenceScope());
   }
 
-  function renderReadiness() {
-    const requirements = selectedReadinessItems();
+  function renderReadiness(view) {
+    const requirements = view?.readiness || selectedReadinessItems();
     if (isCore() && state.platform === "enterprise") {
       readinessIntro.textContent = "Release-specific work to place into discovery, app testing, recovery, and change planning.";
     } else if (isCore() && state.platform === "cloud") {
@@ -428,10 +548,11 @@
       readinessList.innerHTML = '<div class="empty-state"><span>✓</span><div><h3>No special item highlighted here</h3><p>Use the official release notes and your environment inventory as the final source of truth.</p></div></div>';
       return;
     }
-    readinessList.innerHTML = requirements.map(function (item, index) {
+    const rowLink = listLink();
+    renderList(readinessList, requirements.map(function (item, index) {
       const milestone = item.milestone || "Release " + item.release;
-      return '<article class="readiness-item"><div class="readiness-number">' + String(index + 1).padStart(2, "0") + '</div><div class="readiness-copy"><div class="readiness-meta"><span class="level ' + item.level.toLowerCase() + '">' + escapeHtml(item.level) + '</span><span>' + escapeHtml(milestone) + '</span></div><h3>' + escapeHtml(item.title) + '</h3><p>' + escapeHtml(item.detail) + '</p></div>' + externalLink(item.source, "Official guidance", "guidance-link") + '</article>';
-    }).join("");
+      return '<article class="readiness-item"><div class="readiness-number">' + String(index + 1).padStart(2, "0") + '</div><div class="readiness-copy"><div class="readiness-meta"><span class="level ' + item.level.toLowerCase() + '">' + escapeHtml(item.level) + '</span><span>' + escapeHtml(milestone) + '</span></div><h3>' + escapeHtml(item.title) + '</h3><p>' + escapeHtml(item.detail) + '</p>' + stepLimit(item,'readiness') + stepContext(item,'readiness') + '</div>' + stepLinks(item,"Official guidance",rowLink) + '</article>';
+    }), evidenceScope());
   }
 
   function renderSources() {
@@ -449,7 +570,8 @@
     }
     if (!isCore()) {
       sourceTitle.textContent = "Verify the product and its platform pairing.";
-      let actions = externalLink(target.source, state.to + " release notes", "primary-link") + externalLink(track.compatibilitySource, "Platform compatibility", "secondary-link");
+      let actions = externalLink(target.source, state.to + " release notes", "primary-link");
+      if (state.product !== "es" || state.platform !== "cloud") actions += externalLink(track.compatibilitySource, "Platform compatibility", "secondary-link");
       if (track.relatedAppsSource) actions += externalLink(track.relatedAppsSource, "Related apps", "secondary-link");
       if (state.platform === "cloud") actions += externalLink(track.cloudServiceSource, "Cloud service versions", "secondary-link");
       sourceActions.innerHTML = actions;
@@ -457,7 +579,7 @@
     }
     sourceTitle.textContent = "Go deeper in the release notes.";
     let actions = externalLink(target.source, state.to + " release notes", "primary-link");
-    if (state.platform === "enterprise") actions += externalLink(track.upgradeSources?.[state.to] || track.upgradeSource, "Upgrade paths", "secondary-link");
+    if (state.platform === "enterprise") actions += externalLink(enterpriseRoute()?.source, "Upgrade paths", "secondary-link");
     sourceActions.innerHTML = actions;
   }
 
@@ -497,7 +619,14 @@
     }
   }
 
+  let printRequest = 0;
   function renderAll() {
+    // A pending print and the dialog's private DOM copy belong to the old
+    // comparison, even if the new route is blocked before any rows render.
+    printRequest++;
+    if (printState) restorePrintReport();
+    const dialog = document.getElementById('evidence-dialog');
+    if (dialog?.open) dialog.close();
     syncControls();
     environment.fill(state);
     renderLinkNotice();
@@ -507,12 +636,12 @@
     printButton.disabled = blocked || Boolean(state.environmentErrors?.length);
     if (blocked) { note.textContent = "Choose or confirm the comparison releases to continue."; return; }
     renderEnvironment();
-    renderRouteGuidance();
+    const view = renderRouteGuidance();
     const migration = isMigration();
     pathKicker.textContent = "01 / " + (migration ? "THE MIGRATION" : "THE ROUTE");
     valueKicker.textContent = (migration ? "03" : "02") + " / THE RETURN";
-    valueTitle.textContent = migration ? "What the move unlocks" : "What becomes available";
-    valueIntro.textContent = migration ? "Cloud operating-model advantages are combined with highlights from the selected destination release." : isObservability() ? "Dated SaaS milestones are grouped by the outcomes teams can use; availability can vary by realm, entitlement, and release stage." : "Benefits are organized around the outcomes teams can use—not a wall of release-note changes.";
+    valueTitle.textContent = migration ? "Migration highlights" : "Capability milestones";
+    valueIntro.textContent = migration ? "Cloud operating-model advantages are combined with highlights from the selected destination release." : isObservability() ? "Dated SaaS milestones are grouped by the outcomes teams can use; availability can vary by realm, entitlement, and release stage." : "Check the deployment, entitlement and rollout for each feature before including it in your plan.";
     technicalKicker.textContent = (migration ? "04" : "03") + " / TECHNICAL CHANGES";
     breakingKicker.textContent = (migration ? "05" : "04") + " / POTENTIAL BREAKING CHANGES";
     readinessKicker.textContent = (migration ? "06" : "05") + " / " + (migration ? "NEXT STEPS" : "READINESS");
@@ -520,10 +649,10 @@
     renderCompatibility();
     renderPath();
     renderApproaches();
-    renderValue();
-    renderTechnicalChanges();
-    renderBreakingChanges();
-    renderReadiness();
+    renderValue(view);
+    renderTechnicalChanges(view);
+    renderBreakingChanges(view);
+    renderReadiness(view);
     renderSources();
     writeUrlState();
     updateReportSummary();
@@ -566,13 +695,27 @@
 
   let printState = null;
   function preparePrintReport() {
-    if (printState || (linkResolution && linkResolution.needsConfirmation)) return;
+    if (printState || (linkResolution && linkResolution.needsConfirmation) || state.environmentErrors?.length) return;
     printState = { category: state.category, technicalOpen: technicalPanel.open, lifecycleOpen: document.getElementById("lifecycle-panel").open };
     state.category = "All";
-    renderValue();
+    // Re-read current evidence even when the user did not change a release.
+    // Keep the live decision controls, keyboard focus and history filter intact.
+    const decision = document.createElement?.('div');
+    const view = renderRouteGuidance(decision);
+    renderCompatibility();
+    renderPath();
+    renderApproaches();
+    renderValue(view);
+    renderTechnicalChanges(view);
+    renderBreakingChanges(view);
+    renderReadiness(view);
+    renderSources();
     technicalPanel.open = true;
     document.getElementById("lifecycle-panel").open = true;
-    document.getElementById("release-report").innerHTML = window.VersionCompassReleasePrint.build(document, window.location.href);
+    const sections = { getElementById(id) {
+      return id === 'route-takeaway' && decision ? decision : document.getElementById(id);
+    }};
+    document.getElementById("release-report").innerHTML = window.VersionCompassReleasePrint.build(sections, window.location.href);
     document.documentElement.classList.add("printing-report");
   }
 
@@ -583,6 +726,7 @@
     state.category = printState.category;
     document.getElementById("lifecycle-panel").open = printState.lifecycleOpen;
     printState = null;
+    document.getElementById("release-report").innerHTML = "";
     renderValue();
   }
 
@@ -590,12 +734,19 @@
     if((linkResolution&&linkResolution.needsConfirmation)||state.environmentErrors?.length)throw Error('Resolve selection warnings first.');
     try{preparePrintReport();return document.getElementById('release-report').innerHTML;}finally{restorePrintReport();}
   };
-  window.addEventListener("beforeprint", preparePrintReport);
+  window.addEventListener("beforeprint", function () {
+    preparePrintReport();
+    if (printState) window.VersionCompassReports?.paper?.(document.getElementById("release-report"));
+  });
   window.addEventListener("afterprint", restorePrintReport);
   printButton.addEventListener("click", function () {
     if ((linkResolution && linkResolution.needsConfirmation)||state.environmentErrors?.length) return;
-    preparePrintReport();
-    window.setTimeout(function () { window.print(); }, 40);
+    const request = ++printRequest;
+    window.setTimeout(function () {
+      if (request !== printRequest || printButton.disabled) return;
+      // The native beforeprint event prepares the report for this selection.
+      window.print();
+    }, 40);
   });
 
   productInputs.forEach(function (input) {

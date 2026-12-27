@@ -190,3 +190,41 @@ test('SOAR 8.8 separates conditional self-managed bridges, export app fixes and 
   assert.equal(report.features.some(x=>x.id==='cmp88-broker'),deployment==='cmp');
  }
 });
+
+test('historical 8.7 build notice cannot clear disputed 8.8 rows',()=>{
+ const w=core().window,a=w.VersionCompassSOAR,data=w.VersionCompassSOARData;
+ const before=JSON.stringify(data);
+ for(const deployment of ['cmp','cloud'])for(const to of ['8.6.0','8.7.0','8.8.0']){
+   for(const from of data.releases[deployment]){
+     const s={...a.defaults,from,to,deployment};if(a.validate(s).length)continue;
+     const result=a.assess(s),hold=deployment==='cmp'&&to==='8.8.0';
+     const build=result.issues.find(r=>r.id==='build243');
+     if(build){
+       assert.equal(deployment,'cmp');assert.equal(build.verified,'2026-10-01');
+       assert.equal(build.clearance,false);assert(build.historyOnly);
+       assert.match(build.detail,/232.*243.*does not establish a verified fix/);
+       assert.deepEqual(Array.from(build.src),['on87','fixed88']);
+       assert.doesNotMatch(build.title,/Use the corrected/);
+     }
+     for(const id of ['cmp88-cluster-rabbitmq','cmp88-watchdog-stall']){
+       const notice=result.issues.find(r=>r.id===id);
+       assert.equal(!!notice,hold);
+       if(hold){
+         assert(notice.historyOnly&&!notice.clearance);assert.equal(notice.verified,'2026-11-24');
+         assert.equal(result.technical.find(r=>r.id===id).detail,notice.detail);
+         assert.equal(notice.originalKind,'technical');
+       }
+     }
+     if(deployment==='cloud')assert(!a.sourceIds(result).some(k=>['on87','fixed88','known88'].includes(k)));
+   }
+ }
+ assert.equal(JSON.stringify(data),before);
+});
+
+test('legacy OS confirmation follows the two intermediate starts only',()=>{
+ const a=core().window.VersionCompassSOAR;
+ for(const from of ['6.3.1','6.4.0'])for(const os of ['rhel7','centos7','al2','unspecified','supported'])for(const to of a.targets('cmp')){
+   const rows=a.assess({...a.defaults,from,to,os}).conditions;
+   assert.equal(rows.some(x=>x.includes('Confirm the legacy OS')),['rhel7','centos7'].includes(os));
+ }
+});
