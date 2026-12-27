@@ -7,8 +7,10 @@
     const nested = date >= "2026-10-07" ? date.slice(0, 4) + "/" + date.slice(5, 7) + "/" : "";
     return "https://github.com/LeiterConsulting/splunk-version-value-explorer/blob/main/docs/releases/" + nested + date + ".md";
   }
+  let eastern;
   function today() {
-    const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+    eastern ??= new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" });
+    const parts = eastern.formatToParts(new Date());
     const part = function (type) { return parts.find(function (p) { return p.type === type; }).value; };
     return part("year") + "-" + part("month") + "-" + part("day");
   }
@@ -28,6 +30,7 @@
       detail: (line !== release ? "Maintenance release follows the " + line + " support window. " : "") + "Version eligibility also depends on active support, compatible products, and supported operating systems. The 180-day planning flag is a Version Compass reminder." });
   }
   function routeLifecycle(state, asOf) {
+    asOf = asOf || today();
     const migration = state.product === "platform" && state.platform === "migration";
     const rows = [Object.assign({ role: "In place" }, lifecycle(state.product, migration ? "enterprise" : state.platform, state.from, asOf)), Object.assign({ role: "Target" }, lifecycle(state.product, migration ? "cloud" : state.platform, state.to, asOf))];
     if (state.product !== "platform") rows.push(Object.assign({ role: "Platform context" }, lifecycle("platform", state.platform, state.host, asOf)));
@@ -53,8 +56,16 @@
     const prerequisite = readiness.find(function (r) { return r.level === "Blocker"; }) || readiness[0];
     const path = engine.selectedPath();
     let before = compat && compat.status === "warning" ? { text: compat.title + ". " + compat.detail, source: compat.source } : prerequisite ? { text: prerequisite.title, source: prerequisite.source } : null;
-    if (engine.isCore() && state.platform === "enterprise") before = { text: !path.length ? "No supported path is recorded; confirm the official upgrade route." : (path.length > 2 ? "Plan intermediate releases: " + path.slice(1,-1).join(" → ") + "." : "A direct route is recorded; validate apps, topology, and exact maintenance releases."), source: data.enterprise.upgradeSources?.[state.to] || data.enterprise.upgradeSource };
-    return { highlights: rows, prerequisite: before, risk: risk ? { text: risk.title, source: risk.source } : { text: "No specific breaking change is highlighted in this interval; still review the full official guidance.", source: engine.isMigration() ? data.migration.sources.prepare : engine.activeTrack().releasesData[state.to].source }, note: "Selected highlights from this guide; availability and implementation still depend on your environment." };
+    const route = engine.enterpriseRoute(path);
+    if (route) before = {text:route.scope,source:route.source};
+    const condition = engine.routeCondition(path);
+    if (condition) before = {text:condition.detail,source:condition.source};
+    const coverageUpdate=engine.isObservability()?engine.activeTrack().coverageUpdate:
+      engine.isCore() && state.platform==='enterprise' &&
+      window.VersionCompassTechnical.enterpriseDependency(data,'10.6','Enterprise 10.6 current maintenance release')
+      ? engine.activeTrack().coverageUpdate : null;
+    const limit=engine.featureLimit();
+    return { ...(limit?{featureLimit:limit,featureLimitSource:engine.featureLimitSource()}:{}), ...(coverageUpdate?{coverageUpdate}:{}), highlights: rows, prerequisite: before, risk: risk ? { text: risk.title, source: risk.source } : { text: "No specific breaking change is highlighted in this interval; still review the full official guidance.", source: engine.isMigration() ? data.migration.sources.prepare : engine.activeTrack().releasesData[state.to].source }, note: "Selected highlights from this guide; availability and implementation still depend on your environment." };
   }
   function resolveUrl(search, defaults) {
     const params = new URLSearchParams(search);

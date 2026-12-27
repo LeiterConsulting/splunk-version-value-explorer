@@ -46,6 +46,51 @@ const scope=document.createElement('p');scope.className='export-scope';scope.tex
 const forwarders=new URLSearchParams(location.search).get('product')==='forwarders';
 const soar=new URLSearchParams(location.search).get('product')==='soar';
 const specs=exact?[['#exact-selection','Selection'],['#exact-results','Endpoint states'],['#exact-timeline','Timeline'],['#exact-route','Upgrade route'],['#exact-sources','Sources']]:advisor?[['.advisor-hero','Overview'],['#advisor-decisions','Decisions'],['#advisor-context','Context'],['#advisor-results','Decision brief'],['#advisor-sources','Evidence'],['#advisor-scope','Scope']]:ai?[['.ai-hero','Overview'],['#ai-selection','Environment'],['#ai-results','Capabilities'],['#ai-boundaries','Scope'],['#ai-sources','Sources']]:prep11?[['.prep11-hero','Overview'],['#prep11-updates','Public updates'],['#prep11-prepare','Prepare now'],['#prep11-questions','Open questions'],['#prep11-sources','Sources']]:soar?[['.hero','Select'],['#path-title','Route'],['#environment-overview','Cloud scope'],['#value-title','Features'],['#technical-title','Requirements'],['#breaking-title','Issues'],['#source-title','Sources']]:about?[['#about-title','Overview'],['#automation-title','Automation'],['#maintenance-title','Maintenance'],['#sources-title','Sources']]:edition?[['.edition-hero','Selection'],['#environment-overview','Cloud scope'],['#edition-matrix-title','Comparison'],['#edition-conflicts','Source questions'],['#edition-workflows','Workflows'],['#edition-deployment','Deployment'],['#edition-history-title','History']]:forwarders?[['.hero','Select'],['#route-takeaway','Route'],['#compatibility-title','Compatibility'],['#readiness-title','Before upgrading'],['#technical-title','Technical']]:[['.hero','Selection'],['#route-takeaway','Summary'],['#environment-overview','Cloud scope'],['#path-title','Upgrade path'],['#migration-approaches','Migration'],['#value-title','Benefits'],['#technical-title','Technical'],['#breaking-title','Risks'],['#readiness-title','Readiness'],['#source-title','Sources']];
+// In-page keyboard navigation must not rewrite a shared comparison URL.
+// Use the live warning if the requested comparison was withheld. Never
+// activate a replacement selection or manufacture a new report here.
+function visibleTarget(el){
+ return el && !el.closest('[hidden],[inert]') && el.getClientRects().length;
+}
+function destination(id){
+ const t=document.getElementById(id);
+ if(visibleTarget(t))return t;
+ const warnings=['link-notice','forwarder-warnings','soar-warnings','ai-warning','prep11-warning'];
+ return warnings.map(k=>document.getElementById(k)).find(el=>visibleTarget(el)&&el.textContent.trim())||main.querySelector('h1');
+}
+function moveTo(el){
+ if(!visibleTarget(el))return false;
+ if(!el.hasAttribute('tabindex')){
+   el.setAttribute('tabindex','-1');
+   el.addEventListener('blur',()=>{if(el.getAttribute('tabindex')==='-1')el.removeAttribute('tabindex')},{once:true});
+ }
+ el.focus({preventScroll:true});
+ el.scrollIntoView({block:'start',behavior:'instant'});
+ return true;
+}
+const skip=document.querySelector('.skip-link');
+skip?.addEventListener('click',event=>{
+ if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+ const id=skip.hash?.slice(1);
+ if(id&&moveTo(destination(id)))event.preventDefault();
+});
+main.addEventListener?.('click',event=>{
+ if(!['accept-link-selections','confirm-forwarder','soar-reset','soar-confirm'].includes(event.target.id))return;
+ // Existing handlers decide whether to reveal a report. Only move focus
+ // when the originating control was removed and focus would be lost.
+ if(!event.target.isConnected&&document.activeElement===document.body)moveTo(destination('results'));
+});
+if(about){
+ // The heading can be inserted after the browser attempts fragment navigation.
+ // Respect anyone who already moved to a different control while loading.
+ function sourceJump(){
+   if(location.hash!=='#sources-title')return;
+   const title=document.getElementById('sources-title'),active=document.activeElement;
+   if(active===document.body||active===title||active?.hash==='#sources-title')moveTo(title);
+ }
+ if(location.hash==='#sources-title')requestAnimationFrame(sourceJump);
+ window.addEventListener('hashchange',sourceJump);
+}
 let targets=[],signature='',queued=false;
 function available(el){return el&&!el.closest('[hidden]')&&getComputedStyle(el).display!=='none';}
 function rebuild(){queued=false;const next=specs.map(([selector,label],i)=>{const el=main.querySelector(selector);if(!available(el))return null;if(!el.id)el.id='report-section-'+i;return {el,label,id:el.id};}).filter(Boolean);const key=next.map(x=>x.id).join('|');targets=next;if(key!==signature){signature=key;nav.replaceChildren(...next.map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.label;b.dataset.target=x.id;return b;}));}mark();}

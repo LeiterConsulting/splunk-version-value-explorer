@@ -22,7 +22,7 @@
     for(const key of Object.keys(state))if(typeof input[key]==='string')state[key]=input[key].slice(0,40);
     if(!Object.hasOwn(goals,state.goal)&&!Object.hasOwn(legacy,state.goal))state.goal='unknown';
     for(const [key,values]of Object.entries(choices))if(!Object.hasOwn(values,state[key]))state[key]='unknown';
-    if(!['unknown','other'].includes(state.region)&&![...ai.data().saiaRegions,...(ai.data().agentModeRegions||[])].includes(state.region))state.region='other';
+    if(!['unknown','other'].includes(state.region)&&!locations().some(row=>row.id===state.region))state.region='other';
     return state;
   }
   function read(search) {
@@ -45,7 +45,29 @@
   }
   function resolve(ref) {
     const [kind,key]=ref.split(':');
-    return kind==='capability'?ai.data().capabilities.find(row=>row.id===key):kind==='source'?ai.source(key):kind==='policy'?ai.data()[key]:kind==='environment'?window.VersionCompassEnvironmentData[key]:undefined;
+    const data=window.SPLUNK_DATA?.guidance?.aiAvailability;
+    return kind==='capability'?(Array.isArray(data?.capabilities)?data.capabilities.find(row=>row?.id===key):undefined):
+      kind==='source'?window.SPLUNK_DATA?.guidance?.sources?.[key]:kind==='policy'?data?.[key]:
+      kind==='environment'?window.VersionCompassEnvironmentData?.[key]:undefined;
+  }
+  // Region choices are evidence too. Do not substitute missing or edited labels.
+  function locations(){
+    const rows={};
+    for(const id of ['region-context','serviceRegions','saiaRegions','agentModeRegions']){
+      const claim=window.VersionCompassAdvisorAdmission?.claims?.find(c=>c?.id===id);
+      const value=claim&&resolve(claim.ref);
+      if(!Array.isArray(value)||!window.VersionCompassHash||window.VersionCompassHash(JSON.stringify(value))!==claim.sha256)return [];
+      rows[id]=value;
+    }
+    const allowed=new Set([...rows.saiaRegions,...rows.agentModeRegions]);
+    return [...rows['region-context'],...rows.serviceRegions].filter(row=>allowed.has(row.id));
+  }
+  function pauseReasons(goal,now=new Date().toISOString()){
+    // Pure model fixtures have no reader inventory. A reader must always
+    // check the goal's own bound public sources before returning a path.
+    if(!window.VersionCompassRevision&&!window.VersionCompassSources&&typeof document==='undefined')
+      return window.VersionCompassHealth?.pauses?.(goal)||[];
+    return window.VersionCompassAnswers?.healthReasons?.('advisor.'+goal,null,Date.parse(now))??null;
   }
   function admission(goal) {
     const ids=window.VersionCompassAdvisorAdmission?.goals[definition(goal)?.admission]||[];
@@ -103,15 +125,18 @@
     const due=[...checked.map(d=>add(d,registry.reviewPolicy.sourceCheckDays)),...assessed.map(d=>add(d,registry.reviewPolicy.claimAssessmentDays))].sort()[0];
     return {status:day>due?'overdue':'recorded',ok:day<=due,day,sources,checked:[...new Set(checked)].sort(),assessed:[...new Set(assessed)].sort(),due,claims:admitted.claims,...(itsiReview&&day<=due?{itsiReview}:{})};
   }
-  function handoff(input,now=new Date().toISOString()){
+  function makeHandoff(input,now){
+    // A fallback reader can present its existing warning and evidence, but
+    // cannot promise to carry a verified decision across page generations.
+    if(window.VersionCompassContent&&!window.VersionCompassContent.loaded)return null;
     const s=normalize(input),line=version(s.platformVersion)?.slice(0,2).join('.');
     if(s.goal!=='agent-mode'||s.deployment!=='enterprise'||s.compliance!=='commercial'||floor(s.platformVersion,'10.4.0')!=='below'||!line||!review('agent-mode',now).ok)return null;
     return {schemaVersion:1,goal:'agent-mode',reportedVersion:s.platformVersion,releaseLine:line,documentedMinimum:'10.4.x+',createdAt:new Date(now).toISOString(),expiresAt:new Date(Date.parse(now)+10*60000).toISOString()};
   }
   const pauseChecks={
-    'agent-mode':'Confirm the exact Platform, SAIA and (if applicable) Cloud Connect versions, AI service location, and Model Runtime policy against current Splunk documentation before selecting an upgrade or enabling Agent Mode.',
-    'itsi-versions':'Record the exact ITSI, SAIA and Splunk MCP Server versions. Verify their complete pairing and capability availability against current Splunk documentation before changing versions.',
-    'soc-workflow':'Check the exact ES edition, installed versions and deployment path for Triage or Autonomous Response in current Splunk documentation. Verify component access and any SOAR pairing before enabling the workflow.'
+    'agent-mode':'Model Runtime and administrator enablement still need confirmation. Confirm the exact Platform, SAIA and (if applicable) Cloud Connect versions, AI service location, and Model Runtime policy against current Splunk documentation before selecting an upgrade or enabling Agent Mode.',
+    'itsi-versions':'A listed base-assistant service region cannot establish ITSI subagent availability. Record the exact ITSI, SAIA and Splunk MCP Server versions. Verify their complete pairing and capability availability against current Splunk documentation before changing versions.',
+    'soc-workflow':'For Cloud Triage, ask Splunk to reconcile the minimum versions in the overview and the detailed task guide. Do not rely on the lower minimum alone. Check the exact ES edition, installed versions and deployment path for Triage or Autonomous Response in current Splunk documentation. Verify component access and any SOAR pairing before enabling the workflow.'
   };
   function evaluate(input,options={}){
     const state=normalize(input),goal=definition(state.goal),now=options.now||new Date().toISOString();
@@ -119,14 +144,46 @@
     if(Object.hasOwn(legacy,state.goal))return {...r,status:'not_covered',title:legacy[state.goal].title,summary:legacy[state.goal].detail,legacy:legacy[state.goal]};
     if(!goal)return r;
     r.review=review(state.goal,now);
+    const pending=pauseReasons(state.goal,now);
+    const holds=pending?[...pending]:[];
+    const triage=state.goal==='soc-workflow'&&window.VersionCompassAnswers?.triageNotice;
+    if(triage)holds.push(triage);
+    if(!pending&&r.review.status!=='changed'&&r.review.status!=='undated'){
+      r.review={ok:false,status:'health-incomplete',day:r.review.day,sources:[],claims:[],assessed:[],checked:[],due:null};
+    }
+    // A version minimum is insufficient for the exact pair in SAIA-10157.
+    // This is an independent stop, never a new assertion of support.
+    const exactPair=state.goal==='itsi-versions' && state.saiaVersion==='2.3.6' && state.mcpVersion==='2.1.0';
+    if(exactPair && r.review.ok && !holds.length){
+      const note=ai.source('aiSaiaMcp236');
+      r.review={day:r.review.day,ok:false,status:'pair-hold',sources:[],claims:[]};
+      if(note && note.checked<=r.review.day && note.reviewed<=r.review.day){
+        r.sources=[{id:'aiSaiaMcp236',...note}];
+        r.missingEvidence.push({text:'Historical warning assessed '+note.reviewed+' (UTC). SAIA-10157 identifies SAIA 2.3.6 with Splunk MCP Server 2.1.0 as incompatible.',
+          impact:'Meeting the three version minimums cannot resolve this specific restriction.',sourceIds:['aiSaiaMcp236']});
+      }
+    }
+    // Keep historical references outside the factual answer. Never show them
+    // for changed or undated data, or for the separate exact-pair warning.
+    if(r.review.status==='overdue'||(r.review.ok&&holds.length)){
+      const docs=window.VersionCompassAnswers?.reviewTrail?.('advisor.'+state.goal,r.review.sources);
+      if(docs){
+        const minimums=scopedItsiReview(state.goal,r.review.sources,now);
+        r.trail={docs,holds:holds.slice(),minimums};
+      }
+    }
+    if(r.review.ok && holds.length)r.review={...r.review,ok:false,status:'source-hold',sources:[],claims:[]};
     if(!r.review.ok){
       r.status='needs_review';r.title=goal.title+' is paused';
       const {status,due}=r.review;
-      r.summary=status==='overdue'?'The recorded evidence is overdue. Advisor’s review was due by '+due+' (UTC date).'
+      r.summary=status==='pair-hold'?'Verify this exact SAIA and MCP pairing before proceeding. The three minimums alone cannot support it.'
+        :status==='source-hold'?'Evidence for this decision needs independent review. '+holds.join('. ')+'. The original brief review deadline is '+due+' (UTC date).'
+        :status==='overdue'?'The recorded evidence is overdue. Advisor’s review was due by '+due+' (UTC date).'
+        :status==='health-incomplete'?'The source health records for this decision are incomplete or have changed. A new review is needed.'
         :status==='changed'?'A required claim or source is missing or no longer matches the assessed record.'
         :'A required source check or claim assessment is undated or later than the date of this brief.';
       r.missingEvidence.push({text:'No current recommendation is available for this decision.',impact:'A pause does not mean the feature is unsupported or unavailable. Your reported environment was not evaluated.'});
-      r.actions.push({title:'Verify before acting',detail:pauseChecks[state.goal]});
+      r.actions.push({title:'Verify before acting',detail:(triage?triage+' ':'')+pauseChecks[state.goal]});
       r.actions.push({title:'Request a scoped evidence review',detail:goal.owners.join(', ')+' maintain the Advisor evidence for this decision.'});
       return r;
     }
@@ -135,6 +192,13 @@
     const fact=(text,impact)=>r.missingFacts.push({text,impact}),evidence=(text,impact,sourceIds=[])=>r.missingEvidence.push({text,impact,sourceIds}),established=(text,sourceIds)=>r.established.push({text,sourceIds}),action=(title,detail,sourceIds=[])=>r.actions.push({title,detail,sourceIds});
     const check=(field,minimum,sourceIds)=>{const outcome=floor(state[field],minimum);r.checks.push({field,label:labels[field],reported:state[field]||'Unknown',minimum,outcome,sourceIds});if(outcome==='unknown')fact('Confirm the installed '+labels[field].toLowerCase()+'.','Use its exact numeric version; an unknown or unrecognized value is not treated as meeting a minimum.');};
     if(state.goal==='itsi-versions'){
+      // Floor comparisons tolerate omitted segments. Pair-specific exceptions do not.
+      for(const field of ['saiaVersion','mcpVersion']){
+        const v=version(state[field]);
+        if(v && (v.length!==3 || v.join('.')!==state[field]))
+          fact('Confirm the exact '+labels[field]+' in major.minor.patch form.','An abbreviated, padded or extended number cannot establish the exact pairing.');
+      }
+      if(r.missingFacts.length)return r;
       established('The assessed ITSI integration documents ITSI 5.0.0+, SAIA 2.2.0+ and Splunk MCP Server 1.2.1+.',['aiSaiaAbout240']);
       check('itsiVersion','5.0.0',['aiSaiaAbout240']);check('saiaVersion','2.2.0',['aiSaiaAbout240']);check('mcpVersion','1.2.1',['aiSaiaAbout240']);
       evidence('Subagent-specific regional rollout is not established.','A listed base-assistant service region cannot establish ITSI subagent availability.',['aiSaiaAbout240','aiSaiaInstall']);
@@ -164,7 +228,7 @@
         else if(!ai.data().agentModeRegions?.includes(state.region))evidence('The reported AI service location is not in the feature’s AWS list.','Base SAIA and Model Runtime regions cannot establish Agent Mode support here.',['aiSaiaAgentMode240','aiSaiaModelRuntime240']);
         else established('The selected AWS AI service location is listed for Agent Mode. Tenant activation and model routing require separate verification.',['aiSaiaAgentMode240']);
         evidence('Model Runtime and administrator enablement still need confirmation.','Model Runtime is required. Its Data zone and Global options can route beyond the selected region and use external models. The installer’s no-third-party language and Model Runtime’s external-processing guidance apply to different scopes.',['aiSaiaAgentMode240','aiSaiaModelRuntime240','aiSaiaCloudConnected240']);
-        evidence('Exact app pairing and tenant access require verification.','An installed app and a met minimum do not establish entitlement, routing or tenant activation.',['aiSaiaAbout240','aiSaiaInstall240']);
+        evidence('Exact app pairing and tenant access require verification.','An installed app and a met minimum do not establish entitlement, routing or tenant activation.',['aiSaiaInstall240']);
       }else{
         established('Triage requires Premier and documented enablement. Autonomous Response has separate Controlled Availability, paired SOAR, frontier-model and permission requirements. Splunk documents ES 8.8 General Availability from November 4, 2026. Confirm component access and enablement separately.',['aiEsAgents88','aiEsAutonomousResponse88','aiEsRelease88']);
         if(state.edition==='unknown')fact('Confirm the ES edition.','The aggregate workflow’s Premier requirement is separate from subcomponent entitlement.');
@@ -177,10 +241,12 @@
           check('platformVersion','10.2.0',['aiEsAgents88','aiEsTriageTask88']);
           const aggregate=floor(state.esVersion,'8.6.0'),task=floor(state.esVersion,'8.7.0');
           const reportedNote=aggregate==='unknown'?'An exact reported version is needed to compare either statement.':task==='meets'?'The reported version is numerically at or above both stated minimums. That does not settle the wording or establish the full pairing.':aggregate==='below'?'The reported version is below both stated minimums. A supported change needs review; neither minimum is a recommended target.':'The reported version meets the aggregate minimum but is below the task-guide minimum. Do not choose the lower statement as sufficient.';
-          r.checks.push({field:'esVersion',label:labels.esVersion,reported:state.esVersion||'Unknown',minimum:'8.6+ aggregate / 8.7+ task guide',outcome:'conflicting',belowBoth:aggregate==='below',reportedNote,sourceIds:['aiEsAgents88','aiEsTriageTask88']});
+          r.checks.push({field:'esVersion',label:labels.esVersion,reported:state.esVersion||'Unknown',minimum:'8.6+ overview / 8.7+ task guides',outcome:'conflicting',belowBoth:aggregate==='below',taskFloor:task,reportedNote,sourceIds:['aiEsAgents88','aiEsTriageTask88','aiEsAutonomousResponse88']});
+          if(task==='below')action('Withhold this Cloud workflow','The reported ES version falls below the 8.7 task requirement. The 8.6 overview entry alone is insufficient. Review supported upgrade paths separately.',['aiEsTriageTask88','aiEsAutonomousResponse88']);
+          if(task==='meets')action('Verify the exact task before enabling it','The task version check alone establishes no access. Check Premier entitlement, enablement and SOAR pairing. Autonomous Response requires separate Controlled Availability access.',['aiEsTriageTask88','aiEsAutonomousResponse88']);
           if(!version(state.esVersion))fact('Confirm the ES version.','The documented minima still require clarification even when the installed version is known.');
         }
-        r.conflicts.push({title:'Current Cloud ES minimum differs between sources',text:'The ES 8.8 aggregate table lists Cloud ES 8.6+, while the detailed ES 8.8 Triage task guide requires ES 8.7+.',impact:'Do not select the lower value as an upgrade target. Clarify the exact workflow and supported Cloud pairing with Splunk.',scope:'Cloud workflow only',affectsDecision:state.deployment!=='enterprise',sourceIds:['aiEsAgents88','aiEsTriageTask88']});
+        r.conflicts.push({title:'Current Cloud ES minimum differs between sources',text:'The ES 8.8 aggregate table lists Cloud ES 8.6+, while the ES 8.8 Triage and Autonomous Response task guides both require ES 8.7+.',impact:'Screen against the 8.7 task requirement for both tasks. Neither minimum is an upgrade target. Require separate confirmation of access and pairing.',scope:'Cloud workflow only',affectsDecision:state.deployment!=='enterprise',sourceIds:['aiEsAgents88','aiEsTriageTask88','aiEsAutonomousResponse88']});
         r.conflicts.push({title:'Triage limits differ within ES 8.8',text:'The parent guide describes 200 analyses per tenant per day and up to 20 revisions per investigation per day. The detailed task describes the first 10 findings, approximately 200 findings per tenant per day and no rerun.',impact:'Clarify the quota unit and revision behavior before depending on either limit.',scope:'Triage behavior',affectsDecision:false,sourceIds:['aiEsSocTask88','aiEsTriageTask88']});
         r.history.push({title:'Earlier Triage wording has been corrected',text:'The November 2 scoped review found that the current note no longer explicitly assigns Triage to Essentials and names Premier in the SOC analyst description. The earlier Essentials wording is historical; exact subcomponent entitlement remains unestablished.',sourceIds:['aiEsTriageNote88','aiEsEditions']});
         evidence('Exact paired-SOAR compatibility and agent-specific regional rollout remain unestablished here.','Neither an aggregate component table nor a hosting region establishes the whole workflow.',['aiEsAgents88','aiEsSocTask88','aiEsRegions88']);
@@ -198,10 +264,14 @@
     if(state.goal==='itsi-versions'&&r.status==='no_change')r.summary='Your reported versions meet these three documented minimums. No version uplift is indicated by that comparison alone; complete pairing, availability, permissions and entitlement remain separate.';
     if(below.length)action('Plan a supported change, not just a minimum-version jump','The documented minimum identifies a prerequisite gap. Review supported transitions and exact app compatibility before choosing a target; Advisor does not recommend the minimum as your target.');
     if(!outsideScope&&state.goal==='agent-mode'&&state.compliance==='commercial'&&below.some(row=>row.field==='platformVersion')){
-      r.handoff=handoff(state,now);
+      r.handoff=makeHandoff(state,now);
       if(r.handoff)r.actions.unshift({title:'Review Enterprise upgrade options with this context',detail:'Carry the reported current version to a private note in the Release Guide. Choose the comparison and target yourself; the shared Advisor link excludes your profile.',handoff:true});
     }
     return r;
   }
-  window.VersionCompassAdvisor={registry,goals,legacy,choices,labels,defaults,definition,normalize,read,url,resolve,admission,version,floor,fields,review,evaluate,handoff,esc};
+  // Every caller must pass the same evidence, deployment and region checks.
+  function handoff(input,now=new Date().toISOString()){
+    return evaluate(input,{now}).handoff||null;
+  }
+  window.VersionCompassAdvisor={registry,goals,legacy,choices,labels,defaults,definition,normalize,read,url,resolve,locations,pauseReasons,admission,version,floor,fields,review,evaluate,handoff,esc};
 }());

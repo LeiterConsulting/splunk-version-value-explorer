@@ -16,7 +16,7 @@ const routes = [
   { product: 'observability', platform: 'enterprise', host: '9.4', from: 'Sep 2026', to: 'Oct 2026' }
 ];
 
-async function runtime({ support = true, failure = false, selection = routes[0], hash = '', appSource = null } = {}) {
+async function runtime({ support = true, failure = false, selection = routes[0], hash = '', appSource = null, evidence } = {}) {
   const elements = new Map(), events = {}, registered = new Map();
   let registrations = 0;
   function element(id) {
@@ -24,6 +24,7 @@ async function runtime({ support = true, failure = false, selection = routes[0],
     const classes = new Set();
     const el = { id, innerHTML: '', textContent: '', value: '', hidden: false, open: false, checked: false, dataset: {}, style: {}, listeners: {},
       classList: { add: x => classes.add(x), remove: x => classes.delete(x), toggle: (x, enabled) => enabled ? classes.add(x) : classes.delete(x) },
+      insertAdjacentHTML: (where, markup) => { assert.equal(where, 'beforeend'); el.innerHTML += markup; },
       addEventListener: (type, fn) => { el.listeners[type] = fn; }, querySelector: () => element(id + '-span'), querySelectorAll: () => [] };
     elements.set(id, el); return el;
   }
@@ -51,12 +52,71 @@ async function runtime({ support = true, failure = false, selection = routes[0],
   const window = { location: { search: '?' + new URLSearchParams(selection), hash, href: 'https://versioncompass.com/?' + new URLSearchParams(selection) + hash }, history: { replaceState: (_a, _b, url) => { const next=new URL(url,'https://versioncompass.com/'); window.location.search = next.search; window.location.hash=next.hash; window.location.href = next.href; } },
     addEventListener: (type, fn) => { (events[type] ||= []).push(fn); }, setTimeout: fn => fn(), print: () => {} };
   const context = vm.createContext({ window, document, navigator: {}, URL, URLSearchParams, AbortController, console: { warn: () => {} } });
+  // Load the browser's register even when the optional answer modules are absent.
+  // Explicit false simulates an outage independently.
+  if (evidence === undefined) vm.runInContext(read('dist/source-register.js'), context);
+  if (evidence) for (const file of ['source-register.js', 'answer-core.js', 'route-brief.js']) {
+    vm.runInContext(read('dist/' + file), context, { filename: file });
+  }
   for (const file of ['environment-data.js','environment.js','data.js', 'product-data.js', 'guidance-data.js', 'comparison.js', 'guidance.js', 'evidence.js', 'release-print.js', 'app.js', 'webmcp.js']) vm.runInContext(file==='app.js'&&appSource!==null?appSource:read('dist/' + file), context, { filename: file });
   await tick();
   return { window, document, elements, registered, context, badge, events, registrations: () => registrations,
     run: (name, input) => plain(registered.get('versioncompass_' + name).execute(input)),
     dispatch: async name => { for (const fn of events[name] || []) fn(); await tick(); } };
 }
+
+test('managed applications retain their historical references without prescribing a customer-run server upgrade', async () => {
+  for (const [product,from,to] of [['itsi','4.20','5.0.1'],['es','7.3','8.7']]) {
+    const selection={product,from,to,platform:'cloud',host:'10.7'};
+    const app=await runtime({selection,evidence:true});
+    const track=app.window.SPLUNK_DATA.productTracks[product];
+    const report=app.run('compare_routes',{routes:[selection]}).reports[0];
+    assert.match(report.managedActionLimit,/Confirm ownership with Splunk/);
+    assert.equal(report.readiness[0].source,track.cloudServiceSource);
+    assert(!report.readiness.some(x=>/Create and validate a full ITSI backup|Test the supported platform/.test(x.title)));
+    if(product==='itsi')assert.equal(report.readiness[1].source,track.relatedAppsSource);
+    for(const kind of ['readiness','breakingChanges','technicalChanges','features']){
+      assert(report[kind].length,kind);
+      for(const [i,row] of report[kind].entries()){
+        const scope=report.citationScopes[kind][i];
+        assert.equal(scope.index,i);
+        assert.equal(scope.clearance,false);
+        if(row.held){assert(scope.held);continue}
+        assert.equal(scope.managed,true);
+        if(row.release)assert.equal(scope.release,row.release);
+        assert.match(scope.qualification,kind==='features'?/tenant rollout/:/Confirm ownership with Splunk/);
+      }
+    }
+    const enterprise=app.run('compare_routes',{routes:[{...selection,platform:'enterprise',host:'9.4'}]}).reports[0];
+    assert(!enterprise.managedActionLimit);
+    assert(enterprise.readiness.some(x=>x.source===track.compatibilitySource));
+    assert(enterprise.citationScopes.readiness.every(x=>!x.managed));
+    if(product==='es'){
+      const step=report.readiness.find(x=>x.supportingSource?.includes('/8.7/ai-assistant'));
+      assert(step&&step.release==='8.7'&&step.source!==step.supportingSource);
+    }
+  }
+});
+
+test('ITSI managed references respect the release line and leave matrix-only gaps explicit',async()=>{
+  const app=await runtime({evidence:true}),track=app.window.SPLUNK_DATA.productTracks.itsi;
+  for(const to of track.releases.slice(1)){
+    const request={product:'itsi',platform:'cloud',host:'10.7',from:'4.15',to};
+    const result=app.run('compare_routes',{routes:[request]}).reports[0];
+    const check=result.readiness[1],reference=track.releasesData[to].source;
+    assert(!result.readiness.slice(0,2).some(x=>x.source===track.compatibilitySource));
+    if(to==='4.17'){
+      assert.equal(check.source,track.cloudServiceSource);
+      assert.match(check.detail,/lacks the release notes/);
+    }else if(to.startsWith('4.')){
+      assert.equal(check.source,reference);
+      assert(!check.supportingSource);
+    }else{
+      assert.equal(check.source,track.relatedAppsSource);
+      assert.equal(check.supportingSource,reference);
+    }
+  }
+});
 
 test('catalog and batches use current data, exact identifiers, citations, and isolated results', async () => {
   const rt = await runtime();
@@ -87,8 +147,9 @@ test('catalog and batches use current data, exact identifiers, citations, and is
   const before = plain(rt.window.VersionCompassPage.getSelection()), beforeUrl = rt.window.location.href;
   const batch = rt.run('compare_routes', { routes: routes.slice(0, 5) });
   assert.equal(batch.reports.length, 5);
-  assert.equal(batch.reports[3].compatibility.title, 'Upgrade Splunk Enterprise first');
-  assert.match(batch.reports[3].compatibility.actionUrl, /^https:\/\/versioncompass.com\//);
+  assert.equal(batch.reports[3].compatibility.title, 'Pairing absent from this row');
+  assert.equal(batch.reports[3].compatibility.actionUrl, undefined);
+  assert.equal(batch.reports[3].compatibility.matrix.host, '9.4.x');
   assert.equal(batch.reports[4].path.kind, 'product_milestones');
   assert.deepEqual(plain(rt.window.VersionCompassPage.getSelection()), before);
   assert.equal(rt.window.location.href, beforeUrl);
@@ -315,10 +376,11 @@ test('Enterprise Security 8.7 preserves the line selector while exposing the exa
 test('Enterprise Security 8.8 GA preserves feature access and exact matrix scope', async () => {
   const rt = await runtime();
   const enterprise = rt.run('compare_routes', { routes: [{ product: 'es', platform: 'enterprise', host: '10.4', from: '8.7', to: '8.8' }] }).reports[0];
-  assert.equal(enterprise.compatibility.status, 'ok');
+  assert.equal(enterprise.compatibility.status, 'warning','no scoped approval in this fixture');
+  assert.deepEqual(enterprise.compatibility.matrix.entries,['8.8']);
   for (const title of ['Investigation aggregation', 'Detection rerun', 'Quick search and advanced filtering']) assert(enterprise.features.some(item => item.title === title), title);
   assert(enterprise.breakingChanges.some(item => item.title === 'Confirm ES 8.8 feature access' && item.breaking && item.detail.includes('November 4, 2026')));
-  assert(enterprise.breakingChanges.some(item => item.title === 'Match an exact supported Splunk Enterprise host' && item.detail.includes('10.2.x and 10.4.x') && item.detail.includes('10.6.1.1 and higher')));
+  assert(enterprise.breakingChanges.some(item => item.title === 'Match an exact supported Splunk Enterprise host' && item.detail.includes('10.2.x and 10.4.x') && item.detail.includes('Enterprise 10.6.0 lists ES 8.8')));
   assert(enterprise.readiness.some(item => item.detail.includes('BLUERIDGE-26142') && item.detail.includes('ARI-619')));
   assert(enterprise.breakingChanges.some(item => item.title === 'Check the ES 8.8.0 known-issues list'));
   assert(enterprise.breakingChanges.some(item => item.detail.includes('Send SH Metadata to SECA')));
@@ -327,18 +389,32 @@ test('Enterprise Security 8.8 GA preserves feature access and exact matrix scope
   assert.match(trust.to, /private or public certificate authority/);
   const unsupported = rt.run('compare_routes', { routes: [{ product: 'es', platform: 'enterprise', host: '10.6', from: '8.7', to: '8.8' }] }).reports[0];
   assert.equal(unsupported.compatibility.status, 'warning');
-  assert.match(unsupported.compatibility.title, /No supported pairing is listed/);
-  assert(unsupported.breakingChanges.some(item => item.detail.includes('does not certify the generic 10.6 selector')));
+  assert.match(unsupported.compatibility.title, /Check the exact Enterprise 10.6 build/);
+  assert(unsupported.breakingChanges.some(item => item.detail.includes('A generic 10.6 selection cannot establish compatibility.')));
   assert.equal(rt.run('compare_routes',{routes:[{product:'es',platform:'enterprise',host:'10.6.1.1',from:'8.7',to:'8.8'}]}).ok,false);
   const cloud = rt.run('compare_routes', { routes: [{ product: 'es', platform: 'cloud', host: '10.6', from: '8.7', to: '8.8' }] }).reports[0];
   assert.equal(cloud.compatibility.status, 'warning');
   assert.match(cloud.compatibility.detail, /published but not yet the managed Cloud pairing/);
+  assert(!cloud.breakingChanges.some(x => /exact supported Splunk Enterprise|ES 8.8 migration impact/.test(x.title)));
+  assert(unsupported.breakingChanges.some(x => x.source.endsWith('/limitations') && x.detail.includes('can degrade ES 8.8')));
+  assert(!enterprise.breakingChanges.some(x => x.title.includes('ES 8.8 migration impact')));
+  assert.doesNotMatch(JSON.stringify(unsupported), /10[.]6[.]1[.]1 (and higher|row lists)/);
   for (const report of [enterprise, unsupported, cloud]) {
     const timing = report.technicalChanges.find(item => item.component === 'ES 8.8 Mission Control migration window');
     assert.match(timing.from, /Platform 10\.5 or lower/);
     assert.match(timing.to, /Platform 10\.6 or later is already installed/);
-    assert.match(timing.implication, /five additional minutes per GB/);
-    assert.match(timing.implication, /after ES 8\.8.*background/);
+    assert.equal(timing.verified, undefined);
+    assert.match(timing.to, /On a self-managed search head/);
+    if (report === cloud) {
+      assert.match(timing.implication, /does not predict a managed Cloud maintenance window/);
+      assert.match(timing.action, /retention requirements with Splunk Support/);
+      assert.doesNotMatch(JSON.stringify(timing), /five additional minutes per GB|at least 24 hours|runs in the background|reduce the mc_incidents/);
+    } else {
+      assert.match(timing.action, /reduce the mc_incidents collection size/);
+      assert.match(timing.action, /at least 24 hours before the upgrade/);
+      assert.match(timing.implication, /five additional minutes per GB/);
+      assert.match(timing.implication, /after ES 8\.8.*background/);
+    }
     assert.match(timing.from, /on-premises search-head upgrade guide/);
     assert.match(timing.action, /Splunk coordinates managed Cloud upgrades/);
   }
@@ -377,7 +453,8 @@ test('ES 8.8 to 8.9 compares investigation retention without qualifying an upgra
   assert.match(result.reports[1].compatibility.detail, /Confirm the exact managed pairing, stack availability, and rollout/);
 
   const prior = rt.run('compare_routes', { routes: [{ ...selection, host: '10.4', from: '8.7', to: '8.8' }] }).reports[0];
-  assert.equal(prior.compatibility.status, 'ok');
+  assert.equal(prior.compatibility.status, 'warning');
+  assert.deepEqual(prior.compatibility.matrix.entries,['8.8']);
   assert(!prior.technicalChanges.some(row => row.component === 'ES investigation retention'));
   for (const invalid of [{ ...selection, to: '8.9.0' }, { ...selection, host: '10.6.1.1' }]) {
     assert.equal(rt.run('compare_routes', { routes: [invalid] }).ok, false);
@@ -535,7 +612,7 @@ test('ES KV warning preserves exact 10.6.0 and 10.6.1.1 maintenance scope',async
  assert.match(r.compatibility.source,/splunk-products-version-compatibility-matrix$/);
  assert.match(r.compatibility.detail,/guide.*ITSI/);
  const p=rt.run('compare_routes',{routes:[{product:'platform',platform:'enterprise',from:'9.4',to:'10.6'}]}).reports[0];
- const kv=p.technicalChanges.find(t=>t.component==='ES cohosted KV Store boundary');assert(kv.source.endsWith('splunk-products-version-compatibility-matrix'));assert.match(kv.to,/10\.6\.0/);assert.match(kv.to,/10\.6\.1\.1/);assert.match(kv.implication,/three-segment 10\.6\.1/);
+ const kv=p.technicalChanges.find(t=>t.component==='ES cohosted KV Store boundary');assert(kv.source.endsWith('splunk-products-version-compatibility-matrix'));assert.equal(kv.verified, undefined, 'an earlier assessment cannot date a replacement claim');assert.match(kv.to,/10\.6\.0/);assert.match(kv.to,/10\.6\.1\.1/);assert.match(kv.implication,/three-segment 10\.6\.1/);
 });
 test('ITSI host pairing preserves the separate cohosted KV Store prerequisite', async () => {
   const rt = await runtime();
@@ -545,7 +622,8 @@ test('ITSI host pairing preserves the separate cohosted KV Store prerequisite', 
     assert(r.breakingChanges.some(x => x.detail.includes('postgresMigrateOnStartup=false') && x.breaking));
   }
   const older = rt.run('compare_routes', { routes: [{ product: 'itsi', platform: 'enterprise', host: '10.4', from: '4.20', to: '5.0.2' }] }).reports[0];
-  assert.equal(older.compatibility.status, 'ok');
+  assert.equal(older.compatibility.status, 'warning');
+  assert.deepEqual(older.compatibility.matrix.entries,['5.0.x']);
   const cloud = rt.run('compare_routes', { routes: [{ product: 'itsi', platform: 'cloud', host: '10.5.2605', from: '4.20', to: '5.0.2' }] }).reports[0];
   assert(!cloud.breakingChanges.some(x => x.detail.includes('postgresMigrateOnStartup')));
 });
@@ -558,11 +636,16 @@ test('ITSI 5.0.3 retains host and Cloud Service Discovery boundaries', async () 
   const enterprise102 = report('enterprise', '10.2').compatibility;
   assert.equal(enterprise102.status, 'warning');
   assert.match(enterprise102.title, /Confirm the exact ITSI 5\.0\.3 pairing/);
-  assert.match(enterprise102.detail, /currently lists platform lines 10\.4, 10\.5, 10\.6, 10\.7 and 10\.8/);
+  assert.match(enterprise102.detail, /December 23, 2026 UTC Splunkbase capture lists platform lines 10\.4, 10\.5, 10\.6, 10\.7, 10\.8 and 10\.9/);
+  assert.match(enterprise102.detail, /Independent review pending/);
+  const hostText=JSON.stringify(report('enterprise','10.6'));
+  assert.match(hostText,/10\.6\.x note specifies KV Store mode/);
+  assert.doesNotMatch(hostText,/10\.6\.0, 10\.6\.1\.0 and 10\.6\.1\.1/);
   assert.match(enterprise102.detail, /November 25 capture also listed 10\.2 and 10\.3/);
   assert.match(enterprise102.detail, /without an explicit 5\.0\.x range/);
   assert.equal(enterprise102.source, 'https://splunkbase.splunk.com/app/1841');
-  assert.equal(report('enterprise', '10.4').compatibility.status, 'ok');
+  assert.equal(report('enterprise', '10.4').compatibility.status, 'warning');
+  assert.deepEqual(report('enterprise', '10.4').compatibility.matrix.entries,['5.0.x']);
   assert.match(report('enterprise', '10.6').compatibility.detail, /postgresMigrateOnStartup=false/);
   assert.match(report('cloud', '10.6').compatibility.title, /Confirm target availability/);
   assert(!report('cloud', '10.6').breakingChanges.some(change => change.detail.includes('postgresMigrateOnStartup')));
@@ -570,7 +653,10 @@ test('ITSI 5.0.3 retains host and Cloud Service Discovery boundaries', async () 
   for (const [product, from, to] of [['itsi', '4.21', '5.0'], ['es', '8.6', '8.7']]) {
     const route = { product, platform: 'cloud', host: '10.7', from, to };
     const result = rt.run('compare_routes', { routes: [route] }).reports[0].compatibility;
-    assert.match(result.title, /Current managed pairing/);
+    // This VM has no source register. A recorded Cloud row is not clearance.
+    assert.equal(result.status,'warning');
+    assert.equal(result.title,'Pairing needs verification');
+    assert.doesNotMatch(result.detail,/service description lists|compatible premium-app service updates/);
     assert.match(result.source, /\/10\.7\/information-about-the-service\/splunk-cloud-platform-service-details$/);
   }
 });
@@ -580,7 +666,10 @@ test('ES 10.6 host pairing requires postponement without transferring it to Clou
   for (const to of ['8.4', '8.5', '8.6', '8.7']) {
     const r = rt.run('compare_routes', { routes: [{ product: 'es', platform: 'enterprise', host: '10.6', from: '8.3', to }] }).reports[0];
     assert.equal(r.compatibility.status, 'warning');
-    assert(r.breakingChanges.some(x => x.detail.includes('ES 8.7 and lower') && x.detail.includes('postgresMigrateOnStartup=false') && x.breaking));
+    const patch = { '8.4':'lists ES 8.4.1 specifically', '8.5':'lists ES 8.5.1 specifically', '8.6':'does not list ES 8.6', '8.7':'lists ES 8.7.x' };
+    assert(r.compatibility.detail.includes(patch[to]));
+    assert(r.compatibility.detail.includes('Splunk excludes 10.6.1 and 10.6.2'));
+    assert(r.breakingChanges.some(x => x.detail.includes('ES 8.7 and lower') && x.detail.includes('Stop if already migrated or uncertain') && x.breaking));
   }
   for (const route of [
     { product: 'es', platform: 'enterprise', host: '10.4', from: '8.6', to: '8.7' },
@@ -611,7 +700,7 @@ test('route guidance remains available and lifecycle disclosure restores after p
   const report = rt.run('get_current_report',{}).report;
   assert.equal(report.takeaway.highlights.length,3);
   assert.equal(report.lifecycle.length,3);
-  assert.match(rt.elements.get('route-takeaway').innerHTML,/Upgrade Splunk Enterprise first/);
+  assert.match(rt.elements.get('route-takeaway').innerHTML,/Pairing absent from this row/);
   await rt.dispatch('beforeprint');
   assert.equal(rt.elements.get('lifecycle-panel').open,true);
   await rt.dispatch('afterprint');
@@ -620,6 +709,37 @@ test('route guidance remains available and lifecycle disclosure restores after p
 
 test('publication metadata and release index match the newest dated release note', () => {
   require('node:child_process').execFileSync(process.execPath, [path.join(root, 'scripts/sync-release-metadata.cjs'), '--check']);
+});
+
+test('release print return link preserves a live section without a same-document PDF jump',async()=>{
+ for(const selection of [
+  {product:'platform',platform:'enterprise',from:'9.4',to:'10.6',theme:'cisco'},
+  {product:'observability',platform:'cloud',host:'10.6',from:'Sep 2026',to:'Oct 2026'}
+ ]){
+  const rt=await runtime({selection,hash:'#technical-title'});
+  // The comparison router loads this required script before release-print.js.
+  // Exercise both return links with the real shared URL filter.
+  vm.runInContext(read('dist/report-tools.js'),rt.context,{filename:'report-tools.js'});
+  const address=rt.window.location.href;
+  await rt.dispatch('beforeprint');
+  const report=rt.elements.get('release-report').innerHTML;
+  const raw=report.match(/<p class="report-online"><a href="([^"]+)"/)[1].replaceAll('&amp;','&');
+  const actual=new URL(raw),original=new URL(address);
+  assert.notEqual(actual.search,original.search);
+  actual.searchParams.sort();original.searchParams.sort();
+  assert.equal(actual.href,original.href);
+  assert.equal(actual.hash,'#technical-title');
+  assert.equal(rt.window.location.href,address);
+  const privateInput=await runtime({selection,hash:'#PRIVATE_FRAGMENT'});
+  vm.runInContext(read('dist/report-tools.js'),privateInput.context,{filename:'report-tools.js'});
+  const originalPrivate=privateInput.window.location.href;
+  await privateInput.dispatch('beforeprint');
+  const printed=privateInput.elements.get('release-report').innerHTML;
+  assert(!printed.includes('PRIVATE_FRAGMENT'));
+  const safe=new URL(printed.match(/<p class="report-online"><a href="([^"]+)"/)[1].replaceAll('&amp;','&'));
+  assert.equal(safe.href,originalPrivate.split('#')[0]);
+  assert.equal(privateInput.window.location.href,originalPrivate);
+ }
 });
 
 test('release print report preserves every route section and deduplicates source URLs',async()=>{
@@ -634,6 +754,9 @@ test('release print report preserves every route section and deduplicates source
   const refs=[...report.matchAll(/<li id="release-source-(\d+)">/g)];assert(refs.length>0);
   assert.equal(new Set(refs.map(x=>x[1])).size,refs.length);
   assert(!report.includes('id="takeaway-title"'));
+  for(const [,target] of report.matchAll(/href="#([^"]+)"/g)) {
+   assert.equal(report.split('id="'+target+'"').length,2,'Missing or duplicate report target '+target);
+  }
   await rt.dispatch('afterprint');
  }
  const blocked=await runtime({selection:{product:'unknown'}});await blocked.dispatch('beforeprint');assert.equal(blocked.elements.get('results').hidden,true);assert(!blocked.elements.get('release-report')?.innerHTML);
@@ -652,13 +775,20 @@ test('benefit cards omit environment status tiles across Enterprise, Cloud and m
 test('Ingest Processor experience scope agrees in UI, print and existing read-only WebMCP reports',async()=>{
  for(const experience of ['classic','victoria']){
   const selection={...routes[1],csp:'aws',region:'us-east-1',compliance:'commercial',experience};
-  const rt=await runtime({selection});
+  // Verify recorded availability independently of the current register's hold.
+  const historical=await runtime({selection,evidence:false});
+  const historicalRow=historical.run('get_current_report',{}).report.environment.records.find(r=>r.feature==='Ingest Processor');
+  assert.equal(historicalRow.availability,experience==='classic'?'unavailable':'conditional');
+  const rt=await runtime({selection,evidence:true});
   const before=rt.window.location.href;
   const current=rt.run('get_current_report',{}).report;
   const batch=rt.run('compare_routes',{routes:[{...routes[1],environment:{csp:'aws',region:'us-east-1',compliance:'commercial',experience}}]}).reports[0];
   assert.deepEqual(current.environment,batch.environment);
   const row=current.environment.records.find(r=>r.feature==='Ingest Processor');
-  assert.equal(row.experience,experience);assert.equal(row.availability,experience==='classic'?'unavailable':'conditional');
+  assert.equal(row.experience,experience);
+  assert.equal(row.recordedAvailability,historicalRow.availability);
+  assert.equal(row.availability,'not_established');
+  assert.equal(row.recommendation,'withhold');
   assert(row.citations.some(s=>s.key==='ingest'));
   assert.equal(new URL(current.reportUrl).searchParams.get('experience'),experience);
   assert.equal(rt.window.location.href,before);
@@ -722,7 +852,7 @@ test('Cloud 10.7 readiness reflects current service lines without granting stack
 });
 
 test('Cloud maintenance builds keep exact issue and security scope on their own routes', async () => {
-  const rt = await runtime();
+  const rt = await runtime({evidence:true});
   const routes = [
     { product: 'platform', platform: 'cloud', from: '10.5.2605', to: '10.6' },
     { product: 'platform', platform: 'cloud', from: '10.6', to: '10.7' }
@@ -737,7 +867,7 @@ test('Cloud maintenance builds keep exact issue and security scope on their own 
     assert.match(patch.implication, i === 0 ? /three preliminary Medium.*SPL-320209/ : /one preliminary Critical.*SPL-319573/);
     assert(!report.technicalChanges.some(item => item.component === 'Cloud ' + builds[1-i] + ' maintenance patch'));
     assert.equal(patch.verified, '2026-11-11');
-    const selected = await runtime({ selection: routes[i] });
+    const selected = await runtime({ evidence:true, selection: routes[i] });
     await selected.dispatch('DOMContentLoaded');
     const card = selected.elements.get('technical-content').innerHTML.split('<article class="technical-item">').find(html => html.includes(patch.component));
     assert.match(card, /<strong>Claim last verified:<\/strong> 2026-11-11/);
@@ -746,7 +876,7 @@ test('Cloud maintenance builds keep exact issue and security scope on their own 
 
 test('Cloud 10.4.2604.18 is a dated stack patch with no customer-managed package inference', async () => {
   const route = { product: 'platform', platform: 'cloud', from: '10.2.2510', to: '10.4.2604' };
-  const selected = await runtime({ selection: route });
+  const selected = await runtime({ evidence:true, selection: route });
   const report = selected.run('compare_routes', { routes: [route] }).reports[0];
   const patch = report.technicalChanges.find(item => item.component === 'Cloud 10.4.2604.18 maintenance patch');
   assert.equal(patch.verified, '2026-11-12');
@@ -764,7 +894,7 @@ test('Cloud 10.4.2604.18 is a dated stack patch with no customer-managed package
 
 test('Cloud 10.5.2605.16 preserves separate exact build, fix and security scopes', async () => {
   const route = { product: 'platform', platform: 'cloud', from: '10.4.2604', to: '10.5.2605' };
-  const selected = await runtime({ selection: route });
+  const selected = await runtime({ evidence:true, selection: route });
   const report = selected.run('compare_routes', { routes: [route] }).reports[0];
   const patch = report.technicalChanges.find(item => item.component === 'Cloud 10.5.2605.16 maintenance patch');
   assert.equal(patch.verified, '2026-11-12');
@@ -778,6 +908,25 @@ test('Cloud 10.5.2605.16 preserves separate exact build, fix and security scopes
   await selected.dispatch('DOMContentLoaded');
   const card = selected.elements.get('technical-content').innerHTML.split('<article class="technical-item">').find(html => html.includes(patch.component));
   assert.match(card, /<strong>Claim last verified:<\/strong> 2026-11-12/);
+});
+
+test('absent source register withholds technical dates on both surfaces', async () => {
+  for(const [from,to] of [['10.2.2510','10.4.2604'],['10.4.2604','10.5.2605'],['10.5.2605','10.6'],['10.6','10.7']]){
+    const route={product:'platform',platform:'cloud',from,to};
+    const selected=await runtime({selection:route,evidence:false});
+    const report=selected.run('compare_routes',{routes:[route]}).reports[0];
+    assert(report.technicalChanges.length);
+    for(const v of report.technicalChanges){
+      assert.equal(v.verified,undefined);
+      assert.equal(v.technicalEvidence.id,null);
+      assert.equal(v.technicalEvidence.originalDate,null);
+      assert.equal(v.technicalEvidence.clearance,false);
+    }
+    await selected.dispatch('DOMContentLoaded');
+    const cards=selected.elements.get('technical-content').innerHTML;
+    assert(!/Claim last verified:<\/strong> 20/.test(cards));
+    assert.match(cards,/Keep this step on hold/);
+  }
 });
 
 test('WebMCP retains legacy application identity and reports active or fallback dataset identity separately', async () => {
@@ -805,9 +954,10 @@ test('the published Cloud 10.8 milestone retains the managed service listing and
   assert.match(issue.to, /SPL-313801/);
   assert.match(issue.source, /10\.8.*known-and-fixed/);
   const es = rt.run('compare_routes', { routes: [{product:'es', platform:'enterprise', host:'10.6', from:'8.7', to:'8.8'}] }).reports[0];
-  const pairing = es.breakingChanges.find(item => item.title === 'Match an exact supported Splunk Enterprise host');
-  assert.match(pairing.detail, /10\.6\.1\.1 row lists 8\.8\.x/);
-  assert.match(pairing.detail, /10\.6\.1\.0 row lists selected versions through 8\.7\.x/);
+  const pairing = es.breakingChanges.find(item => item.title === 'Check the exact Enterprise 10.6 build');
+  assert.equal(es.breakingChanges.filter(item=>item.detail.includes('Splunk excludes 10.6.1 and 10.6.2')).length,1);
+  assert.match(pairing.detail, /Enterprise 10\.6\.0 lists ES 8\.8\. Splunk excludes 10\.6\.1 and 10\.6\.2/);
+  assert.match(pairing.detail, /no separate ruling for 10\.6\.1\.0 or 10\.6\.1\.1/);
 });
 
 
@@ -832,4 +982,155 @@ test('November Observability service changes preserve feature-specific access an
   assert.match(editions.detail, /Premier adds Database Monitoring.*RUM/);
   assert.match(editions.detail, /does not establish tenant enablement, realm availability, or an instrumentation upgrade/);
   assert(report.sources.includes(editions.source));
+});
+
+test('Enterprise and ES require retention clearance before incident reduction, Cloud excludes the procedure', async () => {
+  const rt=await runtime();
+  const es={product:'es', platform:'enterprise',host:'10.6',from:'8.7',to:'8.8'};
+  for (const selection of [es,{product:'platform',platform:'enterprise',from:'10.4',to:'10.6'}]) {
+    const report=rt.run('compare_routes',{routes:[selection]}).reports[0];
+    const blockers=report.breakingChanges.filter(r=>r.detail.includes('mc_incidents'));
+    assert.equal(blockers.length,1);
+    assert.match(blockers[0].detail,/self-managed 10\.6 host, confirm retention obligations first\. If reduction is unsafe, hold the upgrade\. Only if permitted, reduce the mc_incidents/);
+    assert.match(blockers[0].source,/\/limitations$/);
+  }
+  const managed=rt.run('compare_routes',{routes:[{...es,platform:'cloud'}]}).reports[0];
+  assert.doesNotMatch(JSON.stringify(managed),/reduce the mc_incidents/);
+});
+
+test('ES maintenance exclusions, migration order and managed Cloud remain separate', async () => {
+  const rt=await runtime();
+  const get=(from,to,platform='enterprise',host='10.6')=>rt.run('compare_routes',{routes:[{product:'es',platform,host,from,to}]});
+  for (const [from,to] of [['7.3','8.0'],['8.0','8.1'],['8.1','8.2'],['8.2','8.3'],['8.3','8.4'],['8.4','8.5'],['8.5','8.6'],['8.6','8.7'],['8.7','8.8']]) {
+    const r=get(from,to).reports[0];
+    assert.equal(r.compatibility.status,'warning');
+    assert.match(r.compatibility.detail,/Hold packages such as 10[.]6[.]1[.]1 and 10[.]6[.]2[.]5/);
+    assert.doesNotMatch(r.compatibility.detail,/first later product|postgresMigrateOnStartup/);
+    assert(r.readiness.some(i=>i.source.endsWith('/upgrade-to-a-cohosted-kv-store')&&i.detail.includes('does not reverse')));
+  }
+  for(const host of ['10.6.0.5','10.6.1.1','10.6.2.5'])assert.equal(get('8.7','8.8','enterprise',host).ok,false);
+  const es=get('8.7','8.8').reports[0];
+  assert(es.breakingChanges.some(i=>i.detail.includes('reduce the mc_incidents collection size')&&i.source.endsWith('/limitations')));
+  assert(es.readiness.some(i=>i.detail.includes('BLUERIDGE-26180')));
+  assert(es.breakingChanges.some(i=>i.title.includes('CLI')));
+  for(const from of ['8.6','8.7']){
+    const c=get(from,'8.8','cloud').reports[0];
+    assert(!c.breakingChanges.some(i=>/CLI|SECA|search tier|cohosted/.test(i.title)));
+    assert(!c.readiness.some(i=>i.source.includes('compatibility-matrix')));
+    const plan=c.technicalChanges.find(x=>x.component.includes('Mission Control migration window'));
+    assert.match(plan.action,/retention requirements with Splunk Support/);
+    assert.match(plan.implication,/does not predict a managed Cloud maintenance window/);
+    assert.doesNotMatch(JSON.stringify(plan),/five additional minutes per GB/);
+    assert.doesNotMatch(plan.action,/at least 24 hours|reduce the mc_incidents/);
+  }
+  assert.equal(get('8.8','8.9').reports[0].compatibility.title,'Release comparison only');
+});
+
+test('compact and partial route tools preserve Enterprise 10.6 engine and pairing checks with their exact evidence', async () => {
+  for (const selection of [
+    {product:'platform',platform:'enterprise',from:'10.4',to:'10.6'},
+    {product:'platform',platform:'enterprise',from:'9.4',to:'10.6'},
+    {product:'es',platform:'enterprise',host:'10.6',from:'8.5',to:'8.6'},
+    {product:'es',platform:'enterprise',host:'10.6',from:'8.7',to:'8.8'},
+    {product:'itsi',platform:'enterprise',host:'10.6',from:'5.0.2',to:'5.0.3'}
+  ]) {
+    const rt = await runtime({selection, evidence:true});
+    const compare = options => rt.run('compare_routes', {routes:[selection], ...options}).reports[0];
+    const full = compare({});
+    const checks = full.kvStoreSafety.checks;
+    const text = JSON.stringify(checks);
+    assert.equal(full.kvStoreSafety.clearance, false);
+    assert.match(text, /10[.]6[.]1[.]1 and 10[.]6[.]2[.]5|10[.]6[.]1[.]1 or 10[.]6[.]2[.]5/);
+    assert.match(text, /Stop if/);
+    if (selection.product !== 'itsi') {
+      assert.match(text, /excludes 10[.]6[.]1 and 10[.]6[.]2/);
+      if (selection.to !== '8.6') assert.match(text, /mc_incidents/);
+    }
+    if (selection.product !== 'es') {
+      assert.match(text, /ITSI 5[.]0[.]x and lower/);
+      assert.match(text, /postgresMigrateOnStartup=false/);
+    } else {
+      assert.doesNotMatch(text, /postgresMigrateOnStartup/);
+      if (selection.to === '8.6') assert.match(text, /does not list ES 8[.]6/);
+    }
+    if (selection.product !== 'platform') assert.match(text, /not reverse a completed migration/);
+    if (selection.from === '9.4') assert.equal(full.path.condition.id, 'kv-store-bridge');
+    const rows = [...full.technicalChanges, ...full.breakingChanges, ...full.readiness];
+    for (const item of checks) assert(rows.some(row => JSON.stringify(row) === JSON.stringify(item)));
+    for (const include of [[], ['features'], ['technicalChanges'], ['readiness'], ['breakingChanges']]) {
+      const current = rt.run('get_current_report', {include});
+      assert.equal(current.ok, true);
+      for (const report of [compare({include}), current.report]) {
+        assert.deepEqual(report.kvStoreSafety, full.kvStoreSafety);
+        assert.deepEqual(report.counts, full.counts);
+        assert.deepEqual(report.includedSections, include);
+        assert.equal(report.decision.clearance, false);
+        for (const key of ['features','technicalChanges','breakingChanges','readiness','migrationApproaches']) {
+          assert.equal(Object.hasOwn(report,key), include.includes(key));
+        }
+        for (const item of checks) {
+          for (const url of [item.source, item.supportingSource].filter(Boolean)) {
+            assert(report.sources.includes(url));
+            assert(report.sourceHealth.some(row => row.url === url && row.grantsApproval === false));
+          }
+        }
+      }
+    }
+  }
+});
+
+test('compact engine checks do not cross deployment, product or host boundaries', async () => {
+  const rt = await runtime({evidence:true});
+  const items = [
+    {product:'es',platform:'cloud',host:'10.6',from:'8.7',to:'8.8'},
+    {product:'itsi',platform:'enterprise',host:'10.4',from:'5.0.2',to:'5.0.3'},
+    {product:'platform',platform:'migration',from:'10.4',to:'10.6'},
+    {product:'platform',platform:'cloud',from:'10.5.2605',to:'10.6'},
+    {product:'observability',platform:'enterprise',host:'10.6',from:'Sep 2026',to:'Oct 2026'}
+  ];
+  const batch = rt.run('compare_routes', {routes:items,include:[]});
+  assert.equal(batch.ok, true);
+  for (const r of batch.reports) assert(!Object.hasOwn(r,'kvStoreSafety'));
+});
+
+test('the coverage note survives screen and print, without changing the reported path', async () => {
+  for (const [selection, mark] of [
+    [{product:'platform',platform:'enterprise',from:'10.4',to:'10.6'},'10.6.3 on December 23'],
+    [{product:'observability',platform:'cloud',host:'10.7',from:'Oct 2026',to:'Nov 2026'},'intelligent alerting on December 17']
+  ]) {
+    const rt=await runtime({selection});
+    assert(rt.elements.get('route-takeaway').innerHTML.includes(mark));
+    await rt.dispatch('beforeprint');
+    assert(rt.elements.get('release-report').innerHTML.includes(mark));
+    const reply=rt.run('compare_routes',{routes:[selection]}).reports[0];
+    assert(reply.takeaway.coverageUpdate.detail.includes(mark));
+    assert(reply.sources.includes(reply.takeaway.coverageUpdate.source));
+    assert(!reply.path.nodes.includes('10.9') && !reply.path.nodes.includes('Dec 2026'));
+  }
+});
+
+test('a comparison crossing ES 8.8 keeps applicable blockers without implying a later pairing', async()=>{
+  const selection={product:'es',platform:'enterprise',host:'10.6',from:'8.7',to:'8.9'};
+  const rt=await runtime({selection,evidence:true});
+  const report=(route,include)=>rt.run('compare_routes',{routes:[route],...(include?{include}:{})}).reports[0];
+  const full=report(selection);
+  const want=full.breakingChanges.filter(item=>item.release==='8.8'&&item.level==='Blocker');
+  assert(want.some(item=>item.detail.includes('excludes 10.6.1 and 10.6.2')));
+  assert(want.some(item=>item.detail.includes('one-way')));
+  for(const r of [report(selection,[]),rt.run('get_current_report',{include:[]}).report]){
+    assert.deepEqual(r.kvStoreSafety.checks.filter(item=>item.release==='8.8'),want);
+    assert.equal(r.compatibility.title,'Release comparison only');
+    assert.equal(r.kvStoreSafety.clearance,false);
+  }
+  assert(!report({...selection,from:'8.8'},[]).kvStoreSafety.checks.some(x=>x.release==='8.8'));
+  const health=rt.window.VersionCompassHealth;
+  rt.window.VersionCompassHealth={...health,decision:()=>{throw Error('unavailable')}};
+  const interrupted=report(selection,[]);
+  assert.equal(interrupted.compatibility.status,'warning');
+  assert.equal(interrupted.kvStoreSafety.clearance,false);
+  assert.deepEqual(interrupted.kvStoreSafety.checks.filter(item=>item.release==='8.8'),want);
+  rt.window.VersionCompassHealth={...health,decision:()=>['Advice withdrawn pending correction']};
+  const held=report(selection,[]).kvStoreSafety;
+  assert(held.checks.some(x=>x.title==='Pairing guidance withdrawn'));
+  assert(!held.checks.some(x=>x.release==='8.8'));
 });

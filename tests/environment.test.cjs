@@ -205,3 +205,184 @@ test('AWS Israel matches only the documented commercial Victoria new-stack row',
   assert.equal(env.assess({...selected,environment:{...environment,...override}}).records.length,0);
  }
 });
+
+test('held negative hosting evidence is historical only and exact Machine Data Lake coverage stays scoped',()=>{
+ const state=route({csp:'gcp',region:'gcp-oregon',compliance:'commercial'});
+ const feature={title:'Machine Data Lake'};
+ const original=env.featureRecords(state,feature);
+ assert.equal(original.length,1);assert.equal(original[0].id,'machine-data-lake-gcp');
+ assert.equal(original[0].availability,'unavailable');
+ for(const title of ['Machine Data Lake search','Machine Data Lake acceleration','Federated search in Machine Data Lake']){
+  assert.equal(env.featureRecords(state,{title}).length,0);
+ }
+ assert.equal(env.featureRecords({...state,product:'es'},feature).length,0);
+ const previous=window.VersionCompassHealth;
+ try{
+  window.VersionCompassHealth={decision:()=>['review']};
+  const [held]=env.featureRecords(state,feature);
+  assert.equal(held.recordedAvailability,'unavailable');assert.equal(held.availability,'not_established');
+  assert.equal(held.recommendation,'withhold');assert.match(held.availabilityLabel,/needs verification/);
+  assert.equal(env.availability(state,feature)[0].status,'not_established');
+  assert.doesNotMatch(env.annotation(state,feature),/Documented unavailable/);
+  const high=route({csp:'aws',region:'us-gov-east-1',compliance:'fr-h'});
+  assert.equal(env.assess(high).records.find(r=>r.id==='s3-high').availability,'conflicting');
+ }finally{window.VersionCompassHealth=previous;}
+ assert.equal(env.featureRecords(state,feature)[0].availability,'unavailable');
+});
+test('unresolved environment links never populate feature availability or echo raw unknown values',()=>{
+ const original='?csp=aws&region=azure-london&experience=private-marker&compliance=fr-h&compliance=fr-m';
+ const parsed=env.read(original),state={...route(parsed.value),environmentErrors:parsed.errors};
+ assert.equal(parsed.errors.length,3);
+ assert.deepEqual({...parsed.value},{csp:'aws',region:'azure-london'});
+ assert(!JSON.stringify(parsed).includes('private-marker'));
+ assert(!env.body(state).includes('private-marker'));
+ assert(env.availability(state,{title:'Machine Data Lake'}).every(v=>v.status==='not_established'&&!v.rows.length));
+});
+
+test('report copies retain each deployment and hosting verdict without interactive controls',()=>{
+ const context={window:{}};
+ vm.runInNewContext(fs.readFileSync('dist/editions-data.js','utf8'),context);
+ const editions=context.window.VersionCompassEditions;
+ let selected=0;
+ for(const environment of [{},{csp:'aws',region:'sa-east-1',compliance:'commercial'}]){
+   const state={product:'es',platform:'cloud',to:editions.release,view:'es-editions',environment,environmentErrors:[]};
+   for(const feature of editions.capabilities){
+     const live=env.annotation(state,feature);
+     const printable=env.annotation(state,feature,true);
+     const buttons=Array.from(live.matchAll(/<button[^>]*data-evidence-trigger[^>]*>([^<]*)<\/button>/g),m=>m[1]);
+     const labels=Array.from(printable.matchAll(/<strong class="availability-status">([^<]*)<\/strong>/g),m=>m[1]);
+     assert.deepEqual(labels,buttons);
+     assert.deepEqual(labels.slice(-4).map(x=>x.split(' · ')[0]),['Cloud','CMP','FR-M','FR-H']);
+     assert.equal(printable,live.replace(/<button[^>]*data-evidence-trigger[^>]*>([^<]*)<\/button>/g,'<strong class="availability-status">$1</strong>'));
+     selected+=labels.length-4;
+   }
+ }
+ assert(selected>0);
+});
+
+function pinnedEnvironment(before){
+ const w={},c=vm.createContext({window:w,URL,URLSearchParams,TextEncoder});
+ const load=name=>vm.runInContext(fs.readFileSync('dist/'+name+'.js','utf8'),c,{filename:name});
+ vm.runInContext("Date.now=()=>Date.parse('2026-12-27T00:00:00Z')",c);
+ for(const f of ['content-hash','content-revision','source-register','answer-core','environment-data'])load(f);
+ before?.(w);
+ load('environment');
+ return w;
+}
+test('the pinned reader cannot lose environment holds after startup or inherit permission from a replacement',()=>{
+ const w=pinnedEnvironment(),a=w.VersionCompassEnvironment;
+ const h=w.VersionCompassHealth,s=w.VersionCompassSources;
+ const selected=[route({csp:'aws',region:'us-gov-east-1',compliance:'fr-h'}),
+   route({csp:'aws',region:'us-gov-east-1',compliance:'fr-m'},'es'),
+   route({csp:'aws',region:'us-gov-east-1',compliance:'fr-h'},'itsi'),
+   route({csp:'aws',compliance:'commercial'})];
+ const snapshot=()=>JSON.stringify(selected.map(x=>[a.assess(x),a.body(x,true),a.body(x)]));
+ const baseline=snapshot();
+ for(const x of selected.slice(0,3)){
+   const affected=a.assess(x).records;
+   assert(affected.length>5);
+   assert(affected.every(r=>r.recommendation==='withhold'&&r.authorization!=='documented'));
+ }
+ const ordinary=a.assess(selected[3]).records;
+ assert(ordinary.some(r=>r.id==='victoria-aws'&&r.recommendation!=='withhold'));
+ assert(ordinary.some(r=>r.id==='ingest-aws'&&r.recommendation==='withhold'));
+ for(const fault of [undefined,{}, {decision:()=>null},{decision(){throw Error('unavailable')}},{decision:()=>[]}]){
+   w.VersionCompassHealth=fault;
+   assert.equal(snapshot()===baseline,true,'lost or broadened a hold');
+   w.VersionCompassHealth=h;
+   assert.equal(snapshot()===baseline,true);
+ }
+ const decision=h.decision;
+ h.decision=()=>[];
+ assert.equal(snapshot()===baseline,true);
+ h.decision=decision;
+ const entries=s.health.entries,uses=Object.entries(entries).map(([k,v])=>[v,v.usage]);
+ for(const [v]of uses)v.usage=[];
+ assert.equal(snapshot()===baseline,true);
+ for(const [v,list]of uses)v.usage=list;
+ assert.equal(snapshot()===baseline,true);
+});
+test('an incomplete URL cannot shed its hold or change another row and recovery is exact',()=>{
+ const w=pinnedEnvironment(),a=w.VersionCompassEnvironment,s=w.VersionCompassSources;
+ const state=route({csp:'aws',compliance:'commercial'});
+ const src=a.data.sources.ingest,url=src.url,entry=s.health.entries[url],usage=entry.usage;
+ const before=JSON.stringify(a.assess(state));
+ const original=s.sources,index=original.findIndex(r=>r.url===url),record=original[index];
+ assert(index>=0&&usage.some(u=>u.scope==='cloud-environment.experience'));
+ function check(){
+   const rows=a.assess(state).records;
+   const ingest=rows.find(x=>x.id==='ingest-aws');
+   assert.equal(ingest.recommendation,'withhold');
+   assert.equal(ingest.availability,'not_established');
+   assert.equal(ingest.recordedAvailability,'conditional');
+   assert.equal(rows.find(x=>x.id==='victoria-aws').recommendation,undefined);
+ }
+ check();
+ s.sources=original.filter(r=>r.url!==url);check();
+ s.sources=[...original,record];check();s.sources=original;
+ delete s.health.entries[url];check();s.health.entries[url]=entry;
+ entry.usage=usage.filter(u=>u.scope!=='cloud-environment.experience');check();
+ entry.usage=null;check();entry.usage=usage;
+ src.url=a.data.sources.service.url;check();src.url=url;
+ assert.equal(JSON.stringify(a.assess(state))===before,true);
+});
+test('the pinned reader retries incomplete initial evidence without changing the retained baseline',()=>{
+ let uses;
+ const w=pinnedEnvironment(win=>{
+   const target=win.VersionCompassEnvironmentData.sources.ingest.url;
+   uses=win.VersionCompassSources.health.entries[target].usage;
+   win.VersionCompassSources.health.entries[target].usage=[];
+ });
+ const a=w.VersionCompassEnvironment,state=route({csp:'aws',compliance:'commercial'});
+ assert(a.assess(state).records.every(r=>r.recommendation==='withhold'));
+ w.VersionCompassSources.health.entries[a.data.sources.ingest.url].usage=uses;
+ const rows=a.assess(state).records;
+ assert(rows.some(r=>r.id==='victoria-aws'&&r.recommendation!=='withhold'));
+ assert(rows.some(r=>r.id==='ingest-aws'&&r.recommendation==='withhold'));
+});
+
+test('a shared announcement does not combine offering, onboarding and AI decisions',()=>{
+ let block='';
+ const w=pinnedEnvironment(win=>{win.VersionCompassHealth.decision=(_,part)=>part===block?['review']:[]});
+ const e=w.VersionCompassEnvironment,sel={csp:'aws',region:'us-gov-east-1'};
+ const ids=compliance=>e.assess(route({...sel,...(compliance?{compliance}:{})})).records
+    .filter(r=>r.recommendation==='withhold').map(r=>r.id).sort().join();
+ assert.equal(ids('fr-h'),'');
+ block='Eligible stack onboarding';
+ assert.equal(ids('fr-h'),'edge-high-unknown,ingest-high-unknown');
+ assert.equal(ids('fr-m'),'');
+ block='High AI feature limits';
+ assert.equal(ids('fr-h'),'platform-ai-high-unknown');
+ assert.equal(ids('fr-m'),'platform-ai-high-unknown');
+ block='Moderate offering';
+ assert.equal(ids('fr-h'),'');assert(ids('fr-m').includes('platform-ai-high-unknown'));
+ assert(ids().includes('platform-ai-high-unknown'));
+ block='High offering';assert.equal(ids('fr-m'),'');
+ block='';
+ const h=w.VersionCompassSources.health.entries[e.data.sources.highAnnouncement20261019.url];
+ for(const [part,held]of [['High AI feature limits','platform-ai-high-unknown'],['Eligible stack onboarding','edge-high-unknown,ingest-high-unknown']]){
+   const uses=h.usage;h.usage=uses.filter(r=>r.label!==part);
+   assert.equal(ids('fr-h'),held);h.usage=uses;assert.equal(ids('fr-h'),'');
+ }
+ const row=e.data.records.find(r=>r.id==='edge-high-unknown'),old=row.detail;
+ row.detail+=' changed';assert.equal(ids('fr-h'),'edge-high-unknown');row.detail=old;assert.equal(ids('fr-h'),'');
+});
+test('older ES regional rows preserve their dates and recorded restrictions without a current recommendation',()=>{
+ const w=pinnedEnvironment(win=>{win.VersionCompassHealth.decision=()=>[]});
+ const e=w.VersionCompassEnvironment;
+ const affected=new Set();
+ for(const compliance of ['commercial','fr-h','fr-m']){
+   const state=route({compliance},'es'),out=e.assess(state);
+   assert(!out.productNote.includes('current 8.7'));
+   for(const row of out.records){
+     const raw=e.data.records.find(v=>v.id===row.id);
+     if(!raw.sources.includes('es')){assert.equal(row.recommendation,undefined);continue}
+     affected.add(row.id);assert.equal(row.checked,raw.checked);
+     assert.equal(row.availability,'not_established');assert.equal(row.recommendation,'withhold');
+     assert.equal(row.recordedAvailability||row.availability,raw.availability);
+     assert(row.detail.includes(raw.detail));assert.match(row.detail,/Historical ES 8\.7 evidence/);
+   }
+   for(const print of [true,false])assert.match(e.body(state,print),/Historical ES 8\.7 evidence/);
+ }
+ assert.equal(affected.size,13);
+});

@@ -102,12 +102,33 @@ for (const [dataset, data] of Object.entries(datasets)) {
       const container = parts.slice(0, -1).join('/');
       let refs = references(value, inheritedSource);
       if (isTuple && ['requirements', 'breakingChanges'].includes(parts.at(-2)) && /^https:\/\//.test(value[3] || '')) refs = [{ url: value[3] }];
-      if (isTuple && dataset === 'products' && parts.at(-2) === 'features' && /^https:\/\//.test(value[5] || '')) refs = [{ url: value[5] }];
+      if (isTuple && (dataset === 'products'||parts[0]==='productTracks') && parts.at(-2) === 'features' && /^https:\/\//.test(value[5] || '')) refs = [{ url: value[5] }];
+      // Use the very same fields as the migration comparison and forwarder
+      // engines. Preserve individual sides of a disagreement in its payload.
+      if (isTuple && parts[0]==='migration') {
+        const index={operatingBenefits:5,breakingChanges:4}[parts.at(-2)];
+        if(index!=null)refs=[{url:value[index]}];
+      }
+      if(dataset==='forwarders'&&parts[0]==='securityNotices')refs=references({src:[value.source]});
+      if(dataset==='editions'&&parts[0]==='conflicts'&&parts.length===2)
+        refs=references({src:[...new Set(value.claims.flatMap(c=>c.src))]});
       add(dataset, kind, container + '/' + title, value, nextScope, refs, value.verified || null);
     }
     for (const [childKey, child] of Object.entries(value)) if (childKey !== 'sources' && childKey !== 'edges') visit(child, [...parts, childKey], nextScope, inheritedSource);
   }
   visit(data);
+}
+// The compatibility adapter installs guidance in the platform object too.
+// Use one citation list for both ID paths, after proving the records agree.
+const canonical = new Map(records.map(r=>[r.id,r]));
+for(const [key,id] of Object.entries(identities)){
+  if(!/^platform\|[^|]+\|guidance\//.test(key)||!canonical.has(id))continue;
+  const k=key.replace(/^platform\|([^|]+)\|guidance\//,'guidance|$1|');
+  const target=canonical.get(identities[k]||identities[k.replace(/^(guidance\|[^|]+\|)([^/]+)$/,'$1/$2')]);
+  const copy=canonical.get(id);
+  if(!target||['kind','payload','scope','verification'].some(f=>JSON.stringify(target[f])!==JSON.stringify(copy[f])))
+    throw Error('Divergent guidance compatibility record '+id);
+  copy.evidence=target.evidence;
 }
 records.push(...sourceMap.values());
 records.sort((a, b) => a.id.localeCompare(b.id));
@@ -116,7 +137,7 @@ write(identityFile, identities);
 const catalog = { schemaVersion: 1, records };
 write('content/catalog.json', catalog);
 // Citation verification dates/scopes are static assets: a change requires a compatible runtime deployment.
-const engineFiles = ['source-register.js', 'daily-reviews.js', 'about.js', 'site-router.js', 'exact-releases.js', 'exact-releases-view.js', 'exact-releases-ui.js', 'exact-releases-webmcp.js', 'advisor-goals.js', 'advisor-report.js', 'advisor-handoff.js', 'advisor-admission.js', 'advisor.js', 'advisor-ui.js', 'ai-availability.js', 'ai-availability-ui.js', 'prep11.js', 'prep11-ui.js', 'comparison.js', 'forwarders.js', 'soar.js', 'environment.js', 'guidance.js', 'editions.js', 'report-tools.js', 'release-print.js', 'evidence.js', 'decision-support.js', 'perspectives.js', 'webmcp.js', 'navigation.js', 'app.js', 'soar-ui.js', 'forwarders-ui.js', 'content-client.js'].map(file => 'dist/' + file).concat(['worker/publication-core.mjs', 'worker/content-store.mjs', 'worker/index.mjs', 'worker/publisher.mjs', 'client/content-client-active.js', 'worker/public-host-routing.cjs', 'worker/export-intake-entry.mjs', 'tools/release-coordination/export-intake-route.mjs', 'tools/release-coordination/protected-export-intake.mjs', 'tools/release-coordination/publisher-run-identity.mjs', 'tools/release-coordination/qualification-artifact.mjs', 'scripts/build-worker.cjs', 'package.json', 'package-lock.json']);
+const engineFiles = ['answer-core.js', 'route-brief.js', 'source-register.js', 'daily-reviews.js', 'about.js', 'site-router.js', 'exact-releases.js', 'exact-releases-view.js', 'exact-releases-ui.js', 'exact-releases-webmcp.js', 'advisor-goals.js', 'advisor-report.js', 'advisor-handoff.js', 'advisor-admission.js', 'advisor.js', 'advisor-ui.js', 'ai-availability.js', 'ai-availability-ui.js', 'prep11.js', 'prep11-ui.js', 'comparison.js', 'forwarders.js', 'soar.js', 'environment.js', 'guidance.js', 'editions.js', 'report-tools.js', 'release-print.js', 'evidence.js', 'decision-support.js', 'perspectives.js', 'webmcp.js', 'navigation.js', 'app.js', 'soar-ui.js', 'forwarders-ui.js', 'content-client.js'].map(file => 'dist/' + file).concat(['worker/publication-core.mjs', 'worker/content-store.mjs', 'worker/index.mjs', 'worker/publisher.mjs', 'client/content-client-active.js', 'worker/public-host-routing.cjs', 'worker/export-intake-entry.mjs', 'tools/release-coordination/export-intake-route.mjs', 'tools/release-coordination/protected-export-intake.mjs', 'tools/release-coordination/publisher-run-identity.mjs', 'tools/release-coordination/qualification-artifact.mjs', 'scripts/build-worker.cjs', 'package.json', 'package-lock.json']);
 const engineRevision = 'engine-' + hash(engineFiles.map(file => [file, fs.readFileSync(file, 'utf8')])).slice(0, 20);
 const digest = hash({ schemaVersion: 1, globals, catalog });
 // A rules-only change creates a new publication while preserving dataset hashes.

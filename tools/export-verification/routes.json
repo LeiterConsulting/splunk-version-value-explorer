@@ -134,12 +134,21 @@
         "BLUERIDGE-26142",
         "ARI-619",
         "Send SH Metadata to SECA",
-        "at least 24 hours before the upgrade"
+        "at least 24 hours before the upgrade",
+        "Enterprise 10.6.0 lists ES 8.8",
+        "Splunk excludes 10.6.1 and 10.6.2",
+        "no separate ruling for 10.6.1.0 or 10.6.1.1",
+        "can degrade ES 8.8 functionality",
+        "BLUERIDGE-26180",
+        "reduce the mc_incidents collection size",
+        "No patch exception is listed"
       ],
       "urls": [
         "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/fixed-issues",
         "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/known-issues",
-        "https://help.splunk.com/en/splunk-enterprise-security-8/install/8.8/upgrading/upgrade-splunk-enterprise-security"
+        "https://help.splunk.com/en/splunk-enterprise-security-8/install/8.8/upgrading/upgrade-splunk-enterprise-security",
+        "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
+        "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/limitations"
       ]
     }
   },
@@ -150,8 +159,9 @@
       "phrases": [
         "BLUERIDGE-26142",
         "ARI-619",
-        "Send SH Metadata to SECA",
-        "at least 24 hours before the upgrade"
+        "Confirm the maintenance window, migration plan and retention requirements with Splunk Support",
+        "Splunk coordinates managed Cloud upgrades",
+        "BLUERIDGE-26180"
       ],
       "urls": [
         "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/fixed-issues",
@@ -206,7 +216,7 @@
     "query": "product=itsi&platform=enterprise&host=10.2&from=5.0.2&to=5.0.3",
     "sourceReadback": {
       "phrases": [
-        "Splunkbase currently lists platform lines 10.4, 10.5, 10.6, 10.7 and 10.8 for the ITSI 5.0.3 package.",
+        "The December 23, 2026 UTC Splunkbase capture lists platform lines 10.4, 10.5, 10.6, 10.7, 10.8 and 10.9 for ITSI 5.0.3. Independent review pending. This listing cannot establish an exact host pairing.",
         "The November 25 capture also listed 10.2 and 10.3. Splunk Help lists ITSI 5.0 for Enterprise 10.2.x without an explicit 5.0.x range. Confirm the exact app and Enterprise patches before relying on this pairing.",
         "The November 25 capture of this same package recorded the broader listing: “Splunkbase lists platform lines 10.2, 10.3, 10.4, 10.5, 10.6, 10.7 and 10.8 for the 5.0.3 package.”",
         "Splunk Help lists ITSI 5.0 on Enterprise 10.2.x without a patch range.",
@@ -243,8 +253,12 @@
     "query": "product=soar&deployment=cmp&from=6.1.0&to=8.8.0&installation=unprivileged&os=al2#technical-title",
     "sourceReadback": {
       "phrases": [
-        "SOAR cluster upgrades through 8.8 can fail when required RabbitMQ feature flags are disabled.",
-        "The SOAR 8.8 fixed-issues table lists a watchdog process that could stay alive while stalled."
+        "Cluster upgrade risk · check PSAAS-37235",
+        "The November 24 on-premises table identified a RabbitMQ feature flag prerequisite for clusters. The later check returned only a heading.",
+        "Confirm the exact build, cluster health and applicable instructions with Splunk before upgrading.",
+        "The November 24, 2026 table listed PSAAS-36070 and PSAAS-36084 for Cloud and on-premises.",
+        "The 8.8.0 heading and issue feed label disagree with the 8.7.0 introduction. The itemized rows are unavailable.",
+        "Do not treat either version as a verified fix."
       ],
       "urls": [
         "https://help.splunk.com/en/splunk-soar/soar-on-premises/release-notes/8.8.0/splunk-soar-on-premises-release-notes/known-issues-for-splunk-soar-on-premises",
@@ -363,8 +377,10 @@
     "query": "view=es-editions",
     "sourceReadback": {
       "phrases": [
-        "its current 8.8 aggregate lists Cloud and Cloud Connected CMP",
-        "the older 8.6 task remains Cloud-scoped",
+        "The current 8.8 aggregate table lists both editions on Cloud and Cloud Connected CMP",
+        "the older 8.6 task is Cloud-scoped and excludes the SecA1 chat model.",
+        "The 8.7 Premier-only enhancement remains separately scoped",
+        "The aggregate row does not certify CMP-specific setup, regional rollout, entitlement, enablement or an exact SOAR pairing.",
         "the displayed entitlement is Essentials because Splunk Cloud Services does not recognize trial entitlements",
         "one million events to baseline normal behavior"
       ],
@@ -449,7 +465,7 @@
     "query": "view=splunk-11",
     "sourceReadback": {
       "phrases": [
-        "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0.",
+        "For Cisco AI POD for Splunk 1.0, check the linked compatibility matrix before selecting component versions.",
         "AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
         "This does not establish an 11.x deployment model"
       ],
@@ -760,7 +776,8 @@
     "query": "product=forwarders&type=uf&from=10.4&to=10.6&destination=cmp&receiver=9.3",
     "sourceReadback": {
       "phrases": [
-        "Its five receiver columns begin at 9.4.x",
+        "9.3.x appears as a forwarder row in the ordinary matrix. Receiver columns start at 9.4.x.",
+        "The separate Edge Processor table has different pairings.",
         "useAck forwarding issue"
       ],
       "urls": [

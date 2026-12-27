@@ -12,7 +12,7 @@ export async function prepareReadOnlyTools(context,route){
  if(!route.id.startsWith('exact-')&&!soarReadOnlyRecord(route)&&!esMaintenanceRoute(route)&&!route.id.startsWith('forwarder-cloud-107')&&!route.id.startsWith('cloud-107-aws-israel')&&!['uf-security-notice','hf-hybrid','forwarder-windows-2012-r2','cloud','cloud-107','cloud-104-patch','cloud-105-patch','es-hybrid-moderate','itsi-fedramp-moderate'].includes(route.id))return;
  await context.addInitScript(()=>{window.__reportTools={};Object.defineProperty(document,'modelContext',{value:{registerTool(tool,options){window.__reportTools[tool.name]=tool;options.signal.addEventListener('abort',()=>delete window.__reportTools[tool.name]);}}});});
 }
-export async function verifyExact(page,route,theme){
+export async function verifyExact(page,route,theme,afterReload){
  if(!route.id.startsWith('exact-'))return;
  assert(await page.locator('#exact-title').isVisible());
  if(route.invalid){assert(await page.locator('#exact-warning').isVisible());assert(await page.locator('#exact-content').isHidden());assert.equal(await page.locator('.exact-report').count(),0);return;}
@@ -65,6 +65,6 @@ export async function verifyExact(page,route,theme){
  const agent=await page.evaluate(()=>{const a=window.VersionCompassExactReleases,d=window.SPLUNK_DATA.guidance,s=a.read(location.search,d.exactReleases).state,t=window.__reportTools.versioncompass_compare_exact_releases;return {readOnly:t.annotations.readOnlyHint,report:t.execute(a.input(s)),bad:t.execute({...a.input(s),write:true})};});
  assert.equal(agent.readOnly,true);assert.equal(agent.report.ok,true);assert.deepEqual(agent.report.report,result);assert.equal(agent.bad.ok,false);
  assert.equal(await page.locator('[data-destination="exact-releases"]').getAttribute('aria-current'),'page');
- const before=page.url();await page.reload();await page.waitForFunction(()=>typeof window.VersionCompassBuildSnapshot==='function'&&window.__reportTools?.versioncompass_compare_exact_releases);assert.equal(page.url(),before);
+ const before=page.url();await page.reload();await afterReload();await page.waitForFunction(()=>typeof window.VersionCompassBuildSnapshot==='function'&&window.__reportTools?.versioncompass_compare_exact_releases);assert.equal(page.url(),before);
  assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('theme-cisco')),theme==='cisco');
 }

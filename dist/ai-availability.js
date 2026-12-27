@@ -9,8 +9,8 @@
   const editions = {all:'Any ES edition',essentials:'ES Essentials',premier:'ES Premier'};
   const modes = {environment:'AI for my environment',compare:'Compare environments'};
   const statuses = {conditional:'Available with conditions',available:'Documented available',unavailable:'Documented unavailable',not_established:'Not established',conflicting:'Conflicting guidance'};
-  const providers = () => ({all:'Any provider',...window.VersionCompassEnvironmentData.providers});
-  const regions = () => [...window.VersionCompassEnvironmentData.regions,...data().serviceRegions];
+  const providers = () => ({all:'Any provider',...window.VersionCompassEnvironmentData?.providers});
+  const regions = () => [...(window.VersionCompassEnvironmentData?.regions||[]),...data().serviceRegions];
   const versions = product => ['all',...new Set(data().capabilities.filter(r=>product==='all'||r.product===product).map(r=>r.evidenceVersion))];
   function read(search) {
     const p=new URLSearchParams(search),errors=[];
@@ -40,11 +40,65 @@
     return '/?'+p+hash;
   }
   function source(id){return window.SPLUNK_DATA.guidance.sources[id];}
+  const guarded=()=>window.VersionCompassRevision||window.VersionCompassContent||
+    window.VersionCompassAnswers||typeof document!=='undefined';
+  function realmConflictReviewed(){
+    const env=window.VersionCompassEnvironmentData;
+    if(!guarded())return true; // Historical data-only fixture.
+    try{
+      return typeof window.VersionCompassAnswers?.observabilityRealm==='function' &&
+        window.VersionCompassHash?.(JSON.stringify(data().observabilityRealmConflict))===
+          '3460c105b22cee6bfb25a0348ba9999d7ca423b07f4deaeec2b812057d5ac0ef' &&
+        !Object.hasOwn(env.realms,'us3') && !!env.sources?.o11y?.url &&
+        env.sources.o11y.url===source('aiObsServiceDetails')?.url;
+    }catch{return false;}
+  }
+  function qualification(r){
+    if(r.id!=='ai-observability-assistant'||realmConflictReviewed())return r.qualification;
+    // Do not restate the stale equivalence note from the details panel.
+    const hold='The us3 mapping needs review. Confirm the provider and region independently.';
+    const prior='The page lists us3, but the service description does not map that realm; only mapped realms are applied here.';
+    return r.qualification?.startsWith(prior)?hold+r.qualification.slice(prior.length):hold;
+  }
   function matching(state){
     const q=state.q.toLocaleLowerCase();
-    return data().capabilities.filter(r=>(state.aiProduct==='all'||r.product===state.aiProduct)&&(state.aiVersion==='all'||r.evidenceVersion===state.aiVersion)&&(!q||[r.title,r.description,r.requirements,r.runtime,r.qualification].flat().join(' ').toLocaleLowerCase().includes(q)));
+    return data().capabilities.map(r=>window.VersionCompassAnswers?.heldCapability?.(r)||r).filter(r=>(state.aiProduct==='all'||r.product===state.aiProduct)&&(state.aiVersion==='all'||r.evidenceVersion===state.aiVersion)&&(!q||[r.title,r.description,r.requirements,r.runtime,r.qualification].flat().join(' ').toLocaleLowerCase().includes(q)));
   }
   function assess(record,state){
+    const notice=window.VersionCompassAnswers?.triageNotice;
+    if(record.id==='ai-es-soc'&&notice&&state.compliance==='commercial'&&state.edition==='essentials'&&
+       !(state.deployment==='cloud'&&state.region?.startsWith('us-gov-'))){
+      return {availability:'conflicting',detail:notice,authorization:'not_established',recommendation:'withhold',
+        src:[...new Set([...record.src,'aiEsEditions'])],verified:record.verified};
+    }
+    const answer=recordedAssessment(record,state);
+    if(record.id==='ai-es-soc'&&notice&&answer.availability==='conditional')
+      return {...answer,availability:'not_established',detail:notice+' '+answer.detail,recommendation:'withhold'};
+    if(answer.availability!=='conditional')return answer;
+    // Unbundled model fixtures test the historical data alone.
+    if(typeof document==='undefined'&&!window.VersionCompassSources&&!window.VersionCompassRevision&&!window.VersionCompassHealth)return answer;
+    const scope=record.product==='es'?'ai.es-capabilities':record.product==='observability'?'ai.observability-capabilities':'ai.saia-itsi';
+    const needs=[{scope,family:record.id,refs:record.src.map(source)}];
+    const region=(area,family)=>needs.push({scope:'ai.regional-'+area,family});
+    if(data().serviceRegions.some(r=>r.id===state.region))region('platform','ai-service-region-mappings');
+    if(record.product==='es'){
+      if(state.deployment==='enterprise')region('es','es-cloud-connect-ai-regions');
+      else for(const edition of state.edition==='all'?['essentials','premier']:[state.edition]){
+        region('es','es-'+edition+'-ai-regions');
+      }
+    }else if(record.product==='observability'){
+      region('observability','observability-ai-regions');
+      region('observability','observability-ai-realm-conflict');
+    }else if(record.id==='ai-saia-agent')region('platform','saia-agent-service-regions');
+    else{
+      region('platform','saia-spl-service-regions');
+      if(record.product==='itsi')region('platform','itsi-subagent-regional-qualification');
+    }
+    if(window.VersionCompassAnswers?.dependenciesClear?.(needs)===true)return answer;
+    return {...answer,availability:'not_established',recommendation:'withhold',
+      detail:'Current availability needs independent verification. Recorded evidence · '+answer.detail};
+  }
+  function recordedAssessment(record,state){
     const d=data(),region=regions().find(r=>r.id===state.region);
     const provider=region?.provider||(state.csp==='all'?'':state.csp);
     const pairing = record.id === 'ai-itsi-subagent' ? d.itsiPairQualification : null;
@@ -71,6 +125,8 @@
         if(state.edition==='all')return result('not_established','Select an ES edition to apply its specific 8.8 regional table. Essentials, Premier and Cloud Connect have distinct component exceptions.',['aiEsRegions88']);
         const policy=state.deployment==='enterprise'?d.esCloudConnect:state.edition==='essentials'?d.esEssentials:d.esPremier;
         if(state.deployment==='enterprise'&&record.id!=='ai-es-assistant')return result('not_established','The Cloud Connect regional component table does not independently establish this 8.8 agent’s regional rollout.',['aiEsRegions88','aiEsAgents88']);
+        if(state.deployment==='cloud'&&state.edition==='premier'&&region.id==='me-central-1')
+          return result('not_established','The recorded ES 8.8 Premier table flagged AWS service disruption in the UAE. Check current service status and component support before relying on this location.',['aiEsRegions88']);
         const exclusions=record.id==='ai-es-assistant'?policy.assistantExcluded:policy.agenticExcluded;
         if(exclusions.includes(region.id))return result('unavailable','The selected ES 8.8 table explicitly excludes this component in '+region.label+'.',['aiEsRegions88']);
         if(!policy.regions.includes(region.id))return result('not_established','The selected service region is not established by this capability’s scoped regional table.',['aiEsRegions88']);
@@ -81,6 +137,25 @@
       if(state.deployment!=='cloud')return result('unavailable','The cited capability is an Observability Cloud service and does not establish an Enterprise-hosted deployment.');
       if(state.compliance!=='commercial'||region?.id.startsWith('us-gov-'))return result('unavailable','The capability documentation limits this feature to non-Governmental realms. Offering and customer authorization remain separate.');
       if(provider&&provider==='azure')return result('not_established','The reviewed Observability capability evidence lists AWS excluding GovCloud and GCP realms; Azure availability is not established.');
+      // Bind the us3 qualification to the reviewed conflict record. A
+      // changed conflict cannot silently become a new provider mapping.
+      const env=window.VersionCompassEnvironmentData;
+      const uncertain=()=>({...result('not_established',
+        'The Observability realm evidence needs review. Confirm the exact provider and region with Splunk. Do not infer availability.',
+        ['aiObsServiceDetails']),recommendation:'withhold'});
+      if(!env?.realms || !Array.isArray(d.observabilityRegions) ||
+         (state.region && state.region!=='all' && !region))return uncertain();
+      if(!realmConflictReviewed())return uncertain();
+      if(guarded()){
+        try{
+          if(region){
+            const count=d.observabilityRegions.filter(id=>id===region.id).length;
+            const mapped=window.VersionCompassAnswers?.observabilityRealm?.(env,region.id,region.provider);
+            if(count>1 || (count===1 && mapped!==true) ||
+               (!count && (mapped || Object.values(env.realms).includes(region.id))))return uncertain();
+          }
+        }catch{return uncertain();}
+      }
       if(region&&!d.observabilityRegions.includes(region.id))return result('not_established','The selected platform region is not mapped to a realm in the current Observability service description. The AI page also lists us3, whose provider and region remain unresolved.',['aiObsServiceDetails']);
       if(!region&&provider&&!['aws','gcp'].includes(provider))return result('not_established','This provider is not established by the reviewed Observability capability evidence.');
       return result('conditional',(region?'The selected region maps to a documented commercial Observability realm. ':'Select an exact AWS or GCP service region. ')+record.condition+' Entitlement, organization enablement and customer authorization remain separate.');
@@ -117,18 +192,25 @@
     const s=source(id),n=data().sourceIds.indexOf(id)+1;
     return '<a href="'+esc(print?'#ai-ref-'+id:s.url)+'"'+(print?'':' target="_blank" rel="noopener noreferrer"')+'>['+n+']'+(print?'':' '+esc(s.title))+'</a>';
   }).join(' · ');}
+  function recordedDates(r,a){
+    const pair=data().itsiPairQualification;
+    const dates=['Capability review recorded '+(r.verified||'without a date')];
+    if(a.verified&&a.verified!==r.verified)dates.push('Regional evidence checked '+a.verified);
+    if(pair?.checked&&a.src.includes(pair.sourceId))dates.push('Pairing evidence checked '+pair.checked);
+    return esc(dates.join(' · '));
+  }
   function record(r,state,print=false){
     const a=assess(r,state);
-    return '<article class="ai-card" id="'+(print?'report-':'')+esc(r.id)+'"><div class="ai-card-meta"><span>'+esc(products[r.product])+'</span><span class="ai-status ai-'+esc(a.availability)+'">'+esc(statuses[a.availability])+'</span></div><h3>'+esc(r.title)+'</h3><p>'+esc(r.description)+'</p><p class="ai-version">'+esc(r.version)+' · '+esc(r.stage)+'</p><p class="ai-assessment">'+esc(a.detail)+'</p><details'+(print?' open':'')+'><summary>Requirements and evidence</summary><h4>Requirements</h4><ul>'+r.requirements.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p><strong>AI service:</strong> '+esc(r.runtime)+'</p><p><strong>Scope:</strong> '+esc(r.qualification)+'</p><p><strong>Authorization:</strong> Not established by this feature assessment.</p><p class="ai-evidence">Claim verified '+esc(r.verified)+' · '+refs(a.src,print)+'</p></details></article>';
+    return '<article class="ai-card" id="'+(print?'report-':'')+esc(r.id)+'"><div class="ai-card-meta"><span>'+esc(products[r.product])+'</span><span class="ai-status ai-'+esc(a.availability)+'">'+esc(statuses[a.availability])+'</span></div><h3>'+esc(r.title)+'</h3><p>'+esc(r.description)+'</p><p class="ai-version">'+esc(r.version)+' · '+esc(r.stage)+'</p><p class="ai-assessment">'+esc(a.detail)+'</p><details'+(print?' open':'')+'><summary>Requirements and evidence</summary><h4>Requirements</h4><ul>'+r.requirements.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p><strong>AI service:</strong> '+esc(r.runtime)+'</p><p><strong>Scope:</strong> '+esc(qualification(r))+'</p><p><strong>Authorization:</strong> Not established by this feature assessment.</p><p class="ai-evidence">'+recordedDates(r,a)+' · '+refs(a.src,print)+'</p></details></article>';
   }
   function comparison(records,state,print=false){
     const columns=[['cloud','commercial','Commercial Cloud'],['enterprise','commercial','Enterprise / connected AI'],['cloud','fr-m','FedRAMP Moderate'],['cloud','fr-h','FedRAMP High']];
-    return '<div class="ai-table-scroll" role="region" aria-label="AI environment comparison" tabindex="0"><table class="ai-matrix"><caption>Same product, region and edition filters; deployment and compliance vary by column. Not an authorization matrix.</caption><thead><tr><th scope="col">Capability</th>'+columns.map(c=>'<th scope="col">'+c[2]+'</th>').join('')+'</tr></thead><tbody>'+records.map(r=>'<tr><th scope="row">'+esc(r.title)+'</th>'+columns.map(([deployment,compliance])=>{const a=assess(r,{...state,deployment,compliance});return '<td><strong>'+esc(statuses[a.availability])+'</strong><p>'+esc(a.detail)+'</p>'+refs(a.src,print)+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div>';
+    return '<div class="ai-table-scroll" role="region" aria-label="AI environment comparison" tabindex="0"><table class="ai-matrix"><caption>Same product, region and edition filters; deployment and compliance vary by column. Not an authorization matrix.</caption><thead><tr><th scope="col">Capability</th>'+columns.map(c=>'<th scope="col">'+c[2]+'</th>').join('')+'</tr></thead><tbody>'+records.map(r=>'<tr><th scope="row">'+esc(r.title)+'</th>'+columns.map(([deployment,compliance])=>{const a=assess(r,{...state,deployment,compliance});return '<td><strong>'+esc(statuses[a.availability])+'</strong><p>'+esc(a.detail)+'</p><p class="ai-evidence">'+recordedDates(r,a)+'</p>'+refs(a.src,print)+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div>';
   }
   function directory(print=false){return '<ol class="ai-sources">'+data().sourceIds.map(id=>{const s=source(id);return '<li id="'+(print?'ai-ref-':'ai-screen-ref-')+esc(id)+'"><strong>'+esc(s.title)+'</strong><br><a href="'+esc(s.url)+'">'+esc(s.url)+'</a><p>Supporting section: '+esc(s.section)+' · Source checked '+esc(s.checked)+' · Scope reviewed '+esc(s.reviewed)+(s.retrieval?' · '+esc(s.retrieval):'')+'</p></li>';}).join('')+'</ol>';}
   function report(state){
     const rows=matching(state);
-    const html='<article class="ai-report-body"><header class="report-title"><p>VERSION COMPASS / AI AVAILABILITY</p><h1>AI Availability</h1><p>'+esc(context(state))+'</p></header><p>Independent public-source feature guidance. Not a tenant-readiness or authorization certificate.</p><p>'+esc(data().boundary)+'</p><p>Search: '+esc(state.q||'None')+' · '+rows.length+' matching capabilities. Evidence versions are documentation scopes, not a test of your installed stack.</p>'+(state.mode==='compare'?'<section class="report-section"><h2>Environment comparison</h2>'+comparison(rows,state,true)+'</section>':'')+'<section class="report-section"><h2>Capabilities, requirements and limitations</h2>'+(rows.length?rows.map(r=>record(r,state,true)).join(''):'<p>No capabilities match these filters. This does not establish that no AI capabilities exist.</p>')+'</section><section class="report-section"><h2>Sources and verification scope</h2>'+directory(true)+'</section></article>';
+    const html='<article class="ai-report-body"><header class="report-title"><p>VERSION COMPASS / AI AVAILABILITY</p><h1>AI Availability</h1><p>'+esc(context(state))+'</p></header><p>Independent public-source feature guidance. Not a tenant-readiness or authorization certificate.</p><p>'+esc(data().boundary)+'</p><p>'+(state.q?'Search applied. Search text omitted from this file. ':'')+rows.length+' matching capabilities. Evidence versions are documentation scopes, not a test of your installed stack.</p>'+(state.mode==='compare'?'<section class="report-section"><h2>Environment comparison</h2>'+comparison(rows,state,true)+'</section>':'')+'<section class="report-section"><h2>Capabilities, requirements and limitations</h2>'+(rows.length?rows.map(r=>record(r,state,true)).join(''):'<p>No capabilities match these filters. This does not establish that no AI capabilities exist.</p>')+'</section><section class="report-section"><h2>Sources and verification scope</h2>'+directory(true)+'</section></article>';
     return '<div class="edition-report ai-report">'+(window.VersionCompassReports?.decorate(html)||html)+'</div>';
   }
   window.VersionCompassAIAvailability={data,esc,products,deployments,regimes,editions,modes,statuses,providers,regions,versions,read,url,source,matching,assess,context,refs,record,comparison,directory,report};

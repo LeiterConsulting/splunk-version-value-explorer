@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const {createHash} = require('node:crypto');
+const history = require('./editorial-history.cjs');
 const native = require('./native-issue-feed.cjs');
 const {validateReader, readerChecks, coversRoute, dayOf} = require('./reader-review.cjs');
 const {ownerReaderTimes} = require('./owner-reader-evidence.cjs');
@@ -246,6 +247,11 @@ function editorialReplay(run, audit) {
 }
 
 function validateProspectiveEditorialReview(run, registry, audits, root = process.cwd()) {
+  return validateEditorial(run,registry,audits,root);
+}
+// The public recorder always validates current bytes. Only the fixed, immutable
+// historical inventory may use its original dataset and reader routes.
+function validateEditorial(run,registry,audits,root,retained) {
   validateRegistry(registry, root);
   const scoped = registry.capabilities.filter(cap => cap.sources.some(source => source.exactReview));
   const [cap] = scoped;
@@ -269,7 +275,7 @@ function validateProspectiveEditorialReview(run, registry, audits, root = proces
   const file = 'content/datasets/' + family.dataset + '.json';
   assert(/^[a-f0-9]{40}$/.test(approval.engineeringBase || '') &&
     execFileSync('git',['merge-base',approval.engineeringBase,'HEAD'],{cwd:root,encoding:'utf8'}).trim() === approval.engineeringBase &&
-    execFileSync('git',['show',approval.engineeringBase + ':' + file],{cwd:root}).equals(fs.readFileSync(path.join(root,file))),
+    execFileSync('git',['show',approval.engineeringBase + ':' + file],{cwd:root}).equals(retained ? retained.approved : fs.readFileSync(path.join(root,file))),
   'Editorial approval must bind the exact engineering dataset');
   const checks = audit.sourceChecks?.[cap.id];
   assert(Array.isArray(checks) && checks.length === sources.length && sources.every(source => {
@@ -285,7 +291,7 @@ function validateProspectiveEditorialReview(run, registry, audits, root = proces
         Date.parse(run.recordedAt) - Date.parse(attempt.completedAt) <= cap.freshness.sourceCheckDays * 86400000);
   }), 'Prospective review requires fresh evidence from every exact source without redirects');
   validateReader(row,cap,{...run,execution:{startedAt:run.execution.workStartedAt}},
-    read(root,'tools/export-verification/routes.json'),Date.parse(run.recordedAt));
+    retained ? retained.routes : read(root,'tools/export-verification/routes.json'),Date.parse(run.recordedAt));
   assert(sources.every(source => readerChecks(row).some(proof => proof.sourceId === source.id)),
     'Prospective review requires reader proof for every exact source');
 }
@@ -339,6 +345,7 @@ function check(root = process.cwd()) {
   const parents = git(['rev-list', '--parents', '-n', '1', 'HEAD'])[0].split(/\s+/).slice(1);
   for (const revision of ['HEAD', ...parents]) for (const file of git(['ls-tree', '-r', '--name-only', revision, 'docs/audits']).filter(f => f.endsWith('-coverage.json'))) assert(fs.existsSync(path.join(root, file)), 'Do not delete coverage history: ' + file);
   const candidates = new Set([...git(['ls-files', 'docs/audits/*-coverage.json']), ...git(['ls-files', '--others', '--exclude-standard', 'docs/audits/*-coverage.json'])]);
+  const archives = history.inventory(root,candidates,registry.registryVersion);
   const entries = [...candidates].map(file => [file,read(root,file)]);
   const retained = new Map(entries.map(([,run]) => [run.runId,run]));
   for (const revision of ['HEAD', ...parents]) {
@@ -371,7 +378,13 @@ function check(root = process.cwd()) {
         assert(audit.automationCoverage?.runFile === file, 'Prospective editorial audit does not bind its coverage receipt');
         return audit;
       });
-      validateProspectiveEditorialReview(run, contract, audits, root);
+      const archived = archives.find(record => record.summary.file === file);
+      if (archived) {
+        assert(JSON.stringify(archived.run) === JSON.stringify(run) &&
+          JSON.stringify(archived.audit) === JSON.stringify(audits[0]) &&
+          JSON.stringify(archived.registry) === JSON.stringify(contract), 'Retained assessment changed during validation');
+        validateEditorial(run, contract, audits, root, archived);
+      } else validateProspectiveEditorialReview(run, contract, audits, root);
     }
     return { file, ...result, boundAttempt, ownerReaderTimes:boundAttempt ? ownerReaderTimes(root,run,registry,readerArtifacts) : {} };
   });
@@ -417,6 +430,9 @@ function check(root = process.cwd()) {
     const run = read(root, binding.runFile);
     assert((run.kind === 'saved-task-execution' || editorialReplay(run, audit)) && run.watchId === native.watchFor(file) && run.auditBindings?.some(b => b.file === file && b.reviewDigest === native.reviewDigest(audit)), 'Watch coverage is not bound to the actual review: ' + file);
   }
-  return { registryVersion: registry.registryVersion, activation: registry.activation, runs: results };
+  const editorial = archives.length ? history.reviewStatus(root) : {pending:[],assessment:null};
+  return { registryVersion: registry.registryVersion, activation: registry.activation, runs: results,
+    retainedAssessments:archives.map(a => a.summary), independentReviewPending:editorial.pending,
+    qualifiedEditorialReview:editorial.assessment };
 }
 module.exports = { receiptPaths, preserveReceiptIdentity, bindSchedulerAttempt, editorialReplay, statuses, clocks, pointer, mappedSource, reviewDigest, resolveRegistry, registryForDay, validateRegistry, validateRun, validateAmendments, validateBoundExecution, validateProspectiveEditorialReview, validateTaskOwner, check };

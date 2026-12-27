@@ -56,17 +56,26 @@ test('task-level prerequisites and pricing uncertainty remain explicit without c
  assert(!cap('soar').desc.includes('offered with user-seat pricing'));
  assert(data.capabilities.some(c=>c.name==='Exposure Analytics'&&c.desc.includes('Entity posture')));
 });
-function runtime(search='?preview=es-editions'){
+function runtime(search='?preview=es-editions',beforeRender){
  const elements=new Map(),events={},details=[],rows=new Map(data.capabilities.map(c=>[c.id,{hidden:false}]));let copied='';let html='';
  const element=id=>{if(!elements.has(id))elements.set(id,{value:'',hidden:false,textContent:'',innerHTML:'',listeners:{},querySelector(){return null;},addEventListener(event,fn){this.listeners[event]=fn;}});return elements.get(id);};
  const main={set innerHTML(value){html=value;for(let i=0;i<(value.match(/<details/g)||[]).length;i++)details.push({open:false});}};
  const document={title:'',querySelector(selector){if(selector==='main')return main;if(selector.startsWith('[data-id='))return rows.get(selector.match(/"([^"]+)"/)[1]);return element(selector);},getElementById:element,querySelectorAll(selector){if(selector==='[data-site-link]')return [];assert.equal(selector,'main details');return details;}};
  const location={search,pathname:'/'};const history={replaceState(_a,_b,url){location.search=url.slice(1);}};
  const window={VersionCompassTheme:{href(value){if(new URLSearchParams(search).get('theme')!=='cisco')return value;const u=new URL(value,'https://versioncompass.com/');u.searchParams.set('theme','cisco');return u.pathname+u.search+u.hash;}},VersionCompassEditions:data,addEventListener(name,fn){events[name]=fn;},print(){events.beforeprint();}};
- for(const f of ['environment-data.js','environment.js'])vm.runInNewContext(read('dist/'+f),{window,document,URL,URLSearchParams});
+ for(const f of ['source-register.js','environment-data.js','environment.js'])vm.runInNewContext(read('dist/'+f),{window,document,URL,URLSearchParams});
+ beforeRender?.(window);
  vm.runInNewContext(read('dist/editions.js'),{document,location,history,window,URL,URLSearchParams,navigator:{clipboard:{async writeText(value){copied=value;}}}});
  return {elements,details,events,rows,location,html,snapshot(){return window.VersionCompassBuildSnapshot();},get copied(){return copied;}};
 }
+test('recorded Editions questions survive missing or throwing health renderers',()=>{
+ for(const outage of [undefined,{questions(){throw Error('unavailable')}}]){
+  const r=runtime('?view=es-editions&filter=review',w=>{w.VersionCompassHealth=outage});
+  assert.match(r.html,/href="#conflict-triage-edition-88"/);
+  assert.match(r.snapshot(),/href="#report-conflict-triage-edition-88"/);
+  assert.equal(r.rows.get('triage-agent').hidden,false);
+ }
+});
 test('ambiguous or unsupported edition history links keep original input and block every report export',()=>{
  for(const search of ['?view=es-editions&release=8.8&release=8.7','?preview=es-editions&release=unknown','?view=es-editions&release=','?view=es-editions&filter=review&filter=changed','?view=es-editions&from=8.6&to=8.8','?view=es-editions&view=es-editions']){
  const r=runtime(search);assert.equal(r.location.search,search);assert.equal(r.elements.get('edition-copy').disabled,true);assert.equal(r.elements.get('edition-print').disabled,true);assert.throws(()=>r.snapshot(),/selection/i);assert(!r.html.includes('report-matrix'));assert(r.html.includes('Original link'));assert(r.html.includes('id="edition-title"'));assert(r.html.includes('Choose the intended history release'));
@@ -74,7 +83,7 @@ test('ambiguous or unsupported edition history links keep original input and blo
 });
 test('search, filters, history URLs, copy links and print restoration work without leaking preview tools',async()=>{
  const r=runtime();assert.equal(r.elements.get('edition-count').textContent,'21 of 21 capabilities');assert(r.details.every(x=>!x.open));
- const filter=r.elements.get('edition-filter');filter.value='review';filter.listeners.change();assert.equal([...r.rows.values()].filter(x=>!x.hidden).length,0);filter.value='all';filter.listeners.change();
+ const filter=r.elements.get('edition-filter');filter.value='review';filter.listeners.change();assert.deepEqual([...r.rows].filter(([,x])=>!x.hidden).map(([id])=>id),['tim','triage-agent','guided-response','malware-reversing','connector-builder','ai-soc-analyst']);filter.value='all';filter.listeners.change();
  const q=r.elements.get('edition-search');q.value='Guided';q.listeners.input();assert.equal([...r.rows.values()].filter(x=>!x.hidden).length,1);
  q.value='zzzzz';q.listeners.input();assert.equal(r.elements.get('edition-empty').hidden,false);
  q.value='';q.listeners.input();filter.value='review';filter.listeners.change();const release=r.elements.get('edition-history');release.value='8.4';release.listeners.change();assert(r.elements.get('edition-timeline').innerHTML.includes('Cisco Talos'));
@@ -256,5 +265,59 @@ test('Guided Response keeps current CMP scope distinct from the historical Cloud
   const r=runtime('?view=es-editions&release=8.8'+theme);
   assert(r.html.includes(guided.desc));assert(r.snapshot().includes(guided.desc));
   assert(r.snapshot().includes(data.conflicts.find(c=>c.id==='guided-response').meaning));
+ }
+});
+
+test('editing an unrelated environment field cannot clear an ambiguous experience or provider',async()=>{
+ for(const [key,values,choice]of [['experience',['classic','victoria'],'victoria'],['csp',['aws','gcp'],'gcp']]){
+  const raw='?view=es-editions&release=8.7&compliance=fr-h&'+values.map(v=>key+'='+v).join('&');
+  const r=runtime(raw);
+  const edit=(k,v)=>{const el=r.elements.get('env-'+k);el.value=v;el.listeners.change();};
+  edit('compliance','fr-m');
+  assert.equal(r.location.search,raw);
+  assert.equal(r.elements.get('env-'+key).value,'unresolved');
+  assert.equal(r.elements.get('edition-print').disabled,true);
+  assert.equal(r.elements.get('edition-copy').disabled,true);
+  assert.throws(()=>r.snapshot(),/environment/);
+  await r.elements.get('edition-copy').listeners.click();assert.equal(r.copied,'');
+  edit(key,choice);
+  const query=new URLSearchParams(r.location.search);
+  assert.equal(query.get('compliance'),'fr-m');assert.deepEqual(query.getAll(key),[choice]);
+  assert.equal(r.elements.get('edition-print').disabled,false);
+  assert.equal(r.elements.get('edition-copy').disabled,false);
+ }
+});
+test('conflicting hosting selections survive unrelated or incompatible edits until resolved',()=>{
+ const r=runtime('?view=es-editions&csp=azure&region=us-east-1');
+ const edit=(k,v)=>{const el=r.elements.get('env-'+k);el.value=v;el.listeners.change();};
+ edit('compliance','commercial');
+ assert.equal(r.elements.get('env-csp').value,'azure');assert.equal(r.elements.get('env-region').value,'us-east-1');
+ assert.throws(()=>r.snapshot(),/environment/);
+ edit('csp','gcp');assert.throws(()=>r.snapshot(),/environment/);
+ edit('csp','aws');
+ const query=new URLSearchParams(r.location.search);
+ assert.equal(query.get('region'),'us-east-1');assert.equal(query.get('csp'),'aws');assert.equal(query.get('compliance'),'commercial');
+ assert.equal(r.elements.get('edition-print').disabled,false);
+});
+test('unsupported fields remain blocked independently until a selection or explicit clear',()=>{
+ const r=runtime('?view=es-editions&csp=unknown-host&compliance=&experience=classic');
+ const provider=r.elements.get('env-csp');provider.value='aws';provider.listeners.change();
+ assert.throws(()=>r.snapshot(),/environment/);
+ assert.equal(r.elements.get('env-compliance').value,'unresolved');
+ assert.equal(r.elements.get('env-experience').value,'classic');
+ r.elements.get('env-clear').listeners.click();
+ assert.equal(r.elements.get('edition-print').disabled,false);assert.equal(r.elements.get('env-experience').value,'');
+ assert(!r.location.search.includes('unknown-host'));
+});
+test('both repeated product orders require edition recovery and all environment fields survive',()=>{
+ for(const products of ['es&product=itsi','itsi&product=es','es&product=es']){
+  const raw='?view=es-editions&product='+products+'&region=us-east-1&csp=aws&experience=classic&experience=victoria&compliance=fr-h';
+  const r=runtime(raw);
+  assert.throws(()=>r.snapshot(),/selection/);
+  const chooser=r.elements.get('edition-recover-history');chooser.value='8.7';chooser.listeners.change();
+  r.elements.get('edition-recover-open').listeners.click();
+  const after=new URLSearchParams(r.location.href.split('?')[1]);
+  for(const k of ['region','csp','experience','compliance'])assert.deepEqual(after.getAll(k),new URLSearchParams(raw).getAll(k));
+  assert.equal(after.has('product'),false);
  }
 });

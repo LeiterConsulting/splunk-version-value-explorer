@@ -37,6 +37,8 @@ function assess(input, policy = JSON.parse(fs.readFileSync('content/soak-policy.
 }
 if (require.main === module) {
   const file = process.argv[2]; if (!file) throw Error('Usage: node scripts/check-soak.cjs SOAK_RESULT.json');
+  // A historical evidence pass cannot qualify a changed reader surface.
+  require('./lib/editorial-history.cjs').requireIndependentReview();
   const flag = process.argv.indexOf('--exports');
   const verifiedExports = flag < 0 ? null : require('./export-evidence.cjs').verify(process.argv[flag + 1]);
   const result = assess(JSON.parse(fs.readFileSync(file, 'utf8')), undefined, verifiedExports); console.log(JSON.stringify(result, null, 2));

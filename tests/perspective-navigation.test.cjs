@@ -66,3 +66,32 @@ test('perspective preservation keeps comparison intent and never repairs invalid
   for(const view of ['ai-availability','advisor'])assert.equal(r.click('/?view='+view).searchParams.has('perspective'),false);
   assert.equal(r.click('https://help.splunk.com/?view=splunk-11').href,'https://help.splunk.com/?view=splunk-11');
 });
+
+test('Explore and clipboard preserve Exact Releases and other strict destination inputs across themes',()=>{
+  const exact=require('../dist/exact-releases.js'),g=require('../content/datasets/guidance.json').exactReleases;
+  for(const theme of ['','cisco']){
+    const r=runtime(theme);
+    for(const id of ['exact-releases','ai-availability','advisor','about','splunk-11']){
+      const href=navigation.href(navigation.destinations.find(item=>item.id===id),new URL(r.location.href));
+      const target=new URL(href,r.location.href);
+      assert.equal(r.click(href).href,target.href);
+      assert.equal(r.copy(target.href),target.href);
+      if(id==='exact-releases')assert.deepEqual(exact.read(r.click(href).search,g).errors,[]);
+    }
+    const input='https://versioncompass.com/?view=exact-releases&from=a%20b&from=9.4&lab=x#test';
+    assert.equal(r.click(input).href,input);
+    assert.equal(r.copy(input),input);
+    assert(exact.read(r.click(input).search,g).errors.length);
+    for(const k of ['pushState','replaceState']){
+      r.history[k](null,'',input);
+      assert.equal(r.location.href,input);
+    }
+  }
+});
+test('ambiguous links retain routing precedence without rewriting input',()=>{
+ for(const [s,expected] of [['view=advisor&view=es-editions','es-editions'],['view=about&view=ai-availability','ai-availability'],['view=about&preview=es-editions','es-editions'],['view=advisor&view=exact-releases','exact-releases'],['view=about&view=about','release-guide']]){
+   const u=new URL('https://versioncompass.com/?'+s);
+   assert.equal(navigation.selected(u),expected);
+   assert.equal(u.search,'?'+s);
+ }
+});

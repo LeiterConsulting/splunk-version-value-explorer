@@ -4,8 +4,8 @@ const { execFileSync, spawnSync } = require('node:child_process');
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const textInput = /\.(?:js|cjs|mjs|jsx|ts|tsx|html|css|md|yml|yaml|sql|svg|txt|csv|xml)$/i;
 // The source register reads the generated data adapters. Its final bytes also enter the content manifest’s engine hash.
-const generators = ['sync-daily-reviews', 'sync-advisor', 'sync-release-metadata', 'sync-content', 'sync-source-register', 'sync-content', 'sync-content-revision', 'sync-issue-feed'];
-const checks = ['record-maintenance', 'sync-daily-reviews', 'sync-release-metadata', 'sync-source-register', 'sync-content-revision', 'sync-content', 'sync-advisor', 'advisor-maintenance', 'sync-issue-feed', 'check-native-issue-feed', 'check-automation-coverage'];
+const generators = ['sync-daily-reviews', 'sync-advisor', 'sync-release-metadata', 'sync-content', 'sync-source-register', 'sync-technical-evidence', 'sync-content', 'sync-content-revision', 'sync-issue-feed'];
+const checks = ['record-maintenance', 'sync-daily-reviews', 'sync-release-metadata', 'sync-source-register', 'sync-technical-evidence', 'sync-content-revision', 'sync-content', 'sync-advisor', 'advisor-maintenance', 'sync-issue-feed', 'check-native-issue-feed', 'check-automation-coverage', 'site-coverage'];
 const command = (id, check = false) => [process.execPath, 'scripts/' + id + '.cjs', ...(check && !id.startsWith('check-') ? ['--check'] : [])];
 function files(root) {
   return [...new Set(execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], { cwd: root }).toString().split('\0').filter(Boolean))].sort();
@@ -104,13 +104,14 @@ function verifyPrePush(root = process.cwd(), commands = checks.map(id => command
 }
 function main(args) {
   if (args.length !== 1 || !['--sync', '--check', '--verify', '--manifest', '--prepush'].includes(args[0])) throw Error('Usage: node scripts/maintenance.cjs --sync|--check|--verify|--manifest|--prepush');
-  if (args[0] === '--sync') return regenerate();
+  const evidence = () => require('./sync-technical-evidence.cjs').main(['--report']);
+  if (args[0] === '--sync') return { ...regenerate(), technicalEvidence: evidence() };
   if (args[0] === '--prepush') return verifyPrePush();
   const inputs = inputManifest();
   if (args[0] === '--manifest') return { inputs };
   run(checks.map(id => command(id, true)), process.cwd());
   if (args[0] === '--verify') run([[process.execPath, '--test', ...inputs.filter(f => !f.deleted && /^tests\/[^/]+\.test\.cjs$/.test(f.file)).map(f => f.file)], command('build-worker')], process.cwd());
-  return { status: args[0] === '--verify' ? 'local-validation-passed' : 'structural-checks-passed', inputCount: inputs.length, qualification: 'Does not verify upstream claims, rendered exports, repository integration or live delivery.' };
+  return { status: args[0] === '--verify' ? 'local-validation-passed' : 'structural-checks-passed', inputCount: inputs.length, technicalEvidence: evidence(), qualification: 'Does not verify upstream claims, rendered exports, repository integration or live delivery.' };
 }
 if (require.main === module) { try { console.log(JSON.stringify(main(process.argv.slice(2)), null, 2)); } catch (error) { console.error(error.message); process.exitCode = 1; } }
 module.exports = { inputManifest, regenerate, verifyPrePush, checks, generators, hash };

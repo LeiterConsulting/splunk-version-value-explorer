@@ -860,6 +860,12 @@
       "url": "https://help.splunk.com/en/splunk-soar/soar-on-premises/install-and-upgrade-soar-on-premises/8.6.0/upgrade-splunk-soar-on-premises/upgrade-path-for-splunk-soar-on-premises-unprivileged-installations"
     },
     {
+      "id": "source-74a57e7d0dcd5d839db5",
+      "kind": "source",
+      "dataset": "sources",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/author-detections-using-the-detection-builder-agent-in-splunk-enterprise-security"
+    },
+    {
       "id": "source-75465dfa1fcd93cce99c",
       "kind": "source",
       "dataset": "sources",
@@ -1316,6 +1322,12 @@
       "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/splunk-enterprise-security-editions-cloud-capability-matrix"
     },
     {
+      "id": "source-bdd9d08e1e97540e77bf",
+      "kind": "source",
+      "dataset": "sources",
+      "url": "https://help.splunk.com/en/splunk-enterprise/administer/manage-users-and-security/10.4/secure-splunk-platform-communications-with-transport-layer-security-certificates/configure-tls-protocol-version-support-for-secure-connections-between-splunk-platform-instances"
+    },
+    {
       "id": "source-befd90e7f10de13b3883",
       "kind": "source",
       "dataset": "sources",
@@ -1362,6 +1374,12 @@
       "kind": "source",
       "dataset": "sources",
       "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/whats-new-in-splunk-ai-assistant"
+    },
+    {
+      "id": "source-c46458b78e8bac4b4ce8",
+      "kind": "source",
+      "dataset": "sources",
+      "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/december-2026"
     },
     {
       "id": "source-c66621e4448f14c6d791",
@@ -1506,6 +1524,12 @@
       "kind": "source",
       "dataset": "sources",
       "url": "https://github.com/signalfx/splunk-otel-dotnet/releases/tag/v1.18.0"
+    },
+    {
+      "id": "source-d46e28f9c70c527d738d",
+      "kind": "source",
+      "dataset": "sources",
+      "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.9/whats-new/welcome-to-splunk-enterprise-10.9"
     },
     {
       "id": "source-d5dd730be1e1278a5e73",
@@ -1764,6 +1788,12 @@
       "kind": "source",
       "dataset": "sources",
       "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description#realm-to-region-equivalence-0"
+    },
+    {
+      "id": "source-f5f02a06b007fa18b9bd",
+      "kind": "source",
+      "dataset": "sources",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/limitations"
     },
     {
       "id": "source-f73492c2413f7ad5e208",
@@ -2332,7 +2362,16 @@
       "scope": {
         "platform": "migration"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-a620cac9fa98b07c3466",
+          "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Overview",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": null,
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -2415,8 +2454,8 @@
       },
       "evidence": [
         {
-          "sourceId": "source-2ccb9583b83387d59999",
-          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/september-2026",
+          "sourceId": "source-1bfa1d7d96bf49a6cf3b",
+          "url": "https://github.com/signalfx/splunk-otel-python/releases/tag/v2.13.1",
           "section": null,
           "sectionScope": "Section not recorded",
           "sourceVerified": null,
@@ -2489,7 +2528,7 @@
       },
       "payload": [
         "Validate the exact host and managed stack",
-        "The customer-managed matrix lists ITSI 5.0.x for Enterprise 10.4.x, 10.6.0, 10.6.1.0 and 10.6.1.1. Its Enterprise 10.2.x row lists 5.0 without an explicit patch range. Verify that exact pairing separately. Cloud Service Details list a service line. Confirm the exact stack patch and feature enablement.",
+        "Independent review pending. The customer-managed matrix lists ITSI 5.0.x on the 10.4.x and 10.6.0 rows. Its 10.6.x note specifies KV Store mode. The note does not list 10.6.1.0 or 10.6.1.1 as separate rows. Verify the exact maintenance package and storage mode. Its Enterprise 10.2.x row lists 5.0 without an explicit patch range. Verify that exact pairing separately. Cloud Service Details list a service line. Confirm the exact stack patch and feature enablement.",
         "Validate",
         "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
         false
@@ -2519,7 +2558,7 @@
       },
       "payload": [
         "Check the ITSI 5.0.3 package listing",
-        "Splunkbase currently lists platform lines 10.4, 10.5, 10.6, 10.7 and 10.8 for the ITSI 5.0.3 package. The November 25 capture of this same package recorded the broader listing: “Splunkbase lists platform lines 10.2, 10.3, 10.4, 10.5, 10.6, 10.7 and 10.8 for the 5.0.3 package.” Splunk Help lists ITSI 5.0 on Enterprise 10.2.x without a patch range. Confirm the exact pairing and the managed Cloud stack separately.",
+        "The December 23, 2026 UTC Splunkbase capture lists platform lines 10.4, 10.5, 10.6, 10.7, 10.8 and 10.9 for ITSI 5.0.3. Independent review pending. This listing cannot establish an exact host pairing. The November 25 capture of this same package recorded the broader listing: “Splunkbase lists platform lines 10.2, 10.3, 10.4, 10.5, 10.6, 10.7 and 10.8 for the 5.0.3 package.” Splunk Help lists ITSI 5.0 on Enterprise 10.2.x without a patch range. Confirm the exact pairing and the managed Cloud stack separately.",
         "Validate",
         "https://splunkbase.splunk.com/app/1841",
         false
@@ -2607,7 +2646,7 @@
       },
       "payload": [
         "Retain the ES cohosted KV Store warning",
-        "Retain the documented postponement for an affected Enterprise 10.6.0 deployment. The 10.6.1.0 matrix row excludes ES 8.7 and lower from cohosted KV Store 1.0. Enterprise 10.6.1.1 explicitly lists ES 8.8.x and carries the broader 8.4.x-and-higher footnote. Verify the exact host patch and database engine before migration.",
+        "Enterprise 10.6.0 lists ES 8.8. Splunk excludes 10.6.1 and 10.6.2. The matrix gives no separate ruling for 10.6.1.0 or 10.6.1.1. No patch exception is listed. Hold packages such as 10.6.1.1 and 10.6.2.5 unless Splunk confirms support. Check the current KV Store engine. ES 8.7 and lower cannot use cohosted KV Store 1.0.",
         "Blocker",
         "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
         true
@@ -2736,7 +2775,24 @@
       "scope": {
         "release": "8.8"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-dc0e2c38de6297132b39",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.7/ai-assistant-in-security-and-agentic-capabilities/agentic-ai-offerings-in-splunk-enterprise-security",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": "2026-10-01",
+          "sourceChecked": null
+        },
+        {
+          "sourceId": "source-3f85b7b36b8cf6f0216e",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.7/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+          "section": "8.7 release milestones and edition table",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -3848,8 +3904,8 @@
       },
       "evidence": [
         {
-          "sourceId": "source-3695c5a42acd89a3ec01",
-          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/october-2026",
+          "sourceId": "source-7f305b88113089effba2",
+          "url": "https://github.com/signalfx/splunk-otel-python/releases/tag/v2.13.3",
           "section": null,
           "sectionScope": "Section not recorded",
           "sourceVerified": null,
@@ -3911,7 +3967,32 @@
           "cloud"
         ]
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-0b963040d7879579354b",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+          "section": "Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage, Autonomous Response, Guided Response, Malware/Phishing and SOP agents; agentic chat model note",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-24"
+        },
+        {
+          "sourceId": "source-0c8b5dd28912f3519637",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/surface-findings-based-on-risk-using-the-ai-threat-graph-detection-agent",
+          "section": "Alpha stage; risk-based detection and event-volume prerequisites; enablement and test mode",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-24"
+        },
+        {
+          "sourceId": "source-d10f9ac6604ba17d7875",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+          "section": "What's new in 8.8.0 / November 4 General Availability and edition table",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        }
+      ],
       "verification": {
         "date": "2026-12-03",
         "outcome": "Recorded in original claim"
@@ -4442,7 +4523,16 @@
       "scope": {
         "platform": "migration"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-a620cac9fa98b07c3466",
+          "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Overview",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": null,
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -4569,7 +4659,7 @@
           "5.0.3"
         ],
         "title": "Confirm the exact ITSI 5.0.3 pairing on Enterprise 10.2",
-        "detail": "Splunkbase currently lists platform lines 10.4, 10.5, 10.6, 10.7 and 10.8 for the ITSI 5.0.3 package. The November 25 capture also listed 10.2 and 10.3. Splunk Help lists ITSI 5.0 for Enterprise 10.2.x without an explicit 5.0.x range. Confirm the exact app and Enterprise patches before relying on this pairing.",
+        "detail": "The December 23, 2026 UTC Splunkbase capture lists platform lines 10.4, 10.5, 10.6, 10.7, 10.8 and 10.9 for ITSI 5.0.3. Independent review pending. This listing cannot establish an exact host pairing. The November 25 capture also listed 10.2 and 10.3. Splunk Help lists ITSI 5.0 for Enterprise 10.2.x without an explicit 5.0.x range. Confirm the exact app and Enterprise patches before relying on this pairing.",
         "source": "https://splunkbase.splunk.com/app/1841"
       }
     },
@@ -4791,7 +4881,7 @@
       },
       "payload": [
         "Validate the exact host and managed stack",
-        "The customer-managed matrix lists ITSI 5.0.x for Enterprise 10.4.x, 10.6.0, 10.6.1.0 and 10.6.1.1. Its Enterprise 10.2.x row lists 5.0 without an explicit patch range. Verify that exact pairing separately. Cloud Service Details list a service line. Confirm the exact stack patch and feature enablement.",
+        "Independent review pending. The customer-managed matrix lists ITSI 5.0.x on the 10.4.x and 10.6.0 rows. Its 10.6.x note specifies KV Store mode. The note does not list 10.6.1.0 or 10.6.1.1 as separate rows. Verify the exact maintenance package and storage mode. Its Enterprise 10.2.x row lists 5.0 without an explicit patch range. Verify that exact pairing separately. Cloud Service Details list a service line. Confirm the exact stack patch and feature enablement.",
         "Validate",
         "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
         false
@@ -4934,7 +5024,7 @@
       },
       "payload": [
         "Check the ITSI 5.0.3 package listing",
-        "Splunkbase currently lists platform lines 10.4, 10.5, 10.6, 10.7 and 10.8 for the ITSI 5.0.3 package. The November 25 capture of this same package recorded the broader listing: “Splunkbase lists platform lines 10.2, 10.3, 10.4, 10.5, 10.6, 10.7 and 10.8 for the 5.0.3 package.” Splunk Help lists ITSI 5.0 on Enterprise 10.2.x without a patch range. Confirm the exact pairing and the managed Cloud stack separately.",
+        "The December 23, 2026 UTC Splunkbase capture lists platform lines 10.4, 10.5, 10.6, 10.7, 10.8 and 10.9 for ITSI 5.0.3. Independent review pending. This listing cannot establish an exact host pairing. The November 25 capture of this same package recorded the broader listing: “Splunkbase lists platform lines 10.2, 10.3, 10.4, 10.5, 10.6, 10.7 and 10.8 for the 5.0.3 package.” Splunk Help lists ITSI 5.0 on Enterprise 10.2.x without a patch range. Confirm the exact pairing and the managed Cloud stack separately.",
         "Validate",
         "https://splunkbase.splunk.com/app/1841",
         false
@@ -5182,8 +5272,8 @@
       },
       "evidence": [
         {
-          "sourceId": "source-3695c5a42acd89a3ec01",
-          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/october-2026",
+          "sourceId": "source-7745c9317a9a4c8dec10",
+          "url": "https://github.com/signalfx/splunk-otel-collector-chart/releases/tag/splunk-otel-collector-0.162.1",
           "section": null,
           "sectionScope": "Section not recorded",
           "sourceVerified": null,
@@ -5546,7 +5636,16 @@
       "scope": {
         "version": "Enterprise 10.6 documentation; capability introduced in 10.4+"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-617c72730ee0b4f2b380",
+          "url": "https://help.splunk.com/en/splunk-enterprise/administer/manage-workloads/10.6/use-workload-management-on-kubernetes",
+          "section": "Workload management modes",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-03",
+          "sourceChecked": "2026-11-03"
+        }
+      ],
       "verification": {
         "date": "2026-11-03",
         "outcome": "Recorded in original claim"
@@ -5717,8 +5816,8 @@
       },
       "evidence": [
         {
-          "sourceId": "source-f08b9b5cd4585bb4d10c",
-          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/november-2026",
+          "sourceId": "source-d3d235652495b4905efd",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/monitor-application-performance/manage-services-spans-and-traces-in-splunk-apm/search-spans-with-span-analyzer-in-splunk-apm",
           "section": null,
           "sectionScope": "Section not recorded",
           "sourceVerified": null,
@@ -5806,8 +5905,8 @@
       },
       "evidence": [
         {
-          "sourceId": "source-3695c5a42acd89a3ec01",
-          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/october-2026",
+          "sourceId": "source-c6ea285d4a769ff13c07",
+          "url": "https://github.com/signalfx/splunk-otel-collector-chart/releases/tag/splunk-otel-collector-0.163.1",
           "section": null,
           "sectionScope": "Section not recorded",
           "sourceVerified": null,
@@ -5934,7 +6033,56 @@
           "enterprise"
         ]
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-348a24aafee18c00a09b",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability",
+          "section": "Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-2dc2d849c6eabc9e505e",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions",
+          "section": "Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        },
+        {
+          "sourceId": "source-d10f9ac6604ba17d7875",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+          "section": "What's new in 8.8.0 / November 4 General Availability and edition table",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        },
+        {
+          "sourceId": "source-0b963040d7879579354b",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+          "section": "Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage, Autonomous Response, Guided Response, Malware/Phishing and SOP agents; agentic chat model note",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-24"
+        },
+        {
+          "sourceId": "source-772289d5c453a6cdd71f",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/set-up-splunk-cloud-connect-to-use-the-agentic-soc",
+          "section": "Platform, ES, Cloud Connect and Splunk AI Assistant floors; installation, service activation and token certificate setup",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        },
+        {
+          "sourceId": "source-bc7753295901b5f5e506",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-splunk-cloud-connect",
+          "section": "Prerequisites; Version compatibility; Installation steps; What data leaves your environment",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        }
+      ],
       "verification": {
         "date": "2026-12-04",
         "outcome": "Recorded in original claim"
@@ -6181,7 +6329,40 @@
       "scope": {
         "release": "8.8"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-2969891e3268c15aa2a5",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.2/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+          "section": "What's new in 8.2.0 > Adding a TAXII 2 threat intelligence feed; Compatibility and support",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-11",
+          "sourceChecked": null
+        },
+        {
+          "sourceId": "source-0d63b84739cecc296ab9",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security#ariaid-title5",
+          "section": "Compatibility and support",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-11",
+          "sourceChecked": null
+        },
+        {
+          "sourceId": "source-b9a92c6c57eab86b1c72",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/threat-intelligence/add-new-threat-intelligence-sources-in-splunk-enterprise-security",
+          "section": "Scope note; Add a TAXII 2 feed; STIX parsing",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-11",
+          "sourceChecked": null
+        },
+        {
+          "sourceId": "source-d10f9ac6604ba17d7875",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+          "section": "What's new in 8.8.0; November 4 GA and edition table",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -6546,7 +6727,7 @@
           "5.0.3"
         ],
         "title": "Postpone cohosted KV Store migration for ITSI",
-        "detail": "The platform matrix lists this pairing, but ITSI 5.0.x and lower cannot use cohosted KV Store 1.0. Before upgrading Enterprise, set postgresMigrateOnStartup=false and verify every cluster member. Platform pairing does not establish database-engine compatibility.",
+        "detail": "The Enterprise 10.6.0 row lists ITSI 4.21.x and 5.0.x in KV Store mode. It does not establish an exact build pairing for 10.6.1.0, 10.6.1.1 or 10.6.2.5. Check the exact build. ITSI 5.0.x and lower cannot use cohosted KV Store 1.0. Check the engine first. Stop if migration has started or the current state is unknown. Before upgrading from Enterprise 10.2 or 10.4 to 10.6, set postgresMigrateOnStartup=false. In a cluster, verify every member. This cannot reverse a completed migration. Platform pairing does not establish database-engine compatibility.",
         "source": "https://help.splunk.com/en/data-management/splunk-enterprise-admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store"
       }
     },
@@ -6707,10 +6888,10 @@
         {
           "sourceId": "source-6a7d5336d3254cafe7c5",
           "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
-          "section": "Splunk Enterprise version 10.x: 10.6.0 cohosted KV Store 1.0 footnote; 10.6.1 / exact 10.6.1.1-and-higher qualification",
+          "section": "Customer-managed Enterprise 10.6.0 ES pairings, exclusions of 10.6.1 and 10.6.2 and the cohosted KV Store 1.0 restriction",
           "sectionScope": "Recorded source section; claim-specific support is not inferred",
-          "sourceVerified": "2026-10-26",
-          "sourceChecked": "2026-10-26"
+          "sourceVerified": null,
+          "sourceChecked": null
         }
       ],
       "verification": {
@@ -6983,8 +7164,8 @@
       },
       "evidence": [
         {
-          "sourceId": "source-2ccb9583b83387d59999",
-          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/september-2026",
+          "sourceId": "source-eb5b5d59e4345e993d6b",
+          "url": "https://github.com/signalfx/splunk-otel-collector-chart/releases/tag/splunk-otel-collector-0.162.0",
           "section": null,
           "sectionScope": "Section not recorded",
           "sourceVerified": null,
@@ -7367,7 +7548,16 @@
       "kind": "claim",
       "dataset": "forwarders",
       "scope": {},
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-501a2d0e7c0a502cf7e0",
+          "url": "https://advisory.splunk.com/advisories/SVD-2026-1015",
+          "section": "Product Status — Affected Products and Enterprise / Visual Exporter footnotes; Unaffected Products; November 9 changelog",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-10",
+          "sourceChecked": "2026-11-10"
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -7417,7 +7607,16 @@
       "scope": {
         "version": "Current Splunk Cloud Platform migration guidance"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-0dc4e0db3ee4479ef566",
+          "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Readiness",
+          "section": "Organizational readiness guide: staffing plan, communications plan and post-migration staffing transition plan",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-03",
+          "sourceChecked": "2026-11-03"
+        }
+      ],
       "verification": {
         "date": "2026-11-03",
         "outcome": "Recorded in original claim"
@@ -7496,7 +7695,8 @@
         "The Enterprise Security 8.x upgrade is one-way and does not automatically back up app content or data. Retain the documented full backup and restoration path before proceeding.",
         "Blocker",
         "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
-        true
+        true,
+        "enterprise"
       ]
     },
     {
@@ -7701,7 +7901,32 @@
         "evidenceVersion": "5.0",
         "version": "ITSI 5.0+ · SAIA 2.2+ · MCP Server 1.2.1+"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-a7af3e985cbd086d3974",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant",
+          "section": "Requirements; features; ITSI subagent; where the assistant runs",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-933d52078c21646b9f1b",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+          "section": "FedRAMP deployments; supported regions; version compatibility",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-a4983415380b77aa5d56",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/about-splunk-ai-assistant/about-splunk-ai-assistant",
+          "section": "Splunk AI Assistant ITSI subagent, Where Splunk AI Assistant runs",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        }
+      ],
       "verification": {
         "date": "2026-11-21",
         "outcome": "Recorded in original claim"
@@ -7818,10 +8043,11 @@
       },
       "payload": [
         "Match an exact supported Splunk Enterprise host",
-        "The matrix lists ES 8.8 with Enterprise 10.2.x and 10.4.x. Its exact Enterprise 10.6.1.1 row lists 8.8.x and carries a footnote covering ES 8.4.x and higher on Enterprise 10.6.1.1 and higher. The 10.6.1.0 row lists selected versions through 8.7.x and excludes ES 8.7 and lower from cohosted KV Store 1.0. The exact row does not certify the generic 10.6 selector, a 10.6.0 host or a three-segment 10.6.1 release label.",
+        "The matrix lists ES 8.8 for Enterprise 10.2.x and 10.4.x. Enterprise 10.6.0 lists ES 8.8. Splunk excludes 10.6.1 and 10.6.2. The matrix gives no separate ruling for 10.6.1.0 or 10.6.1.1. No patch exception is listed. Hold packages such as 10.6.1.1 and 10.6.2.5 unless Splunk confirms support.",
         "Blocker",
         "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
-        true
+        true,
+        "enterprise"
       ]
     },
     {
@@ -7919,7 +8145,24 @@
       "scope": {
         "release": "8.8"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-8047634e244ba2a3a6d5",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.6/ai-assistant-in-security-and-agentic-capabilities/run-soar-response-actions-using-the-guided-response-agent-in-splunk-enterprise-security",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": "2026-10-01",
+          "sourceChecked": null
+        },
+        {
+          "sourceId": "source-44ca5a212c121b6a9493",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.7/splunk-enterprise-security-release-notes/splunk-enterprise-security-editions-cloud-capability-matrix",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": "2026-10-01",
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -7975,8 +8218,8 @@
       },
       "evidence": [
         {
-          "sourceId": "source-3695c5a42acd89a3ec01",
-          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/october-2026",
+          "sourceId": "source-4a5acf415e538958fc0a",
+          "url": "https://github.com/signalfx/splunk-otel-collector/releases/tag/v0.163.1",
           "section": null,
           "sectionScope": "Section not recorded",
           "sourceVerified": null,
@@ -8721,7 +8964,16 @@
       "scope": {
         "platform": "migration"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-0dc4e0db3ee4479ef566",
+          "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Readiness",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": null,
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -8952,7 +9204,248 @@
       "kind": "ai-catalog",
       "dataset": "platform",
       "scope": {},
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-34916216f1f9405c4fa3",
+          "url": "https://www.splunk.com/en_us/blog/industries/edge-and-ingest-processors-with-spl2-and-splunk-ai-assistant-achieve-fedramp-high.html",
+          "section": "Expanding Capabilities in AWS GovCloud with FedRAMP High; SPL authoring and explanation",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-10-26",
+          "sourceChecked": "2026-10-26"
+        },
+        {
+          "sourceId": "source-a7af3e985cbd086d3974",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant",
+          "section": "Requirements; features; ITSI subagent; where the assistant runs",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-933d52078c21646b9f1b",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+          "section": "FedRAMP deployments; supported regions; version compatibility",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-348a24aafee18c00a09b",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/compatibility-and-regional-availability",
+          "section": "Complete Essentials and Premier regional tables; Cloud Connect table; GCP/Azure scope; Security AI Assistant compatibility",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-0b963040d7879579354b",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+          "section": "Triage and Autonomous Response agent availability and compatibility rows",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-24"
+        },
+        {
+          "sourceId": "source-826680668ee958944bf5",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.7/ai-assistant-in-security-and-agentic-capabilities/setting-up-the-ai-soc-analyst-agentic-workflow-in-splunk-enterprise-security",
+          "section": "Cloud prerequisites; existing-finding and per-detection/per-tenant limits; model, connector, action and asset-role permissions",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-2dc2d849c6eabc9e505e",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions",
+          "section": "Essentials and Premier capability groups; Security AI Assistant deployment qualification; agent groupings",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        },
+        {
+          "sourceId": "source-d10f9ac6604ba17d7875",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+          "section": "What's new in 8.8.0 / November 4 General Availability and edition table",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        },
+        {
+          "sourceId": "source-befd90e7f10de13b3883",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud",
+          "section": "Availability; supported realms and product areas; access; context limitations; data sharing and use",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-10-24",
+          "sourceChecked": "2026-10-24"
+        },
+        {
+          "sourceId": "source-60a63b47568f9b9b7ecb",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan",
+          "section": "Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-10-24",
+          "sourceChecked": "2026-10-24"
+        },
+        {
+          "sourceId": "source-20d24966f205ded91363",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description",
+          "section": "Available regions or realms; realm-to-region equivalence; available components per realm",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-10-24",
+          "sourceChecked": "2026-10-24"
+        },
+        {
+          "sourceId": "source-e56a9fbd095c40ad2b06",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/july-2026",
+          "section": "July 8 AI troubleshooting agent and remediation plan milestone",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-10-24",
+          "sourceChecked": "2026-10-24"
+        },
+        {
+          "sourceId": "source-0c8b5dd28912f3519637",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/surface-findings-based-on-risk-using-the-ai-threat-graph-detection-agent",
+          "section": "Alpha stage; risk-based detection and event-volume prerequisites; enablement and test mode",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-24"
+        },
+        {
+          "sourceId": "source-966c6347457dd92dfd4e",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security",
+          "section": "Triage agent credit consumption; How triage revisions work; Limitations when using the Triage agent",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-24"
+        },
+        {
+          "sourceId": "source-2de2443a429dbfe395bc",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/identify-and-run-the-soar-response-actions-on-findings-using-the-autonomous-response-agent-in-splunk-enterprise-security",
+          "section": "Controlled Availability notice; Role access; Prerequisites; connector and response limitations",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        },
+        {
+          "sourceId": "source-772289d5c453a6cdd71f",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/set-up-splunk-cloud-connect-to-use-the-agentic-soc",
+          "section": "Platform, ES, Cloud Connect and Splunk AI Assistant floors; installation, service activation and token certificate setup",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        },
+        {
+          "sourceId": "source-a4b22ed4024fa0c247ca",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant",
+          "section": "Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-b2af8c3f2c5d15149dde",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant",
+          "section": "Supported regions and region standard; Inference processing and data storage for AWS AP Sydney",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-26",
+          "sourceChecked": "2026-11-26"
+        },
+        {
+          "sourceId": "source-8f71af7acdb0a6fe115b",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected",
+          "section": "Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-bc7753295901b5f5e506",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-splunk-cloud-connect",
+          "section": "Prerequisites; Version compatibility; Installation steps; What data leaves your environment",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        },
+        {
+          "sourceId": "source-c8748b9943e651ffba54",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues",
+          "section": "Known issues for version 2.3.6; SAIA-10157",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-26",
+          "sourceChecked": "2026-11-26"
+        },
+        {
+          "sourceId": "source-81127d1ed4ebaeb38a98",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/create-custom-dashboards-for-triage-using-the-triage-agent",
+          "section": "How to use recommendations; Prerequisites; Analyze findings using the Triage agent",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-39c6591ac4ba49ec34f4",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant",
+          "section": "Requirements, Supported regions, Enable Agent Mode",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-9f7edcc182943caedb5a",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant",
+          "section": "Supported regions and region standard, Using Model Runtime",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-a4983415380b77aa5d56",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/about-splunk-ai-assistant/about-splunk-ai-assistant",
+          "section": "Splunk AI Assistant ITSI subagent, Where Splunk AI Assistant runs",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-d5dd730be1e1278a5e73",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/known-issues",
+          "section": "SAIA-9918 Cloud Connected access",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-ea2902375c70e175f6c2",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+          "section": "FedRAMP deployments, Supported regions, Version compatibility",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-c36a363e91af9e486204",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/whats-new-in-splunk-ai-assistant",
+          "section": "Version 2.4.0 and Version 2.2.0",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-41ed7d9e059bf026a5c2",
+          "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier",
+          "section": "AI Toolkit and AI Assistant feature limits",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-12-08",
+          "sourceChecked": "2026-12-08"
+        },
+        {
+          "sourceId": "source-74a57e7d0dcd5d839db5",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/author-detections-using-the-detection-builder-agent-in-splunk-enterprise-security",
+          "section": "ES 8.8 event-based authoring, Cloud and connected prerequisites, agentic chat and the finding-based exclusion",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-12-25",
+          "sourceChecked": "2026-12-25"
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -8996,7 +9489,9 @@
           "aiSaiaInstall240",
           "aiSaiaRelease240",
           "aiSaiaMcp236",
-          "aiSaiaModelRuntimeSydney"
+          "aiSaiaModelRuntimeSydney",
+          "prep11aiTier100",
+          "aiEsDetectionTask88"
         ],
         "src": [
           "aiHighAnnouncement20261019",
@@ -9029,7 +9524,9 @@
           "aiSaiaInstall240",
           "aiSaiaRelease240",
           "aiSaiaMcp236",
-          "aiSaiaModelRuntimeSydney"
+          "aiSaiaModelRuntimeSydney",
+          "prep11aiTier100",
+          "aiEsDetectionTask88"
         ],
         "serviceRegions": [
           {
@@ -9184,14 +9681,16 @@
             "description": "Create, explain and improve SPL through conversational assistance.",
             "requirements": [
               "Supported Platform version; SAIA installation and permissions.",
-              "Enterprise uses Cloud Connected AI services."
+              "On Enterprise, distinguish the Cloud Connect path from self-managed AI tier. The 2.3.6 installer excludes Cloud Connected. Check a separate installation guide for each version and deployment."
             ],
             "runtime": "Splunk-hosted AI service or documented model-runtime choice.",
-            "qualification": "Formerly named AI Assistant for SPL. Model choice can change processing location.",
+            "qualification": "Formerly named AI Assistant for SPL. Model choice can change processing location. Check regional availability separately before recommending a deployment in Dublin.",
             "condition": "Confirm the supported app/Platform pairing and activation.",
             "src": [
               "aiSaiaAbout",
-              "aiSaiaInstall"
+              "aiSaiaInstall",
+              "aiSaiaCloudConnected",
+              "prep11aiTier100"
             ]
           },
           {
@@ -9314,7 +9813,7 @@
             },
             "version": "ES 8.8 agent guide",
             "stage": "8.8 release · General Availability",
-            "description": "Assist detection authoring and tuning.",
+            "description": "Use agentic chat in the detection editor to author and tune event-based detections.",
             "editions": [
               "essentials",
               "premier"
@@ -9324,17 +9823,18 @@
               "enterprise"
             ],
             "requirements": [
-              "Cloud: Platform 10.1.x+ and ES 8.6+; the 8.8 task guide says the agent is turned off for finding-based detections.",
+              "Cloud: Platform 10.1.x+ and ES 8.6+. Enable agentic chat. Detection Builder is turned off for finding-based detections in ES 8.8.",
               "CMP: Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. The current SAIA 2.4.0 installer adds qualifying-paid-license, fresh-setup, outbound-network, STC/OAuth-certificate, administrator-capability, verified-email-domain and supported-commercial-region conditions."
             ],
             "runtime": "ES agentic services through Cloud or Cloud Connect.",
             "qualification": "Feature prerequisites, dependency packaging, release status, entitlement, enablement and regional component scope remain separate. The SAIA 2.4 installer establishes the dependency's installation path but not universal Detection Builder rollout or authorization.",
-            "condition": "Meet the deployment-specific Platform and Cloud Connect floors.",
+            "condition": "Confirm the deployment prerequisites and agentic chat setting. In ES 8.8, use event-based detections only.",
             "src": [
               "aiEsAgents88",
               "aiEsRelease88",
               "aiEsCloudConnectAgentic88",
-              "aiSaiaCloudConnected240"
+              "aiSaiaCloudConnected240",
+              "aiEsDetectionTask88"
             ]
           },
           {
@@ -9792,8 +10292,8 @@
         }
       ],
       "verification": {
-        "date": "2026-10-17",
-        "outcome": "Recorded in original claim"
+        "date": null,
+        "outcome": "Claim verification not recorded"
       },
       "payload": {
         "releases": [
@@ -9807,10 +10307,9 @@
           "8.6",
           "8.7"
         ],
-        "title": "Postpone cohosted KV Store migration for ES",
-        "detail": "The compatibility matrix still states that ES 8.7 and lower cannot use cohosted KV Store 1.0, but its linked upgrade guide now names only ITSI in the incompatibility note and describes ES degradation during migration. Keep the ES postponement warning and postgresMigrateOnStartup=false pending reconciliation; omission from the guide is not evidence that ES is cleared. Verify the documented postpone procedure and every cluster member before upgrading. Platform pairing is not database-engine compatibility.",
-        "source": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
-        "verified": "2026-10-17"
+        "title": "Verify the current KV Store engine",
+        "detail": "ES 8.7 and lower cannot use cohosted KV Store 1.0. Check the current engine first. Stop if already migrated or uncertain. The upgrade guide names ITSI separately and does not clear ES.",
+        "source": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix"
       }
     },
     {
@@ -10081,13 +10580,13 @@
           },
           {
             "id": "prep11-news-selfmanaged-ai",
-            "title": "Cisco AI POD and AI tier have separate documented versions",
+            "title": "Verify the AI POD pairing separately from AI tier",
             "kind": "context",
-            "status": "Current product manuals · adjacent product scope",
+            "status": "Historical reading · current pairing requires review",
             "sourceDate": "2026-11-13",
             "effectiveDate": null,
             "verified": "2026-12-08",
-            "text": "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+            "text": "For Cisco AI POD for Splunk 1.0, check the linked compatibility matrix before selecting component versions. The December 8 reading listed Enterprise 10.2, AI Assistant 2.3.2 and AI Toolkit 6.1.0. Treat that list as historical only. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
             "qualification": "Cisco’s September 15, 2026 announcement described AI Assistant as available and Agent Launchpad as coming later in 2026. That was a forecast, not confirmation of delivery. These are separate self-managed product scopes. This does not establish an 11.x deployment model, a supported exact Enterprise build or upgrade path, or Agent Launchpad support on the AI POD.",
             "src": [
               "prep11aiPod10",
@@ -10311,8 +10810,8 @@
       },
       "evidence": [
         {
-          "sourceId": "source-f08b9b5cd4585bb4d10c",
-          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/november-2026",
+          "sourceId": "source-e7a52e5bd15d87e41532",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/splunk-observability-cloud-overview/choose-an-edition-essentials-and-premier",
           "section": null,
           "sectionScope": "Section not recorded",
           "sourceVerified": null,
@@ -11284,7 +11783,16 @@
       "kind": "claim",
       "dataset": "forwarders",
       "scope": {},
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-c66621e4448f14c6d791",
+          "url": "https://advisory.splunk.com/advisories/SVD-2026-1007",
+          "section": "Solutions; Product Status; CVE-2026-76290 additional post-upgrade action",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-10-23",
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -11584,7 +12092,8 @@
         "For on-premises AI triage, enable Send SH Metadata to SECA under Settings > Data inputs after the upgrade. Splunk disables this input during the upgrade. Coordinate managed Cloud changes with Splunk.",
         "Validate",
         "https://help.splunk.com/en/splunk-enterprise-security-8/install/8.8/upgrading/upgrade-splunk-enterprise-security",
-        true
+        true,
+        "enterprise"
       ]
     },
     {
@@ -11641,6 +12150,22 @@
           "sectionScope": "Recorded source section; claim-specific support is not inferred",
           "sourceVerified": "2026-11-21",
           "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-8f71af7acdb0a6fe115b",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected",
+          "section": "Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-41ed7d9e059bf026a5c2",
+          "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier",
+          "section": "AI Toolkit and AI Assistant feature limits",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-12-08",
+          "sourceChecked": "2026-12-08"
         }
       ],
       "verification": {
@@ -11663,14 +12188,16 @@
         "description": "Create, explain and improve SPL through conversational assistance.",
         "requirements": [
           "Supported Platform version; SAIA installation and permissions.",
-          "Enterprise uses Cloud Connected AI services."
+          "On Enterprise, distinguish the Cloud Connect path from self-managed AI tier. The 2.3.6 installer excludes Cloud Connected. Check a separate installation guide for each version and deployment."
         ],
         "runtime": "Splunk-hosted AI service or documented model-runtime choice.",
-        "qualification": "Formerly named AI Assistant for SPL. Model choice can change processing location.",
+        "qualification": "Formerly named AI Assistant for SPL. Model choice can change processing location. Check regional availability separately before recommending a deployment in Dublin.",
         "condition": "Confirm the supported app/Platform pairing and activation.",
         "src": [
           "aiSaiaAbout",
-          "aiSaiaInstall"
+          "aiSaiaInstall",
+          "aiSaiaCloudConnected",
+          "prep11aiTier100"
         ]
       }
     },
@@ -12163,6 +12690,53 @@
         "Govern the detection lifecycle",
         "Manage detection versions and review activity from the product interface."
       ]
+    },
+    {
+      "id": "vc-623b9eb31241044b20b0",
+      "kind": "claim",
+      "dataset": "products",
+      "scope": {
+        "product": "es",
+        "deployments": [
+          "customer-managed Enterprise 10.6"
+        ]
+      },
+      "evidence": [
+        {
+          "sourceId": "source-6a7d5336d3254cafe7c5",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": null,
+          "sourceChecked": null
+        }
+      ],
+      "verification": {
+        "date": null,
+        "outcome": "Claim verification not recorded"
+      },
+      "payload": {
+        "title": "Check the exact Enterprise 10.6 build",
+        "byTarget": {
+          "8.4": "Enterprise 10.6.0 lists ES 8.4.1 specifically.",
+          "8.5": "Enterprise 10.6.0 lists ES 8.5.1 specifically.",
+          "8.6": "Enterprise 10.6.0 does not list ES 8.6. Hold this pairing for confirmation.",
+          "8.7": "Enterprise 10.6.0 lists ES 8.7.x.",
+          "8.8": "Enterprise 10.6.0 lists ES 8.8.",
+          "7.3": "Enterprise 10.6.0 does not list ES 7.3. Do not select a later ES line without checking the exact versions.",
+          "8.0": "Enterprise 10.6.0 does not list ES 8.0. Do not select a later ES line without checking the exact versions.",
+          "8.1": "Enterprise 10.6.0 does not list ES 8.1. Do not select a later ES line without checking the exact versions.",
+          "8.2": "Enterprise 10.6.0 does not list ES 8.2. Do not select a later ES line without checking the exact versions.",
+          "8.3": "Enterprise 10.6.0 does not list ES 8.3. Do not select a later ES line without checking the exact versions."
+        },
+        "detail": "Splunk excludes 10.6.1 and 10.6.2. The matrix gives no separate ruling for 10.6.1.0 or 10.6.1.1. No patch exception is listed. Hold packages such as 10.6.1.1 and 10.6.2.5 unless Splunk confirms support. A generic 10.6 selection cannot establish compatibility.",
+        "source": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
+        "deployments": [
+          "customer-managed Enterprise 10.6"
+        ],
+        "engineCheck": "Check the current KV Store engine first. Stop if already migrated or uncertain and confirm the supported sequence with Splunk. The postponement procedure applies before upgrading the platform from 10.2 or 10.4. It does not reverse a completed migration.",
+        "engineSource": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store"
+      }
     },
     {
       "id": "vc-62679e7fd04777a94317",
@@ -12727,8 +13301,8 @@
       },
       "payload": {
         "id": "cmp88-watchdog-stall",
-        "title": "Watchdog stall fixed in 8.8",
-        "detail": "The SOAR 8.8 fixed-issues table lists a watchdog process that could stay alive while stalled. The row for PSAAS-36070 and PSAAS-36084 names both Cloud and on-premises. Other rows in the same table have different deployment labels. Version Compass last confirmed these deployment labels on November 24, 2026, at 2:29 p.m. Eastern. A later check that day could read the release heading only.",
+        "title": "Watchdog stall · fix version unconfirmed",
+        "detail": "The November 24, 2026 table listed PSAAS-36070 and PSAAS-36084 for Cloud and on-premises. The 8.8.0 heading and issue feed label disagree with the 8.7.0 introduction. The itemized rows are unavailable. Do not treat either version as a verified fix. Confirm the issue IDs, deployment and exact build with Splunk before relying on the fix.",
         "kind": "technical",
         "release": "8.8.0",
         "src": [
@@ -12737,7 +13311,7 @@
         "deployments": [
           "cmp"
         ],
-        "status": "Fixed issue",
+        "status": "Historical evidence only",
         "verified": "2026-11-24",
         "target": true
       }
@@ -12798,7 +13372,7 @@
           "5.0.3"
         ],
         "title": "Confirm the exact ITSI 5.0.3 pairing on Enterprise 10.2",
-        "detail": "Splunkbase currently lists platform lines 10.4, 10.5, 10.6, 10.7 and 10.8 for the ITSI 5.0.3 package. The November 25 capture also listed 10.2 and 10.3. Splunk Help lists ITSI 5.0 for Enterprise 10.2.x without an explicit 5.0.x range. Confirm the exact app and Enterprise patches before relying on this pairing.",
+        "detail": "The December 23, 2026 UTC Splunkbase capture lists platform lines 10.4, 10.5, 10.6, 10.7, 10.8 and 10.9 for ITSI 5.0.3. Independent review pending. This listing cannot establish an exact host pairing. The November 25 capture also listed 10.2 and 10.3. Splunk Help lists ITSI 5.0 for Enterprise 10.2.x without an explicit 5.0.x range. Confirm the exact app and Enterprise patches before relying on this pairing.",
         "source": "https://splunkbase.splunk.com/app/1841"
       }
     },
@@ -12951,7 +13525,16 @@
       "kind": "context",
       "dataset": "platform",
       "scope": {},
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-59c62408be87d237cbad",
+          "url": "https://www.splunk.com/en_us/blog/platform/announcing-splunk-cloud-platform-10-6-and-splunk-enterprise-10-6.html",
+          "section": "Keep Apps and Integrations Ready for Updated Versioning",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-02",
+          "sourceChecked": "2026-11-02"
+        }
+      ],
       "verification": {
         "date": "2026-11-02",
         "outcome": "Recorded in original claim"
@@ -13127,7 +13710,16 @@
       "scope": {
         "platform": "migration"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-38dc2e59a6918185a993",
+          "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Prepare",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": null,
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -13449,7 +14041,16 @@
       "kind": "claim",
       "dataset": "forwarders",
       "scope": {},
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-501a2d0e7c0a502cf7e0",
+          "url": "https://advisory.splunk.com/advisories/SVD-2026-1015",
+          "section": "Product Status — Affected Products and Enterprise / Visual Exporter footnotes; Unaffected Products; November 9 changelog",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-10",
+          "sourceChecked": "2026-11-10"
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -14141,8 +14742,8 @@
       },
       "evidence": [
         {
-          "sourceId": "source-b3efac3f3240e8eb1be5",
-          "url": "https://splunkbase.splunk.com/app/1841",
+          "sourceId": "source-5f5209278d68e302d774",
+          "url": "https://help.splunk.com/en/splunk-it-service-intelligence/splunk-it-service-intelligence/release-notes-and-resources/5.0/release-notes/new-features-in-splunk-it-service-intelligence",
           "section": null,
           "sectionScope": "Section not recorded",
           "sourceVerified": null,
@@ -14289,7 +14890,7 @@
       "payload": {
         "id": "cloud88-stage",
         "title": "Cloud 8.8 General Availability milestone",
-        "detail": "Splunk documents November 4, 2026 General Availability for SOAR Cloud 8.8.0 after its October 21 Controlled Availability milestone. The earlier entry mixed CA and GA wording. The current service table lists 8.8.0 for November 2026 and Python 3.13. Tenant rollout, entitlement, region, pairing and authorization require separate evidence.",
+        "detail": "Splunk documents November 4, 2026 General Availability for SOAR Cloud 8.8.0 after its October 21 Controlled Availability milestone. The earlier entry mixed CA and GA wording. The November 2026 service table listed 8.8.0 and Python 3.13. Tenant rollout, entitlement, region, pairing and authorization require separate evidence.",
         "kind": "requirement",
         "release": "8.8.0",
         "src": [
@@ -14633,7 +15234,24 @@
           "cloud"
         ]
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-0b963040d7879579354b",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+          "section": "Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage, Autonomous Response, Guided Response, Malware/Phishing and SOP agents; agentic chat model note",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-24"
+        },
+        {
+          "sourceId": "source-d10f9ac6604ba17d7875",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+          "section": "What's new in 8.8.0 / November 4 General Availability and edition table",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        }
+      ],
       "verification": {
         "date": "2026-11-20",
         "outcome": "Recorded in original claim"
@@ -14883,7 +15501,14 @@
         "Splunk documents that Enterprise Security 8.x cannot be uploaded through Splunk Web on an on-premises Splunk Enterprise 10.x deployment; use the supported command-line path.",
         "Blocker",
         "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
-        true
+        true,
+        "enterprise",
+        [
+          "10.0",
+          "10.2",
+          "10.4",
+          "10.6"
+        ]
       ]
     },
     {
@@ -14997,8 +15622,8 @@
         "outcome": "Claim verification not recorded"
       },
       "payload": [
-        "Review the two listed ES 8.8.0 fixes",
-        "Splunk lists BLUERIDGE-26142 for adding a search to a response plan task and ARI-619 for the world-map watermark in Entity Analysis.",
+        "Review the listed ES 8.8.0 fixes",
+        "Splunk lists BLUERIDGE-26142 for adding a search to a response plan task and ARI-619 for the world-map watermark in Entity Analysis. BLUERIDGE-26180 covers the retention issue affecting findings added automatically to investigations.",
         "Review",
         "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/fixed-issues",
         false
@@ -15748,7 +16373,24 @@
       "scope": {
         "release": "8.8"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-966c6347457dd92dfd4e",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security",
+          "section": "Triage agent credit consumption; How triage revisions work; Limitations when using the Triage agent",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": null
+        },
+        {
+          "sourceId": "source-81127d1ed4ebaeb38a98",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/create-custom-dashboards-for-triage-using-the-triage-agent",
+          "section": "How to use recommendations; Prerequisites; Analyze findings using the Triage agent",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -15774,6 +16416,38 @@
         "meaning": "The quota units and rerun/aggregation descriptions differ within the same documentation version. Neither statement establishes actual tenant behavior; Autonomous Response has its own separate Controlled Availability and no-rerun limitation.",
         "question": "Confirm supported Triage aggregation, daily quota units, revision limits and coverage for later findings on the target stack."
       }
+    },
+    {
+      "id": "vc-85f3f75be31da5194e63",
+      "kind": "requirement",
+      "dataset": "platform",
+      "scope": {
+        "product": "es",
+        "release": "8.8"
+      },
+      "evidence": [
+        {
+          "sourceId": "source-f5f02a06b007fa18b9bd",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/limitations",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": null,
+          "sourceChecked": null
+        }
+      ],
+      "verification": {
+        "date": null,
+        "outcome": "Claim verification not recorded"
+      },
+      "payload": [
+        "Plan for ES 8.8 migration impact",
+        "The default cohosted KV Store migration can degrade ES 8.8 functionality. Confirm the engine and migration state first. On an existing self-managed 10.6 host, confirm retention obligations first. If reduction is unsafe, hold the upgrade. Only if permitted, reduce the mc_incidents collection size and plan an extended maintenance window before upgrading ES to 8.8.",
+        "Blocker",
+        "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/limitations",
+        true,
+        "enterprise",
+        "10.6"
+      ]
     },
     {
       "id": "vc-869ccc6cb230aac58f42",
@@ -15899,13 +16573,13 @@
       },
       "payload": {
         "id": "prep11-news-selfmanaged-ai",
-        "title": "Cisco AI POD and AI tier have separate documented versions",
+        "title": "Verify the AI POD pairing separately from AI tier",
         "kind": "context",
-        "status": "Current product manuals · adjacent product scope",
+        "status": "Historical reading · current pairing requires review",
         "sourceDate": "2026-11-13",
         "effectiveDate": null,
         "verified": "2026-12-08",
-        "text": "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+        "text": "For Cisco AI POD for Splunk 1.0, check the linked compatibility matrix before selecting component versions. The December 8 reading listed Enterprise 10.2, AI Assistant 2.3.2 and AI Toolkit 6.1.0. Treat that list as historical only. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
         "qualification": "Cisco’s September 15, 2026 announcement described AI Assistant as available and Agent Launchpad as coming later in 2026. That was a forecast, not confirmation of delivery. These are separate self-managed product scopes. This does not establish an 11.x deployment model, a supported exact Enterprise build or upgrade path, or Agent Launchpad support on the AI POD.",
         "src": [
           "prep11aiPod10",
@@ -16061,7 +16735,32 @@
         "evidenceVersion": "2026-07-08",
         "version": "July 8, 2026 service milestone · current feature guide"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-60a63b47568f9b9b7ecb",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/ai-troubleshooting-agent-and-remediation-plan",
+          "section": "Availability; supported alerts and metrics; opt-in behavior; Kubernetes remediation plans",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-10-24",
+          "sourceChecked": "2026-10-24"
+        },
+        {
+          "sourceId": "source-e56a9fbd095c40ad2b06",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/july-2026",
+          "section": "July 8 AI troubleshooting agent and remediation plan milestone",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-10-24",
+          "sourceChecked": "2026-10-24"
+        },
+        {
+          "sourceId": "source-20d24966f205ded91363",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description",
+          "section": "Available regions or realms; realm-to-region equivalence; available components per realm",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-10-24",
+          "sourceChecked": "2026-10-24"
+        }
+      ],
       "verification": {
         "date": "2026-10-24",
         "outcome": "Recorded in original claim"
@@ -16252,8 +16951,8 @@
       },
       "evidence": [
         {
-          "sourceId": "source-f08b9b5cd4585bb4d10c",
-          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/november-2026",
+          "sourceId": "source-0eded65c648da3ec074e",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/connect-your-agent-to-the-observability-ai-assistant/use-a2a-with-the-splunk-observability-ai-assistant",
           "section": null,
           "sectionScope": "Section not recorded",
           "sourceVerified": null,
@@ -16697,7 +17396,16 @@
       "scope": {
         "platform": "migration"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-a620cac9fa98b07c3466",
+          "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Overview",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": null,
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -17163,7 +17871,104 @@
         "evidenceVersion": "2.3.6",
         "version": "SAIA 2.3.6 evidence with a separately assessed 2.4.0 Cloud Connect path"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-933d52078c21646b9f1b",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+          "section": "FedRAMP deployments; supported regions; version compatibility",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-a7af3e985cbd086d3974",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant",
+          "section": "Requirements; features; ITSI subagent; where the assistant runs",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-a4b22ed4024fa0c247ca",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant",
+          "section": "Requirements; Supported regions; Enable Agent Mode; Cloud Connected setup and certificate prerequisites",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-b2af8c3f2c5d15149dde",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant",
+          "section": "Supported regions; Feature availability and region standard; Using Model Runtime; Turn Model Runtime on or off",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-8f71af7acdb0a6fe115b",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected",
+          "section": "Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-c8748b9943e651ffba54",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/release-notes/known-issues",
+          "section": "SAIA-9918 Cloud Connected access and 2.1.1 workaround",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-c36a363e91af9e486204",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/whats-new-in-splunk-ai-assistant",
+          "section": "Version 2.4.0 and Version 2.2.0",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-bc7753295901b5f5e506",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-splunk-cloud-connect",
+          "section": "Prerequisites; Version compatibility; Installation steps; What data leaves your environment",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        },
+        {
+          "sourceId": "source-39c6591ac4ba49ec34f4",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/use-splunk-ai-assistant/agent-mode-in-splunk-ai-assistant",
+          "section": "Requirements, Supported regions, Enable Agent Mode",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-d5dd730be1e1278a5e73",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/known-issues",
+          "section": "SAIA-9918 Cloud Connected access",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-9f7edcc182943caedb5a",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/use-splunk-ai-assistant/model-runtime-in-splunk-ai-assistant",
+          "section": "Supported regions and region standard, Using Model Runtime",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-ea2902375c70e175f6c2",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+          "section": "FedRAMP deployments, Supported regions, Version compatibility",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        }
+      ],
       "verification": {
         "date": "2026-11-21",
         "outcome": "Recorded in original claim"
@@ -17261,8 +18066,8 @@
         "outcome": "Claim verification not recorded"
       },
       "payload": [
-        "Review the two listed ES 8.8.0 fixes",
-        "Splunk lists BLUERIDGE-26142 for adding a search to a response plan task and ARI-619 for the world-map watermark in Entity Analysis.",
+        "Review the listed ES 8.8.0 fixes",
+        "Splunk lists BLUERIDGE-26142 for adding a search to a response plan task and ARI-619 for the world-map watermark in Entity Analysis. BLUERIDGE-26180 covers the retention issue affecting findings added automatically to investigations.",
         "Review",
         "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/fixed-issues",
         false
@@ -17275,7 +18080,24 @@
       "scope": {
         "release": "8.8"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-234153c310b7e56083a0",
+          "url": "https://www.splunk.com/en_us/products/pricing.html",
+          "section": "Enterprise Security and SOAR pricing models",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": null
+        },
+        {
+          "sourceId": "source-e69d359d09fed5cb2a4b",
+          "url": "https://www.splunk.com/en_us/products/pricing/pricing-models.html",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": "2026-10-01",
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -17309,7 +18131,16 @@
       "scope": {
         "platform": "migration"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-a620cac9fa98b07c3466",
+          "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Overview",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": null,
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -17358,7 +18189,16 @@
       "kind": "claim",
       "dataset": "forwarders",
       "scope": {},
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-86c935dffc89e4341546",
+          "url": "https://advisory.splunk.com/advisories/SVD-2026-1101",
+          "section": "Description — Splunk Enterprise and Universal Forwarder versions; November 12 changelog correction for 10.0.12",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-14",
+          "sourceChecked": "2026-11-14"
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -17532,6 +18372,53 @@
       ]
     },
     {
+      "id": "vc-964737bece15ad2812b6",
+      "kind": "claim",
+      "dataset": "platform",
+      "scope": {
+        "product": "es",
+        "deployments": [
+          "customer-managed Enterprise 10.6"
+        ]
+      },
+      "evidence": [
+        {
+          "sourceId": "source-6a7d5336d3254cafe7c5",
+          "url": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": null,
+          "sourceChecked": null
+        }
+      ],
+      "verification": {
+        "date": null,
+        "outcome": "Claim verification not recorded"
+      },
+      "payload": {
+        "title": "Check the exact Enterprise 10.6 build",
+        "byTarget": {
+          "8.4": "Enterprise 10.6.0 lists ES 8.4.1 specifically.",
+          "8.5": "Enterprise 10.6.0 lists ES 8.5.1 specifically.",
+          "8.6": "Enterprise 10.6.0 does not list ES 8.6. Hold this pairing for confirmation.",
+          "8.7": "Enterprise 10.6.0 lists ES 8.7.x.",
+          "8.8": "Enterprise 10.6.0 lists ES 8.8.",
+          "7.3": "Enterprise 10.6.0 does not list ES 7.3. Do not select a later ES line without checking the exact versions.",
+          "8.0": "Enterprise 10.6.0 does not list ES 8.0. Do not select a later ES line without checking the exact versions.",
+          "8.1": "Enterprise 10.6.0 does not list ES 8.1. Do not select a later ES line without checking the exact versions.",
+          "8.2": "Enterprise 10.6.0 does not list ES 8.2. Do not select a later ES line without checking the exact versions.",
+          "8.3": "Enterprise 10.6.0 does not list ES 8.3. Do not select a later ES line without checking the exact versions."
+        },
+        "detail": "Splunk excludes 10.6.1 and 10.6.2. The matrix gives no separate ruling for 10.6.1.0 or 10.6.1.1. No patch exception is listed. Hold packages such as 10.6.1.1 and 10.6.2.5 unless Splunk confirms support. A generic 10.6 selection cannot establish compatibility.",
+        "source": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
+        "deployments": [
+          "customer-managed Enterprise 10.6"
+        ],
+        "engineCheck": "Check the current KV Store engine first. Stop if already migrated or uncertain and confirm the supported sequence with Splunk. The postponement procedure applies before upgrading the platform from 10.2 or 10.4. It does not reverse a completed migration.",
+        "engineSource": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store"
+      }
+    },
+    {
       "id": "vc-96bfbea9eefe207760e0",
       "kind": "issue",
       "dataset": "soar",
@@ -17703,7 +18590,16 @@
       "scope": {
         "platform": "migration"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-38dc2e59a6918185a993",
+          "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Prepare",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": null,
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -17782,7 +18678,16 @@
       "scope": {
         "version": "Current Operator validated architecture"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-1debb0a2703fb7ee5193",
+          "url": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes",
+          "section": "Deployment Options; Storage Considerations; Application Lifecycle Management / App Framework / Premium Apps; Resilience and Scaling",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-02",
+          "sourceChecked": "2026-11-02"
+        }
+      ],
       "verification": {
         "date": "2026-11-02",
         "outcome": "Recorded in original claim"
@@ -18152,7 +19057,14 @@
         "Splunk documents that Enterprise Security 8 cannot be uploaded through the Splunk Web app manager on Splunk Enterprise 10.x; use the supported CLI installation path.",
         "Blocker",
         "https://help.splunk.com/en/splunk-enterprise-security-8/install/8.7/upgrading/upgrade-splunk-enterprise-security",
-        true
+        true,
+        "enterprise",
+        [
+          "10.0",
+          "10.2",
+          "10.4",
+          "10.6"
+        ]
       ]
     },
     {
@@ -18528,7 +19440,16 @@
       "scope": {
         "platform": "migration"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-a620cac9fa98b07c3466",
+          "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Overview",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": null,
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -18665,7 +19586,24 @@
       "scope": {
         "version": "SOK 3.2.0 / matrix Enterprise 10.0.12–10.6.0"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-38ea61653efc35624ca7",
+          "url": "https://help.splunk.com/en/splunk-enterprise/splunk-operator-for-kubernetes-guide/3.2/splunk-operator-for-kubernetes-overview/splunk-operator-compatibility-matrix",
+          "section": "SOK to Splunk Enterprise version compatibility; Upgrade path guidance",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-02",
+          "sourceChecked": "2026-11-02"
+        },
+        {
+          "sourceId": "source-158dd0c40e435bfe9abc",
+          "url": "https://splunk.github.io/splunk-operator/reference/ChangeLog.html",
+          "section": "3.2.0 (2026-09-08); Breaking Changes; Supported Kubernetes and Splunk versions",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-02",
+          "sourceChecked": "2026-11-02"
+        }
+      ],
       "verification": {
         "date": "2026-11-02",
         "outcome": "Recorded in original claim"
@@ -19404,6 +20342,36 @@
       }
     },
     {
+      "id": "vc-ab1c66dfcad091fa45a1",
+      "kind": "requirement",
+      "dataset": "platform",
+      "scope": {
+        "platform": "enterprise",
+        "release": "10.6"
+      },
+      "evidence": [
+        {
+          "sourceId": "source-f5f02a06b007fa18b9bd",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/limitations",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": null,
+          "sourceChecked": null
+        }
+      ],
+      "verification": {
+        "date": null,
+        "outcome": "Claim verification not recorded"
+      },
+      "payload": [
+        "Plan for ES 8.8 migration impact",
+        "The default cohosted KV Store migration can degrade ES 8.8 functionality. Plan the engine transition separately from the ES application migration. On an existing self-managed 10.6 host, confirm retention obligations first. If reduction is unsafe, hold the upgrade. Only if permitted, reduce the mc_incidents collection size and plan an extended maintenance window before upgrading ES to 8.8.",
+        "Blocker",
+        "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/limitations",
+        true
+      ]
+    },
+    {
       "id": "vc-abd65d4466537c8115d3",
       "kind": "feature",
       "dataset": "platform",
@@ -19413,8 +20381,8 @@
       },
       "evidence": [
         {
-          "sourceId": "source-f08b9b5cd4585bb4d10c",
-          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/november-2026",
+          "sourceId": "source-f944389424b97c565e77",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/monitor-application-performance/manage-services-spans-and-traces-in-splunk-apm/create-operation-rules-to-group-related-requests",
           "section": null,
           "sectionScope": "Section not recorded",
           "sourceVerified": null,
@@ -19441,7 +20409,40 @@
       "scope": {
         "release": "8.8"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-0b963040d7879579354b",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+          "section": "Compatibility information for AI agents in Splunk Enterprise Security",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": null
+        },
+        {
+          "sourceId": "source-81127d1ed4ebaeb38a98",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/create-custom-dashboards-for-triage-using-the-triage-agent",
+          "section": "How to use recommendations; Prerequisites; Analyze findings using the Triage agent",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": null
+        },
+        {
+          "sourceId": "source-2de2443a429dbfe395bc",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/identify-and-run-the-soar-response-actions-on-findings-using-the-autonomous-response-agent-in-splunk-enterprise-security",
+          "section": "Controlled Availability notice; Role access; Prerequisites; connector and response limitations",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": null
+        },
+        {
+          "sourceId": "source-826680668ee958944bf5",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.7/ai-assistant-in-security-and-agentic-capabilities/setting-up-the-ai-soc-analyst-agentic-workflow-in-splunk-enterprise-security",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": "2026-10-27",
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -19671,7 +20672,16 @@
       "scope": {
         "platform": "migration"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-a620cac9fa98b07c3466",
+          "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Overview",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": null,
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -19866,7 +20876,40 @@
         "evidenceVersion": "2.3.6",
         "version": "SAIA 2.3.6"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-a7af3e985cbd086d3974",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/about-splunk-ai-assistant/about-splunk-ai-assistant",
+          "section": "Requirements; features; ITSI subagent; where the assistant runs",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-933d52078c21646b9f1b",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+          "section": "FedRAMP deployments; supported regions; version compatibility",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-8f71af7acdb0a6fe115b",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected",
+          "section": "Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-41ed7d9e059bf026a5c2",
+          "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier",
+          "section": "AI Toolkit and AI Assistant feature limits",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-12-08",
+          "sourceChecked": "2026-12-08"
+        }
+      ],
       "verification": {
         "date": "2026-10-24",
         "outcome": "Recorded in original claim"
@@ -19887,14 +20930,16 @@
         "description": "Create, explain and improve SPL through conversational assistance.",
         "requirements": [
           "Supported Platform version; SAIA installation and permissions.",
-          "Enterprise uses Cloud Connected AI services."
+          "On Enterprise, distinguish the Cloud Connect path from self-managed AI tier. The 2.3.6 installer excludes Cloud Connected. Check a separate installation guide for each version and deployment."
         ],
         "runtime": "Splunk-hosted AI service or documented model-runtime choice.",
-        "qualification": "Formerly named AI Assistant for SPL. Model choice can change processing location.",
+        "qualification": "Formerly named AI Assistant for SPL. Model choice can change processing location. Check regional availability separately before recommending a deployment in Dublin.",
         "condition": "Confirm the supported app/Platform pairing and activation.",
         "src": [
           "aiSaiaAbout",
-          "aiSaiaInstall"
+          "aiSaiaInstall",
+          "aiSaiaCloudConnected",
+          "prep11aiTier100"
         ]
       }
     },
@@ -20131,8 +21176,8 @@
       },
       "evidence": [
         {
-          "sourceId": "source-3695c5a42acd89a3ec01",
-          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/october-2026",
+          "sourceId": "source-798125e160d8a8c8de00",
+          "url": "https://github.com/signalfx/splunk-otel-collector/releases/tag/v0.163.0",
           "section": null,
           "sectionScope": "Section not recorded",
           "sourceVerified": null,
@@ -20498,7 +21543,7 @@
           "5.0.3"
         ],
         "title": "Postpone cohosted KV Store migration for ITSI",
-        "detail": "The platform matrix lists this pairing, but ITSI 5.0.x and lower cannot use cohosted KV Store 1.0. Before upgrading Enterprise, set postgresMigrateOnStartup=false and verify every cluster member. Platform pairing does not establish database-engine compatibility.",
+        "detail": "The Enterprise 10.6.0 row lists ITSI 4.21.x and 5.0.x in KV Store mode. It does not establish an exact build pairing for 10.6.1.0, 10.6.1.1 or 10.6.2.5. Check the exact build. ITSI 5.0.x and lower cannot use cohosted KV Store 1.0. Check the engine first. Stop if migration has started or the current state is unknown. Before upgrading from Enterprise 10.2 or 10.4 to 10.6, set postgresMigrateOnStartup=false. In a cluster, verify every member. This cannot reverse a completed migration. Platform pairing does not establish database-engine compatibility.",
         "source": "https://help.splunk.com/en/data-management/splunk-enterprise-admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store"
       }
     },
@@ -20646,7 +21691,8 @@
         "For on-premises AI triage, enable Send SH Metadata to SECA under Settings > Data inputs after the upgrade. Splunk disables this input during the upgrade. Coordinate managed Cloud changes with Splunk.",
         "Validate",
         "https://help.splunk.com/en/splunk-enterprise-security-8/install/8.8/upgrading/upgrade-splunk-enterprise-security",
-        true
+        true,
+        "enterprise"
       ]
     },
     {
@@ -21293,7 +22339,14 @@
         "Splunk documents that Enterprise Security 8.x cannot be uploaded through Splunk Web on an on-premises Splunk Enterprise 10.x deployment; use the supported command-line path.",
         "Blocker",
         "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
-        true
+        true,
+        "enterprise",
+        [
+          "10.0",
+          "10.2",
+          "10.4",
+          "10.6"
+        ]
       ]
     },
     {
@@ -21338,7 +22391,48 @@
           "enterprise"
         ]
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-0b963040d7879579354b",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+          "section": "Compatibility table for Detection Builder, Threat Graph Detection, Automation Builder, Connector Builder, Triage, Autonomous Response, Guided Response, Malware/Phishing and SOP agents; agentic chat model note",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-24"
+        },
+        {
+          "sourceId": "source-d10f9ac6604ba17d7875",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+          "section": "What's new in 8.8.0 / November 4 General Availability and edition table",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        },
+        {
+          "sourceId": "source-772289d5c453a6cdd71f",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/set-up-splunk-cloud-connect-to-use-the-agentic-soc",
+          "section": "Platform, ES, Cloud Connect and Splunk AI Assistant floors; installation, service activation and token certificate setup",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        },
+        {
+          "sourceId": "source-bc7753295901b5f5e506",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-splunk-cloud-connect",
+          "section": "Prerequisites; Version compatibility; Installation steps; What data leaves your environment",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        },
+        {
+          "sourceId": "source-74a57e7d0dcd5d839db5",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/author-detections-using-the-detection-builder-agent-in-splunk-enterprise-security",
+          "section": "ES 8.8 event-based authoring, Cloud and connected prerequisites, agentic chat and the finding-based exclusion",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-12-25",
+          "sourceChecked": "2026-12-25"
+        }
+      ],
       "verification": {
         "date": "2026-11-20",
         "outcome": "Recorded in original claim"
@@ -21356,7 +22450,7 @@
         },
         "version": "ES 8.8 agent guide",
         "stage": "8.8 release · General Availability",
-        "description": "Assist detection authoring and tuning.",
+        "description": "Use agentic chat in the detection editor to author and tune event-based detections.",
         "editions": [
           "essentials",
           "premier"
@@ -21366,17 +22460,18 @@
           "enterprise"
         ],
         "requirements": [
-          "Cloud: Platform 10.1.x+ and ES 8.6+; the 8.8 task guide says the agent is turned off for finding-based detections.",
+          "Cloud: Platform 10.1.x+ and ES 8.6+. Enable agentic chat. Detection Builder is turned off for finding-based detections in ES 8.8.",
           "CMP: Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. The current SAIA 2.4.0 installer adds qualifying-paid-license, fresh-setup, outbound-network, STC/OAuth-certificate, administrator-capability, verified-email-domain and supported-commercial-region conditions."
         ],
         "runtime": "ES agentic services through Cloud or Cloud Connect.",
         "qualification": "Feature prerequisites, dependency packaging, release status, entitlement, enablement and regional component scope remain separate. The SAIA 2.4 installer establishes the dependency's installation path but not universal Detection Builder rollout or authorization.",
-        "condition": "Meet the deployment-specific Platform and Cloud Connect floors.",
+        "condition": "Confirm the deployment prerequisites and agentic chat setting. In ES 8.8, use event-based detections only.",
         "src": [
           "aiEsAgents88",
           "aiEsRelease88",
           "aiEsCloudConnectAgentic88",
-          "aiSaiaCloudConnected240"
+          "aiSaiaCloudConnected240",
+          "aiEsDetectionTask88"
         ]
       }
     },
@@ -22138,8 +23233,8 @@
       },
       "evidence": [
         {
-          "sourceId": "source-2ccb9583b83387d59999",
-          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/september-2026",
+          "sourceId": "source-5d0fb6d6d9ec4c9c8b4b",
+          "url": "https://github.com/signalfx/splunk-otel-collector/releases/tag/v0.162.0",
           "section": null,
           "sectionScope": "Section not recorded",
           "sourceVerified": null,
@@ -22428,13 +23523,13 @@
           },
           {
             "id": "prep11-news-selfmanaged-ai",
-            "title": "Cisco AI POD and AI tier have separate documented versions",
+            "title": "Verify the AI POD pairing separately from AI tier",
             "kind": "context",
-            "status": "Current product manuals · adjacent product scope",
+            "status": "Historical reading · current pairing requires review",
             "sourceDate": "2026-11-13",
             "effectiveDate": null,
             "verified": "2026-12-08",
-            "text": "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+            "text": "For Cisco AI POD for Splunk 1.0, check the linked compatibility matrix before selecting component versions. The December 8 reading listed Enterprise 10.2, AI Assistant 2.3.2 and AI Toolkit 6.1.0. Treat that list as historical only. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
             "qualification": "Cisco’s September 15, 2026 announcement described AI Assistant as available and Agent Launchpad as coming later in 2026. That was a forecast, not confirmation of delivery. These are separate self-managed product scopes. This does not establish an 11.x deployment model, a supported exact Enterprise build or upgrade path, or Agent Launchpad support on the AI POD.",
             "src": [
               "prep11aiPod10",
@@ -22602,7 +23697,16 @@
       "scope": {
         "platform": "migration"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-a620cac9fa98b07c3466",
+          "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Overview",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": null,
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -23678,7 +24782,16 @@
       "scope": {
         "version": "Current Operator App Framework and premium-app guidance"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-1debb0a2703fb7ee5193",
+          "url": "https://help.splunk.com/en/splunk-enterprise/splunk-validated-architectures/applied-svas/splunk-operator-for-kubernetes",
+          "section": "Deployment Options; Storage Considerations; Application Lifecycle Management / App Framework / Premium Apps; Resilience and Scaling",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-02",
+          "sourceChecked": "2026-11-02"
+        }
+      ],
       "verification": {
         "date": "2026-11-02",
         "outcome": "Recorded in original claim"
@@ -24080,7 +25193,16 @@
       "scope": {
         "platform": "migration"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-a620cac9fa98b07c3466",
+          "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Overview",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": null,
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -24380,6 +25502,22 @@
           "sectionScope": "Recorded source section; claim-specific support is not inferred",
           "sourceVerified": "2026-11-21",
           "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-41ed7d9e059bf026a5c2",
+          "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier",
+          "section": "AI Toolkit and AI Assistant feature limits",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-12-08",
+          "sourceChecked": "2026-12-08"
+        },
+        {
+          "sourceId": "source-74a57e7d0dcd5d839db5",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/author-detections-using-the-detection-builder-agent-in-splunk-enterprise-security",
+          "section": "ES 8.8 event-based authoring, Cloud and connected prerequisites, agentic chat and the finding-based exclusion",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-12-25",
+          "sourceChecked": "2026-12-25"
         }
       ],
       "verification": {
@@ -24425,7 +25563,9 @@
           "aiSaiaInstall240",
           "aiSaiaRelease240",
           "aiSaiaMcp236",
-          "aiSaiaModelRuntimeSydney"
+          "aiSaiaModelRuntimeSydney",
+          "prep11aiTier100",
+          "aiEsDetectionTask88"
         ],
         "src": [
           "aiHighAnnouncement20261019",
@@ -24458,7 +25598,9 @@
           "aiSaiaInstall240",
           "aiSaiaRelease240",
           "aiSaiaMcp236",
-          "aiSaiaModelRuntimeSydney"
+          "aiSaiaModelRuntimeSydney",
+          "prep11aiTier100",
+          "aiEsDetectionTask88"
         ],
         "serviceRegions": [
           {
@@ -24613,14 +25755,16 @@
             "description": "Create, explain and improve SPL through conversational assistance.",
             "requirements": [
               "Supported Platform version; SAIA installation and permissions.",
-              "Enterprise uses Cloud Connected AI services."
+              "On Enterprise, distinguish the Cloud Connect path from self-managed AI tier. The 2.3.6 installer excludes Cloud Connected. Check a separate installation guide for each version and deployment."
             ],
             "runtime": "Splunk-hosted AI service or documented model-runtime choice.",
-            "qualification": "Formerly named AI Assistant for SPL. Model choice can change processing location.",
+            "qualification": "Formerly named AI Assistant for SPL. Model choice can change processing location. Check regional availability separately before recommending a deployment in Dublin.",
             "condition": "Confirm the supported app/Platform pairing and activation.",
             "src": [
               "aiSaiaAbout",
-              "aiSaiaInstall"
+              "aiSaiaInstall",
+              "aiSaiaCloudConnected",
+              "prep11aiTier100"
             ]
           },
           {
@@ -24743,7 +25887,7 @@
             },
             "version": "ES 8.8 agent guide",
             "stage": "8.8 release · General Availability",
-            "description": "Assist detection authoring and tuning.",
+            "description": "Use agentic chat in the detection editor to author and tune event-based detections.",
             "editions": [
               "essentials",
               "premier"
@@ -24753,17 +25897,18 @@
               "enterprise"
             ],
             "requirements": [
-              "Cloud: Platform 10.1.x+ and ES 8.6+; the 8.8 task guide says the agent is turned off for finding-based detections.",
+              "Cloud: Platform 10.1.x+ and ES 8.6+. Enable agentic chat. Detection Builder is turned off for finding-based detections in ES 8.8.",
               "CMP: Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. The current SAIA 2.4.0 installer adds qualifying-paid-license, fresh-setup, outbound-network, STC/OAuth-certificate, administrator-capability, verified-email-domain and supported-commercial-region conditions."
             ],
             "runtime": "ES agentic services through Cloud or Cloud Connect.",
             "qualification": "Feature prerequisites, dependency packaging, release status, entitlement, enablement and regional component scope remain separate. The SAIA 2.4 installer establishes the dependency's installation path but not universal Detection Builder rollout or authorization.",
-            "condition": "Meet the deployment-specific Platform and Cloud Connect floors.",
+            "condition": "Confirm the deployment prerequisites and agentic chat setting. In ES 8.8, use event-based detections only.",
             "src": [
               "aiEsAgents88",
               "aiEsRelease88",
               "aiEsCloudConnectAgentic88",
-              "aiSaiaCloudConnected240"
+              "aiSaiaCloudConnected240",
+              "aiEsDetectionTask88"
             ]
           },
           {
@@ -25257,10 +26402,11 @@
       },
       "payload": [
         "Match an exact supported Splunk Enterprise host",
-        "The matrix lists ES 8.8 with Enterprise 10.2.x and 10.4.x. Its exact Enterprise 10.6.1.1 row lists 8.8.x and carries a footnote covering ES 8.4.x and higher on Enterprise 10.6.1.1 and higher. The 10.6.1.0 row lists selected versions through 8.7.x and excludes ES 8.7 and lower from cohosted KV Store 1.0. The exact row does not certify the generic 10.6 selector, a 10.6.0 host or a three-segment 10.6.1 release label.",
+        "The matrix lists ES 8.8 for Enterprise 10.2.x and 10.4.x. Enterprise 10.6.0 lists ES 8.8. Splunk excludes 10.6.1 and 10.6.2. The matrix gives no separate ruling for 10.6.1.0 or 10.6.1.1. No patch exception is listed. Hold packages such as 10.6.1.1 and 10.6.2.5 unless Splunk confirms support.",
         "Blocker",
         "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
-        true
+        true,
+        "enterprise"
       ]
     },
     {
@@ -25513,7 +26659,32 @@
       "scope": {
         "release": "8.8"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-0b963040d7879579354b",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+          "section": "Compatibility information for AI agents in Splunk Enterprise Security",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": null
+        },
+        {
+          "sourceId": "source-3adec2447325f94c3eaa",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/analyze-scripts-using-the-ai-powered-malware-reversing-agent-and-phishing-analysis-agent-in-splunk-enterprise-security",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": "2026-11-04",
+          "sourceChecked": null
+        },
+        {
+          "sourceId": "source-65fc1c630a969cdeeffe",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.7/ai-assistant-in-security-and-agentic-capabilities/analyze-scripts-using-the-ai-powered-malware-reversing-agent-and-phishing-analysis-agent-in-splunk-enterprise-security",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": "2026-10-01",
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -26448,7 +27619,88 @@
           "enterprise"
         ]
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-0b963040d7879579354b",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+          "section": "Triage and Autonomous Response agent availability and compatibility rows",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-24"
+        },
+        {
+          "sourceId": "source-966c6347457dd92dfd4e",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security",
+          "section": "Triage agent credit consumption; How triage revisions work; Limitations when using the Triage agent",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-24"
+        },
+        {
+          "sourceId": "source-2de2443a429dbfe395bc",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/identify-and-run-the-soar-response-actions-on-findings-using-the-autonomous-response-agent-in-splunk-enterprise-security",
+          "section": "Controlled Availability notice; Role access; Prerequisites; connector and response limitations",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        },
+        {
+          "sourceId": "source-826680668ee958944bf5",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.7/ai-assistant-in-security-and-agentic-capabilities/setting-up-the-ai-soc-analyst-agentic-workflow-in-splunk-enterprise-security",
+          "section": "Cloud prerequisites; existing-finding and per-detection/per-tenant limits; model, connector, action and asset-role permissions",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-d10f9ac6604ba17d7875",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
+          "section": "What's new in 8.8.0 / November 4 General Availability and edition table",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        },
+        {
+          "sourceId": "source-772289d5c453a6cdd71f",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/set-up-splunk-cloud-connect-to-use-the-agentic-soc",
+          "section": "Platform, ES, Cloud Connect and Splunk AI Assistant floors; installation, service activation and token certificate setup",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        },
+        {
+          "sourceId": "source-933d52078c21646b9f1b",
+          "url": "https://help.splunk.com/en/splunk-enterprise/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-cloud-customers",
+          "section": "FedRAMP deployments; supported regions; version compatibility",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-8f71af7acdb0a6fe115b",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.3.6/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-cloud-connected",
+          "section": "Cloud Connected compatibility; Version compatibility; Activation steps; How Splunk AI Assistant uses your data",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        },
+        {
+          "sourceId": "source-bc7753295901b5f5e506",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/install-and-configure-splunk-ai-assistant/install-splunk-ai-assistant-for-splunk-enterprise-customers-with-splunk-cloud-connect",
+          "section": "Prerequisites; Version compatibility; Installation steps; What data leaves your environment",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": "2026-11-20"
+        },
+        {
+          "sourceId": "source-81127d1ed4ebaeb38a98",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/setting-up-the-triage-and-response-agents-in-splunk-enterprise-security/create-custom-dashboards-for-triage-using-the-triage-agent",
+          "section": "How to use recommendations; Prerequisites; Analyze findings using the Triage agent",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-21",
+          "sourceChecked": "2026-11-21"
+        }
+      ],
       "verification": {
         "date": "2026-11-21",
         "outcome": "Recorded in original claim"
@@ -26598,7 +27850,24 @@
         "evidenceVersion": "2026-08-27",
         "version": "Current Observability Cloud service documentation"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-befd90e7f10de13b3883",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/splunk-ai-assistant/ai-assistant-in-observability-cloud",
+          "section": "Availability; supported realms and product areas; access; context limitations; data sharing and use",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-10-24",
+          "sourceChecked": "2026-10-24"
+        },
+        {
+          "sourceId": "source-20d24966f205ded91363",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/get-started/service-description/splunk-observability-cloud-service-description",
+          "section": "Available regions or realms; realm-to-region equivalence; available components per realm",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-10-24",
+          "sourceChecked": "2026-10-24"
+        }
+      ],
       "verification": {
         "date": "2026-10-24",
         "outcome": "Recorded in original claim"
@@ -26686,7 +27955,14 @@
         "Splunk documents that Enterprise Security 8 cannot be uploaded through the Splunk Web app manager on Splunk Enterprise 10.x; use the supported CLI installation path.",
         "Blocker",
         "https://help.splunk.com/en/splunk-enterprise-security-8/install/8.7/upgrading/upgrade-splunk-enterprise-security",
-        true
+        true,
+        "enterprise",
+        [
+          "10.0",
+          "10.2",
+          "10.4",
+          "10.6"
+        ]
       ]
     },
     {
@@ -26891,8 +28167,8 @@
       },
       "evidence": [
         {
-          "sourceId": "source-3695c5a42acd89a3ec01",
-          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/october-2026",
+          "sourceId": "source-ac7d5639d27d854233ec",
+          "url": "https://github.com/signalfx/splunk-otel-collector/releases/tag/v0.164.0",
           "section": null,
           "sectionScope": "Section not recorded",
           "sourceVerified": null,
@@ -26922,8 +28198,8 @@
       },
       "evidence": [
         {
-          "sourceId": "source-f08b9b5cd4585bb4d10c",
-          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/november-2026",
+          "sourceId": "source-9bede5c5a2f47bf9cbeb",
+          "url": "https://help.splunk.com/en/splunk-observability-cloud/create-alerts-detectors-and-service-level-objectives/create-alerts-and-detectors/resolved-alerts",
           "section": null,
           "sectionScope": "Section not recorded",
           "sourceVerified": null,
@@ -26948,20 +28224,45 @@
       "kind": "context",
       "dataset": "platform",
       "scope": {},
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-ef27950be416fb4a3e43",
+          "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-pod/1.0/use-splunk-ai-capabilities-with-cisco-ai-pod-for-splunk",
+          "section": "Version compatibility",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-12-08",
+          "sourceChecked": "2026-12-08"
+        },
+        {
+          "sourceId": "source-41ed7d9e059bf026a5c2",
+          "url": "https://help.splunk.com/en/splunk-enterprise/deploy-splunk-ai/deploy-ai-tier/1.0.0/using-ai-tier",
+          "section": "AI Toolkit and AI Assistant feature limits",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-12-08",
+          "sourceChecked": "2026-12-08"
+        },
+        {
+          "sourceId": "source-b38fee5af3f5e6c85261",
+          "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-delivers-trusted-ai-at-scale-through-new-splunk-advancements.html",
+          "section": "Self-managed Splunk AI, accelerated by NVIDIA",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-03",
+          "sourceChecked": "2026-11-03"
+        }
+      ],
       "verification": {
         "date": "2026-12-08",
         "outcome": "Recorded in original claim"
       },
       "payload": {
         "id": "prep11-news-selfmanaged-ai",
-        "title": "Cisco AI POD and AI tier have separate documented versions",
+        "title": "Verify the AI POD pairing separately from AI tier",
         "kind": "context",
-        "status": "Current product manuals · adjacent product scope",
+        "status": "Historical reading · current pairing requires review",
         "sourceDate": "2026-11-13",
         "effectiveDate": null,
         "verified": "2026-12-08",
-        "text": "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+        "text": "For Cisco AI POD for Splunk 1.0, check the linked compatibility matrix before selecting component versions. The December 8 reading listed Enterprise 10.2, AI Assistant 2.3.2 and AI Toolkit 6.1.0. Treat that list as historical only. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
         "qualification": "Cisco’s September 15, 2026 announcement described AI Assistant as available and Agent Launchpad as coming later in 2026. That was a forecast, not confirmation of delivery. These are separate self-managed product scopes. This does not establish an 11.x deployment model, a supported exact Enterprise build or upgrade path, or Agent Launchpad support on the AI POD.",
         "src": [
           "prep11aiPod10",
@@ -27294,6 +28595,38 @@
         "Validate",
         "https://help.splunk.com/en/splunk-observability-cloud/release-notes/september-2026",
         false
+      ]
+    },
+    {
+      "id": "vc-e920b64d673cb4020c29",
+      "kind": "requirement",
+      "dataset": "products",
+      "scope": {
+        "product": "es",
+        "release": "8.8"
+      },
+      "evidence": [
+        {
+          "sourceId": "source-f5f02a06b007fa18b9bd",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/limitations",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": null,
+          "sourceChecked": null
+        }
+      ],
+      "verification": {
+        "date": null,
+        "outcome": "Claim verification not recorded"
+      },
+      "payload": [
+        "Plan for ES 8.8 migration impact",
+        "The default cohosted KV Store migration can degrade ES 8.8 functionality. Confirm the engine and migration state first. On an existing self-managed 10.6 host, confirm retention obligations first. If reduction is unsafe, hold the upgrade. Only if permitted, reduce the mc_incidents collection size and plan an extended maintenance window before upgrading ES to 8.8.",
+        "Blocker",
+        "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/limitations",
+        true,
+        "enterprise",
+        "10.6"
       ]
     },
     {
@@ -27668,6 +29001,14 @@
           "sectionScope": "Recorded source section; claim-specific support is not inferred",
           "sourceVerified": "2026-11-20",
           "sourceChecked": null
+        },
+        {
+          "sourceId": "source-74a57e7d0dcd5d839db5",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/author-detections-using-the-detection-builder-agent-in-splunk-enterprise-security",
+          "section": "ES 8.8 event-based authoring, Cloud and connected prerequisites, agentic chat and the finding-based exclusion",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-12-25",
+          "sourceChecked": null
         }
       ],
       "verification": {
@@ -27686,7 +29027,7 @@
           "v": "yes",
           "n": "Cloud and Cloud Connected CMP"
         },
-        "desc": "Assists event-based detection authoring and troubleshooting; the 8.8 guide says it is turned off for finding-based detections. Cloud requires Platform 10.1.x+ and ES 8.6+. The documented Cloud Connected CMP path requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. The current SAIA 2.4.0 installer supplies that Cloud Connect path with additional license, network, certificate, administrator, email and supported-commercial-region conditions. Edition inclusion and installation prerequisites remain separate from regional rollout, entitlement, feature enablement and customer authorization.",
+        "desc": "Use agentic chat in the detection editor for event-based detections. Detection Builder is turned off for finding-based detections in ES 8.8. Cloud requires Platform 10.1.x+ and ES 8.6+. The documented Cloud Connected CMP path requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. The current SAIA 2.4.0 installer supplies that Cloud Connect path with additional license, network, certificate, administrator, email and supported-commercial-region conditions. Edition inclusion and installation prerequisites remain separate from regional rollout, entitlement, feature enablement and customer authorization.",
         "src": [
           "agentic88",
           "agentic",
@@ -27694,7 +29035,8 @@
           "rn88",
           "cloudcxAgentic88",
           "cloudcx88",
-          "saiaCloudConnect240"
+          "saiaCloudConnect240",
+          "detectionTask88"
         ],
         "reviewed": "2026-11-20",
         "tag": "updated"
@@ -27815,7 +29157,16 @@
       "scope": {
         "platform": "migration"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-38dc2e59a6918185a993",
+          "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Prepare",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": null,
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -27865,7 +29216,16 @@
       "scope": {
         "platform": "migration"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-38dc2e59a6918185a993",
+          "url": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Prepare",
+          "section": null,
+          "sectionScope": "Section not recorded",
+          "sourceVerified": null,
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -28146,6 +29506,14 @@
           "sectionScope": "Recorded source section; claim-specific support is not inferred",
           "sourceVerified": "2026-11-20",
           "sourceChecked": "2026-11-20"
+        },
+        {
+          "sourceId": "source-74a57e7d0dcd5d839db5",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/author-detections-using-the-detection-builder-agent-in-splunk-enterprise-security",
+          "section": "ES 8.8 event-based authoring, Cloud and connected prerequisites, agentic chat and the finding-based exclusion",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-12-25",
+          "sourceChecked": "2026-12-25"
         }
       ],
       "verification": {
@@ -28165,7 +29533,7 @@
         },
         "version": "ES 8.8 agent guide",
         "stage": "8.8 release · General Availability",
-        "description": "Assist detection authoring and tuning.",
+        "description": "Use agentic chat in the detection editor to author and tune event-based detections.",
         "editions": [
           "essentials",
           "premier"
@@ -28175,17 +29543,18 @@
           "enterprise"
         ],
         "requirements": [
-          "Cloud: Platform 10.1.x+ and ES 8.6+; the 8.8 task guide says the agent is turned off for finding-based detections.",
+          "Cloud: Platform 10.1.x+ and ES 8.6+. Enable agentic chat. Detection Builder is turned off for finding-based detections in ES 8.8.",
           "CMP: Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. The current SAIA 2.4.0 installer adds qualifying-paid-license, fresh-setup, outbound-network, STC/OAuth-certificate, administrator-capability, verified-email-domain and supported-commercial-region conditions."
         ],
         "runtime": "ES agentic services through Cloud or Cloud Connect.",
         "qualification": "Feature prerequisites, dependency packaging, release status, entitlement, enablement and regional component scope remain separate. The SAIA 2.4 installer establishes the dependency's installation path but not universal Detection Builder rollout or authorization.",
-        "condition": "Meet the deployment-specific Platform and Cloud Connect floors.",
+        "condition": "Confirm the deployment prerequisites and agentic chat setting. In ES 8.8, use event-based detections only.",
         "src": [
           "aiEsAgents88",
           "aiEsRelease88",
           "aiEsCloudConnectAgentic88",
-          "aiSaiaCloudConnected240"
+          "aiSaiaCloudConnected240",
+          "aiEsDetectionTask88"
         ]
       }
     },
@@ -28199,8 +29568,8 @@
       },
       "evidence": [
         {
-          "sourceId": "source-3695c5a42acd89a3ec01",
-          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/october-2026",
+          "sourceId": "source-4333ce8d88f7ee05804e",
+          "url": "https://github.com/signalfx/splunk-otel-js/releases/tag/v4.12.1",
           "section": null,
           "sectionScope": "Section not recorded",
           "sourceVerified": null,
@@ -28689,8 +30058,8 @@
       },
       "evidence": [
         {
-          "sourceId": "source-3695c5a42acd89a3ec01",
-          "url": "https://help.splunk.com/en/splunk-observability-cloud/release-notes/october-2026",
+          "sourceId": "source-935e7a725d18da87b567",
+          "url": "https://github.com/signalfx/splunk-otel-java/releases/tag/v2.33.1",
           "section": null,
           "sectionScope": "Section not recorded",
           "sourceVerified": null,
@@ -28852,7 +30221,24 @@
       "scope": {
         "release": "8.8"
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceId": "source-0b963040d7879579354b",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/agentic-ai-offerings-in-splunk-enterprise-security",
+          "section": "Triage and Autonomous Response agent availability and compatibility rows",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": null
+        },
+        {
+          "sourceId": "source-2dc2d849c6eabc9e505e",
+          "url": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions",
+          "section": "Edition definitions and capability groups",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-20",
+          "sourceChecked": null
+        }
+      ],
       "verification": {
         "date": null,
         "outcome": "Claim verification not recorded"
@@ -28926,8 +30312,8 @@
         }
       ],
       "verification": {
-        "date": "2026-10-17",
-        "outcome": "Recorded in original claim"
+        "date": null,
+        "outcome": "Claim verification not recorded"
       },
       "payload": {
         "releases": [
@@ -28941,10 +30327,9 @@
           "8.6",
           "8.7"
         ],
-        "title": "Postpone cohosted KV Store migration for ES",
-        "detail": "The compatibility matrix still states that ES 8.7 and lower cannot use cohosted KV Store 1.0, but its linked upgrade guide now names only ITSI in the incompatibility note and describes ES degradation during migration. Keep the ES postponement warning and postgresMigrateOnStartup=false pending reconciliation; omission from the guide is not evidence that ES is cleared. Verify the documented postpone procedure and every cluster member before upgrading. Platform pairing is not database-engine compatibility.",
-        "source": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
-        "verified": "2026-10-17"
+        "title": "Verify the current KV Store engine",
+        "detail": "ES 8.7 and lower cannot use cohosted KV Store 1.0. Check the current engine first. Stop if already migrated or uncertain. The upgrade guide names ITSI separately and does not clear ES.",
+        "source": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix"
       }
     },
     {
@@ -29547,7 +30932,8 @@
         "The Enterprise Security 8.x upgrade is one-way and does not automatically back up app content or data. Retain the documented full backup and restoration path before proceeding.",
         "Blocker",
         "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security",
-        true
+        true,
+        "enterprise"
       ]
     },
     {

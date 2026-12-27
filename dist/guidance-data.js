@@ -1,6 +1,6 @@
 /* Generated from content/datasets/guidance.json. Edit the JSON source, not this adapter. */
 window.SPLUNK_DATA.guidance = {
-  "reviewed": "2026-12-22",
+  "reviewed": "2026-12-27",
   "lifecycle": {
     "source": "https://www.splunk.com/en_us/legal/splunk-software-support-policy.html",
     "reviewed": "2026-10-01",
@@ -515,6 +515,14 @@ window.SPLUNK_DATA.guidance = {
       "checked": "2026-12-07",
       "reviewed": "2026-12-07",
       "qualification": "The published spec and checksum-verified Universal Forwarder archive agree for this setting. Installed configuration and forwarding behavior are not established."
+    },
+    "aiEsDetectionTask88": {
+      "title": "ES 8.8 Detection Builder authoring guide",
+      "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.8/agentic-capabilities-in-splunk-enterprise-security/author-detections-using-the-detection-builder-agent-in-splunk-enterprise-security",
+      "section": "ES 8.8 event-based authoring, Cloud and connected prerequisites, agentic chat and the finding-based exclusion",
+      "checked": "2026-12-25",
+      "reviewed": "2026-12-25",
+      "scope": "Authoring task only. This section check grants no edition, entitlement or deployment approval."
     }
   },
   "preparation11": {
@@ -687,13 +695,13 @@ window.SPLUNK_DATA.guidance = {
       },
       {
         "id": "prep11-news-selfmanaged-ai",
-        "title": "Cisco AI POD and AI tier have separate documented versions",
+        "title": "Verify the AI POD pairing separately from AI tier",
         "kind": "context",
-        "status": "Current product manuals · adjacent product scope",
+        "status": "Historical reading · current pairing requires review",
         "sourceDate": "2026-11-13",
         "effectiveDate": null,
         "verified": "2026-12-08",
-        "text": "Cisco AI POD for Splunk 1.0 documents Splunk Enterprise 10.2 with AI Assistant 2.3.2 and AI Toolkit 6.1.0. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
+        "text": "For Cisco AI POD for Splunk 1.0, check the linked compatibility matrix before selecting component versions. The December 8 reading listed Enterprise 10.2, AI Assistant 2.3.2 and AI Toolkit 6.1.0. Treat that list as historical only. Separately, AI tier 1.0.0 documents AI Assistant 2.3.6 and Assistant Agent Mode, but not AI Toolkit Agent Launchpad.",
         "qualification": "Cisco’s September 15, 2026 announcement described AI Assistant as available and Agent Launchpad as coming later in 2026. That was a forecast, not confirmation of delivery. These are separate self-managed product scopes. This does not establish an 11.x deployment model, a supported exact Enterprise build or upgrade path, or Agent Launchpad support on the AI POD.",
         "src": [
           "prep11aiPod10",
@@ -743,7 +751,9 @@ window.SPLUNK_DATA.guidance = {
       "aiSaiaInstall240",
       "aiSaiaRelease240",
       "aiSaiaMcp236",
-      "aiSaiaModelRuntimeSydney"
+      "aiSaiaModelRuntimeSydney",
+      "prep11aiTier100",
+      "aiEsDetectionTask88"
     ],
     "src": [
       "aiHighAnnouncement20261019",
@@ -776,7 +786,9 @@ window.SPLUNK_DATA.guidance = {
       "aiSaiaInstall240",
       "aiSaiaRelease240",
       "aiSaiaMcp236",
-      "aiSaiaModelRuntimeSydney"
+      "aiSaiaModelRuntimeSydney",
+      "prep11aiTier100",
+      "aiEsDetectionTask88"
     ],
     "serviceRegions": [
       {
@@ -931,14 +943,16 @@ window.SPLUNK_DATA.guidance = {
         "description": "Create, explain and improve SPL through conversational assistance.",
         "requirements": [
           "Supported Platform version; SAIA installation and permissions.",
-          "Enterprise uses Cloud Connected AI services."
+          "On Enterprise, distinguish the Cloud Connect path from self-managed AI tier. The 2.3.6 installer excludes Cloud Connected. Check a separate installation guide for each version and deployment."
         ],
         "runtime": "Splunk-hosted AI service or documented model-runtime choice.",
-        "qualification": "Formerly named AI Assistant for SPL. Model choice can change processing location.",
+        "qualification": "Formerly named AI Assistant for SPL. Model choice can change processing location. Check regional availability separately before recommending a deployment in Dublin.",
         "condition": "Confirm the supported app/Platform pairing and activation.",
         "src": [
           "aiSaiaAbout",
-          "aiSaiaInstall"
+          "aiSaiaInstall",
+          "aiSaiaCloudConnected",
+          "prep11aiTier100"
         ]
       },
       {
@@ -1061,7 +1075,7 @@ window.SPLUNK_DATA.guidance = {
         },
         "version": "ES 8.8 agent guide",
         "stage": "8.8 release · General Availability",
-        "description": "Assist detection authoring and tuning.",
+        "description": "Use agentic chat in the detection editor to author and tune event-based detections.",
         "editions": [
           "essentials",
           "premier"
@@ -1071,17 +1085,18 @@ window.SPLUNK_DATA.guidance = {
           "enterprise"
         ],
         "requirements": [
-          "Cloud: Platform 10.1.x+ and ES 8.6+; the 8.8 task guide says the agent is turned off for finding-based detections.",
+          "Cloud: Platform 10.1.x+ and ES 8.6+. Enable agentic chat. Detection Builder is turned off for finding-based detections in ES 8.8.",
           "CMP: Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. The current SAIA 2.4.0 installer adds qualifying-paid-license, fresh-setup, outbound-network, STC/OAuth-certificate, administrator-capability, verified-email-domain and supported-commercial-region conditions."
         ],
         "runtime": "ES agentic services through Cloud or Cloud Connect.",
         "qualification": "Feature prerequisites, dependency packaging, release status, entitlement, enablement and regional component scope remain separate. The SAIA 2.4 installer establishes the dependency's installation path but not universal Detection Builder rollout or authorization.",
-        "condition": "Meet the deployment-specific Platform and Cloud Connect floors.",
+        "condition": "Confirm the deployment prerequisites and agentic chat setting. In ES 8.8, use event-based detections only.",
         "src": [
           "aiEsAgents88",
           "aiEsRelease88",
           "aiEsCloudConnectAgentic88",
-          "aiSaiaCloudConnected240"
+          "aiSaiaCloudConnected240",
+          "aiEsDetectionTask88"
         ]
       },
       {
@@ -1635,7 +1650,7 @@ window.SPLUNK_DATA.guidance = {
           "through": "9.4.2"
         },
         "text": "Before the documented 9.4.3 change, the implicit app-level filterType default was blacklist.",
-        "qualification": "",
+        "qualification": "9.4.0 is the first observation in this comparison. The implicit default changes in 9.4.3.",
         "assessments": [
           {
             "id": "filter-before-assessment-20261102",
@@ -1687,7 +1702,7 @@ window.SPLUNK_DATA.guidance = {
           "through": "9.4.0"
         },
         "text": "HTML dashboards are listed as deprecated; rebuilding in Dashboard Studio is advised.",
-        "qualification": "",
+        "qualification": "The 9.4.0 entry records an existing deprecation. Splunk dates the deprecation to 8.2.0. Check removal separately.",
         "assessments": [
           {
             "id": "html-deprecated-assessment-20261102",
@@ -1947,7 +1962,7 @@ window.SPLUNK_DATA.guidance = {
           "through": "10.4.3"
         },
         "text": "The named UF forwarding issue is fixed in 10.4.3; the source recommends 10.4.3 or higher.",
-        "qualification": "The named UF 10.4.3 fix only. Higher versions and other branches are outside the exact UF catalog; receiver compatibility remains unassessed.",
+        "qualification": "This fix is assessed for UF 10.4.3 only. The 10.6 entries describe configuration defaults. They do not establish the status of this issue or receiver compatibility.",
         "assessments": [
           {
             "id": "uf-fixed-assessment-20261102",
@@ -2112,7 +2127,7 @@ window.SPLUNK_DATA.guidance = {
           ]
         },
         "text": "The 10.6.0.5 specification documents postgresMigrateOnStartup defaulting to true.",
-        "qualification": "The default requests migration at startup on eligible deployments, not immediate completion. Verify KV Store 7.0 or later, more than 50% free disk, and read-only maintenance impact before upgrading; verify product compatibility separately.",
+        "qualification": "For ITSI 5.0.x or earlier, postpone migration to cohosted KV Store 1.0. Check the separate ES compatibility matrix before changing the storage engine. The default alone cannot establish eligibility. Verify KV Store 7.0 or later, more than 50% free disk, cluster health, a backup and a read-only window. Exclude Operator-managed deployments from this procedure.",
         "assessments": [
           {
             "id": "kvstore-startup-migration-10.6.0.5-20261206",
@@ -2140,7 +2155,7 @@ window.SPLUNK_DATA.guidance = {
           ]
         },
         "text": "The 10.6.1.1 specification documents postgresMigrateOnStartup defaulting to true.",
-        "qualification": "The default requests migration at startup on eligible deployments, not immediate completion. Verify KV Store 7.0 or later, more than 50% free disk, and read-only maintenance impact before upgrading; verify product compatibility separately.",
+        "qualification": "For ITSI 5.0.x or earlier, postpone migration to cohosted KV Store 1.0. Check the separate ES compatibility matrix before changing the storage engine. The default alone cannot establish eligibility. Verify KV Store 7.0 or later, more than 50% free disk, cluster health, a backup and a read-only window. Exclude Operator-managed deployments from this procedure.",
         "assessments": [
           {
             "id": "kvstore-startup-migration-10.6.1.1-20261206",
@@ -2168,7 +2183,7 @@ window.SPLUNK_DATA.guidance = {
           ]
         },
         "text": "The 10.6.2.5 specification documents postgresMigrateOnStartup defaulting to true.",
-        "qualification": "The default requests migration at startup on eligible deployments, not immediate completion. Verify KV Store 7.0 or later, more than 50% free disk, and read-only maintenance impact before upgrading; verify product compatibility separately.",
+        "qualification": "For ITSI 5.0.x or earlier, postpone migration to cohosted KV Store 1.0. Check the separate ES compatibility matrix before changing the storage engine. The default alone cannot establish eligibility. Verify KV Store 7.0 or later, more than 50% free disk, cluster health, a backup and a read-only window. Exclude Operator-managed deployments from this procedure.",
         "assessments": [
           {
             "id": "kvstore-startup-migration-10.6.2.5-20261206",
@@ -2243,12 +2258,12 @@ window.SPLUNK_DATA.guidance = {
     "events": [
       {
         "id": "event-filter-before",
-        "type": "change",
+        "type": "assessment",
         "release": "splunk:enterprise:9.4.0",
         "claims": [
           "filter-before"
         ],
-        "softwareChange": true
+        "softwareChange": false
       },
       {
         "id": "event-filter-after",
@@ -2271,12 +2286,12 @@ window.SPLUNK_DATA.guidance = {
       },
       {
         "id": "event-html-deprecated",
-        "type": "change",
+        "type": "assessment",
         "release": "splunk:enterprise:9.4.0",
         "claims": [
           "html-deprecated"
         ],
-        "softwareChange": true
+        "softwareChange": false
       },
       {
         "id": "event-html-removed",

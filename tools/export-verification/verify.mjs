@@ -5,7 +5,11 @@ import { pathToFileURL } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
+import { checkAdvisorSaved, checkAdvisorPdf } from './advisor-scoped.mjs';
+import { citedQuestions, rejectWithdrawn } from './qualified-questions.mjs';
+import { checkSnapshot } from './snapshot-check.mjs';
 import { chromium } from 'playwright';
+import { watchExportReader } from './reader-publication.mjs';
 import { checkReaderSurface } from './reader-checks.mjs';
 import { verifyNavigation } from './navigation.mjs';
 import { verifyRippleScroll } from './ripple-scroll.mjs';
@@ -13,11 +17,14 @@ import { verifyAdvisor, configureAdvisorRoute, setAdvisorFixtureTime } from './a
 import { prepareReadOnlyTools, soarReadOnlyRecord, esMaintenanceRoute, verifyExact } from './exact-releases.mjs';
 import { verifyPrep11Oversized } from './prep11-print.mjs';
 import { verifyAdvisorOversized } from './advisor-print.mjs';
-const require = createRequire(import.meta.url), { target, hash, verify } = require('../../scripts/export-evidence.cjs');
+const require = createRequire(import.meta.url), { hash, verify, verifyLocal, reviewedInputs, exportReader, assertDelivery } = require('../../scripts/export-evidence.cjs');
 if (process.env.SITES_MANAGED_LINUX_CONTAINER === '1') throw Error('Run export verification in dedicated application CI, not managed Sites preview.');
 const root = process.cwd(), output = path.resolve('export-artifacts');
-fs.rmSync(output, { recursive: true, force: true }); fs.mkdirSync(output);
-const receipt = { schemaVersion: 1, outcome: 'failed', target: target(),
+const hosted = process.env.GITHUB_ACTIONS === 'true';
+if (hosted !== Boolean(process.env.GITHUB_RUN_ID)) throw Error('Inconsistent run identity');
+const {proofs,editorial,expected:target} = reviewedInputs(root);
+fs.mkdirSync(output);
+const receipt = { schemaVersion: hosted ? 1 : 'local-rc2-v1', outcome: 'failed', target, editorial, publicationAllowed:false,
   commit: execFileSync('git', ['rev-parse', 'HEAD'], {encoding:'utf8'}).trim(),
   tree: execFileSync('git', ['rev-parse', 'HEAD^{tree}'], {encoding:'utf8'}).trim(),
   runId: process.env.GITHUB_RUN_ID || null, startedAt: new Date().toISOString(), cases: [], artifacts: [] };
@@ -26,6 +33,7 @@ let serverLog = ''; server.stdout.on('data', b => serverLog += b); server.stderr
 let browser;
 const relative = file => path.relative(output, file);
 const normalize = s => s.replace(/\s+/g, ' ').trim();
+const esSelfManagedOnly = /five additional minutes per GB|at least 24 hours before the upgrade|runs in the background|reduce the mc_incidents/i;
 const marketplaceCases = {'es-hybrid-moderate':'es-fr-m-offering','itsi-fedramp-moderate':'itsi-fr-m-offering'};
 const marketplaceScope = 'reports no certified services attested in the package JSON';
 const cloudPatchCases = {
@@ -54,10 +62,6 @@ async function checkLayout(page) {
         return r.width && r.height && style.visibility !== 'hidden' && (r.right > width + 3 || r.left < -3);
       }).slice(0, 10).map(el => ({ tag: el.tagName, text: el.textContent.slice(0, 100) })) };
   });
-}
-async function settled(page) {
-  await page.waitForFunction(() => window.VersionCompassContent?.status !== 'loading' && typeof window.VersionCompassBuildSnapshot === 'function');
-  await page.evaluate(() => document.fonts.ready);
 }
 async function productLabelFit(page) {
   return page.evaluate(() => [...document.querySelectorAll('.product-options label > span')]
@@ -126,11 +130,12 @@ try {
   receipt.navigation = await verifyNavigation(browser,path.join(output,'navigation'));
   receipt.rippleScroll = await verifyRippleScroll(browser,path.join(output,'ripple-scroll'));
   receipt.advisor = await verifyAdvisor(browser,path.join(output,'advisor'));
+  const reader = exportReader(root);
   const routes = JSON.parse(fs.readFileSync('tools/export-verification/routes.json'));
-  const {proofs} = require('../../scripts/lib/reader-review.cjs').inventory(root);
   for (const route of routes) for (const theme of ['default', 'cisco']) {
     const id = route.id + '-' + theme, directory = path.join(output, id); fs.mkdirSync(directory);
-    const entry = { id, outcome: 'failed' }; receipt.cases.push(entry);
+    const entry = { id, outcome: 'failed', publications: [] };
+    let observer; receipt.cases.push(entry);
     const context = await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});
     await prepareReadOnlyTools(context,route);
     try {
@@ -141,18 +146,26 @@ try {
     const routeUrl = new URL('http://127.0.0.1:4173/?' + route.query);
     if (theme === 'cisco') routeUrl.searchParams.set('theme','cisco');
     const url = routeUrl.href;
+    observer = watchExportReader(page,reader,routeUrl.origin);
+    async function settled(step) {
+      entry.publications.push(await observer.capture(id,step));
+      await page.evaluate(() => document.fonts.ready);
+    }
     if(route.id==='ai-overview') {
-      await page.goto('http://127.0.0.1:4173/'+(theme==='cisco'?'?theme=cisco':'')); await settled(page);
-      await page.locator('.explore-trigger').click(); await page.locator('.site-nav a').filter({hasText:'AI Availability'}).click(); await settled(page);
+      await page.goto('http://127.0.0.1:4173/'+(theme==='cisco'?'?theme=cisco':'')); await settled('home');
+      await page.locator('.explore-trigger').click(); await page.locator('.site-nav a').filter({hasText:'AI Availability'}).click(); await settled('menu');
       assert.equal(new URL(page.url()).searchParams.has('perspective'),false,'Release perspective leaked into AI navigation');
       assert(await page.locator('#ai-selection').isVisible(),'Main-page AI navigation did not load a usable view');
       entry.mainNavigation={passed:true};
     }
-    await page.goto(url); await settled(page);
-    await configureAdvisorRoute(page,route);
+    await page.goto(url); await settled('selection');
+    const advisorPause = await configureAdvisorRoute(page,route,{verifyScopedPause:true});
+    if(advisorPause?.receipt)entry.advisorPause=advisorPause.receipt;
     const routeProofs = proofs.filter(proof => proof.routeId === route.id);
-    await checkReaderSurface(page, routeProofs);
-    await verifyExact(page,route,theme);
+    const citations=citedQuestions(routeProofs);
+    await checkReaderSurface(page, citations);
+    if(routeProofs.some(p=>p.forbid?.length))rejectWithdrawn(await page.locator('main').textContent(),routeProofs);
+    await verifyExact(page,route,theme,()=>settled('reload'));
     if(route.id==='forwarder-invalid-enterprise-107'){
       assert.equal(new URL(page.url()).searchParams.get('receiver'),'10.7');
       assert(await page.locator('#forwarder-warnings').isVisible());
@@ -267,11 +280,21 @@ try {
       });
       assert(result.readOnly&&result.stable&&result.current,'Missing read-only ES upgrade timing');
       assert.deepEqual(result.explicit,result.current);
-      const upgradeEvidence = require('../../docs/audits/2026-11-24-independent-gap-source-readback.json').sections
-        .find(section => section.capabilityId === 'release-guide.es').sources
-        .find(source => source.url === result.current.source);
-      assert.equal(result.current.verified, upgradeEvidence.retrievedAt.slice(0, 10));
-      assert(result.current.action.includes('at least 24 hours before the upgrade'));
+      const managed = new URLSearchParams(route.query).get('platform') === 'cloud';
+      // This correction is awaiting independent review. Never inherit the previous claim date.
+      assert.equal(result.current.verified, undefined);
+      assert.equal(result.current.source, 'https://help.splunk.com/en/splunk-enterprise-security-8/install/8.8/upgrading/upgrade-splunk-enterprise-security');
+      assert.equal(result.current.supportingSource, 'https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/limitations');
+      assert.match(result.current.to, /On a self-managed search head/);
+      if (managed) {
+        assert.match(result.current.action, /retention requirements with Splunk Support/);
+        assert.match(result.current.implication, /does not predict a managed Cloud maintenance window/);
+        assert.doesNotMatch(JSON.stringify(result.current), esSelfManagedOnly);
+      } else {
+        assert.match(result.current.action, /at least 24 hours before the upgrade/);
+        assert.match(result.current.action, /reduce the mc_incidents collection size/);
+        assert.match(result.current.implication, /For on-premises planning only, Splunk estimates about five additional minutes per GB/);
+      }
       const card=page.locator('#technical-content .technical-item').filter({has:page.locator('h4').filter({hasText:result.current.component})});
       assert((await card.textContent()).includes(result.current.implication));
       entry.readOnlyReport={passed:true,browserHarness:true,stableSelection:true};
@@ -375,7 +398,7 @@ try {
       entry.selectionRecovery.contrast=contrast;
       if(route.id==='editions-history-environment-recovery') {
         await page.locator('#edition-recover-history').selectOption('8.7');
-        await page.locator('#edition-recover-open').click();await settled(page);
+        await page.locator('#edition-recover-open').click();await settled('recovery');
         const preserved=await page.evaluate(()=>{const p=new URLSearchParams(location.search);return{providers:p.getAll('csp'),region:p.get('region'),compliance:p.get('compliance'),release:p.get('release')};});
         assert.deepEqual(preserved,{providers:['aws','azure'],region:'us-gov-east-1',compliance:'fr-h',release:'8.7'});
         assert(await page.evaluate(()=>{try{window.VersionCompassBuildSnapshot();return false;}catch(error){return /environment/.test(error.message);}}));
@@ -570,7 +593,11 @@ try {
       }
       if(route.id==='hf-hybrid') assert(normalize(expected.text).includes('disabling it may break scheduled dashboard exports'),'Heavy Forwarder mitigation qualification missing');
       if(esMaintenanceRoute(route)) {
-        expected.requiredText=['ES 8.8 Mission Control migration window','If Platform 10.6 or later is already installed','five additional minutes per GB','after ES 8.8, the guide says this migration runs in the background','on-premises search-head upgrade guide','Splunk coordinates managed Cloud upgrades.'];
+        const managed = new URLSearchParams(route.query).get('platform') === 'cloud';
+        expected.requiredText=['ES 8.8 Mission Control migration window','On a self-managed search head, if Platform 10.6 or later is already installed','on-premises search-head upgrade guide','Splunk coordinates managed Cloud upgrades.',
+          ...(managed ? ['does not predict a managed Cloud maintenance window','retention requirements with Splunk Support']
+            : ['five additional minutes per GB','after ES 8.8, the guide says this migration runs in the background','at least 24 hours before the upgrade','reduce the mc_incidents collection size'])];
+        if (managed) assert.doesNotMatch(normalize(expected.text), esSelfManagedOnly);
         for(const phrase of expected.requiredText) assert(normalize(expected.text).includes(phrase),'Missing ES upgrade timing qualification: '+phrase);
       }
       if (exposureUpgrade) {
@@ -598,7 +625,7 @@ try {
       }
       if (routeProofs.length) {
         (expected.requiredText ??= []).push(...routeProofs.map(proof => proof.reportAnswer || proof.answer));
-        expected.readerSourceUrls = [...new Set([...(expected.readerSourceUrls || []), ...routeProofs.map(proof => proof.sourceUrl)])];
+        expected.readerSourceUrls = [...new Set([...(expected.readerSourceUrls || []), ...citations.map(proof => proof.sourceUrl)])];
         entry.readerChecks = routeProofs.map(({capabilityId, proofId, receipt, checkedAt}) => ({capabilityId, proofId, receipt, checkedAt}));
       }
       const printTabs = await keyboardReach(page, print);
@@ -616,13 +643,16 @@ try {
         requests.push(r.request().url()); return r.abort();
       });
       await reopened.goto(pathToFileURL(htmlFile).href);
-      await checkReaderSurface(reopened, routeProofs, true);
+      await checkReaderSurface(reopened, citations, true);
+      await checkAdvisorSaved(reopened,advisorPause);
       const reopenedText = normalize(await reopened.locator('body').textContent());
+      rejectWithdrawn(reopenedText,routeProofs);
+      if (esMaintenanceRoute(route) && new URLSearchParams(route.query).get('platform') === 'cloud') assert.doesNotMatch(reopenedText, esSelfManagedOnly);
       if (route.sourceReadback) {
         const links = await reopened.locator('a[href]').evaluateAll(anchors => anchors.map(anchor => anchor.href));
         for (const url of route.sourceReadback.urls) assert(links.includes(url), 'Downloaded report missing ' + url);
       }
-      assert(reopenedText.includes(normalize(expected.text)), 'Saved HTML lost report content');
+      entry.snapshotComparison=await checkSnapshot(page,reopened,expected,htmlFile);
       assert.equal(await reopened.locator('script,iframe,object,embed').count(), 0);
       if(route.id==='hf-inherited-runtime') assert.equal(await reopened.locator('.forwarder-technical '+tlsGuideSelector).count(),1);
       const citationFailures=await reopened.evaluate(()=>[...document.querySelectorAll('a[href^="#ai-ref-"]')].filter(a=>a.textContent.trim()==='[0]'||!document.getElementById(a.getAttribute('href').slice(1))).map(a=>({label:a.textContent,href:a.getAttribute('href')})));
@@ -636,6 +666,8 @@ try {
       const pdf = path.join(directory,'report.pdf');
       await page.pdf({path:pdf,format:'A4',printBackground:true,preferCSSPageSize:true});
       const inspected = JSON.parse(execFileSync('python3',['tools/export-verification/inspect-pdf.py',pdf,directory,path.join(directory,'expected.json')],{encoding:'utf8'}));
+      checkAdvisorPdf(pdf,advisorPause);
+      rejectWithdrawn(fs.readFileSync(path.join(directory,'content.txt'),'utf8'),routeProofs);
       entry.pdf = {...inspected,file:relative(pdf),inspection:relative(path.join(directory,'inspection.json')),pages:inspected.pages.map(p=>({...p,file:relative(p.file)}))};
       if(expected.paginationCoverage)entry.prep11PaginationCoverage={...expected.paginationCoverage,passed:true};
       if(expected.advisorPaginationCoverage)entry.advisorPaginationCoverage={...expected.advisorPaginationCoverage,passed:true};
@@ -680,16 +712,24 @@ try {
       if(route.id==='advisor-agent-known')entry.advisorOversized=await verifyAdvisorOversized(page,context,path.join(directory,'oversized'),theme,expected.revision,output);
     }
     assert.equal(errors.length,0,'Browser errors: '+errors.join('; '));
+    await observer.confirm();
+    assertDelivery(entry,route,reader);
     entry.outcome='passed'; console.log('Export verification passed: '+id);
-    } catch (error) { entry.error=error.stack; console.error(id+': '+error.stack); process.exitCode=1; }
-    finally { await context.close(); }
+    } catch (error) {
+      entry.transport = observer?.diagnostic();
+      entry.error=error.stack; console.error(id+': '+error.stack); process.exitCode=1;
+    } finally { observer?.dispose(); await context.close(); }
   }
   receipt.outcome=receipt.cases.every(c=>c.outcome==='passed')?'passed':'failed';
+  if (receipt.outcome==='passed' && !hosted) receipt.outcome='local-passed';
 } catch (error) { receipt.error = error.stack; console.error(error.stack); process.exitCode=1; }
 finally {
   await browser?.close(); server.kill(); fs.writeFileSync(path.join(output,'server.log'),serverLog);
   const collect = dir => fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?collect(path.join(dir,e.name)):[path.join(dir,e.name)]);
   receipt.artifacts=collect(output).filter(f=>!f.endsWith('/evidence.json')).map(file=>({file:relative(file),sha256:hash(fs.readFileSync(file))}));
   receipt.completedAt=new Date().toISOString(); fs.writeFileSync(path.join(output,'evidence.json'),JSON.stringify(receipt,null,2)+'\n');
-  if(receipt.outcome==='passed') { verify(output); console.log('Verified '+receipt.cases.length+' rendered export cases: '+receipt.target.fingerprint); }
+  if (receipt.outcome!=='failed') {
+    if (hosted) verify(output); else verifyLocal(output);
+    console.log('Verified '+receipt.cases.length+' rendered export cases ('+(hosted?'CI':'local only')+'): '+receipt.target.fingerprint);
+  }
 }

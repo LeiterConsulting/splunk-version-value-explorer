@@ -4,7 +4,10 @@
   const globals = ['SPLUNK_DATA', 'VersionCompassEnvironmentData', 'VersionCompassEditions', 'VersionCompassForwarderData', 'VersionCompassSOARData'];
   function safe(value) {
     if (!value || typeof value !== 'object') return true;
-    return Object.entries(value).every(([key, child]) => !['__proto__', 'prototype', 'constructor'].includes(key) && safe(child));
+    for (const key of Object.keys(value)) {
+      if (key === '__proto__' || key === 'prototype' || key === 'constructor' || !safe(value[key])) return false;
+    }
+    return true;
   }
   async function digest(value) {
     const text = JSON.stringify(value);

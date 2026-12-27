@@ -1029,13 +1029,14 @@ window.SPLUNK_DATA = {
           {
             "component": "Legacy TLS protocols",
             "domain": "Security & cryptography",
-            "changeType": "Removed",
+            "changeType": "Conflicting guidance",
             "actionLevel": "Required",
             "from": "TLS 1.0 and 1.1 are deprecated but available",
-            "to": "TLS 1.0 and 1.1 support is completely removed",
-            "implication": "Splunk component and integration connections using a legacy protocol can no longer negotiate successfully.",
+            "to": "The 10.4 upgrade notice says support was removed. The 10.4 configuration guide describes a temporary opt-in.",
+            "implication": "The two 10.4 documents disagree. Do not rely on the legacy option or apply this interpretation to another release.",
             "action": "Move every endpoint to TLS 1.2 or later and validate the complete trust path before upgrading.",
-            "source": "https://help.splunk.com/en/splunk-enterprise/administer/install-and-upgrade/10.4/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.4-read-this-first"
+            "source": "https://help.splunk.com/en/splunk-enterprise/administer/install-and-upgrade/10.4/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.4-read-this-first",
+            "supportingSource": "https://help.splunk.com/en/splunk-enterprise/administer/manage-users-and-security/10.4/secure-splunk-platform-communications-with-transport-layer-security-certificates/configure-tls-protocol-version-support-for-secure-connections-between-splunk-platform-instances"
           },
           {
             "component": "Certificate signatures",
@@ -1289,11 +1290,11 @@ window.SPLUNK_DATA = {
             "changeType": "Patch-qualified compatibility",
             "actionLevel": "Required",
             "from": "The platform pairing alone does not establish database-engine compatibility",
-            "to": "Enterprise 10.6.0 retains its postponement warning. For Enterprise 10.6.1.0, the matrix excludes ES 8.7 and lower from cohosted KV Store 1.0. The 10.6.1.1 row explicitly lists ES 8.8.x alongside the earlier supported patches.",
-            "implication": "The 10.6.1.0 row lists ES 8.4.1, 8.5.1, 8.6.1 and 8.7.x. The 10.6.1.1 row adds 8.8.x and has a broader 8.4.x-and-higher footnote. A 10.6 line selection alone cannot identify either exact row. A three-segment 10.6.1 release label also needs an exact patch.",
-            "action": "Identify the exact Enterprise maintenance package and ES version. Retain postponement for 10.6.0; use the 10.6.1.1-and-higher matrix qualification only for its stated customer-managed scope and still validate the linked migration procedure.",
+            "to": "Enterprise 10.6.0 lists ES 8.4.1, 8.5.1, 8.7.x and 8.8. ES 8.7 and lower cannot use cohosted KV Store 1.0. Splunk excludes 10.6.1 and 10.6.2. The matrix gives no separate ruling for 10.6.1.0 or 10.6.1.1.",
+            "implication": "The three-segment 10.6.1 and 10.6.2 values name maintenance releases. No patch exception is listed. Hold packages such as 10.6.1.1 and 10.6.2.5 unless Splunk confirms support. ES 8.6 is absent from the 10.6.0 row.",
+            "action": "Before the platform upgrade, check the host package and ES version. Retain postponement for ES 8.7 and lower. Stop if migration has already started or the current engine is unknown.",
             "source": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
-            "verified": "2026-11-21"
+            "supportingSource": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store"
           },
           {
             "component": "Enterprise 10.6 maintenance release",
@@ -1314,10 +1315,11 @@ window.SPLUNK_DATA = {
             "actionLevel": "Review",
             "from": "Enterprise 10.6.1 released October 16, 2026",
             "to": "Enterprise 10.6.2 released November 19, 2026",
-            "implication": "The current 10.6 release notes name a newer maintenance release. This dated statement does not identify an arbitrary four-segment package, establish a universal security floor, change supported upgrade edges or prove Cloud rollout.",
+            "implication": "This November milestone does not date a four-segment package, set a universal security floor, change upgrade routes or establish Cloud rollout.",
             "action": "Review the exact package's fixed and known issues before selecting it. Retain the existing KV Store, premium-app, OS, certificate and receiver prerequisites; a newer release statement does not clear them.",
             "source": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6",
-            "verified": "2026-11-21"
+            "verified": "2026-11-21",
+            "displayName": "Enterprise 10.6.2 maintenance history"
           },
           {
             "component": "10.6.2 forwarding fix",
@@ -1389,7 +1391,7 @@ window.SPLUNK_DATA = {
           ],
           [
             "Retain the ES cohosted KV Store warning",
-            "Retain the documented postponement for an affected Enterprise 10.6.0 deployment. The 10.6.1.0 matrix row excludes ES 8.7 and lower from cohosted KV Store 1.0. Enterprise 10.6.1.1 explicitly lists ES 8.8.x and carries the broader 8.4.x-and-higher footnote. Verify the exact host patch and database engine before migration.",
+            "Enterprise 10.6.0 lists ES 8.8. Splunk excludes 10.6.1 and 10.6.2. The matrix gives no separate ruling for 10.6.1.0 or 10.6.1.1. No patch exception is listed. Hold packages such as 10.6.1.1 and 10.6.2.5 unless Splunk confirms support. Check the current KV Store engine. ES 8.7 and lower cannot use cohosted KV Store 1.0.",
             "Blocker",
             "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix",
             true
@@ -1407,9 +1409,22 @@ window.SPLUNK_DATA = {
             "Review",
             "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/fixed-issues/fixed-issues/splunk-enterprise-10.6.1-fixed-issues",
             false
+          ],
+          [
+            "Plan for ES 8.8 migration impact",
+            "The default cohosted KV Store migration can degrade ES 8.8 functionality. Plan the engine transition separately from the ES application migration. On an existing self-managed 10.6 host, confirm retention obligations first. If reduction is unsafe, hold the upgrade. Only if permitted, reduce the mc_incidents collection size and plan an extended maintenance window before upgrading ES to 8.8.",
+            "Blocker",
+            "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.8/splunk-enterprise-security-release-notes/limitations",
+            true
           ]
         ]
       }
+    },
+    "coverageUpdate": {
+      "detail": "This guide covers upgrade routes through Enterprise 10.6. Splunk released 10.6.3 on December 23, 2026. The separate 10.9 line, released December 18, is outside these routes. Confirm the exact build, compatibility and issue list before selecting a package.",
+      "source": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6",
+      "related": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.9/whats-new/welcome-to-splunk-enterprise-10.9",
+      "section": "10.6.3 and 10.9 release milestones only"
     }
   },
   "cloud": {

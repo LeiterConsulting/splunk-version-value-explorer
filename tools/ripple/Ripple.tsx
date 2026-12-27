@@ -12,15 +12,31 @@ type Lookup = { id:string; found:boolean; description?:string; severity?:string;
 const date = (value?:string|null) => value ? new Date(value.length===10?value+"T12:00:00Z":value).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}) : "Not run";
 const familyName=(id:string)=>families.find(f=>f.id===id)?.name ?? id;
 function download(name:string,content:string,type:string) { const url=URL.createObjectURL(new Blob([content],{type})); const a=document.createElement("a"); a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000); }
+// A returned object can still be incomplete. Avoid swapping out a usable
+// history view until the shared fields needed by both destinations are present.
+function readableSnapshot(s:Snapshot):boolean {
+  const rows=(v:unknown):v is {id:string}[]=>Array.isArray(v)&&v.every(x=>typeof x?.id==="string"&&x.id.length>0);
+  return s?.schemaVersion===1 && rows(s.records) && rows(s.candidates) && rows(s.checks)
+    && s.records.every(r=>[r.title,r.product,r.component,r.cve,r.family,r.scope,r.sourceId].every(v=>typeof v==="string")
+      && (r.relatedEvidence==null||rows(r.relatedEvidence)) && (r.rules==null||Array.isArray(r.rules)))
+    && (s.storage==="persistent"||s.storage==="baseline")
+    && ["complete","partial","not_run"].includes(s.updateStatus)
+    && (s.lastRun===null||typeof s.lastRun==="string"&&Number.isFinite(Date.parse(s.lastRun)))
+    && (s.assessmentRuns==null||rows(s.assessmentRuns))
+    && (s.operations==null||!!s.operations.queue&&!!s.operations.cost&&Array.isArray(s.operations.recentRuns)
+      && Array.isArray(s.operations.contentHistory)&&s.operations.contentHistory.every(h=>typeof h?.at==="string"));
+}
 function bootstrapSnapshot(): Snapshot | null {
   const value=document.getElementById("ripple-bootstrap")?.textContent?.trim();
   if(!value)return null;
-  try { const data=JSON.parse(value); return data?.schemaVersion===1&&Array.isArray(data.records)&&Array.isArray(data.candidates)&&Array.isArray(data.checks)?data:null; }
+  try { const data=JSON.parse(value); return readableSnapshot(data)?data:null; }
   catch { return null; }
 }
 
 export default function Ripple({initialView="assessments"}:{initialView?:View}={}) {
-  const [snapshot,setSnapshot]=useState<Snapshot>(()=>bootstrapSnapshot()??baseline());
+  const [initial]=useState(bootstrapSnapshot);
+  const [snapshot,setSnapshot]=useState<Snapshot>(()=>initial??baseline());
+  const [retrieval,setRetrieval]=useState<"loading"|"embedded"|"loaded"|"unavailable">(initial?"embedded":"loading");
   const [view,setView]=useState<View>(initialView), [family,setFamily]=useState("all"), [filter,setFilter]=useState("all"), [query,setQuery]=useState("");
   const [selected,setSelected]=useState("http2-iosxe"), [watch,setWatch]=useState<string[]>([]), [onlyWatch,setOnlyWatch]=useState(false);
   const [selections,setSelections]=useState<Record<string,Selection>>({});
@@ -35,9 +51,14 @@ export default function Ripple({initialView="assessments"}:{initialView?:View}={
     try { const saved=JSON.parse(localStorage.getItem("ripple.preferences.v1") ?? "{}"); if(Array.isArray(saved.watch)) setWatch(saved.watch.filter((v:unknown)=>typeof v==="string")); if(saved.selections && typeof saved.selections==="object") setSelections(saved.selections); } catch { /* unavailable browser storage is optional */ }
     const restore=()=>{const params=new URLSearchParams(window.location.search);const next=window.location.pathname.replace(/\/$/,"").endsWith("/updates")?"updates":params.get("view");setView(["investigations","portfolio","sources","updates"].includes(next??"")?next as View:"assessments");setOnlyWatch(false);setSelected(params.get("assessment")??"http2-iosxe");};
     window.addEventListener("popstate",restore);
-    if(bootstrapSnapshot())return ()=>window.removeEventListener("popstate",restore);
+    if(initial)return ()=>window.removeEventListener("popstate",restore);
     const controller=new AbortController();
-    fetch("/ripple/api/snapshot",{signal:controller.signal}).then(async r=>{if(!r.ok) throw new Error("Persistent data unavailable; showing verified baseline.");setSnapshot(await r.json());}).catch(e=>{if(e.name!=="AbortError")setMessage(e.message);});
+    fetch("/ripple/api/snapshot",{signal:controller.signal}).then(async r=>{
+      if(!r.ok)throw new Error("Unavailable");
+      const data=await r.json();
+      if(!readableSnapshot(data))throw new Error("Incomplete");
+      if(!controller.signal.aborted){setSnapshot(data);setRetrieval("loaded");}
+    }).catch(()=>{if(!controller.signal.aborted)setRetrieval("unavailable");});
     return ()=>{controller.abort();window.removeEventListener("popstate",restore);};
   },[]);
   const save=(nextWatch:string[], nextSelections:Record<string,Selection>)=>{try{localStorage.setItem("ripple.preferences.v1",JSON.stringify({watch:nextWatch,selections:nextSelections}));}catch{setMessage("Browser storage unavailable. Your selections will last for this session.");}};
@@ -53,7 +74,7 @@ export default function Ripple({initialView="assessments"}:{initialView?:View}={
   function choose(r:Assessment) {setSelected(r.id);const url=new URL(window.location.href);url.pathname="/ripple";url.searchParams.delete("view");url.searchParams.set("assessment",r.id);window.history.replaceState({},"",url);if(window.innerWidth<1100)setTimeout(()=>{detailRef.current?.scrollIntoView({behavior:"smooth",block:"start"});detailRef.current?.focus({preventScroll:true});},50);}
   async function inspectCve(){const id=query.trim().toUpperCase();if(!/^CVE-\d{4}-\d{4,}$/.test(id)){setMessage("Enter a CVE such as CVE-2023-44487 in the search field.");return;}setLookupBusy(true);setLookup(null);try{const r=await fetch("/ripple/api/cve?id="+encodeURIComponent(id));const data=await r.json() as Lookup;if(!r.ok)throw new Error(data.error);setLookup(data);}catch(e){setLookup({id,found:false,error:e instanceof Error?e.message:"Lookup failed"});}finally{setLookupBusy(false);}}
   const sourceRegister=[...new Map([...feeds,...sources,...snapshot.checks,...snapshot.records.flatMap(r=>[...(r.evidence?[r.evidence]:[]),...(r.relatedEvidence??[])])].map(s=>[s.id,s])).values()];
-  function exportReport(){download("ripple-assessments.json",JSON.stringify({exportedAt:new Date().toISOString(),scope:"Filtered public research only. No local versions or watchlist included.",records:rows,sources: sourceRegister.filter(s=>rows.some(r=>r.sourceId===s.id||r.relatedEvidence?.some(e=>e.id===s.id))),sourceChecks:snapshot.checks},null,2),"application/json");setMessage("Exported filtered assessments and their sources. Device-local versions were omitted.");}
+  function exportReport(){download("ripple-assessments.json",JSON.stringify({exportedAt:new Date().toISOString(),edition:{retrieval,storage:snapshot.storage,sourceCheck:snapshot.lastRun,updateStatus:snapshot.updateStatus},scope:"Filtered public research only. No local versions or watchlist included.",records:rows,sources: sourceRegister.filter(s=>rows.some(r=>r.sourceId===s.id||r.relatedEvidence?.some(e=>e.id===s.id))),sourceChecks:snapshot.checks},null,2),"application/json");setMessage("Exported filtered assessments and their sources. Device-local versions were omitted.");}
   async function share(){if(!record)return;const url=new URL("/ripple",window.location.origin);url.searchParams.set("assessment",record.id);if(new URLSearchParams(window.location.search).get("theme")==="cisco")url.searchParams.set("theme","cisco");try{await navigator.clipboard.writeText(url.href);setMessage("Assessment link copied. Your local version and configuration are not included.");}catch{setMessage("Assessment link: "+url.href);}}
   const status=record ? evaluate(record,selections[record.product]) : null;
   const source=record ? record.evidence ?? sources.find(s=>s.id===record.sourceId) : null;
@@ -83,6 +104,13 @@ export default function Ripple({initialView="assessments"}:{initialView?:View}={
         <button aria-current={onlyWatch?"page":undefined} onClick={()=>{navigate("assessments");setOnlyWatch(true);}}><Star size={17}/>My watchlist<span>{watch.length}</span></button>
       </nav>
       <main id="main">
+        <div role="status" aria-live="polite" className="edition-notice">
+          {retrieval==="loading"?"Checking for newer records. Showing the bundled history.":
+           retrieval==="unavailable"?"Latest records unavailable. Showing bundled history only. Check each entry’s original review date.":
+           snapshot.storage==="baseline"?"Baseline edition. Check each entry’s original review date.":
+           snapshot.updateStatus==="partial"?"Source check incomplete. Review individual dates before relying on this edition.":
+           snapshot.lastRun?"Source check recorded "+date(snapshot.lastRun)+". Review dates vary by entry.":"No source check recorded for this edition."}
+        </div>
         <div className="section-kicker"><span>RESEARCH WORKSPACE</span><span className="edition">01 / RIPPLE</span></div>
         {view==="assessments"?<>
           <section className="hero">
@@ -103,7 +131,7 @@ export default function Ripple({initialView="assessments"}:{initialView?:View}={
         {view==="portfolio"?<><div className="page-heading"><span className="eyebrow dark">COVERAGE IS EXPLICIT</span><h1>The whole ecosystem.<br/><span>No assumed coverage.</span></h1><p>The research scope spans Cisco software, services and appliances. Family inclusion is a coverage target; each assessed product has its own evidence.</p></div><div className="coverage-table"><div className="coverage-header"><span>PORTFOLIO FAMILY / RESEARCH SCOPE</span><span>SCOPED ASSESSMENTS</span></div>{families.map((f,i)=>{const count=snapshot.records.filter(r=>r.family===f.id).length;return <button key={f.id} className="coverage-row" onClick={()=>{navigate("assessments");setFamily(f.id);setQuery("");setFilter("all");}}><span className="coverage-index">{String(i+1).padStart(2,"0")}</span><span><strong>{f.name}</strong><small>{f.products}</small></span><span className={"coverage-count "+(!count?"unassessed":"")}>{count?`${count} assessments`:"Not yet assessed"}<ArrowUpRight size={15}/></span></button>;})}</div><div className="coverage-note"><ShieldCheck size={23}/><div><strong>A clean search is not a clean bill of health.</strong><p>Product aliases, releases, acquired portfolios, external hosts, integrations, and customer applications require explicit mapping. No result is always an evidence gap.</p></div></div></>:null}
         {view==="sources"?<><div className="page-heading"><span className="eyebrow dark">TRANSPARENT BY DESIGN</span><h1>Evidence before<br/><span>inference.</span></h1><p>Every assessment keeps its product scope, source section, conditions and verification date. Intake, source checks, and claim verification are recorded separately.</p></div><div className="method-grid"><article><span className="method-number">01</span><h3>Detect the upstream change</h3><p>Cisco and Splunk feeds surface third-party advisories. CISA adds known-exploitation context. NVD supplies on-demand upstream details.</p></article><article><span className="method-number">02</span><h3>Establish the relationship</h3><p>Identify an embedded component, exposed protocol, external host, or integration. A package-name match is an investigation lead.</p></article><article><span className="method-number">03</span><h3>Bound the conclusion</h3><p>Require a product, release or patch scope, configuration conditions and authoritative vendor evidence. Keep exclusions and conflicts explicit.</p></article><article><span className="method-number">04</span><h3>Keep the evidence current</h3><p>Automatic refresh collects leads and source checks. The separate assessment stage records outcomes and reviewed claims. Changed evidence requires revalidation; unchanged claims retain their verification dates.</p></article></div><section className="source-register"><div className="section-heading"><div><h2>Source register</h2><p>Last refresh: {date(snapshot.lastRun)} · {snapshot.runs} persisted runs</p></div><span className="scheduled-update">Intake + assessment daily · 07:00 Eastern</span></div>{sourceRegister.map(s=>{const check=snapshot.checks.find(c=>c.id===s.id);return <article className="source-row" key={s.id}><BookOpen size={18}/><div><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}<ArrowUpRight size={13}/></a><p>{check?.message ?? "Initial claim research completed where mapped. Automated source check has not run."}</p></div><span className={"check-status "+(check?.outcome ?? "pending")}>{check?.outcome==="ok"?<CircleCheck size={14}/>:<Activity size={14}/>} {check?check.outcome:"Not run"}<small>{check?date(check.checkedAt):"—"}</small></span></article>;})}</section><div className="privacy-block"><Fingerprint size={26}/><div><h3>Research data, without your environment.</h3><p>Ripple stores public advisory data and update history. Product version selections and watchlists remain in your browser. No asset scans, customer inventory uploads, tracking scripts, or connected-app access. Hosting access and request processing are managed by Sites.</p><p>Independent project by Leiter Consulting. Not affiliated with or endorsed by Cisco. The current edition begins with selected historical advisories; comprehensive current coverage is still being built.</p></div></div></>:null}
         {view==="updates"?<Updates snapshot={snapshot}/>:null}
-        <div className="notice" role="status" aria-live="polite">{message || (snapshot.lastRun?`Latest source check ${date(snapshot.lastRun)}. Individual claim verification dates remain separate.`:"Initial edition · selected historical advisory assessments. Automated intake has not run yet.")}</div>
+        <div className="notice" role="status" aria-live="polite">{message || (snapshot.lastRun?`Latest source check ${date(snapshot.lastRun)}. Individual claim verification dates remain separate.`:"Selected historical assessments. This edition has no recorded source check.")}</div>
         <footer className="main-footer"><span>ripple<span className="brand-dot">.</span> <span className="footer-desc">Traceable exposure. Visible uncertainty.</span></span><div className="footer-links"><a href="/ripple/updates">Updates & roadmap</a><button onClick={()=>navigate("sources")}>Sources, scope & privacy <ArrowUpRight size={13}/></button></div></footer>
       </main>
     </div>

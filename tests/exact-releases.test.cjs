@@ -69,6 +69,10 @@ test('one supported event claim cannot cause a withdrawn sibling conclusion to b
  supported.assessments=[{...supported.assessments[0],id:'fixture-sibling-supported',date:'2026-11-03'}];g.claims.push(supported);
  const event=g.events.find(e=>e.id==='event-filter-docs');event.claims.push(supported.id);
  const r=fixtureReport(g,d.sources,'2026-11-03'),html=view({...d,exactReleases:g}).corrections(r);
+ assert.deepEqual(r.documentationCorrections[0].claims,[supported.id]);
+ assert(!('detail' in r.documentationCorrections[0]));
+ assert(!JSON.stringify(r.documentationCorrections).includes('fixture-sibling-withdrawal'));
+ assert(!JSON.stringify(r.documentationCorrections).includes('"assessments"'));
  assert(html.includes(supported.text));assert(!html.includes(c.text));assert(!html.includes('Claim filter-after'));
  assert(!html.includes(event.detail));assert(html.includes('Some event claims are not supported'));
 });
@@ -155,4 +159,52 @@ test('UF 10.6 packages compare the acknowledgement default without establishing 
  assert.match(html,/pipeline blockage/);
  assert.match(html,/Exact patch behavior and a direct upgrade path have not been verified/);
  assert.match(html,/Not verified for this exact pair/);
+});
+test('carry the disputed TLS qualification through intervals and keep documentation changes separate',()=>{
+ const ctx={window:{VersionCompassExactReleases:a,SPLUNK_DATA:{guidance:d}}};
+ vm.runInNewContext(fs.readFileSync('dist/exact-releases-view.js','utf8'),ctx);
+ const v=ctx.window.VersionCompassExactView;
+ const r=compare('9.4.15','10.4.4');
+ assert.match(v.timeline(r),/conflicts with the 10.4/);
+ const c=compare('9.4.2','9.4.8');
+ assert(c.documentationCorrections.some(x=>x.id==='event-filter-docs'&&x.evidence.length));
+ assert(!c.intervalEvents.some(x=>x.id==='event-filter-docs'));
+ let tool;
+ Object.assign(ctx.window,{addEventListener(){},document:{modelContext:{registerTool(r){tool=r;}}}});
+ ctx.AbortController=AbortController;
+ vm.runInNewContext(fs.readFileSync('dist/exact-releases-webmcp.js','utf8'),ctx);
+ const x=tool.execute({from:id('10.6.0.5','universal-forwarder'),to:id('10.6.1.1','universal-forwarder'),asOf:'2026-12-22'});
+ assert(x.ok);
+ for(const key of ['uf106FamilyAck','ufOutputs10605','ufOutputs10611']){
+   assert.equal(x.sources[key].url,d.sources[key].url);
+   assert(v.directory().includes(d.sources[key].url));
+ }
+});
+
+test('first recorded observations are not release changes',()=>{
+ for(const id of ['event-filter-before','event-html-deprecated']){
+  const e=seed.events.find(e=>e.id===id);assert.equal(e.type,'assessment');assert.equal(e.softwareChange,false);
+ }
+ assert.match(seed.claims.find(c=>c.id==='html-deprecated').qualification,/8\.2\.0/);
+ assert.doesNotMatch(seed.claims.find(c=>c.id==='uf-fixed').qualification,/outside the exact UF catalog/);
+});
+test('matching startup defaults retain the ITSI warning without backdating evidence',()=>{
+ const root={VersionCompassExactReleases:a,SPLUNK_DATA:{guidance:d}};
+ vm.runInNewContext(fs.readFileSync('dist/exact-releases-view.js','utf8'),{window:root,globalThis:root});
+ for(const to of ['10.6.1.1','10.6.2.5']){
+  const summary=asOf=>root.VersionCompassExactView.decision(compare('10.6.0.5',to,'enterprise',seed,{asOf}));
+  assert.match(summary('2026-12-23'),/ITSI 5\.0\.x or earlier, postpone/);
+  assert.doesNotMatch(summary('2026-11-01'),/ITSI 5\.0\.x or earlier/);
+ }
+});
+test('the historical source directory observes the same cutoff as the selected claims',()=>{
+ const root={VersionCompassExactReleases:a,SPLUNK_DATA:{guidance:d}};
+ vm.runInNewContext(fs.readFileSync('dist/exact-releases-view.js','utf8'),{window:root});
+ for(const asOf of ['2026-11-01','2026-11-02','2026-12-05','2026-12-06','2026-12-07']){
+   const html=root.VersionCompassExactView.directory(asOf);
+   const all=Object.entries(d.sources).filter(([k])=>k.startsWith('exact')||['uf106FamilyAck','ufOutputs10605','ufOutputs10611'].includes(k));
+   const expected=all.filter(([,s])=>s.checked<=asOf&&s.reviewed<=asOf);
+   assert.equal((html.match(/<li>/g)||[]).length,expected.length);
+   for(const [,s]of expected)assert(html.includes(a.esc(s.section)));
+ }
 });

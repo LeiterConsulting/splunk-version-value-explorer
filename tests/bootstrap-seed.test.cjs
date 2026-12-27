@@ -34,8 +34,23 @@ test('rejection and malformed POST results stop uncertain without retry or raw e
  for(const reply of [()=>new Response('{"private":"secret"}',{status:409}),()=>new Response('{"status":"initialized"}'),()=>{throw Error('PRIVATE secret');}]){
  const {r,calls}=await run({},reply);assert.equal(r.status,'failed');assert.equal(calls.length,2);assert.equal(r.mutationOutcome,'uncertain-read-back-before-retry');assert.ok(r.operationId);assert.doesNotMatch(JSON.stringify(r),/PRIVATE|secret/);}
 });
-test('POST timeout stops without later calls',async()=>{
- const {r,calls}=await run({timeoutMs:25},()=>new Promise(()=>{}));assert.equal(r.reason,'request-timeout');assert.equal(r.mutationAttempted,true);assert.equal(calls.length,2);
+test('POST timeout stops without later calls',async t=>{
+ // Advance the timeout only after the simulated POST starts. A busy runner
+ // must not turn this into a test of the preceding GET instead.
+ t.mock.timers.enable({apis:['setTimeout']});
+ let elapsed=0,started;
+ const pending=new Promise(resolve=>{started=resolve});
+ const attempt=run({timeoutMs:25,monotonic:()=>elapsed},(_url,opts)=>{
+   started(opts.signal);
+   return new Promise(()=>{});
+ });
+ const signal=await Promise.race([pending,attempt.then(()=>{throw Error('Did not reach POST')})]);
+ elapsed=24;t.mock.timers.tick(24);assert.equal(signal.aborted,false);
+ elapsed=25;t.mock.timers.tick(1);assert.equal(signal.aborted,true);
+ const {r,calls}=await attempt;
+ assert.equal(r.reason,'request-timeout');assert.equal(r.mutationAttempted,true);assert.equal(calls.length,2);
+ assert.deepEqual(calls.map(call=>call.opts.method),['GET','POST']);
+ assert.equal(r.mutationOutcome,'uncertain-read-back-before-retry');
 });
 test('generation above one is accepted without a newly-created-history claim',async()=>{
  const {r}=await run({},()=>new Response(JSON.stringify({status:'initialized',revision,engineRevision:engine,generation:4})));assert.equal(r.status,'bootstrap-reported');assert.equal(r.generation,4);assert.match(r.qualification,/readback required/);
