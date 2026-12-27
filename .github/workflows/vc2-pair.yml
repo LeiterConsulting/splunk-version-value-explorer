@@ -1,0 +1,50 @@
+name: VC2 isolated recovery pair
+'on':
+  push:
+    branches: [engineering/vc2-pair-20261227-a, engineering/vc2-pair-20261227-b]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pair:
+    if: >-
+      github.repository == 'LeiterConsulting/splunk-version-value-explorer' &&
+      github.event_name == 'push' &&
+      (github.ref == 'refs/heads/engineering/vc2-pair-20261227-a' ||
+       github.ref == 'refs/heads/engineering/vc2-pair-20261227-b') &&
+      github.event.created && !github.event.deleted && !github.event.forced &&
+      github.event.before == '0000000000000000000000000000000000000000' &&
+      github.event.after == github.sha && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify branch, run order and previous receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -B tools/vc2-window/gate.py verify
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.16.0'
+      - name: Install locked Playwright and its WebKit build
+        working-directory: tools/export-verification
+        run: |
+          npm ci --ignore-scripts --no-fund --no-audit
+          ./node_modules/.bin/playwright install --with-deps webkit
+      - id: sample
+        run: python3 -I -B tools/vc2-window/pair.py
+      - id: inspect
+        if: "!cancelled() && (steps.sample.outcome == 'success' || steps.sample.outcome == 'failure')"
+        env:
+          SAMPLE_OUTCOME: ${{ steps.sample.outcome }}
+        run: python3 -I -B tools/vc2-window/gate.py inspect
+      - if: "!cancelled() && steps.inspect.outcome == 'success'"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: vc2-pair-${{ github.run_id }}
+          path: public/receipt.json
+          if-no-files-found: error
+          retention-days: 1
