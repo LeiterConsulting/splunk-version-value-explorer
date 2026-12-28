@@ -69,6 +69,16 @@
       limit=condition.qualification||'A release announcement cannot establish availability in a particular managed stack.';
       next='Confirm the stack version, app versions, region and entitlements with Splunk.';
       cite('Cloud release notes',condition.source,'cloud-publication','milestone');
+      // A contradiction warrants a warning even when the changed technical
+      // and blocker records are withheld. Do not project either held record.
+      if(s.platform==='migration'){
+        const warning='Splunk Lantern gives conflicting instructions about requireClientCert in server.conf. Confirm the supported design with Splunk before migration execution begins.';
+        next=warning+' Do not change certificate requirements based on this guide. '+next;
+        const page=window.SPLUNK_DATA?.migration?.sources?.prepare;
+        const known=typeof page==='string' && /^https:\/\/lantern\.splunk\.com\/Splunk_Cloud_Platform_Migration\/Prepare$/.test(page);
+        cite('Forwarding certificates',known?page:null,'forwarding-trust','qualification',
+          'Which forwarding certificate design and credentials package does Splunk support for this stack?');
+      }
       if(condition.supportingSource||s.to==='10.8')cite('Service Details',condition.supportingSource,'cloud-service-table','qualification',
         'Which platform, ES and ITSI versions are listed for this stack?');
     } else if (s.product==='platform' && s.platform==='enterprise') {
@@ -172,6 +182,12 @@
       }
     } else return null;
     const result=window.VersionCompassAnswers.answer({title,recorded,limit,next,refs,selection:s});
+    if(s.product==='platform' && s.platform==='migration'){
+      for(const ref of result.sources)if(ref.uses?.some(u=>u.claim==='forwarding-trust')){
+        ref.citation={historyOnly:true,section:'Forwarding certificates',
+          qualification:'The checklist contradicts itself. The source review date establishes neither certificate setting.'};
+      }
+    }
     if(s.product==='soar'&&s.deployment==='cloud'&&report.cloudCoverage){
       for(const ref of result.sources){
         if([report.cloudCoverage.source,report.cloudCoverage.related].includes(ref.url)){
