@@ -7,6 +7,10 @@ const canonical=x=>JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArra
   Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
 const digest=x=>createHash('sha256').update(canonical(x)).digest('hex');
 const BASELINE='0d869a6487bd3968d6eb3f75f8483b80fa78ff082deaf8722ab0fef857a14ef4';
+// Independent assessment of one explicit successor. Keep this apart from the
+// historical inventory. The evidence window limits release review, while past
+// reader builds must continue to replay deterministically after the window.
+const ENTERPRISE_104='3ef614b51c6eda2eaba8a9bfd9b4700a08378e7abe5e3fa153ce6c01335cb87b';
 const SIMPLE=['enterprise','cloud'];
 const identity=(dataset,track,release,component)=>'technical-'+digest({component,dataset,release,track});
 function inputs(root){
@@ -17,11 +21,31 @@ function inputs(root){
   return {
     platform:parse('content/datasets/platform.json'),products:parse('content/datasets/products.json'),
     registry:JSON.parse(line[0].slice(line[0].indexOf(' = ')+3,-1)),
-    reader:read('client/comparison.js'),baseline:parse('content/technical-evidence.json')
+    reader:read('client/comparison.js'),baseline:parse('content/technical-evidence.json'),
+    enterprise104:parse('docs/audits/enterprise-104-bindings.json')
   };
 }
-function analyze({platform,products,registry,reader,baseline}){
+function reviewedInputs({baseline,enterprise104,reader}){
+  if(!enterprise104||digest(enterprise104)!==ENTERPRISE_104)
+    throw Error('Enterprise 10.4 assessment changed. Independent review required.');
+  const records={...baseline.records},changes=new Map();
+  for(const entry of enterprise104.technical){
+    const {id,release,component,priorPin,proposedPin}=entry;
+    if(identity('platform','enterprise',release,component)!==id||records[id]?.default!==priorPin||changes.has(id))
+      throw Error('Unexpected Enterprise 10.4 predecessor');
+    records[id]={default:proposedPin};
+    changes.set(id,entry);
+  }
+  // The blocker uses an ordered tuple, separate from the technical engine.
+  const b=enterprise104.requirement;
+  const line=reader.split('\n').find(s=>s.startsWith('  const requirementPins = '));
+  const slot=line&&JSON.parse(line.slice(line.indexOf(' = ')+3,-1))['enterprise/'+b.release]?.[b.index];
+  if(slot?.[0]!==b.id||slot[1]!==b.proposedPin)throw Error('Unexpected Enterprise 10.4 requirement binding');
+  return {records,changes};
+}
+function analyze({platform,products,registry,reader,baseline,enterprise104}){
   if(digest(baseline)!==BASELINE)throw Error('Historical technical inventory changed. Independent review required.');
+  const {records,changes}=reviewedInputs({baseline,enterprise104,reader});
   const data={...platform,productTracks:products.productTracks};
   const config=new Map([...SIMPLE.map(t=>[t,data[t]]),...Object.entries(data.productTracks)]);
   const pins={schema:1,paths:{...baseline.paths},records:{}};
@@ -30,13 +54,16 @@ function analyze({platform,products,registry,reader,baseline}){
   function remember(track,release,rows){
     const family=track==='migration'||SIMPLE.includes(track)?'platform':'products';
     if(!Array.isArray(rows))throw Error('Bad technical array in '+track);
-    for(const row of rows){
+    for(const [index,row] of rows.entries()){
       if(typeof row?.component!=='string'||!row.component.trim())throw Error('Missing technical component in '+track);
       const id=identity(family,track,release,row.component);
       const group=identity(family,track,release,row.component.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase());
       if(collisions.has(group)){
         held.set(collisions.get(group),'ambiguous');held.set(id,'ambiguous');
       }
+      const reviewed=changes.get(id);
+      if(reviewed&&(reviewed.index!==index||reviewed.proposedRow!==digest(row))&&!held.has(id))
+        held.set(id,'evidence-change');
       collisions.set(group,id);
       candidates.set(id,{row,track,release});
       if(!Object.hasOwn(baseline.records,id)&&!held.has(id))held.set(id,'unregistered');
@@ -62,9 +89,9 @@ function analyze({platform,products,registry,reader,baseline}){
   remember('migration',null,data.migration.technicalChanges??[]);
   for(const id of Object.keys(baseline.records))if(!candidates.has(id))held.set(id,'absent');
   // Run the checked-in comparison engine. Inspect every distinct deployment
-  // variant against the historical fingerprint before exposing it. Never turn
+  // variant against its reviewed fingerprint before exposing it. Never turn
   // a changed measurement into its own expected value.
-  const testPins={...pins,records:baseline.records};
+  const testPins={...pins,records};
   const window={VersionCompassTechnicalPins:testPins,VersionCompassSources:registry};
   vm.runInNewContext(reader,{window,TextEncoder},{filename:'client/comparison.js',timeout:2000});
   if(!window.VersionCompassTechnical?.trace||!window.VersionCompassComparison?.create)throw Error('Missing technical reader');
@@ -100,10 +127,15 @@ function analyze({platform,products,registry,reader,baseline}){
     const {track}=candidates.get(id);
     const required=track==='enterprise'||track==='migration'?1:track==='cloud'&&blocked.has('enterprise')?1:2;
     if(counts.get(id)!==required)held.set(id,'incomplete-route');
-    else pins.records[id]=baseline.records[id];
+    else if(!changes.has(id))pins.records[id]=records[id];
+  }
+  // Append the independently checked subset in its reviewed order. Any row
+  // failing the ordinary route, collision or source checks stays withheld.
+  for(const id of changes.keys()){
+    if(!held.has(id))pins.records[id]=records[id];
   }
   const report={
-    schema:1,baseline:BASELINE,observed:candidates.size,retained:Object.keys(pins.records).length,
+    schema:1,baseline:BASELINE,enterprise104:ENTERPRISE_104,observed:candidates.size,retained:Object.keys(pins.records).length,
     held:[...held.keys()].sort().map(id=>({id,reason:held.get(id)})),
     extended:append.sort(),changedTracks:[...blocked].sort(),reviewCredit:0,publicationAllowed:false
   };

@@ -166,7 +166,13 @@
     const use=citationScope(item,kind);
     const urls=[...new Set([item.source,item.supportingSource].filter(Boolean))];
     if(!urls.length)return '<p class="step-limit">Evidence missing. Keep this step on hold.</p>';
-    return window.VersionCompassEvidence?.html({claim:item.title+' · '+use.scope,scope:evidenceScope(),
+    // This title describes an advisory floor. Keep the range and qualification
+    // in the separately quoted evidence claim as well as in the blocker.
+    const advisory = kind === 'breakingChanges' && state.product === 'platform' &&
+      state.platform === 'enterprise' && item.release === '10.4' &&
+      item.title === 'Target Enterprise 10.4.4' && item.detail.startsWith('SVD-2026-1007 ');
+    const label = advisory ? item.detail : item.title;
+    return window.VersionCompassEvidence?.html({claim:label+' · '+use.scope,scope:evidenceScope(),
       selection:state,urls,sourceBeside:true,qualification:use.qualification})||
       '<p class="step-limit">Source context unavailable. Confirm this step before acting.</p>';
   }
@@ -178,6 +184,23 @@
     const second=item.supportingSource&&item.supportingSource!==item.source?
       link(item.supportingSource,item.title==='Confirm Enterprise Security 8.7 edition and eligibility'?'Agent table':'Supporting source','guidance-link'):'';
     return '<div class="step-links">'+link(item.source,label,'guidance-link')+second+'</div>';
+  }
+  // Cite the original notice, hardening, and package documents for the seven
+  // multi-advisory cards. These links add context, never a new review date.
+  function relatedAdvisories(item) {
+    if (state.product !== 'platform' || state.platform !== 'enterprise' ||
+        !/^Enterprise (9\.4|10\.[024])$/.test(item.milestone) ||
+        !item.source?.endsWith('/advisories/SVD-2026-1007')) return '';
+    const overview = item.component === 'October 21 Enterprise security advisories';
+    const prior = item.milestone !== 'Enterprise 10.4' &&
+      item.component === item.milestone + ' October security floor';
+    if (!overview && !prior) return '';
+    const ids = [overview ? '1006' : '1001', '1008', '1009'];
+    const links = ids.map(id => {
+      const label = 'SVD-2026-' + id;
+      return externalLink(new URL(label, item.source).href, label, 'source-link');
+    });
+    return '<p class="technical-advisories">Related advisories · ' + links.join(' · ') + '</p>';
   }
   function listLink() {
     const labelFor = window.VersionCompassAnswers?.reviewLabels?.();
@@ -495,7 +518,7 @@
       return '<section class="technical-group" aria-label="' + escapeHtml(milestone) + '"><div class="technical-group-head"><h3>' + escapeHtml(milestone) + '</h3><span>' + plural(items.length, "change") + '</span></div><div class="technical-items">' + items.map(function (item) {
         if(item.held)return '<article class="technical-item"><h4>'+escapeHtml(item.component)+'</h4><p><strong>Guidance withheld</strong> · '+escapeHtml(item.action)+'</p></article>';
         const actionClass = item.actionLevel.toLowerCase();
-        return '<article class="technical-item"><div class="technical-item-head"><div><span class="technical-domain">' + escapeHtml(item.domain) + '</span><h4>' + escapeHtml(item.displayName || item.component) + (window.VersionCompassUpdates?.html('technical:'+state.product+':'+item.component,item)||'') + '</h4></div><div class="technical-badges"><span class="change-type">' + escapeHtml(item.changeType) + '</span><span class="action-level ' + actionClass + '">' + escapeHtml(item.actionLevel) + '</span></div></div><div class="technical-transition"><div><span>From</span><strong>' + escapeHtml(item.from) + '</strong></div><span class="technical-arrow" aria-hidden="true">→</span><div><span>To</span><strong>' + escapeHtml(item.to) + '</strong></div></div><div class="technical-explanation"><p><strong>Why it matters</strong>' + escapeHtml(item.implication) + '</p>' + stepLimit(item,'technicalChanges') + '<p><strong>Recommended action</strong>' + escapeHtml(item.action) + '</p></div><div class="technical-item-foot">' + rowLink(item.source, "Official source") + (item.supportingSource ? ' ' + rowLink(item.supportingSource, "Supporting source") : '') + '</div>' + evidence((item.displayName||item.component)+': '+item.implication,[item.source, item.supportingSource].filter(Boolean),item.action,item) + (window.VersionCompassAnswers?.contextLink?.('service',state,item)||'') + '</article>';
+        return '<article class="technical-item"><div class="technical-item-head"><div><span class="technical-domain">' + escapeHtml(item.domain) + '</span><h4>' + escapeHtml(item.displayName || item.component) + (window.VersionCompassUpdates?.html('technical:'+state.product+':'+item.component,item)||'') + '</h4></div><div class="technical-badges"><span class="change-type">' + escapeHtml(item.changeType) + '</span><span class="action-level ' + actionClass + '">' + escapeHtml(item.actionLevel) + '</span></div></div><div class="technical-transition"><div><span>From</span><strong>' + escapeHtml(item.from) + '</strong></div><span class="technical-arrow" aria-hidden="true">→</span><div><span>To</span><strong>' + escapeHtml(item.to) + '</strong></div></div><div class="technical-explanation"><p><strong>Why it matters</strong>' + escapeHtml(item.implication) + '</p>' + stepLimit(item,'technicalChanges') + '<p><strong>Recommended action</strong>' + escapeHtml(item.action) + '</p></div><div class="technical-item-foot">' + rowLink(item.source, "Official source") + (item.supportingSource ? ' ' + rowLink(item.supportingSource, "Supporting source") : '') + '</div>' + relatedAdvisories(item) + evidence((item.displayName||item.component)+': '+item.implication,[item.source, item.supportingSource].filter(Boolean),item.action,item) + (window.VersionCompassAnswers?.contextLink?.('service',state,item)||'') + '</article>';
       }).join("") + '</div></section>';
     })], evidenceScope());
   }
