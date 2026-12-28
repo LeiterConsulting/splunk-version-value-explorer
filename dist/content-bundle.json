@@ -1,11 +1,11 @@
 {
   "manifest": {
     "schemaVersion": 1,
-    "revision": "content-f80eae4fd4ccd56bbda34983",
-    "digest": "f698dd3eb34517aa53a433a004caea656a562561e846f5f63f76e65db20400ce",
-    "engineRevision": "engine-33934e87fae646121d95",
+    "revision": "content-cbdc5d144e6d66166d63397b",
+    "digest": "3344d4facffcc51bb334d2afe1b374fea905d139416ba27fdf62ac74cc9fb392",
+    "engineRevision": "engine-e556667b4e6bc802d2a7",
     "datasetHashes": {
-      "platform": "da8601cde0eb8d2c8bd3c6f51fe10123b30754d01f157807f89254b1a528c116",
+      "platform": "a9153f63b15a0037b46c6ad10c99cce3f0110c917707a95d3bc0803a0311bc7e",
       "products": "3fc36203cbc1097bf255088136903740a82a10af89122adcac50dbdc91808fed",
       "guidance": "fd75ac1951c5293d300b2b29e0f8bbd49fcebf7880bc44cbbc13d6e9fb0e6387",
       "environment": "eaa93e0752311530f72e5974c435d0be2aebeb29815b6a4dbd2f59ae17029da5",
@@ -1068,8 +1068,8 @@
                 "actionLevel": "Required",
                 "from": "Splunk Enterprise 10.4.0 through 10.4.3",
                 "to": "10.4.4 is the October 21 advisory-specific fixed version",
-                "implication": "The October 21 Enterprise advisories supersede the earlier 10.4.3 floor and include vulnerability-, hardening- and package-specific remediation.",
-                "action": "Target 10.4.4 or later, never use 10.4.2, review SVD-2026-1007, -1008 and -1009, and complete required component configuration and restart steps.",
+                "implication": "SVD-2026-1007 lists Enterprise 10.4.0 through 10.4.3 as affected. Check the individual advisory conditions for your deployment.",
+                "action": "For SVD-2026-1007, review Enterprise 10.4.4 or a later applicable maintenance release. Check the remediation steps for each affected component.",
                 "source": "https://advisory.splunk.com/advisories/SVD-2026-1007"
               },
               {
@@ -1079,9 +1079,10 @@
                 "actionLevel": "Required",
                 "from": "Splunk Enterprise 10.4.2",
                 "to": "Splunk lists Enterprise 10.4.6 (build 9074c80013a8) in its download catalog as checked December 8, 2026. Version 10.4.4 remains the October 21 advisory-specific floor.",
-                "implication": "Version 10.4.2 can block tcpout forwarding pipelines when acknowledgements are enabled, and the October 21 advisories now identify 10.4.0 through 10.4.3 as affected. The earlier 10.4.3 operational floor is no longer a security-safe fallback.",
-                "action": "Check for a newer applicable 10.4 patch and validate the exact Enterprise package, apps and receiving requirements before choosing a target. Avoid 10.4.2 for acknowledged forwarding and complete the applicable October advisory actions.",
-                "source": "https://www.splunk.com/en_us/download/previous-releases.html"
+                "implication": "The October 21 advisory SVD-2026-1007 covers Enterprise 10.4.0 through 10.4.3. Check its applicability to your deployment before selecting a maintenance release.",
+                "action": "Check for a newer applicable 10.4 patch, validate the exact Enterprise package, apps and receiving requirements, and complete the applicable October advisory actions. Assess Universal Forwarder updates separately in the Forwarder guide.",
+                "source": "https://www.splunk.com/en_us/download/previous-releases.html",
+                "supportingSource": "https://advisory.splunk.com/advisories/SVD-2026-1007"
               },
               {
                 "component": "Python application runtime",
@@ -1183,7 +1184,7 @@
               ],
               [
                 "Target Enterprise 10.4.4",
-                "Splunk Enterprise 10.4.4 is the October 21 advisory-specific fixed floor. Review later maintenance releases separately. Do not use 10.4.2 because tcpout with useACK=true can block forwarding pipelines, and do not treat 10.4.3 as a security-safe fallback because SVD-2026-1007 identifies it as affected.",
+                "SVD-2026-1007 lists Enterprise 10.4.0 through 10.4.3 as affected and 10.4.4 as the fixed release for this branch. Review later maintenance releases separately.",
                 "Blocker",
                 "https://advisory.splunk.com/advisories/SVD-2026-1007",
                 true
@@ -22579,7 +22580,7 @@
         },
         "payload": [
           "Target Enterprise 10.4.4",
-          "Splunk Enterprise 10.4.4 is the October 21 advisory-specific fixed floor. Review later maintenance releases separately. Do not use 10.4.2 because tcpout with useACK=true can block forwarding pipelines, and do not treat 10.4.3 as a security-safe fallback because SVD-2026-1007 identifies it as affected.",
+          "SVD-2026-1007 lists Enterprise 10.4.0 through 10.4.3 as affected and 10.4.4 as the fixed release for this branch. Review later maintenance releases separately.",
           "Blocker",
           "https://advisory.splunk.com/advisories/SVD-2026-1007",
           true

@@ -4,6 +4,7 @@ const { execFileSync } = require('node:child_process');
 const { isDeepStrictEqual: equal } = require('node:util');
 const rc2 = require('./lib/rc2-review.cjs');
 const c2 = require('./lib/c2-review.cjs');
+const enterprise = require('./lib/enterprise-104-review.cjs');
 const gates = ['html-reopen', 'pdf-rendering', 'themes-and-narrow-screens'];
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 function hasReaderContract(root) {
@@ -25,7 +26,7 @@ function target(root = process.cwd(), proofs = readerExpectations(root)) {
   if (hasReaderContract(root)) {
     readerFiles.add('content/automation-coverage.json');
     for (const file of ['scripts/lib/reader-review.cjs','scripts/lib/editorial-history.cjs','scripts/lib/rc2-review.cjs',
-      'scripts/lib/c2-review.cjs',c2.record,
+      'scripts/lib/c2-review.cjs',c2.record,enterprise.gate,enterprise.record,...enterprise.inputs,
       'content/source-health/policy.json','content/source-health/observations.json']) readerFiles.add(file);
   }
   const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: root, encoding: 'utf8' }).trim().split('\n')
@@ -71,7 +72,8 @@ function reviewedInputs(root = process.cwd()) {
   const expected = target(root,original);
   const assessment = require('./lib/editorial-history.cjs').requireIndependentReview(root);
   if (!assessment) throw Error('Missing RC2 assessment');
-  const reviewer = assessment.decision==='accept-qualified-warning-only' ? c2 : rc2;
+  const reviewer = assessment.decision===enterprise.guidance ? enterprise :
+    assessment.decision==='accept-qualified-warning-only' ? c2 : rc2;
   const proofs = reviewer.project(root,original,exportReader(root));
   const revised = proofs.filter(p=>p.priorProofId).map(({proofId,priorProofId,routeId})=>({proofId,priorProofId,routeId}));
   return {proofs,editorial:{...assessment,revised},expected};

@@ -11,6 +11,7 @@ import { checkSnapshot } from './snapshot-check.mjs';
 import { chromium } from 'playwright';
 import { watchExportReader } from './reader-publication.mjs';
 import { checkReaderSurface } from './reader-checks.mjs';
+import { checkEnterpriseView, requireEnterprisePdf, checkEnterprisePdf } from './enterprise-104.mjs';
 import { verifyNavigation } from './navigation.mjs';
 import { verifyRippleScroll } from './ripple-scroll.mjs';
 import { verifyAdvisor, configureAdvisorRoute, setAdvisorFixtureTime } from './advisor.mjs';
@@ -164,6 +165,7 @@ try {
     const routeProofs = proofs.filter(proof => proof.routeId === route.id);
     const citations=citedQuestions(routeProofs);
     await checkReaderSurface(page, citations);
+    await checkEnterpriseView(page, route);
     if(routeProofs.some(p=>p.forbid?.length))rejectWithdrawn(await page.locator('main').textContent(),routeProofs);
     await verifyExact(page,route,theme,()=>settled('reload'));
     if(route.id==='forwarder-invalid-enterprise-107'){
@@ -432,6 +434,7 @@ try {
       entry.productLabels.legacyReplay=await replayLegacyProductLabel(page);
     }
     const narrow = await checkLayout(page);
+    await checkEnterpriseView(page, route);
     if(narrow.scroll > narrow.width + 3 || narrow.overflow.length) {
       const outside = await page.evaluate(()=>[...document.querySelectorAll('body *')].map(el=>({tag:el.tagName,classes:el.className,text:el.textContent.slice(0,120),right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width,scroll:el.scrollWidth,client:el.clientWidth,visible:el.checkVisibility({visibilityProperty:true,opacityProperty:true}),overflow:getComputedStyle(el).overflowX})).filter(el=>el.width&&(el.right>document.documentElement.clientWidth+3||el.scroll>el.client+3)).slice(0,80));
       fs.writeFileSync(path.join(directory,'narrow-overflow.json'),JSON.stringify(outside,null,2));
@@ -628,6 +631,7 @@ try {
         expected.readerSourceUrls = [...new Set([...(expected.readerSourceUrls || []), ...citations.map(proof => proof.sourceUrl)])];
         entry.readerChecks = routeProofs.map(({capabilityId, proofId, receipt, checkedAt}) => ({capabilityId, proofId, receipt, checkedAt}));
       }
+      requireEnterprisePdf(route, expected);
       const printTabs = await keyboardReach(page, print);
       const save = page.locator('.report-toolbar [data-save-snapshot]').first();
       const saveTabs = await keyboardReach(page, save);
@@ -644,6 +648,7 @@ try {
       });
       await reopened.goto(pathToFileURL(htmlFile).href);
       await checkReaderSurface(reopened, citations, true);
+      await checkEnterpriseView(reopened, route, true);
       await checkAdvisorSaved(reopened,advisorPause);
       const reopenedText = normalize(await reopened.locator('body').textContent());
       rejectWithdrawn(reopenedText,routeProofs);
@@ -667,7 +672,9 @@ try {
       await page.pdf({path:pdf,format:'A4',printBackground:true,preferCSSPageSize:true});
       const inspected = JSON.parse(execFileSync('python3',['tools/export-verification/inspect-pdf.py',pdf,directory,path.join(directory,'expected.json')],{encoding:'utf8'}));
       checkAdvisorPdf(pdf,advisorPause);
-      rejectWithdrawn(fs.readFileSync(path.join(directory,'content.txt'),'utf8'),routeProofs);
+      const printed = fs.readFileSync(path.join(directory,'content.txt'),'utf8');
+      rejectWithdrawn(printed,routeProofs);
+      checkEnterprisePdf(route,printed);
       entry.pdf = {...inspected,file:relative(pdf),inspection:relative(path.join(directory,'inspection.json')),pages:inspected.pages.map(p=>({...p,file:relative(p.file)}))};
       if(expected.paginationCoverage)entry.prep11PaginationCoverage={...expected.paginationCoverage,passed:true};
       if(expected.advisorPaginationCoverage)entry.advisorPaginationCoverage={...expected.advisorPaginationCoverage,passed:true};

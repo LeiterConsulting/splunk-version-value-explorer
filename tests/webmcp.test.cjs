@@ -416,7 +416,22 @@ test('Enterprise 10.4 exposes the exact maintenance floor without becoming a Clo
   const maintenance = enterprise.technicalChanges.find(item => item.component === 'Enterprise 10.4 maintenance target');
   assert.equal(maintenance.from, 'Splunk Enterprise 10.4.2');
   assert.match(maintenance.to, /10\.4\.6 \(build 9074c80013a8\).*checked December 8, 2026.*10\.4\.4 remains the October 21 advisory-specific floor/);
-  assert.match(maintenance.implication, /10\.4\.3.*no longer a security-safe fallback/);
+  const official='https://advisory.splunk.com/advisories/SVD-2026-1007';
+  const exact=require('../content/datasets/platform.json').enterprise.releasesData['10.4'];
+  const security=enterprise.technicalChanges.find(item=>item.component==='Enterprise 10.4 October security floor');
+  for(const [row,index] of [[maintenance,4],[security,3]]) {
+    assert.equal(row.implication,exact.technicalChanges[index].implication);
+    assert.match(row.implication,/SVD-2026-1007.*10\.4\.0 through 10\.4\.3/);
+    assert.equal(row.action,exact.technicalChanges[index].action);
+    assert.doesNotMatch(row.action+' '+row.implication,/never use 10\.4\.2|avoid 10\.4\.2|pipeline blockage/i);
+    assert.equal(row.technicalEvidence.clearance,false);
+    assert.equal(row.technicalEvidence.status,'undated');
+  }
+  assert.equal(maintenance.supportingSource,official);
+  assert.deepEqual(maintenance.technicalEvidence.sources,[{role:'primary',url:maintenance.source},{role:'supporting',url:official}]);
+  const blocker=enterprise.breakingChanges.find(r=>r.title==='Target Enterprise 10.4.4');
+  assert.equal(blocker.detail,exact.requirements[1][1]);assert.equal(blocker.source,official);assert(blocker.breaking);
+  assert.match(blocker.detail,/SVD-2026-1007.*10\.4\.4.*Review later maintenance releases separately/);
   assert.equal(maintenance.source, 'https://www.splunk.com/en_us/download/previous-releases.html');
   assert.match(enterprise.technicalChanges.find(item => item.component === 'Enterprise 10.4 October security floor').source, /SVD-2026-1007$/);
   assert(enterprise.breakingChanges.some(item => item.title === 'Target Enterprise 10.4.4' && item.breaking));
