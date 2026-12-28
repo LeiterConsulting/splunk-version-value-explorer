@@ -1,11 +1,11 @@
 {
   "manifest": {
     "schemaVersion": 1,
-    "revision": "content-2e5effc3ee842a061dd0ba33",
-    "digest": "9f75ef872ddcfa47a050ade06af4f32939d76187db71f7d7cb7fa1482ced96ae",
-    "engineRevision": "engine-bb23e91393d368af8c7d",
+    "revision": "content-f80eae4fd4ccd56bbda34983",
+    "digest": "f698dd3eb34517aa53a433a004caea656a562561e846f5f63f76e65db20400ce",
+    "engineRevision": "engine-33934e87fae646121d95",
     "datasetHashes": {
-      "platform": "751e20e5252728810c230b878f472d103c6f9636b7a765637f8f30ca59c60acb",
+      "platform": "da8601cde0eb8d2c8bd3c6f51fe10123b30754d01f157807f89254b1a528c116",
       "products": "3fc36203cbc1097bf255088136903740a82a10af89122adcac50dbdc91808fed",
       "guidance": "fd75ac1951c5293d300b2b29e0f8bbd49fcebf7880bc44cbbc13d6e9fb0e6387",
       "environment": "eaa93e0752311530f72e5974c435d0be2aebeb29815b6a4dbd2f59ae17029da5",
@@ -2551,8 +2551,8 @@
             "actionLevel": "Required",
             "from": "Enterprise receivers can use customer-designed mutual TLS settings such as requireClientCert",
             "to": "Forwarders use the Splunk Cloud credentials package and supported forwarding configuration",
-            "implication": "The Enterprise requireClientCert pattern is not supported in Splunk Cloud Platform and can block data flow.",
-            "action": "Replace unsupported receiver-side certificate requirements and validate the Cloud credentials package on every forwarding tier.",
+            "implication": "Splunk Lantern gives conflicting instructions about requireClientCert in server.conf. Confirm the supported design with Splunk before migration execution begins.",
+            "action": "Validate the Cloud credentials package on each tier that forwards directly to Splunk Cloud. Do not change certificate requirements based on this guide.",
             "source": "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Prepare"
           },
           {
@@ -2710,8 +2710,8 @@
             "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Prepare"
           ],
           [
-            "Replace unsupported forwarding certificate patterns",
-            "The requireClientCert = true setting in server.conf is not supported in Splunk Cloud Platform. Use the Cloud credentials package and a supported forwarding design instead.",
+            "Verify the forwarding certificate design",
+            "The forwarding certificate checklist contradicts itself about requireClientCert in server.conf. Before migration execution begins, confirm the supported configuration with Splunk and validate the Cloud credentials package on the tiers that send directly to Cloud. Do not change this setting based on the checklist alone.",
             "Blocker",
             "Forwarding security",
             "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Prepare"
@@ -43014,8 +43014,8 @@
           "outcome": "Claim verification not recorded"
         },
         "payload": [
-          "Replace unsupported forwarding certificate patterns",
-          "The requireClientCert = true setting in server.conf is not supported in Splunk Cloud Platform. Use the Cloud credentials package and a supported forwarding design instead.",
+          "Verify the forwarding certificate design",
+          "The forwarding certificate checklist contradicts itself about requireClientCert in server.conf. Before migration execution begins, confirm the supported configuration with Splunk and validate the Cloud credentials package on the tiers that send directly to Cloud. Do not change this setting based on the checklist alone.",
           "Blocker",
           "Forwarding security",
           "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Prepare"

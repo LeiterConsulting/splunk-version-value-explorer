@@ -89,6 +89,10 @@ function reviewStatus(root = process.cwd()) {
   const rc2 = require('./rc2-review.cjs');
   if (!fs.existsSync(path.join(root,rc2.record))) return {pending:differences,assessment:null};
   try {
+    const c2 = require('./c2-review.cjs');
+    if (fs.existsSync(path.join(root,c2.record))) {
+      return {pending:[],assessment:c2.recognize(root,differences)};
+    }
     return {pending:[],assessment:rc2.recognize(root,differences)};
   } catch {
     return {pending:differences.length ? differences : [rc2.record],assessment:null};

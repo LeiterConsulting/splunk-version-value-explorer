@@ -118,6 +118,65 @@ test('ITSI managed references respect the release line and leave matrix-only gap
   }
 });
 
+// The two migration rows changed after their original reviews. Neither may
+// acquire a citation or clearance by inheriting the old row's evidence.
+function checkCitation(selection, section, index, item, citation) {
+  const migration = selection.product === 'platform' && selection.platform === 'migration';
+  if (migration && section === 'technicalChanges' && index === 2) {
+    assert.deepEqual(item, {
+      milestone: 'Enterprise → Cloud', component: 'Forwarding trust', held: true,
+      technicalEvidence: { status: 'unmapped', id: null, originalDate: null, sources: [], clearance: false },
+      domain: 'Evidence review', changeType: 'Withheld', actionLevel: 'Review',
+      action: 'Keep this step on hold. Confirm the original release record and its sources before proceeding.'
+    });
+    assert.deepEqual(citation, { index, held: true, clearance: false });
+    return 'withheld';
+  }
+  if (migration && section === 'breakingChanges' && index === 1) {
+    assert.deepEqual(item, {
+      title: 'Verify a changed requirement', level: 'Blocker', source: null, release: 'Migration',
+      breaking: true, milestone: 'Migration',
+      detail: 'This check is missing or has changed since the recorded review. Stop and confirm the requirement with Splunk before proceeding.'
+    });
+    assert.deepEqual(citation, {
+      index, scope: 'Migration', release: 'Migration', role: 'potential impact', clearance: false, managed: false,
+      qualification: 'Migration. Evidence is missing for this potential impact. Keep the step on hold.', responsibility: ''
+    });
+    return 'withheld';
+  }
+  assert.match(item.source, /^https:\/\//);
+  assert.equal(new URL(item.source).protocol, 'https:');
+  assert(!item.held);
+  return 'cited';
+}
+
+test('Cloud migration alone warns about conflicting forwarding instructions without granting clearance', async () => {
+  const rt = await runtime({ evidence: true });
+  const migration = routes[2];
+  const compare = (selection, options = {}) =>
+    rt.run('compare_routes', { routes: [selection], ...options }).reports[0];
+  const full = compare(migration);
+  for (const result of [full, compare(migration, { include: [] })]) {
+    assert.match(result.decision.next, /conflicting instructions about requireClientCert in server\.conf/);
+    assert.match(result.decision.next, /Do not change certificate requirements based on this guide\./);
+    assert.doesNotMatch(JSON.stringify(result), /requireClientCert\s*=\s*(true|false)/i);
+    assert(!result.decision.clearance);
+    const refs = result.decision.sources.filter(s => s.uses?.some(u => u.claim === 'forwarding-trust'));
+    assert.equal(refs.length, 1);
+    assert.equal(refs[0].citation.historyOnly, true);
+    assert.equal(refs[0].url, rt.window.SPLUNK_DATA.migration.sources.prepare);
+  }
+  for (const route of [routes[0], routes[1]]) assert.doesNotMatch(compare(route).decision.next, /requireClientCert/);
+  for (const [section, index] of [['technicalChanges', 2], ['breakingChanges', 1]]) {
+    const item = full[section][index], cite = full.citationScopes[section][index];
+    assert.equal(checkCitation(migration, section, index, item, cite), 'withheld');
+    assert.throws(() => checkCitation(migration, section, index, { ...item, source: 'https://example.org' }, cite));
+    assert.throws(() => checkCitation(migration, section, index, item, { ...cite, clearance: true }));
+    assert.throws(() => checkCitation(routes[1], section, index, item, cite));
+    assert.throws(() => checkCitation(migration, section, index + 1, item, cite));
+  }
+});
+
 test('catalog and batches use current data, exact identifiers, citations, and isolated results', async () => {
   const rt = await runtime();
   assert.equal(rt.registered.size, 3);
@@ -125,7 +184,7 @@ test('catalog and batches use current data, exact identifiers, citations, and is
   const catalog = rt.run('get_catalog', {});
   assert.equal(catalog.products.length, 4);
   assert.equal(catalog.metadata.reviewedDate, rt.badge.href.match(/(\d{4}-\d{2}-\d{2})\.md/)[1]);
-  let comparisons = 0;
+  let comparisons = 0, migrations = 0, withheld = 0, cited = 0;
   for (const product of catalog.products) for (const context of product.contexts) {
     for (const from of context.sourceReleases) for (const to of context.targetReleases) {
       if (context.platform !== 'migration' && context.targetReleases.findIndex(x => x.id === to.id) <= context.sourceReleases.findIndex(x => x.id === from.id)) continue;
@@ -136,14 +195,20 @@ test('catalog and batches use current data, exact identifiers, citations, and is
       const report = result.reports[0];
       for (const section of ['features', 'technicalChanges', 'breakingChanges', 'readiness']) {
         assert.equal(report.counts[section], report[section].length);
-        report[section].forEach(item => assert.match(item.source, /^https:\/\//));
+        report[section].forEach((item, index) => {
+          const citation = report.citationScopes[section][index];
+          if (checkCitation(selection, section, index, item, citation) === 'cited') cited++;
+          else withheld++;
+        });
       }
       assert.deepEqual(Object.fromEntries(new URL(report.reportUrl).searchParams), { ...selection, reviewed: rt.window.SPLUNK_DATA.guidance.reviewed });
       if (report.path.kind === 'enterprise_upgrade') assert.notEqual(report.path.status, 'unknown');
+      if (selection.platform === 'migration') migrations++;
       comparisons++;
     }
   }
-  assert(comparisons > 200);
+  assert.deepEqual({ comparisons, migrations, withheld, cited },
+    { comparisons: 482, migrations: 110, withheld: 220, cited: 22241 });
   const before = plain(rt.window.VersionCompassPage.getSelection()), beforeUrl = rt.window.location.href;
   const batch = rt.run('compare_routes', { routes: routes.slice(0, 5) });
   assert.equal(batch.reports.length, 5);

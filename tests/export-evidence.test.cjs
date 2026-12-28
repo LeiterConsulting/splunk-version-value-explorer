@@ -101,7 +101,12 @@ test('RC2 separates real local results, hosted provenance and the reviewed proof
   const scope=require('../tools/export-verification/rc2-review.json');
   const files=new Set(receipt.target.inputs.map(x=>x.file));
   for(const file of [...scope.receipts,'scripts/lib/rc2-review.cjs','tools/export-verification/rc2-review.json',
+    'scripts/lib/c2-review.cjs','docs/audits/c2-warning-assessment.json',
     'tools/export-verification/rc2-questions.json','content/source-health/policy.json'])assert(files.has(file));
+  assert.equal(receipt.editorial.decision,'accept-qualified-warning-only');
+  assert.equal(receipt.editorial.priorScope,scope.scopeSHA256);
+  assert.equal(receipt.editorial.reviewCredit,0);
+  assert.equal(receipt.editorial.publicationAllowed,false);
   const checks=receipt.cases.flatMap(c=>c.readerChecks);
   assert.equal(checks.length,156);
   const revised=checks.filter(x=>x.priorProofId);

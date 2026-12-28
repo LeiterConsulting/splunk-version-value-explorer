@@ -41,7 +41,7 @@ export async function checkAdvisorScreen(page,goal,reason='source-hold',input={}
     for(const [key,value] of Object.entries(input))if(document.getElementById('advisor-'+key)?.value!==value)throw Error('Advisor fixture input changed: '+key);
     if(new URL(location.href).searchParams.get('goal')!==goal)throw Error('Wrong Advisor goal');
     const r=a.evaluate(state);
-    if(!window.VersionCompassContent.loaded||window.VersionCompassRevision.id!=='vc-7d3d0265ef742fe0')throw Error('Unexpected Advisor reader');
+    if(!window.VersionCompassContent.loaded||window.VersionCompassRevision.id!=='vc-d6be1abd37decdaf')throw Error('Unexpected Advisor reader');
     if(r.status!=='needs_review'||r.review.ok!==false||r.authorization!=='not_established'||r.handoff||r.record||
       ['checks','established','sources','history','missingFacts','conflicts'].some(k=>r[k].length!==0)||
       sessionStorage.getItem('versioncompass-advisor-handoff-v1')!==null||document.querySelector('[data-advisor-guide],.advisor-guide-context'))
