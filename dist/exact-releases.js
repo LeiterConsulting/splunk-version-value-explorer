@@ -8,13 +8,56 @@ function version(v){if(typeof v!=='string'||!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1
 function order(a,b){const x=version(a),y=version(b);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)?1:-1;}return 0;}
 const key=r=>r.product+':'+r.component+':'+r.version;
 const validDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+// Project only the two assessed specification defaults. Keep the December
+// evidence ledger intact, including the original package-comparison rationale.
+const ufSpecs=new Map([['ufOutputs10605','10.6.0.5'],['ufOutputs10611','10.6.1.1']]);
+const ufLimit='The published specification documents the default. Package contents, archive checksums and effective settings remain unverified.';
+const ufContext='The December 7 record also reported a package comparison. This review did not verify that comparison. Only the published specification supports the default shown here.';
+function publicSource(id,s){
+ const v=ufSpecs.get(id);
+ if(!v)return s;
+ const line=v.slice(0,v.lastIndexOf('.'));
+ // This is a validation rule. The two complete citations belong to the dataset.
+ const path='/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/'+line+'-configuration-file-reference/outputs.conf';
+ if(s?.reviewed!=='2026-12-07'||s.checked!==s.reviewed||s.section!=='Exact version header and [tcpout] useACK'||
+    s.url!=='https:'+'//help.splunk.com'+path)
+   throw Error('UF specification source requires reassessment');
+ return {...s,title:'Splunk '+v+' outputs.conf specification · [tcpout] useACK',qualification:ufLimit};
+}
+function publicClaim(c){
+ if(c.entity!=='uf-useack-default')return c;
+ const v=c.scope.versions?.[0],a=c.assessments[0];
+ if(!v||c.id!=='uf-useack-default-'+v||c.scope.product!=='splunk'||c.scope.component!=='universal-forwarder'||
+    c.scope.branch!=='enterprise-10.6'||c.scope.versions.length!==1||c.state!=='disabled-by-default'||
+    c.assessments.length!==1||a.id!==c.id+'-20261207'||a.date!=='2026-12-07'||a.status!=='supported'||
+    a.src.length!==2||ufSpecs.get(a.src[0])!==v||a.src[1]!=='uf106FamilyAck'||
+    a.section!=='[tcpout] useACK default; vendor family-level issue warning is separate')
+   throw Error('UF specification claim requires reassessment');
+ const brief='The '+v+' Universal Forwarder specification defaults useACK to false.';
+ const text='The '+v+' outputs.conf specification lists false as the default for [tcpout] useACK.';
+ const projected=c.text===text&&c.brief===brief&&a.reason===ufContext&&c.qualification.startsWith(ufLimit+' ');
+ if(projected)return c;
+ if(c.text!==brief||c.qualification.startsWith(ufLimit))throw Error('UF specification wording requires reassessment');
+ return {...c,text,brief,qualification:ufLimit+' '+c.qualification,assessments:[{...a,reason:ufContext}]};
+}
+function publicGuidance(guidance){
+ const g=guidance.exactReleases,sources={...guidance.sources};
+ for(const [id,v]of ufSpecs){
+   const claimId='uf-useack-default-'+v;
+   if(g.claims.filter(c=>c.id===claimId&&c.entity==='uf-useack-default').length!==1)
+     throw Error('UF specification scope requires reassessment');
+   sources[id]=publicSource(id,sources[id]);
+ }
+ return {...guidance,sources,exactReleases:{...g,claims:g.claims.map(publicClaim)}};
+}
 // The directory is pilot-wide. A dated result needs both records in scope.
 // An undated directory is an inventory only and does not establish support.
 function directorySources(sources,asOf){
  if(asOf!==undefined&&!validDate(asOf))throw Error('Assessment date required');
  return Object.entries(sources).filter(([id,s])=>
    (id.startsWith('exact')||['uf106FamilyAck','ufOutputs10605','ufOutputs10611'].includes(id))&&
-   (asOf===undefined||[s.checked,s.reviewed].every(day=>validDate(day)&&day<=asOf)));
+   (asOf===undefined||[s.checked,s.reviewed].every(day=>validDate(day)&&day<=asOf)))
+   .map(([id,source])=>[id,publicSource(id,source)]);
 }
 function scopeMatches(scope,r){return scope.product===r.product&&scope.component===r.component&&scope.branch===r.branch&&(scope.versions?scope.versions.includes(r.version):order(r.version,scope.from)>=0&&order(r.version,scope.through)<=0);}
 function validate(g,sources){
@@ -37,13 +80,13 @@ function assessment(c,asOf){return c.assessments.filter(a=>a.date<=asOf).sort((a
 function resolved(g,c,asOf){const own=assessment(c,asOf);if(!own)return null;const edge=g.relationships.find(e=>e.type==='inherits'&&e.from===c.id);if(!edge)return {...own,verificationDate:own.date,inheritedFrom:[]};const parent=edge.assessed<=asOf?resolved(g,g.claims.find(x=>x.id===edge.to),asOf):null;return {...own,status:parent?.status==='supported'?own.status:'uncertain',verificationDate:parent?.verificationDate&&parent.verificationDate<own.date?parent.verificationDate:own.date,inheritedFrom:[edge.to,...(parent?.inheritedFrom||[])],inheritanceQualification:edge.qualification};}
 function eventClaims(g,event,asOf){
  if(!validDate(asOf))throw Error('Assessment date required');
- return event.claims.map(id=>g.claims.find(c=>c.id===id)).map(c=>({...c,assessment:resolved(g,c,asOf)})).filter(c=>c.assessment?.status==='supported');
+ return event.claims.map(id=>g.claims.find(c=>c.id===id)).map(publicClaim).map(c=>({...c,assessment:resolved(g,c,asOf)})).filter(c=>c.assessment?.status==='supported');
 }
 function snapshot(g,sources,releaseId,asOf){
  validate(g,sources);if(!validDate(asOf))throw Error('Assessment date required');
  const r=g.releases.find(r=>r.id===releaseId);if(!r)throw Error('Release is outside this pilot');
  const rows=g.entities.filter(e=>e.components.includes(r.component)).map(entity=>{
-  const history=g.claims.filter(c=>c.entity===entity.id&&scopeMatches(c.scope,r)).map(c=>({...c,assessment:resolved(g,c,asOf)})).filter(c=>c.assessment);
+  const history=g.claims.filter(c=>c.entity===entity.id&&scopeMatches(c.scope,r)).map(publicClaim).map(c=>({...c,assessment:resolved(g,c,asOf)})).filter(c=>c.assessment);
   const matched=history.filter(c=>c.assessment.status!=='withdrawn');
   const superseded=g.relationships.filter(e=>e.type==='supersedes'&&e.assessed<=asOf&&matched.some(c=>c.id===e.from&&c.assessment.status==='supported')).map(e=>e.to);
   const active=matched.filter(c=>!superseded.includes(c.id)),states=[...new Set(active.map(c=>c.state))];
@@ -71,6 +114,24 @@ function compare(g,sources,input){
   const complete=evidence.length===e.claims.length;
   const row={...e,claims:evidence.map(c=>c.id),evidence,complete};
   if(!complete)delete row.detail;
+  // Keep the same limit in machine-readable events and both report views.
+  if(e.type==='backport'){
+   const links=g.relationships.filter(link=>link.type==='backport-of'&&link.from===e.id&&link.assessed<=input.asOf);
+   const linked=links.length===1&&g.events.find(event=>event.id===links[0].to);
+   const source=eventClaims(g,e,input.asOf);
+   const target=linked&&eventClaims(g,linked,input.asOf);
+   const sameFix=complete&&linked&&linked.type==='fix'&&linked.softwareChange!==false&&
+    source.length===1&&linked.claims.length===1&&target.length===1&&
+    source[0].entity===target[0].entity&&source[0].state==='fixed'&&target[0].state==='fixed'&&
+    source[0].scope.product===target[0].scope.product&&source[0].scope.component===target[0].scope.component&&
+    source[0].scope.branch!==target[0].scope.branch&&
+    links[0].src.some(id=>source[0].assessment.src.includes(id)&&target[0].assessment.src.includes(id));
+   if(sameFix&&typeof links[0].qualification==='string'&&links[0].qualification.trim()){
+    row.relationshipQualification=links[0].qualification;
+   }else{
+    row.relationshipQualification='Relationship unverified for this date. Do not infer source-code ancestry or release-date order.';
+   }
+  }
   return row;
  };
  path.events=path.events.map(projectEvent);
@@ -85,7 +146,7 @@ function coverage(g){
  return ack?g.boundary+' The selected Universal Forwarder 10.6 entries also cover the useACK default.':g.boundary;
 }
 function input(s){return {from:'splunk:'+s.component+':'+s.from,to:'splunk:'+s.component+':'+s.to,asOf:s.asOf};}
-const api={coverage,version,order,key,scopeMatches,validate,eventClaims,snapshot,compare,read,url,input,esc,types,relations,directorySources};
+const api={coverage,version,order,key,scopeMatches,validate,eventClaims,snapshot,compare,read,url,input,esc,types,relations,directorySources,publicSource,publicGuidance};
 if(typeof module==='object'&&module.exports)module.exports=api;
 root.VersionCompassExactReleases=api;
 }(typeof window==='object'?window:globalThis));

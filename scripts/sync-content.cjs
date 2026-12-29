@@ -32,6 +32,9 @@ function validate(value, at = 'content') {
 const globals = {}, datasets = {}, datasetHashes = {};
 for (const [id, file, global] of specs) {
   const data = JSON.parse(fs.readFileSync('content/datasets/' + id + '.json', 'utf8'));
+  // Keep canonical guidance, the reader and the manifest identical.
+  if (id === 'guidance' && hash(require('../dist/exact-releases.js').publicGuidance(data)) !== hash(data))
+    throw Error('Canonical Forwarder guidance needs a reviewed correction');
   validate(data); datasets[id] = data; datasetHashes[id] = hash(data);
   let adapter;
   if (id === 'products') {

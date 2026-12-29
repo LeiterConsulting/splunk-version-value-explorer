@@ -335,24 +335,60 @@ if (typeof window.scrollTo==='function' && typeof window.addEventListener==='fun
    });
  });
 }
-let snapshotObjectUrl=null;
+// All save controls refer to one current snapshot. Never leave a retry link to
+// a previous selection or a revoked blob in another toolbar.
+let snapshot=null;
+const printGuard=()=>document.getElementById('print-report')||document.getElementById('edition-print');
 function clearSnapshot(){
- if(snapshotObjectUrl)URL.revokeObjectURL(snapshotObjectUrl);
- snapshotObjectUrl=null;
+ if(snapshot){
+  snapshot.listeners.abort();
+  snapshot.observer?.disconnect();
+  URL.revokeObjectURL(snapshot.url);
+  snapshot=null;
+ }
  document.querySelectorAll('.snapshot-status').forEach(el=>el.replaceChildren());
 }
+function invalidateSnapshot(){
+ if(snapshot)clearSnapshot();
+}
+function monitorSnapshot(url,guard){
+ const listeners=new AbortController(),options={capture:true,signal:listeners.signal};
+ snapshot={url,guard,listeners,href:location.href,revision:window.VersionCompassRevision?.id};
+ // Some context and eligibility changes are deliberately absent from the URL.
+ for(const event of ['input','change','reset'])document.addEventListener(event,invalidateSnapshot,options);
+ for(const event of ['popstate','hashchange','pagehide'])window.addEventListener(event,invalidateSnapshot,options);
+ window.navigation?.addEventListener?.('currententrychange',checkSnapshot,options);
+ if(guard){
+  snapshot.observer=new MutationObserver(checkSnapshot);
+  snapshot.observer.observe(guard,{attributes:true,attributeFilter:['disabled']});
+ }
+}
+function checkSnapshot(){
+ if(snapshot&&(snapshot.href!==location.href||snapshot.revision!==window.VersionCompassRevision?.id||
+    snapshot.guard!==printGuard()||snapshot.guard?.disabled))clearSnapshot();
+}
+function guardRetry(e){
+ const link=e.target.closest?.('.snapshot-status a[download]');
+ if(!link)return;
+ checkSnapshot();
+ if(!snapshot||link.href!==snapshot.url)e.preventDefault();
+}
+for(const event of ['click','auxclick','contextmenu'])document.addEventListener(event,guardRetry,true);
 document.addEventListener('click',e=>{
+ // Button-driven navigation can change history without a popstate event.
+ checkSnapshot();
  const button=e.target.closest?.('[data-save-snapshot]');if(!button)return;
  const status=button.parentElement.querySelector('.snapshot-status');
+ clearSnapshot();
  try{
-  const guard=document.getElementById('print-report')||document.getElementById('edition-print');
-  if(guard?.disabled)throw Error('Resolve the selection warnings before saving a report.');
+  const guard=printGuard();
+  if(button.disabled||guard?.disabled)throw Error('Resolve the selection warnings before saving a report.');
   const html=window.VersionCompassBuildSnapshot?.();if(!html)throw Error('No report is ready to save.');
-  const date=new Date().toISOString(),content=snapshotDocument(html,location.href,date);
-  if(snapshotObjectUrl)URL.revokeObjectURL(snapshotObjectUrl);
-  const blob=new Blob([content],{type:'text/html;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');snapshotObjectUrl=u;
+  const date=new Date().toISOString(),content=snapshotDocument(html,window.VersionCompassSnapshotUrl?.()||location.href,date);
+  const blob=new Blob([content],{type:'text/html;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');
+  monitorSnapshot(u,guard);
   a.href=u;a.download='versioncompass-'+(window.VersionCompassRevision?.id||'snapshot')+'-'+date.slice(0,10)+'.html';document.body.append(a);a.click();a.remove();
   status.textContent='Snapshot prepared. ';const retry=document.createElement('a');retry.href=u;retry.download=a.download;retry.textContent='Download HTML report';status.append(retry);
- }catch(error){status.textContent=error.message;}
+ }catch(error){clearSnapshot();status.textContent=error.message;}
 });
 }());

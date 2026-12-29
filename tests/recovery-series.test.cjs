@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert len(set(attempts))==len(attempts)
         assert result['rows'][attempts[0]]['indeterminate']
         assert s.state['paused'][host(attempts[0])]=='review'
-        assert len(result['rows'])==102
+        assert set(result['rows'])==set(inputs)
         assert len(args['budgets'])==7 and {host(u) for u in attempts}==set(args['budgets'])
         assert sum(host(u)==host(attempts[0]) for u in attempts)==1
         assert result['simulation'] and not result['publication'] and not result['credit']

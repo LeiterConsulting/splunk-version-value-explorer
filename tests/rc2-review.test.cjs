@@ -7,7 +7,7 @@ const history = require('../scripts/lib/editorial-history.cjs');
 const root = process.cwd();
 const scope = '8810a0dd9da44d080888fc472b5b9bd4a0ba1ce7143f9a30890eae47233c4b0e';
 
-test('Enterprise requires a successor assessment and preserves the C2 and RC2 scopes', () => {
+test('Stage 1 requires a successor assessment and preserves the C2 and RC2 scopes', () => {
   const before = history.outstanding(root);
   assert.equal(before.length, 10);
   const prior = require('../scripts/lib/rc2-review.cjs');
@@ -19,11 +19,19 @@ test('Enterprise requires a successor assessment and preserves the C2 and RC2 sc
   assert.deepEqual(pending, []);
   const record = require('../docs/audits/enterprise-104-assessment.json');
   const previous = require('../docs/audits/c2-warning-assessment.json');
-  assert.equal(assessment.scopeSHA256, record.audit.scopeSHA256);
+  const stage=require('../scripts/lib/stage1-review.cjs');
+  const {scope:subject,audit}=stage.load(root);
+  assert.throws(()=>require('../scripts/lib/enterprise-104-review.cjs').recognize(root,before),/Enterprise reader or evidence changed/);
+  assert.equal(assessment.scopeSHA256,audit.scopeSHA256);
+  assert.equal(assessment.priorScope,record.audit.scopeSHA256);
+  assert.equal(assessment.ownerDecisionSHA256,subject.ownerDecisionSHA256);
+  assert.equal(subject.evidence.length,28);
+  assert.equal(new Set(subject.evidence.map(r=>r.urlSHA256)).size,27);
+  assert.equal(assessment.checkedAt,audit.checkedAt);
   assert.notEqual(assessment.scopeSHA256, scope);
-  assert.equal(assessment.priorScope, previous.audit.scopeSHA256);
+  assert.equal(assessment.c2Scope, previous.audit.scopeSHA256);
   assert.equal(assessment.rc2Scope, scope);
-  assert.equal(assessment.decision, 'accept-qualified-enterprise-104');
+  assert.equal(assessment.decision, 'accept-qualified-stage1');
   assert.equal(record.scope.decision, 'approve-private-preparation-only');
   assert.equal(record.scope.expiresAt, previous.scope.expiresAt);
   assert.deepEqual([assessment.holds, assessment.pauses, assessment.restrictedArchives], [8, 14, 2]);
@@ -41,6 +49,15 @@ test('RC2 approval cannot follow changed evidence, holds, answer checks or reade
     return JSON.stringify(value, null, 2) + '\n';
   };
   const changes = [
+    ['docs/audits/stage1-assessment.json',json(r=>{r.audit.signed=true;})],
+    ['docs/audits/stage1-assessment.json',json(r=>{r.scope.evidence.pop();})],
+    ['docs/audits/stage1-assessment.json',json(r=>{r.scope.answers.pop();})],
+    ['docs/audits/stage1-assessment.json',json(r=>{r.scope.ownerDecisionSHA256='0'.repeat(64);})],
+    ...['scripts/lib/stage1-review.cjs','scripts/lib/editorial-history.cjs','scripts/export-evidence.cjs',
+       'tools/export-verification/snapshot-check.mjs','tools/export-verification/verify.mjs',
+       'docs/audits/source-assignment-bindings.json','dist/report-tools.js','dist/comparison.js',
+       'dist/exact-releases.js','dist/forwarders.js','dist/source-register.js','dist/editions.js',
+       'dist/ripple/app.js','tools/ripple/Ripple.tsx','tests/stage1-exact.test.cjs'].map(f=>[f,s=>s+' ']),
     ['docs/audits/enterprise-104-assessment.json', json(r => { r.audit.publicationAllowed = true; })],
     ['docs/audits/enterprise-104-bindings.json', json(r => { r.technical.pop(); })],
     ['scripts/lib/enterprise-104-review.cjs', text => text + '\n'],
@@ -84,4 +101,20 @@ test('RC2 approval cannot follow changed evidence, holds, answer checks or reade
     }
   }
   assert.doesNotThrow(() => history.requireIndependentReview(root));
+});
+
+test('Stage 1 replay preserves the assessment, but cannot renew a window or accept a backdated receipt',t=>{
+  const stage=require('../scripts/lib/stage1-review.cjs');
+  const {scope,audit}=stage.load(root),editorial=history.requireIndependentReview(root);
+  const end=Date.parse(editorial.expiresAt);
+  const time=t.mock.method(Date,'now',()=>end-1);
+  assert.doesNotThrow(()=>stage.requireCurrent(editorial));
+  assert.throws(()=>stage.requireCurrent(editorial,{startedAt:scope.preparedAt,completedAt:editorial.expiresAt}));
+  for(const change of [{holds:7},{sourceDatesAdvanced:1},{signed:true},{editorialAuthority:true},
+    {publicationAllowed:true},{checkedAt:scope.expiresAt},{reviewCredit:1},{sourceApproval:true}]){
+    assert.throws(()=>stage.validateAudit(scope,{...audit,...change}));
+  }
+  time.mock.mockImplementation(()=>end);
+  assert.throws(()=>stage.requireCurrent(editorial),/outside current window/);
+  assert.deepEqual(stage.load(root).audit,audit);
 });

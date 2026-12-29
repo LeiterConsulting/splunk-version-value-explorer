@@ -501,20 +501,20 @@ window.SPLUNK_DATA.guidance = {
       "qualification": "Vendor release-family scope; no independent exact patch runtime test."
     },
     "ufOutputs10605": {
-      "title": "Universal Forwarder 10.6.0.5 outputs.conf default (Linux AMD64 build 86587d4e3b27)",
+      "title": "Splunk 10.6.0.5 outputs.conf specification · [tcpout] useACK",
       "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/outputs.conf",
       "section": "Exact version header and [tcpout] useACK",
       "checked": "2026-12-07",
       "reviewed": "2026-12-07",
-      "qualification": "The published spec and checksum-verified Universal Forwarder archive agree for this setting. Installed configuration and forwarding behavior are not established."
+      "qualification": "The published specification documents the default. Package contents, archive checksums and effective settings remain unverified."
     },
     "ufOutputs10611": {
-      "title": "Universal Forwarder 10.6.1.1 outputs.conf default (Linux AMD64 build b2ae2962645c)",
+      "title": "Splunk 10.6.1.1 outputs.conf specification · [tcpout] useACK",
       "url": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.1-configuration-file-reference/outputs.conf",
       "section": "Exact version header and [tcpout] useACK",
       "checked": "2026-12-07",
       "reviewed": "2026-12-07",
-      "qualification": "The published spec and checksum-verified Universal Forwarder archive agree for this setting. Installed configuration and forwarding behavior are not established."
+      "qualification": "The published specification documents the default. Package contents, archive checksums and effective settings remain unverified."
     },
     "aiEsDetectionTask88": {
       "title": "ES 8.8 Detection Builder authoring guide",
@@ -2210,8 +2210,8 @@ window.SPLUNK_DATA.guidance = {
             "10.6.0.5"
           ]
         },
-        "text": "The 10.6.0.5 Universal Forwarder specification defaults useACK to false.",
-        "qualification": "Check effective useACK before deployment. Separately, Splunk warns of possible pipeline blockage in UF 10.6.0 when useACK is enabled, and documents the correction at the UF 10.6.1 release line. Exact patch behavior and a direct upgrade path have not been verified.",
+        "text": "The 10.6.0.5 outputs.conf specification lists false as the default for [tcpout] useACK.",
+        "qualification": "The published specification documents the default. Package contents, archive checksums and effective settings remain unverified. Check effective useACK before deployment. Separately, Splunk warns of possible pipeline blockage in UF 10.6.0 when useACK is enabled, and documents the correction at the UF 10.6.1 release line. Exact patch behavior and a direct upgrade path have not been verified.",
         "assessments": [
           {
             "id": "uf-useack-default-10.6.0.5-20261207",
@@ -2222,9 +2222,10 @@ window.SPLUNK_DATA.guidance = {
               "uf106FamilyAck"
             ],
             "section": "[tcpout] useACK default; vendor family-level issue warning is separate",
-            "reason": "The public exact version specification and checksum-verified packaged specification agree. This is not a runtime result."
+            "reason": "The December 7 record also reported a package comparison. This review did not verify that comparison. Only the published specification supports the default shown here."
           }
-        ]
+        ],
+        "brief": "The 10.6.0.5 Universal Forwarder specification defaults useACK to false."
       },
       {
         "id": "uf-useack-default-10.6.1.1",
@@ -2238,8 +2239,8 @@ window.SPLUNK_DATA.guidance = {
             "10.6.1.1"
           ]
         },
-        "text": "The 10.6.1.1 Universal Forwarder specification defaults useACK to false.",
-        "qualification": "Check effective useACK before deployment. Separately, Splunk warns of possible pipeline blockage in UF 10.6.0 when useACK is enabled, and documents the correction at the UF 10.6.1 release line. Exact patch behavior and a direct upgrade path have not been verified.",
+        "text": "The 10.6.1.1 outputs.conf specification lists false as the default for [tcpout] useACK.",
+        "qualification": "The published specification documents the default. Package contents, archive checksums and effective settings remain unverified. Check effective useACK before deployment. Separately, Splunk warns of possible pipeline blockage in UF 10.6.0 when useACK is enabled, and documents the correction at the UF 10.6.1 release line. Exact patch behavior and a direct upgrade path have not been verified.",
         "assessments": [
           {
             "id": "uf-useack-default-10.6.1.1-20261207",
@@ -2250,9 +2251,10 @@ window.SPLUNK_DATA.guidance = {
               "uf106FamilyAck"
             ],
             "section": "[tcpout] useACK default; vendor family-level issue warning is separate",
-            "reason": "The public exact version specification and checksum-verified packaged specification agree. This is not a runtime result."
+            "reason": "The December 7 record also reported a package comparison. This review did not verify that comparison. Only the published specification supports the default shown here."
           }
-        ]
+        ],
+        "brief": "The 10.6.1.1 Universal Forwarder specification defaults useACK to false."
       }
     ],
     "events": [

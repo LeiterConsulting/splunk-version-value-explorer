@@ -27,8 +27,8 @@ test('document, location, issue gaps and formal holds remain different measures'
    if(d.holds.length)assert(d.attention);
  }
  assert.equal(active.length,318);
- assert.equal(all.filter(d=>d.coverage==='unassigned').length,6);
- assert.equal(all.filter(d=>d.coverage==='outside').length,208);
+ assert.equal(all.filter(d=>d.coverage==='unassigned').length,11);
+ assert.equal(all.filter(d=>d.coverage==='outside').length,198);
  assert.equal(all.filter(d=>d.coverage==='limited').length,1);
  assert.equal(health.questions.cards.filter(c=>c.heldAt).length,8);
  assert.equal(all.filter(d=>d.holds.length).length,9);

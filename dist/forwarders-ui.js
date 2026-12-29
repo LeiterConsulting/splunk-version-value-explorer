@@ -42,7 +42,8 @@ function issueLinks(m){
 function briefReport(m){
  // Keep the primary warning and the package reference independently attributable.
  const highlighted=m.risks.filter((r,i)=>i===0||r.source==='ack'||r.source==='maintenance');
- const warnings=highlighted.map(r=>{
+ const gaps=m.claims.filter(c=>c.condition?.id==='unlisted-direct-pairing');
+ const warnings=gaps.map(c=>'<div class="forwarder-alert"><strong>Connection not established.</strong> '+esc(c.condition.detail)+evidence(c.condition.detail,c.source)+'</div>').join('')+highlighted.map(r=>{
   const review=r.reviewed?' <small>Forwarders source review '+esc(r.reviewed)+'</small>':'';
   return '<div class="forwarder-alert"><strong>Watch for:</strong> '+esc(r.detail)+review+evidence(r.title,r.source)+'</div>';
  }).join('');

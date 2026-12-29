@@ -2,7 +2,7 @@
 'use strict';
 const a=root.VersionCompassExactReleases,esc=a.esc;
 function data(){return root.SPLUNK_DATA.guidance;}
-function refs(ids){return ids.map(id=>'<a href="'+esc(data().sources[id].url)+'" target="_blank" rel="noopener noreferrer">'+esc(data().sources[id].title)+'</a>').join(' · ');}
+function refs(ids){return ids.map(id=>'<a href="'+esc(data().sources[id].url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.publicSource(id,data().sources[id]).title)+'</a>').join(' · ');}
 function evidence(row){return '<p>'+esc(row.explanation)+'</p>'+(row.claims.length?row.claims.map(c=>'<div class="exact-evidence"><p><strong>'+esc(c.state)+'</strong> — '+esc(c.text)+'</p><p>'+esc(c.qualification)+'</p><p>Claim '+esc(c.id)+' · Assessed '+esc(c.assessment.date)+' · Verification basis '+esc(c.assessment.verificationDate)+' · '+esc(c.assessment.status)+'</p><p>Scope: '+esc(c.scope.product)+' / '+esc(c.scope.component)+' / '+esc(c.scope.branch)+' / '+esc(c.scope.versions?.join(', ')||c.scope.from+' through '+c.scope.through)+'</p><p>Section: '+esc(c.assessment.section)+' · '+refs(c.assessment.src)+'</p></div>').join(''):'<p>Evidence needed: an assessed public claim for this component, branch and release.</p>');}
 const state=row=>row.status.replace(/-/g,' ');
 function label(row){return row.status==='unknown'?'No exact evidence':state(row);}
@@ -39,12 +39,16 @@ function decision(r,{theme='',includeGuide=true}={}){
   '<p><strong>Upgrade path:</strong> '+(r.path.status==='unknown'?'Not verified for this exact pair.':esc(r.path.reason))+' This compares only the catalog topics shown, not every change.</p>'+
   (includeGuide?'<p><a href="'+esc(releaseLineLink(r.to.release.component,theme))+'">Open the broader release-line guide</a> for planning context, not proof about this exact pair.</p>':'');
 }
-function cards(r,print=false){return r.rows.map(row=>'<article class="exact-card"><h3>'+esc(row.title)+'</h3><p class="exact-states"><span>From '+esc(r.from.release.version)+'<strong>'+esc(row.from.status)+'</strong><small>'+esc(row.from.freshness)+'</small></span><span>Target '+esc(r.to.release.version)+'<strong>'+esc(row.to.status)+'</strong><small>'+esc(row.to.freshness)+'</small></span></p><p>'+esc(row.net)+'.'+(row.net==='same assessed state'?' A matching state does not prove identical software or complete evidence.':'')+'</p>'+(print?'<h4>Why the source state applies</h4>'+evidence(row.from)+'<h4>Why the target state applies</h4>'+evidence(row.to):'<details><summary>Why these findings apply</summary><h4>Source release</h4>'+evidence(row.from)+'<h4>Target release</h4>'+evidence(row.to)+'</details>')+'</article>').join('');}
+function specificationBrief(row){
+ const claims=[...row.from.claims,...row.to.claims].filter(c=>c.entity==='uf-useack-default'&&c.brief);
+ return claims.length?'<p>'+claims.map(c=>esc(c.brief)).join(' ')+'</p><p>'+esc(claims[0].assessment.reason)+'</p>':'';
+}
+function cards(r,print=false){return r.rows.map(row=>'<article class="exact-card"><h3>'+esc(row.title)+'</h3><p class="exact-states"><span>From '+esc(r.from.release.version)+'<strong>'+esc(row.from.status)+'</strong><small>'+esc(row.from.freshness)+'</small></span><span>Target '+esc(r.to.release.version)+'<strong>'+esc(row.to.status)+'</strong><small>'+esc(row.to.freshness)+'</small></span></p><p>'+esc(row.net)+'.'+(row.net==='same assessed state'?' A matching state does not prove identical software or complete evidence.':'')+'</p>'+specificationBrief(row)+(print?'<h4>Why the source state applies</h4>'+evidence(row.from)+'<h4>Why the target state applies</h4>'+evidence(row.to):'<details><summary>Why these findings apply</summary><h4>Source release</h4>'+evidence(row.from)+'<h4>Target release</h4>'+evidence(row.to)+'</details>')+'</article>').join('');}
 function event(e,asOf){
  const g=data().exactReleases,r=g.releases.find(r=>r.id===e.release),claims=a.eventClaims(g,e,asOf);
  if(!claims.length)return '';
  const complete=e.complete!==false&&claims.length===e.claims.length;
- return '<li><strong>'+esc(r.version)+' / '+esc(r.component)+' · '+esc(e.type)+'</strong>'+claims.map(c=>'<p>'+esc(c.text)+'</p>'+(c.qualification?'<p>'+esc(c.qualification)+'</p>':'')+'<p>Claim '+esc(c.id)+' · Assessed '+esc(c.assessment.date)+' · Section: '+esc(c.assessment.section)+' · '+refs(c.assessment.src)+'</p>').join('')+(e.type==='backport'?'<p>Older-branch fix for the same CVE; parallel remediation does not establish code ancestry or release-date order.</p>':'')+(complete&&e.detail?'<p>'+esc(e.detail)+'</p>':'')+(!complete?'<p>Some event claims are not supported at the selected evidence date. Their assessment history remains in the catalog.</p>':'')+'</li>';
+ return '<li><strong>'+esc(r.version)+' / '+esc(r.component)+' · '+esc(e.type)+'</strong>'+claims.map(c=>'<p>'+esc(c.text)+'</p>'+(c.qualification?'<p>'+esc(c.qualification)+'</p>':'')+'<p>Claim '+esc(c.id)+' · Assessed '+esc(c.assessment.date)+' · Section: '+esc(c.assessment.section)+' · '+refs(c.assessment.src)+'</p>').join('')+(e.type==='backport'?'<p>'+esc(e.relationshipQualification)+'</p>':'')+(complete&&e.detail?'<p>'+esc(e.detail)+'</p>':'')+(!complete?'<p>Some event claims are not supported at the selected evidence date. Their assessment history remains in the catalog.</p>':'')+'</li>';
 }
 function timeline(r){const rows=r.intervalEvents.map(e=>event(e,r.to.asOf)).filter(Boolean);return '<p>The following catalog events fall within the selected version interval. Branch version order is separate from publication dates. These entries are not installed hops.</p><ol class="exact-timeline">'+(rows.length?rows.join(''):'<li>No supported catalog event recorded in this interval as of the selected evidence date. This is not proof of no software changes.</li>')+'</ol>';}
 function eligible(asOf){
@@ -53,7 +57,7 @@ function eligible(asOf){
 function directory(asOf){
  const rows=eligible(asOf);
  if(!rows.length)return '<p>No source section in this pilot had both a check and a review by the selected date.</p>';
- return '<p>Across the pilot, only sections checked and reviewed by the selected date appear below. See each claim for the sections that support it.</p><ul class="exact-directory">'+rows.map(([id,s])=>'<li><strong>'+esc(s.title)+'</strong><p>'+refs([id])+'</p><p>Assessed section: '+esc(s.section)+' · Source checked '+esc(s.checked)+' · Scope assessed '+esc(s.reviewed)+'</p></li>').join('')+'</ul>';}
+ return '<p>Across the pilot, only sections checked and reviewed by the selected date appear below. See each claim for the sections that support it.</p><ul class="exact-directory">'+rows.map(([id,s])=>'<li><strong>'+esc(s.title)+'</strong><p>'+refs([id])+'</p><p>Assessed section: '+esc(s.section)+' · Source checked '+esc(s.checked)+' · Scope assessed '+esc(s.reviewed)+'</p>'+(['ufOutputs10605','ufOutputs10611'].includes(id)?'<p>'+esc(s.qualification)+'</p>':'')+'</li>').join('')+'</ul>';}
 function corrections(report){
  const g=data().exactReleases,selected=report.to.release,branches=new Set([report.from.release.branch,selected.branch]);
  const rows=g.events.filter(e=>{const r=g.releases.find(r=>r.id===e.release);return e.type==='documentation-correction'&&r.product===selected.product&&r.component===selected.component&&branches.has(r.branch);}).map(e=>event(e,report.to.asOf)).filter(Boolean);

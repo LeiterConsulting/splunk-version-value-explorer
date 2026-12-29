@@ -208,3 +208,91 @@ test('the historical source directory observes the same cutoff as the selected c
    for(const [,s]of expected)assert(html.includes(a.esc(s.section)));
  }
 });
+
+test('Older-branch events carry bounded evidence in the read-only tool',()=>{
+ let tool;
+ const root={VersionCompassExactReleases:a,SPLUNK_DATA:{guidance:d},document:{modelContext:{registerTool(t){tool=t;}}},addEventListener(){}};
+ vm.runInNewContext(fs.readFileSync('dist/exact-releases-webmcp.js','utf8'),{window:root,AbortController});
+ const q={from:id('9.4.15'),to:id('9.4.16'),asOf:day};
+ const expected=seed.relationships.find(e=>e.type==='backport-of').qualification;
+ const event=r=>r.intervalEvents.find(e=>e.type==='backport');
+ const r=tool.execute(q);
+ assert.equal(event(r.report).relationshipQualification,expected);
+ assert.equal(r.report.path.status,'unknown');
+ assert.equal(event(tool.execute({...q,asOf:'2026-11-01'}).report),undefined);
+ assert.equal(tool.execute({...q,write:true}).ok,false);
+ assert.equal(event(compare('10.4.2','10.4.3','universal-forwarder')),undefined);
+ for(const type of ['future','missing','partial','blank','whitespace','unrelated','different-state','unknown']){
+  const g=clone(),edge=g.relationships.find(e=>e.type==='backport-of');
+  if(type==='future')edge.assessed='2027-01-01';
+  if(type==='missing')g.relationships=g.relationships.filter(e=>e!==edge);
+  if(type==='partial')g.claims.find(c=>c.id==='web-fixed-10.4').assessments[0].date='2027-01-01';
+  if(type==='whitespace')edge.qualification='   ';
+  if(type==='unrelated')edge.to='event-filter-after';
+  if(type==='different-state')g.claims.find(c=>c.id==='web-fixed-10.4').state='affected';
+  if(type==='unknown')g.claims.find(c=>c.id==='web-fixed-10.4').assessments[0].status='uncertain';
+  if(type==='blank')edge.qualification='';
+  const item=event(compare('9.4.15','9.4.16','enterprise',g));
+  assert.match(item.relationshipQualification,/unverified/);
+  assert(!JSON.stringify(item).includes(expected));
+ }
+});
+
+test('UF specification defaults stay qualified on the page, in saved and printed reports and in nested tool results',()=>{
+ const original=JSON.stringify(d),history=require('../docs/audits/uf-defaults-history.json');
+ const prior=structuredClone(d);
+ Object.assign(prior.sources,history.sources);
+ prior.exactReleases.claims=prior.exactReleases.claims.map(c=>history.claims.find(r=>c.id===r.id)??c);
+ const digest=require('node:crypto').createHash('sha256').update(JSON.stringify(prior,null,2)+'\n').digest('hex');
+ assert.equal(digest,'d91a46de593c4b811501a7663701ca06afc6281e6fa3bba40de0d2e5ba2bb5b5');
+ assert.equal(history.originalSHA256,digest);
+ const projection=a.publicGuidance(prior);
+ assert.deepEqual(projection,d);
+ assert.deepEqual(a.publicGuidance(projection),projection);
+ const old=/checksum-verified|86587d4e3b27|b2ae2962645c/;
+ const limits='The published specification documents the default. Package contents, archive checksums and effective settings remain unverified.';
+ const context='The December 7 record also reported a package comparison. This review did not verify that comparison. Only the published specification supports the default shown here.';
+ const versions=[['10.6.0.5','ufOutputs10605'],['10.6.1.1','ufOutputs10611']];
+ const projected=projection.exactReleases;
+ for(const [v,key] of versions){
+   assert.deepEqual(projection.sources[key],{...d.sources[key],title:'Splunk '+v+' outputs.conf specification · [tcpout] useACK',qualification:limits});
+   const claimId='uf-useack-default-'+v,raw=prior.exactReleases.claims.find(c=>c.id===claimId);
+   const claim=projected.claims.find(c=>c.id===claimId);
+   assert.deepEqual(claim,{...raw,text:'The '+v+' outputs.conf specification lists false as the default for [tcpout] useACK.',
+     brief:raw.text,qualification:limits+' '+raw.qualification,assessments:[{...raw.assessments[0],reason:context}]});
+   assert.match(raw.assessments[0].reason,/checksum-verified/);
+   const event=seed.events.find(e=>e.claims.includes(claimId));
+   assert.equal(a.eventClaims(seed,event,'2026-12-07')[0].assessment.reason,context);
+ }
+ for(const guidance of [prior,d,projection]){
+   let tool;
+   const root={VersionCompassExactReleases:a,SPLUNK_DATA:{guidance},document:{modelContext:{registerTool(t){tool=t;}}},addEventListener(){}};
+   vm.runInNewContext(fs.readFileSync('dist/exact-releases-webmcp.js','utf8'),{window:root,AbortController});
+   const v=view(guidance);
+   for(const asOf of ['2026-12-06','2026-12-07','2026-12-29']){
+     const available=asOf>='2026-12-07';
+     const result=tool.execute({from:id('10.6.0.5','universal-forwarder'),to:id('10.6.1.1','universal-forwarder'),asOf});
+     assert(result.ok);assert.equal(result.report.path.status,'unknown');
+     for(const text of [JSON.stringify(result),v.report(result.report),v.cards(result.report),v.cards(result.report,true)]){
+       assert.doesNotMatch(text,old);
+       assert.equal(text.includes(limits),available);
+       assert.equal(text.includes(context),available);
+       for(const [ver]of versions)assert.equal(text.includes('The '+ver+' Universal Forwarder specification defaults useACK to false.'),available);
+     }
+     assert.doesNotMatch(v.directory(asOf),old);
+     assert.equal(v.directory(asOf).includes(limits),available);
+   }
+ }
+ assert.equal(JSON.stringify(d),original);
+});
+test('UF specification projection refuses changed component, source, assessment or checked date',()=>{
+ for(const mutate of [
+   (c,s)=>s.checked='2026-12-08',(c,s)=>s.reviewed='2026-12-08',(c,s)=>s.url=d.sources.ufOutputs10611.url,
+   c=>c.scope.component='enterprise',c=>c.scope.versions.push('10.6.1.1'),c=>c.assessments[0].date='2026-12-06',
+   c=>c.assessments[0].status='withdrawn',c=>c.assessments[0].src[0]='ufOutputs10611', c=>c.assessments[0].id='replacement'
+ ]){
+   const x=structuredClone(d);
+   mutate(x.exactReleases.claims.find(c=>c.id==='uf-useack-default-10.6.0.5'),x.sources.ufOutputs10605);
+   assert.throws(()=>a.publicGuidance(x),/reassessment/);
+ }
+});
