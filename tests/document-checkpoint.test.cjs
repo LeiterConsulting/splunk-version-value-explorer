@@ -37,7 +37,7 @@ test('dispatch lost before commit stays unknown with no repeated request or veri
         at=job._pending({})[1]
     with opened()as job:
         assert job.step(1,no)==1
-        assert job.step(102,read)==101
+        assert job.step(len(job.jobs),read)==len(job.jobs)-1
         assert job.read()[0][requests[0]]['indeterminate']
         job.finish()
         check(job)
@@ -49,7 +49,7 @@ test('dispatch lost before commit stays unknown with no repeated request or veri
 `));
 test('resume the unfinished document set, fail closed on deleted scratch data and refuse premature review',()=>replay(String.raw`
     with opened() as job:
-        assert job.step(102,lambda u:({'error':'timeout'},b''))==102
+        assert job.step(len(job.jobs),lambda u:({'error':'timeout'},b''))==len(job.jobs)
         job.db.execute("""CREATE TEMP TRIGGER cut BEFORE INSERT ON inspecting
          WHEN NEW.kind='observation' AND (SELECT count(*) FROM inspecting WHERE kind='observation')=67
          BEGIN SELECT RAISE(ABORT,'stop'); END""")
@@ -67,14 +67,14 @@ test('resume the unfinished document set, fail closed on deleted scratch data an
             reject(job.read)
             job.db.rollback()
     with opened() as job,patch.dict(e['tables'],observe_document=no):
-        assert job.step(102,no)==0
+        assert job.step(len(job.jobs),no)==0
         original=job._first_pass
         calls=[]
         def record(rows,done,save,deadline):
             assert len(done)==67
             original(rows,done,lambda k,u,v:(calls.append(u),save(k,u,v)),deadline)
         with patch.object(job,'_first_pass',record):end=job.finish()
-        assert len(set(calls))==35 and len(calls)==35
+        assert len(set(calls))==len(calls)==len(job.jobs)-67
         assert job.finish()==end and not job.db.execute('SELECT * FROM inspecting').fetchall()
         check(job)
 `));

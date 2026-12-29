@@ -11,6 +11,21 @@ import fixtureAsOf from './advisor-fixture-date.cjs';
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const read=name=>readFileSync(new URL('../../'+name,import.meta.url),'utf8');
 const json=name=>JSON.parse(read(name));
+// Pin the complete revision descriptor, including reader digest, script and
+// health bindings. A browser must match the exact build being verified.
+const reviewedReaders=new Map([
+  ['vc-b6fbbac9b26d521f','4f4360b0f56c84b60309fcfe70828f3ab00c944cddfb0061a27fd7903c61e52c'],
+  ['vc-3fc8a3acc594d716','b45dc3deaf142b576295b6f52f0a27b657ad1a82985dd0d664f126d3a6a2ed84']
+]);
+function checkedReader(){
+  const match=/^window\.VersionCompassRevision = (\{.*\});\s*$/.exec(read('dist/content-revision.js'));
+  assert(match,'Unexpected Advisor revision descriptor');
+  const reader=JSON.parse(match[1]),manifest=json('dist/content-manifest.json');
+  assert.equal(digest(reader),reviewedReaders.get(reader.id),'Unexpected Advisor reader');
+  for(const [key,value] of Object.entries(reader.pin))
+    assert.equal(manifest[key],value,'Advisor manifest mismatch: '+key);
+  return JSON.stringify(reader);
+}
 const scopes={
   'agent-mode':{urls:12,due:'2026-12-04',next:'Model Runtime and administrator enablement still need confirmation.',
     uses:'85528d03c49bc75c995c2f6394cf4ff805b57067ff2ad523e8ac6b211cd20cdc',
@@ -31,7 +46,13 @@ export async function checkAdvisorScreen(page,goal,reason='source-hold',input={}
   assert(pin?.[reason],'Unexpected Advisor hold or goal');
   const now=reason==='overdue'?'2026-12-06T12:00:00.000Z':fixtureAsOf;
   const due=reason==='changed'?null:pin.due;
-  const evidence=await page.evaluate(({goal,input})=>{
+  const evidence=await page.evaluate(({goal,input,expected})=>{
+    const reader=window.VersionCompassRevision,content=window.VersionCompassContent;
+    const {contentDelivery,contentRevision}=document.documentElement.dataset;
+    if(JSON.stringify(reader)!==expected||content?.loaded!==true||content.status!=='bundled'||
+      contentDelivery!=='bundled'||contentRevision!==reader.pin.revision||
+      content.revision!==reader.pin.revision||content.engineRevision!==reader.pin.engineRevision)
+      throw Error('Unexpected Advisor reader');
     const a=window.VersionCompassAdvisor,scope='advisor.'+goal;
     const uses=Object.entries(window.VersionCompassSources.health.entries)
       .flatMap(([url,e])=>e.usage.filter(u=>u.scope===scope).map(u=>({url,u,check:e.check})));
@@ -41,7 +62,6 @@ export async function checkAdvisorScreen(page,goal,reason='source-hold',input={}
     for(const [key,value] of Object.entries(input))if(document.getElementById('advisor-'+key)?.value!==value)throw Error('Advisor fixture input changed: '+key);
     if(new URL(location.href).searchParams.get('goal')!==goal)throw Error('Wrong Advisor goal');
     const r=a.evaluate(state);
-    if(!window.VersionCompassContent.loaded||window.VersionCompassRevision.id!=='vc-b6fbbac9b26d521f')throw Error('Unexpected Advisor reader');
     if(r.status!=='needs_review'||r.review.ok!==false||r.authorization!=='not_established'||r.handoff||r.record||
       ['checks','established','sources','history','missingFacts','conflicts'].some(k=>r[k].length!==0)||
       sessionStorage.getItem('versioncompass-advisor-handoff-v1')!==null||document.querySelector('[data-advisor-guide],.advisor-guide-context'))
@@ -49,7 +69,7 @@ export async function checkAdvisorScreen(page,goal,reason='source-hold',input={}
     return {uses,html:[a.resultHTML(r),a.resultHTML(r,true),a.reviewHTML(r),a.sources(r)],profile:a.profile(r),
       created:r.createdAt,reason:r.review.status,due:r.review.due,holds:r.trail?.holds||[],docs:r.trail?.docs||[],
       title:r.title,summary:r.summary,actions:r.actions};
-  },{goal,input});
+  },{goal,input,expected:checkedReader()});
   const {uses,html,profile,docs,holds,created,title,summary,actions}=evidence;
   assert.equal(created,now);assert.equal(evidence.reason,reason);assert.equal(evidence.due,due);
   assert.equal(digest(uses),pin.uses,'Changed Advisor source uses for '+goal);

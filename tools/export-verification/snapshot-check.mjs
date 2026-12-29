@@ -126,14 +126,50 @@ export function compareReport({html,url,revision,facts}) {
   return {units:a.length,claims:claims.length,uses:refs.length,entries:total,duplicates};
 }
 
-export async function checkSnapshot(page,reopened,expected,filename){
+// A historical comparison must link back to the exact two releases and
+// cutoff. Derive this from the test route, then verify the visible controls
+// and the application hook independently. Never trust a downloaded URL.
+export function exactSnapshotTarget({route,theme,location,started,loaded,controls,hook}){
+  assert(route.id.startsWith('exact-') && !route.invalid && !route.exportsBlocked);
+  assert(['default','cisco'].includes(theme));
+  const input=new URL('http://127.0.0.1:4173/?'+route.query);
+  const params=input.searchParams;
+  for(const key of params.keys()){
+    assert(['view','component','from','to','asOf'].includes(key));
+    assert.equal(params.getAll(key).length,1);
+  }
+  assert.equal(params.get('view'),'exact-releases');
+  if(theme==='cisco')params.set('theme',theme);
+  assert.equal(location,input.href,'Exact route moved');
+  const day=t=>new Date(t).toISOString().slice(0,10);
+  assert(Number.isFinite(started)&&started<=loaded&&loaded-started<86400000);
+  if(!params.has('asOf'))assert.equal(day(started),day(loaded),'Date changed during selection');
+  const selection={component:params.get('component')??'enterprise',
+    from:params.get('from'),to:params.get('to'),asOf:params.get('asOf')??day(loaded)};
+  assert(['enterprise','universal-forwarder'].includes(selection.component));
+  for(const v of [selection.from,selection.to])assert.match(v,/^\d+(?:\.\d+){2,3}$/);
+  assert.equal(day(selection.asOf),selection.asOf);
+  assert.deepEqual(controls,selection,'Exact report controls differ');
+  const link=new URL(input.origin+'/?'+new URLSearchParams({view:'exact-releases',...selection}));
+  if(theme==='cisco')link.searchParams.set('theme',theme);
+  link.hash=input.hash;
+  assert.equal(hook,link.href,'Exact report did not pin the approved selection');
+  // Both independent semantic checks and the writer apply fragment privacy.
+  return link.href;
+}
+
+export async function checkSnapshot(page,reopened,expected,filename,exact){
   const raw=fs.readFileSync(filename,'utf8');
   const stamps=[...raw.matchAll(/<br>Captured ([\dT:.Z-]+) · (vc-[a-f0-9]{16})<br>/g)];
   assert.equal(stamps.length,1,'Saved HTML timestamp');
   const [,stamp,reader]=stamps[0];
   assert.equal(new Date(stamp).toISOString(),stamp);
   assert.equal(reader,expected.revision);
-  const url=page.url();
+  const url=exact ? exactSnapshotTarget({...exact,location:page.url(),...await page.evaluate(()=>({
+    controls:Object.fromEntries(['component','from','to','date'].map(k=>
+      [k==='date'?'asOf':k,document.getElementById('exact-'+k).value])),
+    hook:window.VersionCompassSnapshotUrl()
+  }))}) : page.url();
   // Byte check for transport, including status labels and the privacy-filtered backlink.
   const rebuilt=await page.evaluate(({html,url,stamp})=>window.VersionCompassReports.snapshotDocument(html,url,stamp),{html:expected.html,url,stamp});
   assert(raw===rebuilt,'Saved HTML differs from the selected snapshot');

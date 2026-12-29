@@ -11,6 +11,8 @@ const BASELINE='0d869a6487bd3968d6eb3f75f8483b80fa78ff082deaf8722ab0fef857a14ef4
 // historical inventory. The evidence window limits release review, while past
 // reader builds must continue to replay deterministically after the window.
 const ENTERPRISE_104='3ef614b51c6eda2eaba8a9bfd9b4700a08378e7abe5e3fa153ce6c01335cb87b';
+// Reviewed assignment changes only. No technical claim changes.
+const ASSIGNMENTS='64b69619c698d733ae3ad65618f7d36489c0e12a2a9778d159d0b40026ca152f';
 const SIMPLE=['enterprise','cloud'];
 const identity=(dataset,track,release,component)=>'technical-'+digest({component,dataset,release,track});
 function inputs(root){
@@ -22,6 +24,7 @@ function inputs(root){
     platform:parse('content/datasets/platform.json'),products:parse('content/datasets/products.json'),
     registry:JSON.parse(line[0].slice(line[0].indexOf(' = ')+3,-1)),
     reader:read('client/comparison.js'),baseline:parse('content/technical-evidence.json'),
+    assignments:parse('docs/audits/source-assignment-bindings.json'),
     enterprise104:parse('docs/audits/enterprise-104-bindings.json')
   };
 }
@@ -43,9 +46,20 @@ function reviewedInputs({baseline,enterprise104,reader}){
   if(slot?.[0]!==b.id||slot[1]!==b.proposedPin)throw Error('Unexpected Enterprise 10.4 requirement binding');
   return {records,changes};
 }
-function analyze({platform,products,registry,reader,baseline,enterprise104}){
+function analyze({platform,products,registry,reader,baseline,enterprise104,assignments}){
   if(digest(baseline)!==BASELINE)throw Error('Historical technical inventory changed. Independent review required.');
   const {records,changes}=reviewedInputs({baseline,enterprise104,reader});
+  if(!assignments||digest(assignments)!==ASSIGNMENTS)
+    throw Error('Source assignment bindings changed. Independent review required.');
+  const metadata=new Map();
+  for(const entry of assignments.rows){
+    const {track,release,component,id,priorPin,proposedPin}=entry;
+    if(!SIMPLE.includes(track)||identity('platform',track,release,component)!==id||
+       metadata.has(id)||changes.has(id)||records[id]?.default!==priorPin)
+      throw Error('Unexpected source assignment predecessor');
+    records[id]={...records[id],default:proposedPin};
+    metadata.set(id,entry);
+  }
   const data={...platform,productTracks:products.productTracks};
   const config=new Map([...SIMPLE.map(t=>[t,data[t]]),...Object.entries(data.productTracks)]);
   const pins={schema:1,paths:{...baseline.paths},records:{}};
@@ -61,6 +75,9 @@ function analyze({platform,products,registry,reader,baseline,enterprise104}){
       if(collisions.has(group)){
         held.set(collisions.get(group),'ambiguous');held.set(id,'ambiguous');
       }
+      const bound=metadata.get(id);
+      if(bound&&(bound.index!==index||bound.rowSHA256!==digest(row))&&!held.has(id))
+        held.set(id,'evidence-change');
       const reviewed=changes.get(id);
       if(reviewed&&(reviewed.index!==index||reviewed.proposedRow!==digest(row))&&!held.has(id))
         held.set(id,'evidence-change');
@@ -135,7 +152,7 @@ function analyze({platform,products,registry,reader,baseline,enterprise104}){
     if(!held.has(id))pins.records[id]=records[id];
   }
   const report={
-    schema:1,baseline:BASELINE,enterprise104:ENTERPRISE_104,observed:candidates.size,retained:Object.keys(pins.records).length,
+    schema:1,baseline:BASELINE,enterprise104:ENTERPRISE_104,assignments:ASSIGNMENTS,observed:candidates.size,retained:Object.keys(pins.records).length,
     held:[...held.keys()].sort().map(id=>({id,reason:held.get(id)})),
     extended:append.sort(),changedTracks:[...blocked].sort(),reviewCredit:0,publicationAllowed:false
   };

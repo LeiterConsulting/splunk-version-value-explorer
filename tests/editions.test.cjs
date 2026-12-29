@@ -321,3 +321,28 @@ test('both repeated product orders require edition recovery and all environment 
   assert.equal(after.has('product'),false);
  }
 });
+
+test('legacy searches filter locally while only explicit one-time copies carry search text',async()=>{
+ const r=runtime('?view=es-editions&q=Guided&release=8.7&filter=review&theme=cisco&csp=aws');
+ const q=r.elements.get('edition-search'),opt=r.elements.get('edition-share-search'),copy=r.elements.get('edition-copy').listeners.click;
+ assert(r.html.includes('value="Guided"'));
+ assert.equal([...r.rows.values()].filter(x=>!x.hidden).length,1);
+ assert.equal(opt.disabled,false);
+ const params=()=>new URL(r.copied).searchParams;
+ const privateTerm='vc-private-927 & local / #candidate';
+ function checkFilters(){
+  for(const p of [params(),new URLSearchParams(r.location.search)]){
+   for(const [key,value] of Object.entries({filter:'review',release:'8.7',theme:'cisco',csp:'aws'}))assert.equal(p.get(key),value);
+   assert.equal(p.has('q'),false);
+  }
+ }
+ await copy();checkFilters();
+ opt.checked=true;q.value=privateTerm;q.listeners.input();assert.equal(opt.checked,false);
+ await copy();checkFilters();
+ opt.checked=true;opt.listeners.change();await copy();
+ assert.equal(params().get('q'),privateTerm);assert.equal(opt.checked,false);
+ assert.equal(new URLSearchParams(r.location.search).has('q'),false);
+ assert(!r.snapshot().includes('vc-private-927'));
+ await copy();checkFilters();
+ q.value='';q.listeners.input();assert.equal(opt.disabled,true);
+});

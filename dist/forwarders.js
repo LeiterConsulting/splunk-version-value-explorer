@@ -10,6 +10,32 @@ const options={type:['uf','hf'],from:d.releases,to:d.releases,destination:['cmp'
 function read(search){const p=new URLSearchParams(search),s={...defaults},errors=[];for(const k of Object.keys(defaults)){if(!p.has(k))continue;const v=p.get(k);if(p.getAll(k).length!==1)errors.push('Repeated '+k+' selection.');if(k==='region'){if(!/^[a-z0-9-]{1,50}$/.test(v))errors.push('Invalid region.');else s[k]=v;}else if(!options[k].includes(v))errors.push('Unrecognized '+k+': '+v);else s[k]=v;}if(!receiverOptions(s.destination).includes(s.receiver)){errors.push('Cloud 10.7 cannot be selected as an Enterprise receiver.');s.receiver=defaults.receiver;}if(p.getAll('product').length>1)errors.push('Repeated product selection.');return {state:s,errors};}
 function url(s){const p=new URLSearchParams({product:'forwarders'});for(const k of Object.keys(defaults))if(k!=='cloudReceiver'||s.destination==='hybrid')p.set(k,s[k]);return '?'+p;}
 function claim(title,status,detail,source){return {title,status,detail,source,reviewed:source?d.sources[source]?.reviewed:null};}
+// The Cloud table is indexed by the line that actually connects to the stack.
+// Keep omissions explicit. Future forwarders must not inherit the 10.0 row.
+const cloudLines={
+ '9.4':['9.3','10.0','10.1','10.2','10.3','10.5','10.6'],
+ '10.0':['9.3','10.0','10.1','10.2','10.3','10.5','10.6'],
+ '10.2':['10.1','10.2','10.3','10.4','10.5','10.6'],
+ '10.4':['10.1','10.2','10.3','10.4','10.5','10.6'],
+ '10.6':['10.6']
+};
+function listedCloudPair(line,stack){
+ return stack==='10.7'?d.cloud107ForwarderLines.includes(line):cloudLines[line]?.includes(stack)===true;
+}
+function checkDirectPath(claim,path,receiver,statusFor){
+ if(!path.length||receiver==='unspecified')return;
+ claim.connections=path.map((sender,i)=>({
+  sender,receiver,role:i===0?'current':i===path.length-1?'target':'intermediate',
+  status:statusFor(sender)
+ }));
+ const gaps=claim.connections.filter(c=>c.status==='not_established');
+ if(!gaps.length)return;
+ claim.status='not_established';
+ const lines=gaps.map(c=>c.role+' UF '+c.sender).join(' and ');
+ const detail='The table does not list '+lines+' for '+claim.title+' '+receiver+'. Confirm each version that will connect before relying on this route.';
+ claim.condition={id:'unlisted-direct-pairing',status:'hold_for_verification',source:d.sources[claim.source].url,detail};
+ claim.detail=detail+' '+claim.detail;
+}
 function renewal(s){
  const region=window.VersionCompassEnvironmentData?.regions?.find(r=>r.id===s.region);
  let status='not_established';
@@ -67,13 +93,19 @@ function assess(s){
  }
  if(positionOnly)enterpriseReceiver.condition={id:'receiver-column',status:'hold_for_verification',
    source:d.sources.receiver.url,detail:'Confirm the 10.6 receiver header before relying on this position.'};
- const allowed=s.to==='10.6'?['10.6']:['10.2','10.4'].includes(s.to)?['10.1','10.2','10.3','10.4','10.5','10.6']:['9.3','10.0','10.1','10.2','10.3','10.5','10.6'];
  const cloudVersion=s.destination==='hybrid'?s.cloudReceiver:s.receiver;
  const cloud107=cloudVersion==='10.7';
- const listed=cloud107?d.cloud107ForwarderLines.includes(s.to):allowed.includes(cloudVersion);
+ const listed=listedCloudPair(s.to,cloudVersion);
  const commercialDirect=['cloud','hybrid'].includes(s.destination)&&s.topology==='direct';
  const cloudEvidence=cloud107?'Splunk Cloud Platform 10.7 Service Details lists '+d.cloud107ForwarderLines.map(line=>line+'.x').join(', ')+' for Cloud 10.7.x. ':'The versioned Cloud 10.6 service table supplies the earlier pairing rows. ';
  const cloudReceiver=claim('Splunk Cloud stack',commercialDirect&&listed?'conditional':'not_established',cloudEvidence+'The table applies to the forwarder directly connected to the stack. For an intermediate tier, assess that outgoing forwarder separately. In hybrid, confirm each receiving leg and the combined output configuration. The table does not establish exact patch support, tenant rollout, FR-M / FR-H pairing or authorization.',cloud107?'cloud107':'cloud');
+ if(s.type==='uf'&&s.topology==='direct'){
+  if(commercialDirect)checkDirectPath(cloudReceiver,path,cloudVersion,
+    line=>listedCloudPair(line,cloudVersion)?'conditional':'not_established');
+  if(['cmp','hybrid'].includes(s.destination)&&listedEnterpriseReceiver)
+   checkDirectPath(enterpriseReceiver,path,s.receiver,
+    line=>!axis.includes(line)?'not_established':positionOnly?'conditional':'available');
+ }
  const authorization=claim('Authorization','not_established',s.destination==='cmp'?'Customer-managed Splunk Enterprise can run on premises or in your own cloud. No authorization determination is made for that deployment.':s.destination==='hybrid'?'Check the Enterprise deployment and the exact Cloud offering, region and entitlement independently. A supported receiver on either leg does not authorize the other.':'Confirm the exact '+s.destination.toUpperCase()+' offering boundary, region, feature and entitlement. Receiver compatibility and FIPS configuration do not establish FedRAMP authorization.',null);
  const routing=claim('Two destination routing','conditional','Multiple output groups can clone data to both destinations or route selected data. This comparison does not inspect outputs.conf or guarantee that the same events arrive in both places. Assess each leg and any intermediate tier separately.','routing');
  const receivingClaims=s.destination==='hybrid'?[enterpriseReceiver,cloudReceiver,authorization,routing]:[s.destination==='cmp'?enterpriseReceiver:cloudReceiver,authorization];
@@ -118,7 +150,7 @@ function assess(s){
  if(s.to==='10.4'){
   // A receiving heavy forwarder does not make this an HF sender issue.
   if(s.type==='uf')risks.push(claim('Universal Forwarder 10.4.2 acknowledged forwarding','conditional',
-   'Avoid UF 10.4.2 for acknowledged forwarding. With tcpout useACK=true, forwarding to a heavy forwarder or indexer can stall. Splunk lists UF 10.4.3 as fixing this specific blockage. Check the exact receiver and any other patch separately.','ack'));
+   'Avoid UF 10.4.2 for acknowledged forwarding. Forwarding can stall when acknowledgments are enabled on the receiving heavy forwarder or indexer (tcpout useACK=true). Splunk lists UF 10.4.3 as fixing this specific blockage. Check the exact receiver and any other patch separately.','ack'));
   risks.push(claim('Splunk Enterprise 10.4 maintenance reference','conditional','Splunk’s download catalog lists Enterprise 10.4.6 (build 9074c80013a8), checked December 8, 2026. This confirms a listed Enterprise package, not Universal Forwarder availability or exact receiver qualification. Enterprise 10.4.4 remains the October 21 advisory-specific fixed floor. Check exact package security and both sides of the receiving link separately.','maintenance'));
  }
  if (s.type === 'uf' && s.to === '10.6') {

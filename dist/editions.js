@@ -130,6 +130,7 @@
       <section class="edition-matrix-section" aria-labelledby="edition-matrix-title">
         <div class="edition-heading"><div><p class="kicker">01 / COMPARE CAPABILITIES</p><h2 id="edition-matrix-title">Essentials → Premier · ES ${esc(data.release)}</h2><p>The history selector changes the release highlights only. This comparison stays on ES ${esc(data.release)}.</p></div><p>Read the purpose and deployment scope at a glance; follow the linked evidence for implementation guidance. These rows describe the current ${releaseLabel()} snapshot.</p></div>
         <div class="edition-controls"><label>Find a capability<input id="edition-search" type="search" maxlength="200" placeholder="Search capabilities and prerequisites" value="${esc(state.query)}"></label><label>Show<select id="edition-filter"><option value="all">All capabilities</option><option value="essentials">Included in Essentials</option><option value="premier">Premier additions</option><option value="changed">Recent additions and updates</option><option value="review">Confirm scope</option></select></label></div>
+        <label class="edition-share-search"><input type="checkbox" id="edition-share-search" autocomplete="off" disabled>Include this search in the next copied link</label>
         <p id="edition-count" role="status"></p><p id="edition-scope-note" hidden>Questions can concern a particular version, deployment or limit. Inclusion alone does not settle those questions. <a href="#conflict-activity-pricing">Check commercial terms separately</a>.</p><p class="edition-print-note">Printed report includes every capability and its citations. Search filters do not omit content.</p>
         <div class="edition-column-labels" aria-hidden="true"><span>Capability / public sources</span><span>Essentials</span><span>Premier</span></div>
         <div id="edition-rows">${data.capabilities.map(c => `<article class="edition-row" data-id="${esc(c.id)}"><div class="edition-row-grid"><div><h3>${esc(c.name)}${window.VersionCompassUpdates?.html("edition:"+c.id)||""}</h3><small>${esc(c.lane)}${c.tag ? ' · '+({new:'New',updated:'Updated',conf:'Announcement context'}[c.tag]) : ''}</small><p class="edition-description">${esc(c.desc)}</p>${scopeLinks(c.id)}${sources(c.src)}${evidence(c)}<div id="env-cap-${esc(c.id)}"></div></div><div class="edition-cell"><span class="edition-mobile-label">Essentials</span>${status(c.ess)}</div><div class="edition-cell"><span class="edition-mobile-label">Premier</span>${status(c.prem)}</div></div>${c.ess.v === 'review' ? '<p class="edition-qualification"><strong>'+ (c.id==='connector-builder'?'Edition conflict: ':'Scope question: ')+'</strong><a href="#conflict-'+esc(c.id==='triage-agent'?'triage-edition-88':c.id)+'">Compare the two source statements and what remains unresolved ↓</a></p>' : ''}${c.flag && (c.ess.v !== 'review'||c.id==='triage-agent') ? '<details><summary>Additional qualification</summary><p>'+esc(c.flag)+'</p>'+sources(c.src)+'</details>' : ''}</article>`).join('')}</div>
@@ -144,8 +145,25 @@
     </div>${report()}`;
   const query = document.getElementById('edition-search'), filter = document.getElementById('edition-filter'), release = document.getElementById('edition-history');
   filter.value = state.filter; release.value = state.release;
-  function url(includeSearch=true) { const p = new URLSearchParams({view:'es-editions'}); if(state.filter!=='all')p.set('filter',state.filter);if(includeSearch&&state.query)p.set('q',state.query);p.set('release',state.release);return themed(location.pathname+'?'+p); }
-  function syncUrl() { if(envState.environmentErrors.length)return;history.replaceState(null,'',url()+(location.hash || ''));document.querySelector('.edition-print-url').textContent='Comparison link: https://versioncompass.com'+url(false); }
+  const shareSearch=document.getElementById('edition-share-search');
+  const shareStatus=document.getElementById('edition-share-status');
+  let shareGeneration=0;
+  function resetShare(){
+    shareGeneration++;
+    shareStatus.textContent='';
+    shareSearch.checked=false;
+    shareSearch.disabled=!state.query||envState.environmentErrors.length>0;
+  }
+  function url(includeSearch=false) { const p = new URLSearchParams({view:'es-editions'}); if(state.filter!=='all')p.set('filter',state.filter);if(includeSearch&&state.query)p.set('q',state.query);p.set('release',state.release);return themed(location.pathname+'?'+p); }
+  function syncUrl() {
+    resetShare();
+    if(envState.environmentErrors.length)return;
+    // Existing q links still populate the local search. Never write search text
+    // into browsing history or a printed or saved report.
+    const route=url();
+    history.replaceState(null,'',route+(location.hash || ''));
+    document.querySelector('.edition-print-url').textContent='Comparison link: https://versioncompass.com'+route;
+  }
   function apply() {
     let count=0;document.getElementById('edition-scope-note').hidden=state.filter!=='review';
     data.capabilities.forEach(c=>{const match=includeCapability(c);document.querySelector('[data-id="'+c.id+'"]').hidden=!match;if(match)count++;});
@@ -161,7 +179,23 @@
     syncUrl();
   }
   query.addEventListener('input',()=>{state.query=query.value.trim();apply();});filter.addEventListener('change',()=>{state.filter=filter.value;apply();});release.addEventListener('change',()=>{state.release=release.value;timeline();});
-  document.getElementById('edition-copy').addEventListener('click',async()=>{if(envState.environmentErrors.length)return;const target='https://versioncompass.com'+url();const el=document.getElementById('edition-share-status');try{await navigator.clipboard.writeText(target);el.textContent='Comparison link copied.';}catch(_){el.textContent='Copy this link: '+target;}});
+  shareSearch.addEventListener('change',()=>{shareGeneration++;shareStatus.textContent='';});
+  window.addEventListener('pagehide',resetShare);
+  document.getElementById('edition-copy').addEventListener('click',async()=>{
+    if(envState.environmentErrors.length)return;
+    const include=shareSearch.checked&&!!state.query;
+    const target=new URL(url(include),'https://versioncompass.com');
+    const perspective=new URLSearchParams(location.search).get('perspective');
+    if(['overview','security','platform','application','all'].includes(perspective))target.searchParams.set('perspective',perspective);
+    resetShare();
+    const generation=shareGeneration;
+    try{
+      await navigator.clipboard.writeText(target.href);
+      if(generation===shareGeneration)shareStatus.textContent=include?'Comparison link copied with search text.':'Comparison link copied.';
+    }catch{
+      if(generation===shareGeneration)shareStatus.textContent='Copy this link: '+target.href;
+    }
+  });
   function printEnvironment(){
     let html=environment.body(envState,true);const urls=[],numbers=new Map();
     html=html.replace(/<a href="(https?:[^" ]+)"[^>]*>([\s\S]*?)<\/a>/g,(_a,url,label)=>{if(!numbers.has(url)){numbers.set(url,urls.length+1);urls.push({url,label});}return '<a href="#env-source-'+numbers.get(url)+'">'+label+' [E'+numbers.get(url)+']</a>';});

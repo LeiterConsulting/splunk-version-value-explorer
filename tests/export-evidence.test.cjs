@@ -7,11 +7,14 @@ function fixture(t) {
   const routes = JSON.parse(fs.readFileSync('tools/export-verification/routes.json'));
   fs.writeFileSync(path.join(dir,'fixture.txt'),'Synthetic integrity fixture, not browser verification');
   const {proofs,editorial}=reviewedInputs();
+  // Freeze the synthetic test clock inside the reviewed window. Real exports use real time.
+  const start=Date.parse(editorial.checkedAt);
+  t.mock.method(Date,'now',()=>start+5000);
   const scope=require('../tools/export-verification/rc2-review.json');
   const [commit,tree]=require('node:child_process').execFileSync('git',['show','-s','--format=%H %T','HEAD'],{encoding:'utf8'}).trim().split(' ');
   const cases=widths=>['default','cisco'].flatMap(t=>widths.map(w=>({id:t+'-'+w,passed:true})));
   const receipt = {schemaVersion:1,outcome:'passed',target:target(),commit,tree,runId:'123',editorial,publicationAllowed:false,
-    completedAt:'2026-10-08T12:00:00Z',
+    startedAt:editorial.checkedAt,completedAt:new Date(start+1000).toISOString(),
     navigation:{outcome:'passed',cases:cases([390,768,1220])},
     rippleScroll:{outcome:'passed',cases:cases(['1220x900','1440x560','768x900','390x844'])},
     advisor:{outcome:'passed',modelControls:scope.modelControls,cases:cases([390,768,1220]).map(c=>({...c,keyboard:true,privacy:true,
@@ -44,8 +47,8 @@ test('candidate evidence requires complete routes, page renders, offline reopeni
 });
 test('candidate-bound CI verification can precede deployment; current failures still block',t=>{
   const f=fixture(t), validated=verify(f.dir);
-  const input={baseline:{deployedAt:'2026-10-09T12:00:00Z'},evaluatedAt:'2026-10-09T13:00:00Z',checks:Object.fromEntries(policy.requiredGates.map(g=>[g,{outcome:'passed',checkedAt:'2026-10-09T12:30:00Z',evidence:'Actual other check'}]))};
-  for(const g of gates)input.checks[g]={outcome:'blocked',checkedAt:'2026-10-09T12:30:00Z',evidence:'Interactive browser capability unavailable'};
+  const input={baseline:{deployedAt:'2026-12-29T20:00:00Z'},evaluatedAt:'2026-12-29T21:00:00Z',checks:Object.fromEntries(policy.requiredGates.map(g=>[g,{outcome:'passed',checkedAt:'2026-12-29T20:30:00Z',evidence:'Actual other check'}]))};
+  for(const g of gates)input.checks[g]={outcome:'blocked',checkedAt:'2026-12-29T20:30:00Z',evidence:'Interactive browser capability unavailable'};
   assert.equal(assess(input,policy).status,'hold'); assert.equal(assess(input,policy,validated).status,'eligible-to-advance');
   input.checks['pdf-rendering'].outcome='failed'; assert.equal(assess(input,policy,validated).status,'hold');
 });
@@ -104,10 +107,12 @@ test('RC2 separates real local results, hosted provenance and the reviewed proof
     'scripts/lib/c2-review.cjs','docs/audits/c2-warning-assessment.json',
     'scripts/lib/enterprise-104-review.cjs','docs/audits/enterprise-104-assessment.json',
     'scripts/lib/technical-evidence.cjs','docs/audits/enterprise-104-bindings.json',
-    'tools/export-verification/enterprise-104.mjs',
+    'tools/export-verification/enterprise-104.mjs','scripts/lib/stage1-review.cjs','docs/audits/stage1-assessment.json',
+    'tools/export-verification/snapshot-check.mjs','tests/stage1-exact.test.cjs',
     'tools/export-verification/rc2-questions.json','content/source-health/policy.json'])assert(files.has(file));
-  assert.equal(receipt.editorial.decision,'accept-qualified-enterprise-104');
-  assert.equal(receipt.editorial.priorScope,require('../docs/audits/c2-warning-assessment.json').audit.scopeSHA256);
+  assert.equal(receipt.editorial.decision,'accept-qualified-stage1');
+  assert.equal(receipt.editorial.priorScope,require('../docs/audits/enterprise-104-assessment.json').audit.scopeSHA256);
+  assert.equal(receipt.editorial.c2Scope,require('../docs/audits/c2-warning-assessment.json').audit.scopeSHA256);
   assert.equal(receipt.editorial.rc2Scope,scope.scopeSHA256);
   assert.equal(receipt.editorial.reviewCredit,0);
   assert.equal(receipt.editorial.publicationAllowed,false);
@@ -123,6 +128,7 @@ test('RC2 separates real local results, hosted provenance and the reviewed proof
   const baseline=JSON.stringify(receipt);
   for(const mutate of [
     r=>r.editorial.revised.pop(),r=>r.editorial.holds--,r=>r.editorial.guidanceAuditSHA256='0'.repeat(64),
+    r=>r.startedAt='2026-01-01T00:00:00Z',r=>r.completedAt=r.editorial.expiresAt,
     r=>r.tree='0'.repeat(40),r=>r.commit='0'.repeat(40),r=>r.runId=null,r=>r.publicationAllowed=true,
     r=>delete change(r).receipt,r=>delete change(r).checkedAt,r=>Object.assign(change(r),prior),
     r=>change(r).receipt=prior.receipt,r=>change(r).checkedAt=prior.checkedAt,
@@ -138,5 +144,8 @@ test('RC2 separates real local results, hosted provenance and the reviewed proof
   Object.assign(receipt,{schemaVersion:'local-rc2-v1',outcome:'local-passed',runId:null});save();
   assert.throws(()=>verify(dir),/execution identity/);
   const local=verifyLocal(dir);
+  Object.assign(receipt,{schemaVersion:'local-stage1-v1',commit:null,tree:null});save();
+  assert.throws(()=>verifyLocal(dir),/execution identity/);
+  assert.throws(()=>verify(dir),/execution identity/);
   assert(local.localOnly && local.publicationAllowed===false && !local.checks);
 });

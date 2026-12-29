@@ -41,7 +41,7 @@ test('UF 10.4 warning follows the sender and patch, independently of the receive
       if (ack.length) {
         assert.equal(ack[0].status, 'conditional');
         assert.equal(ack[0].reviewed, '2026-09-28');
-        assert.match(ack[0].detail,/UF 10\.4\.2.*tcpout useACK=true.*heavy forwarder or indexer can stall.*UF 10\.4\.3/);
+        assert.match(ack[0].detail,/UF 10\.4\.2.*can stall when acknowledgments are enabled on the receiving heavy forwarder or indexer.*tcpout useACK=true.*UF 10\.4\.3/);
         assert.doesNotMatch(ack[0].detail,/regression|and later|or higher|10\.6|Cloud|10\.4\.6/i);
       }
       if (to==='10.4') {
@@ -62,6 +62,7 @@ test('Forwarders keeps dated sources separate on screen, in print and in saved H
   const records = saved.split('<article class="forwarder-record">').slice(1).map(x=>x.split('</article>')[0]);
   for (const items of [warnings,records]) {
     const ack = items.find(r=>r.includes('useACK=true'));
+    assert.match(ack,/acknowledgments are enabled on the receiving heavy forwarder or indexer/);
     const pkg = items.find(r=>r.includes('Enterprise 10.4.6'));
     // The UF review deadline can coincide with the package review date.
     const sourceDate = items===warnings ? 'Forwarders source review ' : 'Source reviewed ';
@@ -153,4 +154,64 @@ test('the Enterprise receiver column cannot clear an intermediate relay',()=>{
      assert(html.includes('Relay path not established')&&html.includes('This matrix covers a single connection'));
    }
  }
+});
+test('UF Cloud stack omissions follow the selected route in the overview, print, saved HTML and tool',()=>{
+ for(const destination of ['cloud','hybrid'])for(const to of ['10.2','10.4']){
+  const route={type:'uf',from:'9.4',to,destination,receiver:destination==='hybrid'?'10.6':'10.4',cloudReceiver:'10.4'};
+  const {node,window,events,sources,tool}=reader('?product=forwarders&'+new URLSearchParams(route));
+  const [report]=tool.execute({routes:[route]}).reports;
+  assert.deepEqual([...report.path],['9.4','10.0',to]);
+  assert.equal(report.claims[0].status,'conditional');
+  const cloud=report.claims.find(c=>c.title==='Splunk Cloud stack');
+  assert.equal(cloud.status,'not_established');
+  assert.equal(cloud.condition.status,'hold_for_verification');
+  assert.equal(cloud.condition.source,sources.cloud.url);
+  assert.match(cloud.condition.detail,/current UF 9\.4 and intermediate UF 10\.0.*Cloud stack 10\.4/);
+  assert.deepEqual(Array.from(cloud.connections,c=>[c.role,c.sender,c.receiver,c.status]),[
+    ['current','9.4','10.4','not_established'],['intermediate','10.0','10.4','not_established'],['target',to,'10.4','conditional']
+  ]);
+  assert(report.sourceHealth.some(r=>r.url===sources.cloud.url&&!r.grantsApproval));
+  if(destination==='hybrid'){
+    assert.equal(report.claims[1].condition.id,'receiver-column');
+    assert.equal(report.claims[1].condition.status,'hold_for_verification');
+    assert(report.claims[1].connections.every(c=>c.status==='conditional'&&c.receiver==='10.6'));
+  }
+  events.beforeprint();
+  const screen=node('results').innerHTML;
+  assert(screen.split('</section>')[0].includes(cloud.condition.detail));
+  for(const html of [screen,window.VersionCompassBuildSnapshot(),node('release-report').innerHTML]){
+    assert(html.includes(cloud.detail));
+    assert(html.includes(sources.cloud.url));
+    assert(html.includes(sources.upgrade100.url));
+    assert(html.includes(sources['upgrade'+to.replace('.','')].url));
+  }
+ }
+});
+test('a listed UF target does not imply the starting line or any intervening line is listed',()=>{
+ const {window}=reader(),api=window.VersionCompassForwarders;
+ const state={...api.defaults,destination:'cloud'};
+ const claim=s=>api.assess({...state,...s}).claims[1];
+ const start=claim({from:'10.0',receiver:'10.4'});
+ assert.equal(start.status,'not_established');
+ assert.match(start.detail,/current UF 10\.0/);
+ assert.doesNotMatch(start.detail,/intermediate UF/);
+ for(const receiver of ['10.5','10.6','10.7']){
+  const pair=claim({receiver});
+  assert.equal(pair.status,'conditional');
+  assert.equal(pair.connections.length,3);
+  assert(pair.connections.every(c=>c.status==='conditional'));
+  assert(!pair.condition);
+ }
+ for(const fields of [{receiver:'unspecified'},{topology:'edge'},{topology:'intermediate'},{destination:'fr-m'},{destination:'fr-h'}]){
+  const pair=claim(fields);
+  assert.equal(pair.status,'not_established');
+  assert(!pair.connections&&!pair.condition);
+ }
+ assert(!claim({type:'hf'}).connections);
+ // Simulate a future omission of only the intermediate row, with both ends still listed.
+ window.VersionCompassForwarderData.cloud107ForwarderLines=['9.4','10.4'];
+ const bridge=claim({receiver:'10.7'});
+ assert.equal(bridge.status,'not_established');
+ assert.match(bridge.condition.detail,/intermediate UF 10\.0/);
+ assert.doesNotMatch(bridge.condition.detail,/current UF|target UF/);
 });

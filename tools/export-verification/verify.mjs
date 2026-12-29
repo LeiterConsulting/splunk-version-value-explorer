@@ -24,6 +24,8 @@ const root = process.cwd(), output = path.resolve('export-artifacts');
 const hosted = process.env.GITHUB_ACTIONS === 'true';
 if (hosted !== Boolean(process.env.GITHUB_RUN_ID)) throw Error('Inconsistent run identity');
 const {proofs,editorial,expected:target} = reviewedInputs(root);
+const stage=require('../../scripts/lib/stage1-review.cjs');
+if(editorial.decision===stage.guidance)stage.requireCurrent(editorial);
 fs.mkdirSync(output);
 const receipt = { schemaVersion: hosted ? 1 : 'local-rc2-v1', outcome: 'failed', target, editorial, publicationAllowed:false,
   commit: execFileSync('git', ['rev-parse', 'HEAD'], {encoding:'utf8'}).trim(),
@@ -159,6 +161,7 @@ try {
       assert(await page.locator('#ai-selection').isVisible(),'Main-page AI navigation did not load a usable view');
       entry.mainNavigation={passed:true};
     }
+    const exact=route.id.startsWith('exact-') ? {route,theme,started:Date.now()} : null;
     await page.goto(url); await settled('selection');
     const advisorPause = await configureAdvisorRoute(page,route,{verifyScopedPause:true});
     if(advisorPause?.receipt)entry.advisorPause=advisorPause.receipt;
@@ -168,6 +171,7 @@ try {
     await checkEnterpriseView(page, route);
     if(routeProofs.some(p=>p.forbid?.length))rejectWithdrawn(await page.locator('main').textContent(),routeProofs);
     await verifyExact(page,route,theme,()=>settled('reload'));
+    if(exact)exact.loaded=Date.now();
     if(route.id==='forwarder-invalid-enterprise-107'){
       assert.equal(new URL(page.url()).searchParams.get('receiver'),'10.7');
       assert(await page.locator('#forwarder-warnings').isVisible());
@@ -657,7 +661,7 @@ try {
         const links = await reopened.locator('a[href]').evaluateAll(anchors => anchors.map(anchor => anchor.href));
         for (const url of route.sourceReadback.urls) assert(links.includes(url), 'Downloaded report missing ' + url);
       }
-      entry.snapshotComparison=await checkSnapshot(page,reopened,expected,htmlFile);
+      entry.snapshotComparison=await checkSnapshot(page,reopened,expected,htmlFile,exact);
       assert.equal(await reopened.locator('script,iframe,object,embed').count(), 0);
       if(route.id==='hf-inherited-runtime') assert.equal(await reopened.locator('.forwarder-technical '+tlsGuideSelector).count(),1);
       const citationFailures=await reopened.evaluate(()=>[...document.querySelectorAll('a[href^="#ai-ref-"]')].filter(a=>a.textContent.trim()==='[0]'||!document.getElementById(a.getAttribute('href').slice(1))).map(a=>({label:a.textContent,href:a.getAttribute('href')})));

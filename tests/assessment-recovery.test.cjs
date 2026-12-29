@@ -49,7 +49,7 @@ with tempfile.TemporaryDirectory()as temp:
     def opened():
         return closing(e['Run'](temp,'retained','retained',g,as_of=at,retained=pins))
     with opened() as job:
-        assert job.step(102,capture)==102
+        assert job.step(len(pins),capture)==len(pins)
         job.db.execute("""CREATE TEMP TRIGGER interrupt BEFORE INSERT ON claims
                       WHEN (SELECT count(*) FROM claims)=22 BEGIN SELECT RAISE(ABORT,'cut'); END""")
         try:job.finish()

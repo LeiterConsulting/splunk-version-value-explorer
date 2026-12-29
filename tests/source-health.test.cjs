@@ -46,7 +46,9 @@ test('complete help provider failure leaves exactly the independent claims',()=>
   const decisions=g.claims.flatMap(c=>c.sources.map(s=>pair(c,s,'restored')));
   const out=urls.filter(atHelp).map(url=>row(url,'unreachable'));
   const expected=g.claims.filter(c=>c.sources.every(s=>!atHelp(s.url))).map(c=>c.key);
-  assert.equal(prepare(g,[],now,decisions).prepared.length,101);
+  const nominal=prepare(g,[],now,decisions);
+  assert.equal(nominal.prepared.length,100);
+  assert.deepEqual(nominal.assignments.filter(x=>!x.ready).map(x=>x.scope),['release-guide.universal-forwarder']);
   const outage=prepare(g,out,now,decisions);
   assert.equal(expected.length,13);
   assert.deepEqual(outage.prepared,expected);

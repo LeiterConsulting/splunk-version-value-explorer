@@ -16,7 +16,14 @@ jobs=list(engine['plan'](graph))
 queue=ordered(jobs,lanes(graph),dict(last={},seen={},served={},seed=[]),'balanced',at)
 helpq=[u for u in queue if host(u)==HELP]
 groups={family(u) for u in helpq[:3]}
-same,target=helpq[8:10]
+# Keep the same two synthetic references when a new daily document
+# moves the eligible, unrelated reference one slot later in the queue.
+def ref(key):
+    [url]={s['url'] for c in graph['claims'] for s in c['sources'] if s['id']==key}
+    return url
+same,target=ref('exactUF'),ref('aiEsDetectionTask88')
+assert 5<helpq.index(same)<helpq.index(target)
+through_target=helpq.index(target)+1
 assert family(same) in groups and family(target) not in groups
 body=b'<html><main>Offline diagnostic fixture</main></html>'
 known={u:sha256(body).hexdigest() for u in (same,target)}
@@ -35,7 +42,7 @@ for u in parts:
     del group[u]
     assert page not in references(graph,group)
 
-def play(*,policy=CONFIRM,budget=10,reply=ok,cuts=(),third=None):
+def play(*,policy=CONFIRM,budget=through_target,reply=ok,cuts=(),third=None):
     calls=[]
     stages=list(cuts)
     def hook(stage,u):
@@ -57,7 +64,7 @@ def play(*,policy=CONFIRM,budget=10,reply=ok,cuts=(),third=None):
                 try:r=series.play(**opts,hook=hook)
                 except InterruptedError:continue
                 assert not stages and r['simulation'] and not r['publication'] and not r['credit']
-                assert r['ticket']['order']==queue and len(r['rows'])==102
+                assert r['ticket']['order']==queue and set(r['rows'])==set(jobs)
                 assert len(calls)<=budget and set(calls)<=set(helpq[:budget])
                 assert sum(bool(x.get('confirmation')) for x in r['rows'].values())<=1
                 series.recover(all_windows=True)
@@ -72,7 +79,7 @@ assert play(cuts=[('committed',helpq[2]),('committed',target),('sealed',None)])=
 for stage in ('reserved','returned'):
     calls,row,pause,_=play(cuts=[(stage,target)])
     assert calls==helpq[:3]+[target] and row['indeterminate'] and row['confirmation'] and pause=='review'
-for parameters in (dict(budget=9),dict(policy=TRIAL),dict(third=({'status':503,'retryAfter':'600'},b''))):
+for parameters in (dict(budget=through_target-1),dict(policy=TRIAL),dict(third=({'status':503,'retryAfter':'600'},b''))):
     calls,row,pause,_=play(**parameters)
     assert calls==helpq[:3] and not row.get('confirmation')
     assert pause==('2026-12-26T20:31:00Z' if 'third' in parameters else closed)

@@ -21,7 +21,7 @@ test('the public question map reconciles with the entire plan without sharing sc
  }
  assert.equal(health.questions.unassignedCount,gaps.size);
  assert.equal(health.questions.documents,gaps.size+health.questions.assignedInUse);
- assert.equal(disputed.size,17);
+ assert.equal(disputed.size,16);
  const service=w.VersionCompassEnvironmentData.sources.service.url;
  const links=rows.filter(r=>doc(r.url)===service);
  assert.equal(links.length,2);

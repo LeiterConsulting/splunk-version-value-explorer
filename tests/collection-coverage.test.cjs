@@ -34,7 +34,9 @@ test('paired route checks have separate clocks and preserve direct failures',()=
 test('deferred documents have no new observation, failed records never disappear',()=>{
  const events=[...byURL.keys()].map(url=>({url,at,body:sha(''),size:0,error:'provider-deferred'}));
  const records=collect(events,g,()=>assert.fail('a deferred page has no body'));
- assert.equal(events.length,102);assert.equal(records.deferrals.length,105);assert.equal(records.observations.length,0);
+ // Five additional physical documents are bound to the UF guide. The
+ // 10.4 upgrade guide and the five specification documents were already in use.
+ assert.equal(events.length,107);assert.equal(records.deferrals.length,110);assert.equal(records.observations.length,0);
  const plan=evaluate(g,records,now);
  assert.equal(plan.held.length,101);assert.equal(plan.prepared.length,0);
  for(const r of plan.held.flatMap(x=>x.evidence)){

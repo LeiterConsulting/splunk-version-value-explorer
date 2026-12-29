@@ -7,7 +7,9 @@ const src=inputs(root);
 const current=analyze(src);
 const revision=src.enterprise104;
 const changed=new Map(revision.technical.map(r=>[r.id,r]));
+const assignments=new Map(src.assignments.rows.map(r=>[r.id,r]));
 function expectedPin(id){
+  if(assignments.has(id))return {default:assignments.get(id).proposedPin};
   const binding=changed.get(id);
   return binding?{default:binding.proposedPin}:src.baseline.records[id];
 }
@@ -70,7 +72,7 @@ test('an absent source register cannot preserve technical approvals',()=>{
   assert.deepEqual(result.pins.records,{});
 });
 
-test('only the reviewed Enterprise entries can differ from the historical inventory',()=>{
+test('Enterprise bindings stay separate from reviewed source assignments',()=>{
   assert.equal(changed.size,9);
   assert.equal(revision.technical.filter(x=>x.edited).length,2);
   assert.equal(revision.ownerAt<revision.assessedAt&&revision.assessedAt<revision.validBefore,true);
@@ -156,5 +158,37 @@ test('the same reader rejects later metadata drift without discarding undated pr
     assert.equal(read().id,null);
     entryInRegister.references.length=n;
     assert.equal(read().id,id);
+  }
+});
+
+test('the reviewed source assignment changes affect twelve exact records without changing claims',()=>{
+  assert.equal(assignments.size,12);
+  assert.equal(current.report.assignments,'64b69619c698d733ae3ad65618f7d36489c0e12a2a9778d159d0b40026ca152f');
+  assert.equal(current.report.retained,191);
+  assert.equal(current.report.held.length,1);
+  assert.match(current.report.held[0].id,/^technical-ea57e/);
+  for(const [id,r] of assignments){
+    assert(!changed.has(id));
+    assert.equal(src.baseline.records[id].default,r.priorPin);
+    assert.notEqual(r.priorPin,r.proposedPin);
+    assert.deepEqual(current.pins.records[id],{default:r.proposedPin});
+  }
+  for(const mutate of [
+    m=>delete m.assignments,
+    m=>m.assignments.rows.pop(),
+    m=>m.assignments.rows[0].priorPin=m.assignments.rows[0].proposedPin,
+    m=>m.assignments.publicationAllowed=true
+  ])assert.throws(()=>probe(mutate),/Independent review required/);
+  const r=src.assignments.rows[0];
+  const read=m=>m.platform[r.track].releasesData[r.release].technicalChanges;
+  for(const mutate of [
+    m=>read(m)[r.index].action='Changed after review',
+    m=>read(m)[r.index].verified='2026-12-29',
+    m=>read(m).push(read(m).shift()),
+    m=>delete m.registry.health.entries[read(m)[r.index].source]
+  ]){
+    const result=probe(mutate);
+    assert.equal(result.pins.records[r.id],undefined);
+    assert(result.report.held.some(x=>x.id===r.id&&x.reason==='evidence-change'));
   }
 });

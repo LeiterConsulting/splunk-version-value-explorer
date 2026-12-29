@@ -22,12 +22,46 @@ function pointer(d,p) {
   assert.notEqual(value,undefined,'Missing maintained claim '+p);
   return value;
 }
+// Bind each supplemental section to its exact release or relationship.
+function validateDetail(model,family,detail,sources) {
+  const named=id=>sources.find(x=>x.id===id);
+  for(const id of detail.inputs)assert(model.sources[id] && named(id)?.url===model.sources[id].url,'Source binding changed: '+id);
+  for(const {id,url,section} of detail.requiredUnverified||[]) {
+    assert(!named(id) && model.sources[id]?.url===url && model.sources[id].section===section,'Unresolved source changed');
+  }
+  for(const item of detail.items||[]) {
+    const row=pointer(model,item.pointer);
+    assert.equal(row.id,item.item);
+    if(family==='exact-release-catalog') {
+      assert.deepEqual([row.product,row.component,row.branch,row.version,row.src],['splunk',item.component,item.branch,item.version,[item.sourceId]]);
+      assert.equal(named(item.sourceId).section,item.section);
+      const spec=row.component==='enterprise'?'server':'outputs';
+      assert.equal(item.section,spec+'.conf.spec # Version '+row.version);
+    } else {
+      assert.equal(family,'exact-ordering-and-backport');
+      assert.deepEqual([row.type,row.from,row.to,row.src],['precedes',item.from,item.to,[item.fromSourceId,item.toSourceId]]);
+      for(const [id,source] of [[row.from,item.fromSourceId],[row.to,item.toSourceId]]) {
+        const release=model.exactReleases.releases.find(r=>r.id===id);
+        assert.equal(release.component,'enterprise');
+        assert.deepEqual(release.src,[source]);
+        assert.equal(named(source).section,'server.conf.spec # Version '+release.version);
+      }
+    }
+  }
+}
 function graph() {
   const registry=json('content/automation-coverage.json'), policy=json('content/source-health/policy.json');
   const {capabilities:caps,publicSourceHosts:hosts}=registry;
   const issues=require('./issue-bindings.cjs').issueBindings(json('scripts/section-expectations.json'),hash);
   assert.equal(policy.registryVersion,registry.registryVersion);
   const claims=[], references=[], data=new Map();
+  const details=policy.assignmentDetails;
+  const guide='release-guide.universal-forwarder/release-guide.universal-forwarder/release-guide.universal-forwarder';
+  const catalog='exact.identity/exact-release-catalog/exact-release-catalog';
+  const order='exact.identity/exact-ordering-and-backport/exact-ordering-and-backport';
+  assert.deepEqual(Object.keys(details).sort(),[guide,catalog,order].sort());
+  assert.deepEqual(details[guide].requiredUnverified.map(s=>s.id),['uf106Ack']);
+  assert.deepEqual([details[catalog].items.length,details[order].items.length],[5,2]);
   assert.deepEqual(Object.keys(policy.originalReviewBy).sort(),caps.map(c=>c.id).sort());
   assert(digest(policy.deadlineInventoryDigest));
   for (const c of caps) {
@@ -49,7 +83,9 @@ function graph() {
       if (!data.has(f.dataset)) data.set(f.dataset,json('content/datasets/'+f.dataset+'.json'));
       const model=data.get(f.dataset);
       const project=issues.project(scope,f,model,pointer(model,f.pointer));
+      const detail=details[[scope,f.id,f.id].join('/')];
       const supporting=extras.filter(x=>{
+        if(detail)return detail.inputs.includes(x.id);
         if(scope==='ai.es-capabilities')return f.id==='ai-es-detection';
         if(scope==='ai.regional-platform')return f.id==='ai-regulated-boundaries';
         if(scope==='ai.saia-itsi'){
@@ -66,6 +102,10 @@ function graph() {
         unique(ids,'claim input'); assert(ids.length);
         const sources=ids.map(id=>{const s=all.find(r=>r.id===id);assert(s,'Unknown source '+id);return s;});
         const key=[scope,f.id,part].join('/');
+        if(detail) {
+          assert.deepEqual(ids,[...f.sourceIds,...detail.inputs]);
+          validateDetail(model,f.id,detail,sources);
+        }
         const risk=/release notes|package identity|^on-premises release$|^prep11[.-](release-scope|news-versioning)/i.test(part)?'reference':'decision';
         // The release list alone cannot bind the wording of this individual issue.
         const {payload,issue}=project(key,sources);
@@ -75,7 +115,7 @@ function graph() {
           assert.equal(records.length,1);
           claimPayload=hash({releases:payload,record:records[0],coverage:model.cloudCoverage});
         }
-        const base={key,scope,reviewBy,family:f.id,part,title:c.title,owner,reviewers,scopeText:f.scope,risk,
+        const base={key,scope,reviewBy,family:f.id,part,title:c.title,owner,reviewers,scopeText:detail?.scope||f.scope,risk,...(detail?{detail}:{}),
           windows:c.freshness,sources,dataset:f.dataset,pointer:f.pointer,payload:claimPayload,...(issue?{issue}:{}),registry:registry.registryVersion};
         const alternatives=policy.fallbacks.filter(x=>x.scope===scope&&x.family===f.id&&x.part===part);
         for (const alt of alternatives) {
@@ -262,12 +302,15 @@ function prepare(g,rows,now=Date.now(),pairs=trusted(),deferrals=[]) {
     const missing=states.filter(x=>!x.accepted);
     const withdrawn=states.some(x=>x.state==='obsolete');
     const pending=states.some(x=>x.state==='conflict');
-    const ready=!missing.length;
+    // Checks of all eleven available sections cannot settle the missing
+    // twelfth section or promote an unaccepted alternative.
+    const unresolved=c.detail?.requiredUnverified;
+    const ready=!missing.length && !unresolved?.length;
     const action=withdrawn?'withdraw':pending?'hold-conflict':ready?'prepare-reviewed':
       c.risk==='reference'?'historical-only':'withhold-recommendation';
     return {key:c.key,scope:c.scope,family:c.family,part:c.part,binding:c.binding,owner:c.owner,reviewers:c.reviewers,risk:c.risk,originalReviewBy:c.reviewBy,
-      action,ready,states,next:ready?'Validate candidate independently':withdrawn?'Withdraw affected advice and reassess':
-        pending?'Resolve conflicting sources':missing.every(x=>x.state==='awaiting-assessment')?'Assess named sections':'Recover missing evidence'};
+      action,ready,states,...(unresolved?{unresolved}:{}),next:ready?'Validate candidate independently':withdrawn?'Withdraw affected advice and reassess':
+        pending?'Resolve conflicting sources':unresolved?.length?'Review inaccessible required section separately':missing.every(x=>x.state==='awaiting-assessment')?'Assess named sections':'Recover missing evidence'};
   });
   const scopes=[...new Set(assignments.map(x=>x.scope))].map(scope=>{
     const parts=assignments.filter(x=>x.scope===scope);
@@ -282,7 +325,7 @@ function packets(plan) {
   const prepared=[], held=[];
   for (const a of plan.assignments) {
     const body={key:a.key,originalReviewBy:a.originalReviewBy,binding:a.binding,reviewers:a.reviewers,owner:a.owner,action:a.action,
-      evidence:a.states.map(s=>({original:s.url,id:s.id,section:s.section,accepted:s.accepted,
+      ...(a.unresolved?{unresolved:a.unresolved}:{}),evidence:a.states.map(s=>({original:s.url,id:s.id,section:s.section,accepted:s.accepted,
         state:s.state,checkedAt:s.checkedAt,check:s.check,...(s.deferredAt?{deferredAt:s.deferredAt}:{}),
         ...(s.indeterminate?{indeterminate:true}:{}),...(s.route?{route:s.route}:{}),...(s.candidates.length?{candidates:s.candidates}:{}),confirmedBroken:s.confirmedBroken,note:s.note}))};
     const packet={id:hash(body),...body};
