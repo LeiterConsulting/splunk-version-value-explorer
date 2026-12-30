@@ -115,7 +115,13 @@ test('RC2 separates real local results, hosted provenance and the reviewed proof
     'docs/audits/stage2-assessment.json','scripts/lib/stage2-review.cjs','scripts/lib/source-health.cjs',
     'tests/regional-support-bindings.test.cjs','tests/daily-corrections.test.cjs','tests/host-corrections.test.cjs',
     'tools/export-verification/rc2-questions.json','content/source-health/policy.json'])assert(files.has(file));
-  assert.equal(receipt.editorial.decision,'accept-qualified-stage2');
+  const current=require('../scripts/lib/qualified-review.cjs');
+  const reviewed=current.load(process.cwd());
+  for(const f of [current.record,current.gate,...current.inputs,...Object.keys(reviewed.scope.application)])assert(files.has(f),f);
+  assert.equal(receipt.editorial.stage2Scope,require('../docs/audits/stage2-assessment.json').audit.scopeSHA256);
+  assert.equal(receipt.editorial.decision,'accept-qualified-local-345');
+  assert.equal(receipt.editorial.transfer,false);
+  assert.equal(receipt.editorial.technicalApproval,false);
   assert.equal(receipt.editorial.stage1Scope,require('../docs/audits/stage1-assessment.json').audit.scopeSHA256);
   assert.equal(receipt.editorial.priorScope,require('../docs/audits/enterprise-104-assessment.json').audit.scopeSHA256);
   assert.equal(receipt.editorial.c2Scope,require('../docs/audits/c2-warning-assessment.json').audit.scopeSHA256);

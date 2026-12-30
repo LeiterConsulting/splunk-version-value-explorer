@@ -164,11 +164,17 @@ test('the same reader rejects later metadata drift without discarding undated pr
 test('the reviewed source assignment changes affect twelve exact records without changing claims',()=>{
   assert.equal(assignments.size,12);
   assert.equal(current.report.assignments,'64b69619c698d733ae3ad65618f7d36489c0e12a2a9778d159d0b40026ca152f');
-  // Only the prior forwarding record and the ITSI 5.0 runtime comparison
-  // are withheld. None of the twelve independent assignments may change.
+  // The revised ITSI row must lose its pin without changing the twelve assignments.
+  const heldId='technical-77b48e4e76fce14e3321b6ea2245fd358ccf25f9bf21d1d0a8cb7528cd1c2370';
+  assert(src.baseline.records[heldId]&&!assignments.has(heldId)&&!changed.has(heldId));
+  const row=src.products.productTracks.itsi.releasesData['5.0'].technicalChanges[1];
+  assert.equal(row.component,'Related apps and add-ons');
+  assert.match(row.to,/Documented compatibility.*exact patch/);
+  assert.match(row.action,/Cloud Connect 1\.1\.0.*5\.0 and 5\.0\.1.*Verify 5\.0\.2 and 5\.0\.3 separately/);
   assert.equal(current.report.observed,192);
-  assert.equal(current.report.retained,190);
+  assert.equal(current.report.retained,189);
   assert.deepEqual(current.report.held,[
+    {id:heldId,reason:'evidence-change'},
     {id:'technical-c40095e5f66213c7c9ffc4eaba8e1eace65d6ab183f4b7cea9b9f088f071e523',reason:'evidence-change'},
     {id:'technical-ea57e08e1a014bcff2a7f871048d58ed0322d250a4ed2057ef1700edceb96531',reason:'evidence-change'}
   ]);

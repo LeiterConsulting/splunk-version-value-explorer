@@ -629,7 +629,7 @@ window.VersionCompassEnvironmentData = {
       ],
       "availability": "conditional",
       "authorization": "not_established",
-      "detail": "ACS is supported for FedRAMP Moderate compliant Cloud versions through the Moderate endpoint. Common role and version prerequisites apply, and operation support still varies by experience, topology and feature; tokens, CLI setup/login and the limits UI are not supported. This service-support record does not independently establish offering, feature, entitlement or customer authorization.",
+      "detail": "ACS is supported for FedRAMP Moderate compliant Cloud versions through the Moderate endpoint. Common role and version prerequisites apply, and operation support still varies by experience, topology and feature. The restrictions apply to the ACS authentication-token endpoint, ACS CLI setup and login, and the limits UI. Check HEC token operations separately. This service-support record does not independently establish offering, feature, entitlement or customer authorization.",
       "sources": [
         "acs"
       ],
@@ -650,7 +650,7 @@ window.VersionCompassEnvironmentData = {
       ],
       "availability": "conditional",
       "authorization": "not_established",
-      "detail": "The 10.6 compatibility matrix and compliance guidance agree on ACS service support for Classic. The September 15 release introduced the High endpoint. Individual operation support still varies by experience and feature. Use the High endpoint with the required role, Cloud version and topology. The High environment excludes token operations, CLI setup and login, ACS maintenance-window operations, maintenance-window visibility in CMC, and the limits UI.",
+      "detail": "The 10.6 compatibility matrix and compliance guidance agree on ACS service support for Classic. The September 15 release introduced the High endpoint. Individual operation support still varies by experience and feature. Use the High endpoint with the required role, Cloud version and topology. The High environment excludes the ACS authentication-token endpoint, ACS CLI setup and login, ACS maintenance-window operations, maintenance-window visibility in CMC, and the limits UI.",
       "sources": [
         "acs",
         "acsRelease",
@@ -675,7 +675,7 @@ window.VersionCompassEnvironmentData = {
       ],
       "availability": "conflicting",
       "authorization": "not_established",
-      "detail": "Splunk’s 10.6 compatibility matrix lists FedRAMP High as unsupported on Victoria. The compliance guidance on the same page includes Victoria. Confirm support for the exact ACS operation before planning. Use the High endpoint with the required role, Cloud version and topology. The High environment excludes token operations, CLI setup and login, ACS maintenance-window operations, maintenance-window visibility in CMC, and the limits UI.",
+      "detail": "Splunk’s 10.6 compatibility matrix lists FedRAMP High as unsupported on Victoria. The compliance guidance on the same page includes Victoria. Confirm support for the exact ACS operation before planning. Use the High endpoint with the required role, Cloud version and topology. The High environment excludes the ACS authentication-token endpoint, ACS CLI setup and login, ACS maintenance-window operations, maintenance-window visibility in CMC, and the limits UI.",
       "sources": [
         "acs",
         "acsRelease",
@@ -1395,7 +1395,7 @@ window.VersionCompassEnvironmentData = {
     {
       "id": "maintenance-gov",
       "product": "platform",
-      "feature": "Maintenance-window visibility in ACS / CMC",
+      "feature": "Viewing scheduled maintenance windows via ACS and CMC",
       "provider": "aws",
       "regions": [
         "us-gov-east-1",
@@ -1407,12 +1407,13 @@ window.VersionCompassEnvironmentData = {
       ],
       "availability": "unavailable",
       "authorization": "not_established",
-      "detail": "GovCloud excluded.",
+      "detail": "The service table excludes viewing scheduled windows through ACS and CMC in both GovCloud regions. ACS maintenance operations are excluded on High. Check other operations separately. This viewing restriction does not settle Moderate operations, preferences or change freezes.",
       "sources": [
-        "service"
+        "service",
+        "acsMaintenance"
       ],
       "checked": "2026-10-06",
-      "scope": "Current service guidance; not a historical availability guarantee"
+      "scope": "Scheduled maintenance visibility in AWS GovCloud. Check operation-specific limits and the exact stack."
     },
     {
       "id": "ingest-actions-gcp",

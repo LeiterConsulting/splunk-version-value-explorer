@@ -125,11 +125,11 @@ function checkCitation(selection, section, index, item, citation) {
   // The runtime comparison lost its 4.x baseline. A separate 5.0
   // requirement still carries the Python 3.13 blocker. No inherited proof.
   if (selection.product === 'itsi' && section === 'technicalChanges' &&
-      item.component === 'ITSI Python runtime') {
+      ['ITSI Python runtime','Related apps and add-ons'].includes(item.component)) {
     assert.match(selection.from, /^4\.(15|17|18|19|20|21)$/);
     assert.match(selection.to, /^5\.0(?:\.[123])?$/);
     assert.deepEqual(item, {
-      milestone: '5.0', component: 'ITSI Python runtime', held: true,
+      milestone: '5.0', component: item.component, held: true,
       technicalEvidence: { status: 'unmapped', id: null, originalDate: null, sources: [], clearance: false },
       domain: 'Evidence review', changeType: 'Withheld', actionLevel: 'Review',
       action: 'Keep this step on hold. Confirm the original release record and its sources before proceeding.'
@@ -199,7 +199,7 @@ test('catalog and batches use current data, exact identifiers, citations, and is
   const catalog = rt.run('get_catalog', {});
   assert.equal(catalog.products.length, 4);
   assert.equal(catalog.metadata.reviewedDate, rt.badge.href.match(/(\d{4}-\d{2}-\d{2})\.md/)[1]);
-  let comparisons = 0, migrations = 0, withheld = 0, cited = 0;
+  let comparisons = 0, migrations = 0, withheld = 0, cited = 0, dependencies = 0, removals = 0;
   for (const product of catalog.products) for (const context of product.contexts) {
     for (const from of context.sourceReleases) for (const to of context.targetReleases) {
       if (context.platform !== 'migration' && context.targetReleases.findIndex(x => x.id === to.id) <= context.sourceReleases.findIndex(x => x.id === from.id)) continue;
@@ -208,6 +208,23 @@ test('catalog and batches use current data, exact identifiers, citations, and is
       const result = rt.run('compare_routes', { routes: [selection] });
       assert.equal(result.ok, true, JSON.stringify(selection));
       const report = result.reports[0];
+      const crossing = selection.product === 'itsi' && /^4\./.test(selection.from) && /^5\.0(?:\.[123])?$/.test(selection.to);
+      const held = report.technicalChanges.filter(x=>x.milestone==='5.0'&&x.held);
+      if (selection.product==='itsi') {
+        assert.deepEqual(held.map(x=>x.component),crossing?['ITSI Python runtime','Related apps and add-ons']:[]);
+        if(crossing) dependencies++;
+      }
+      const removal=selection.product==='observability' && selection.to==='Nov 2026';
+      assert.equal(Boolean(report.collectorCheck),removal);
+      if(removal){
+        assert.equal(report.collectorCheck.clearance,false);
+        const tag='https://github.com/signalfx/splunk-otel-collector/releases/tag/v0.165.1';
+        const risk=report.breakingChanges.filter(item=>item.source===tag);
+        assert.equal(risk.length,1);
+        assert.equal(risk[0].breaking,true);
+        assert.equal(risk[0].level,'Required');
+        removals++;
+      }
       for (const section of ['features', 'technicalChanges', 'breakingChanges', 'readiness']) {
         assert.equal(report.counts[section], report[section].length);
         report[section].forEach((item, index) => {
@@ -223,7 +240,8 @@ test('catalog and batches use current data, exact identifiers, citations, and is
     }
   }
   assert.deepEqual({ comparisons, migrations, withheld, cited },
-    { comparisons: 482, migrations: 110, withheld: 220 + 48, cited: 22241 - 48 });
+    { comparisons: 482, migrations: 110, withheld: 220 + 48 + 48, cited: 22241 - 48 - 48 + 16 });
+  assert.deepEqual([dependencies,removals],[48,16]);
   const before = plain(rt.window.VersionCompassPage.getSelection()), beforeUrl = rt.window.location.href;
   const batch = rt.run('compare_routes', { routes: routes.slice(0, 5) });
   assert.equal(batch.reports.length, 5);

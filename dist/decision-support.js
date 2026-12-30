@@ -12,7 +12,7 @@ function prepare(state,engine,editions){
  if(condition?.id==='kv-store-bridge')issues.push({title:condition.title,impact:condition.detail,
    question:'What intermediate build and KV Store version does this deployment require before 10.6?',
    source:condition.source,target:'#path-title'});
- if(compat&&compat.status!=='ok')issues.push({title:compat.title,impact:compat.detail,question:'For '+state.product+' '+state.to+' on '+state.platform+' '+state.host+', what exact supported pairing and deployment prerequisites must we satisfy?',source:compat.source,target:'#compatibility-gate'});
+ if(compat&&compat.status!=='ok')issues.push({title:compat.title,impact:compat.detail,question:state.product==='observability'?'What host versions and prerequisites apply to each selected integration?':'For '+state.product+' '+state.to+' on '+state.platform+' '+state.host+', what exact supported pairing and deployment prerequisites must we satisfy?',source:compat.source,target:'#compatibility-gate'});
  for(const r of environment.records.filter(r=>['conflicting','not_established'].includes(r.availability)||(r.regimes.some(x=>x!=='commercial')&&r.authorization!=='documented'))){
   issues.push({title:r.feature,impact:r.detail,question:'Is '+r.feature+' supported for '+r.provider+' in '+r.regionLabels.join(', ')+' under '+r.regimes.join(' / ')+'? Please confirm feature scope separately from offering authorization.',source:r.citations[0]?.url,target:'#environment-overview'});
  }
@@ -59,7 +59,9 @@ function prepare(state,engine,editions){
   }
  }
  const blockers=[...risks,...readiness].filter(i=>i.level==='Blocker');
- const requiredChecks=[...risks,...readiness].filter(i=>i.level==='Required').concat(technical.filter(i=>i.held||i.actionLevel==='Required').map(i=>({
+ const requiredChecks=[...risks,...readiness].filter(i=>i.level==='Required').concat(technical.filter(i=>
+  (i.held || i.actionLevel==='Required') &&
+  !risks.some(r=>r.technicalComponent===i.component && r.milestone===i.milestone)).map(i=>({
   title:i.component,detail:i.action,source:i.source,
   ...(i.component==='Enterprise 10.4 maintenance target' && i.supportingSource ? {supportingSource:i.supportingSource} : {})
  })));

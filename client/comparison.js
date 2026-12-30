@@ -612,8 +612,8 @@
       const selectedPlatform = state.platform === "cloud" ? "Splunk Cloud Platform " : "Splunk Enterprise ";
       return {
         status: "info", icon: "i",
-        title: "No Splunk platform upgrade is required for core Observability Cloud",
-        detail: selectedPlatform + state.host + " remains relevant for Log Observer Connect, Related Content, Unified Identity, and other cross-product workflows. Validate those integrations separately because Splunk does not publish one universal platform-version floor for the rolling SaaS service.",
+        title: "Check platform requirements for each integration",
+        detail: "These are service milestones. Check platform requirements separately for each integration and the selected host, " + selectedPlatform + state.host + ". Confirm the versions used by Log Observer Connect, Related Content and Unified Identity where applicable.",
         source: track.releaseOverview
       };
     }
@@ -824,7 +824,25 @@
       });
       return migrationChanges.concat(destinationChanges);
     }
-    return selectedRequirements().filter(function (item) { return item.breaking; });
+    const risks = selectedRequirements().filter(function (item) { return item.breaking; });
+    if (!isObservability() || !releasesBetween().includes('Nov 2026')) return risks;
+
+    // Project the reviewed technical row into risk summaries only on routes
+    // crossing its milestone. A missing or changed row must not imply safety.
+    const component = 'Collector 0.165.1 TA runner removal';
+    const rows = selectedTechnicalChanges().filter(item =>
+      item.milestone === 'Nov 2026' && item.component === component);
+    const proof = rows.length === 1 && window.VersionCompassTechnical.trace(rows[0], state);
+    const verified = proof?.id === 'technical-428704771ce345c09394aa463bee7db504f335002fd8950f32a115c58eda20eb';
+    const common = { milestone: 'Nov 2026', level: 'Required', breaking: true, technicalComponent: component };
+    risks.unshift(verified ? {
+      ...common, title: component, source: rows[0].source,
+      detail: 'Collector 0.165.1 removes experimental TA runner components. Check your configuration for affected inputs, providers and exporters before upgrading.'
+    } : {
+      ...common, held: true, title: 'Confirm the November Collector change',
+      detail: 'The Collector evidence needs review. Keep the change on hold until you verify the version and affected configuration.'
+    });
+    return risks;
   }
 
   function baselineReadiness() {

@@ -18,7 +18,9 @@ const reviewedReaders=new Map([
   ['vc-3fc8a3acc594d716','b45dc3deaf142b576295b6f52f0a27b657ad1a82985dd0d664f126d3a6a2ed84'],
   // Stage 2 can reproduce the same held decisions only. All goal, evidence,
   // clock, output and no-handoff checks below are shared with prior readers.
-  ['vc-6f84011e7abaa141','067c5f39b5b54b47e531b329b9a1275efb71744d52d93339a8ad104c546f037a']
+  ['vc-6f84011e7abaa141','067c5f39b5b54b47e531b329b9a1275efb71744d52d93339a8ad104c546f037a'],
+  // Only this complete descriptor can exercise the same 14 held Advisor cases.
+  ['vc-9e3ecf632b98e10f','5fad1fa410b56d15a5d55f5c6071ce80a67452183ee0ca8ed93925074d5bb9fe']
 ]);
 function checkedReader(){
   const match=/^window\.VersionCompassRevision = (\{.*\});\s*$/.exec(read('dist/content-revision.js'));

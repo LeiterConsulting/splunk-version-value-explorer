@@ -157,7 +157,7 @@
         note: enterprise ? "Verify supported maintenance releases and deployment-specific upgrade order in the official guide." : "Milestones describe the comparison; they are not a certified sequence of supported installation hops."
       },
       compatibility: compatibility,
-      compatibilityScope: compatibility ? "Target pairing with the selected host context. Source-app support during any platform-first move requires separate review." : "App, add-on, operating-system, topology, and patch compatibility require environment-specific review.",
+      compatibilityScope: engine.isObservability() ? "Service milestones only. Verify the selected host and integration requirements separately." : compatibility ? "Target pairing with the selected host context. Source-app support during any platform-first move requires separate review." : "App, add-on, operating-system, topology, and patch compatibility require environment-specific review.",
       counts: { features: features.length, technicalChanges: technicalChanges.length, breakingChanges: breakingChanges.length, readiness: readiness.length },
       includedSections: include.slice()
     };
@@ -193,6 +193,13 @@
       result.managedActionLimit=engine.citationScope({},'readiness').responsibility;
     const sources = new Set([result.path.source, track.releasesData[state.to].source]);
     for(const row of result.technicalChanges||[])for(const ref of row.technicalEvidence.sources)sources.add(ref.url);
+    // Preserve mandatory component warnings even with include: [] or when
+    // another risk takes priority in the short route takeaway.
+    const collector = breakingChanges.find(item=>item.technicalComponent==='Collector 0.165.1 TA runner removal');
+    if (collector) {
+      result.collectorCheck = { ...collector, clearance: false };
+      if (collector.source) sources.add(collector.source);
+    }
     const safety = kvStoreSafety(state, technicalChanges, breakingChanges, readiness, compatibility);
     if (safety) {
       result.kvStoreSafety = safety;
