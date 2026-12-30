@@ -7,7 +7,7 @@ const history = require('../scripts/lib/editorial-history.cjs');
 const root = process.cwd();
 const scope = '8810a0dd9da44d080888fc472b5b9bd4a0ba1ce7143f9a30890eae47233c4b0e';
 
-test('Stage 1 requires a successor assessment and preserves the C2 and RC2 scopes', () => {
+test('Stage 2 requires its own assessment and preserves the prior scopes', () => {
   const before = history.outstanding(root);
   assert.equal(before.length, 10);
   const prior = require('../scripts/lib/rc2-review.cjs');
@@ -20,18 +20,27 @@ test('Stage 1 requires a successor assessment and preserves the C2 and RC2 scope
   const record = require('../docs/audits/enterprise-104-assessment.json');
   const previous = require('../docs/audits/c2-warning-assessment.json');
   const stage=require('../scripts/lib/stage1-review.cjs');
-  const {scope:subject,audit}=stage.load(root);
+  const {scope:priorStage,audit:priorAudit}=stage.load(root);
+  assert.throws(()=>stage.recognize(root,before));
+  const successor=require('../scripts/lib/stage2-review.cjs');
+  const {scope:subject,audit}=successor.load(root);
+  assert.equal(assessment.stage1Scope,priorAudit.scopeSHA256);
+  assert.equal(assessment.proposals,7);
+  assert.equal(assessment.reassessed,4);
+  assert.equal(subject.evidence.length,44);
+  assert.equal(new Set(subject.evidence.map(x=>x.urlSHA256)).size,44);
+  assert.equal(subject.ownerDecisionSHA256,'e1cdf69e8119c49a666213a643a5163b2bb5188bc4f2ca7fc01b6dd90ee6819d');
   assert.throws(()=>require('../scripts/lib/enterprise-104-review.cjs').recognize(root,before),/Enterprise reader or evidence changed/);
   assert.equal(assessment.scopeSHA256,audit.scopeSHA256);
   assert.equal(assessment.priorScope,record.audit.scopeSHA256);
   assert.equal(assessment.ownerDecisionSHA256,subject.ownerDecisionSHA256);
-  assert.equal(subject.evidence.length,28);
-  assert.equal(new Set(subject.evidence.map(r=>r.urlSHA256)).size,27);
+  assert.equal(priorStage.evidence.length,28);
+  assert.equal(new Set(priorStage.evidence.map(r=>r.urlSHA256)).size,27);
   assert.equal(assessment.checkedAt,audit.checkedAt);
   assert.notEqual(assessment.scopeSHA256, scope);
   assert.equal(assessment.c2Scope, previous.audit.scopeSHA256);
   assert.equal(assessment.rc2Scope, scope);
-  assert.equal(assessment.decision, 'accept-qualified-stage1');
+  assert.equal(assessment.decision, 'accept-qualified-stage2');
   assert.equal(record.scope.decision, 'approve-private-preparation-only');
   assert.equal(record.scope.expiresAt, previous.scope.expiresAt);
   assert.deepEqual([assessment.holds, assessment.pauses, assessment.restrictedArchives], [8, 14, 2]);
@@ -49,6 +58,11 @@ test('RC2 approval cannot follow changed evidence, holds, answer checks or reade
     return JSON.stringify(value, null, 2) + '\n';
   };
   const changes = [
+    ['docs/audits/stage2-assessment.json',json(r=>{r.scope.evidence.pop();})],
+    ['docs/audits/stage2-assessment.json',json(r=>{r.audit.publicationAllowed=true;})],
+    ...['scripts/lib/stage2-review.cjs','scripts/lib/source-health.cjs','tests/regional-support-bindings.test.cjs',
+      'content/datasets/environment.json','content/datasets/editions.json','tests/es89-prospective-review.test.cjs',
+      'dist/forwarders-data.js','dist/environment.js'].map(f=>[f,s=>s+' ']),
     ['docs/audits/stage1-assessment.json',json(r=>{r.audit.signed=true;})],
     ['docs/audits/stage1-assessment.json',json(r=>{r.scope.evidence.pop();})],
     ['docs/audits/stage1-assessment.json',json(r=>{r.scope.answers.pop();})],
@@ -105,7 +119,8 @@ test('RC2 approval cannot follow changed evidence, holds, answer checks or reade
 
 test('Stage 1 replay preserves the assessment, but cannot renew a window or accept a backdated receipt',t=>{
   const stage=require('../scripts/lib/stage1-review.cjs');
-  const {scope,audit}=stage.load(root),editorial=history.requireIndependentReview(root);
+  const {scope,audit}=stage.load(root);
+  const editorial={decision:stage.guidance,checkedAt:audit.checkedAt,expiresAt:scope.expiresAt};
   const end=Date.parse(editorial.expiresAt);
   const time=t.mock.method(Date,'now',()=>end-1);
   assert.doesNotThrow(()=>stage.requireCurrent(editorial));

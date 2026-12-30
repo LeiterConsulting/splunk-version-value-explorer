@@ -242,6 +242,12 @@
       "url": "https://www.fedramp.gov/marketplace/products/F1607197917/"
     },
     {
+      "id": "source-246b5923203b6798650d",
+      "kind": "source",
+      "dataset": "sources",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.8/information-about-the-service/splunk-cloud-platform-service-details#id_599802a1_7358_493f_851f_15dfde0fbe0e--en__Available_regions_and_region_differences"
+    },
+    {
       "id": "source-24d5e0d5c25e6748ebb1",
       "kind": "source",
       "dataset": "sources",
@@ -1176,6 +1182,12 @@
       "kind": "source",
       "dataset": "sources",
       "url": "https://help.splunk.com/en/splunk-cloud-platform/forward-and-process-data/universal-forwarder-manual/10.4/release-notes/fixed-issues"
+    },
+    {
+      "id": "source-aa5bce89e51bb4997c67",
+      "kind": "source",
+      "dataset": "sources",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.8/splunk-cloud-platform-release-notes/whats-new#r80c971b9-ca3c-11f1-abda-1905bbdc93b1--en"
     },
     {
       "id": "source-aba9ee8cc5a4160d3de3",
@@ -7513,7 +7525,7 @@
       },
       "payload": [
         "Match Python mode to the platform",
-        "ITSI 4.21 uses Python 3.7 on Splunk 9.3/9.4 and Python 3.9 on Splunk 10.0/10.2 according to the tested compatibility table.",
+        "The linked table covers ITSI 5.0.x only. It does not establish the Python version for ITSI 4.21 on your host. Verify the Python mode for the exact ITSI and platform patches with Splunk before upgrading.",
         "Validate",
         "https://help.splunk.com/en/splunk-it-service-intelligence/splunk-it-service-intelligence/install-and-upgrade/5.0/planning/itsi-compatibility-with-related-apps-and-add-ons",
         true
@@ -11322,7 +11334,7 @@
       },
       "payload": [
         "Align AI Toolkit and scientific Python",
-        "ITSI 4.20 is tested with AI Toolkit 5.5.0, and Splunk explicitly excludes several Python for Scientific Computing releases. Verify the exact supported pairing before installation.",
+        "The linked table covers ITSI 5.0.x only. For ITSI 4.20, the AI Toolkit and Python for Scientific Computing pairing is unverified here. Confirm the exact versions and exclusions with Splunk before installation.",
         "Blocker",
         "https://help.splunk.com/en/splunk-it-service-intelligence/splunk-it-service-intelligence/install-and-upgrade/5.0/planning/itsi-compatibility-with-related-apps-and-add-ons",
         true
@@ -12122,7 +12134,7 @@
         "Federated search workload admission",
         "Search & AI",
         "Protect remote search capacity",
-        "For supported standard and transparent federations, an administrator can apply rules on the remote search head based on whether the originating search was scheduled or ad hoc."
+        "For supported standard and transparent federations, an administrator can apply rules on the remote search head based on whether the originating search was scheduled or ad hoc. For Azure, confirm the endpoints and mode first. The 10.8 release notes include transparent Cloud-to-Cloud searches across providers. The 10.8 Service Details regional table lists only standard mode for Azure."
       ]
     },
     {
@@ -12441,7 +12453,7 @@
       },
       "payload": [
         "Align AI Toolkit and scientific Python",
-        "ITSI 4.20 is tested with AI Toolkit 5.5.0, and Splunk explicitly excludes several Python for Scientific Computing releases. Verify the exact supported pairing before installation.",
+        "The linked table covers ITSI 5.0.x only. For ITSI 4.20, the AI Toolkit and Python for Scientific Computing pairing is unverified here. Confirm the exact versions and exclusions with Splunk before installation.",
         "Blocker",
         "https://help.splunk.com/en/splunk-it-service-intelligence/splunk-it-service-intelligence/install-and-upgrade/5.0/planning/itsi-compatibility-with-related-apps-and-add-ons",
         true
@@ -15925,7 +15937,7 @@
         {
           "sourceId": "source-b689cbe23f923b4b489b",
           "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details#supported-forwarder-versions-0",
-          "section": "Supported versions — Supported forwarder versions; 9.4.x, 10.0.x, 10.2.x, 10.4.x and 10.6.x rows naming Cloud 10.7.x; direct connection and Cloud-facing intermediate tier scope",
+          "section": "Supported versions — Supported forwarder versions; 9.4.x, 10.0.x, 10.2.x, 10.4.x and 10.6.x rows naming Cloud 10.7.x; direct connection and Cloud-facing intermediate tier scope; Heavy forwarder full support until and Universal forwarder P3 footnote",
           "sectionScope": "Recorded source section; claim-specific support is not inferred",
           "sourceVerified": "2026-11-16",
           "sourceChecked": null
@@ -17715,6 +17727,37 @@
       ]
     },
     {
+      "id": "vc-907fda26752f926df3d0",
+      "kind": "claim",
+      "dataset": "forwarders",
+      "scope": {},
+      "evidence": [
+        {
+          "sourceId": "source-b689cbe23f923b4b489b",
+          "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details#supported-forwarder-versions-0",
+          "section": "Supported versions — Supported forwarder versions; 9.4.x, 10.0.x, 10.2.x, 10.4.x and 10.6.x rows naming Cloud 10.7.x; direct connection and Cloud-facing intermediate tier scope; Heavy forwarder full support until and Universal forwarder P3 footnote",
+          "sectionScope": "Recorded source section; claim-specific support is not inferred",
+          "sourceVerified": "2026-11-16",
+          "sourceChecked": null
+        }
+      ],
+      "verification": {
+        "date": null,
+        "outcome": "Claim verification not recorded"
+      },
+      "payload": {
+        "title": "Full support for Heavy Forwarders connecting to Cloud",
+        "src": "cloud107",
+        "fullSupportUntil": {
+          "9.4": "2026-12-16",
+          "10.0": "2027-07-28",
+          "10.2": "2028-01-15",
+          "10.4": "2028-05-18",
+          "10.6": "2028-09-21"
+        }
+      }
+    },
+    {
       "id": "vc-90e31de3bf7b7e1dfb61",
       "kind": "feature",
       "dataset": "platform",
@@ -17797,7 +17840,7 @@
       },
       "payload": [
         "Match Python mode to the platform",
-        "ITSI 4.21 uses Python 3.7 on Splunk 9.3/9.4 and Python 3.9 on Splunk 10.0/10.2 according to the tested compatibility table.",
+        "The linked table covers ITSI 5.0.x only. It does not establish the Python version for ITSI 4.21 on your host. Verify the Python mode for the exact ITSI and platform patches with Splunk before upgrading.",
         "Validate",
         "https://help.splunk.com/en/splunk-it-service-intelligence/splunk-it-service-intelligence/install-and-upgrade/5.0/planning/itsi-compatibility-with-related-apps-and-add-ons",
         true
@@ -21632,7 +21675,7 @@
         "Machine Data Lake multi-search-head workflows",
         "Data management",
         "Operate promotions across search heads",
-        "Edit supported streaming promotions from multiple search heads while preserving the documented Machine Data Lake scope."
+        "Keep the selected scope and permissions across supported search heads. For a running streaming promotion to a Splunk index, you can edit supported processing settings without replacing the job."
       ]
     },
     {
@@ -27427,7 +27470,7 @@
         "Continuous Machine Data Lake promotions",
         "Data management",
         "Keep eligible data moving",
-        "Run supported streaming promotions continuously rather than only through discrete promotion runs."
+        "Continuously promote selected Machine Data Lake data into an Analytics Table for recurring analysis, scheduled alerts or longer retention."
       ]
     },
     {
@@ -30857,7 +30900,7 @@
         {
           "sourceId": "source-b689cbe23f923b4b489b",
           "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details#supported-forwarder-versions-0",
-          "section": "Supported versions — Supported forwarder versions; 9.4.x, 10.0.x, 10.2.x, 10.4.x and 10.6.x rows naming Cloud 10.7.x; direct connection and Cloud-facing intermediate tier scope",
+          "section": "Supported versions — Supported forwarder versions; 9.4.x, 10.0.x, 10.2.x, 10.4.x and 10.6.x rows naming Cloud 10.7.x; direct connection and Cloud-facing intermediate tier scope; Heavy forwarder full support until and Universal forwarder P3 footnote",
           "sectionScope": "Recorded source section; claim-specific support is not inferred",
           "sourceVerified": "2026-11-16",
           "sourceChecked": null

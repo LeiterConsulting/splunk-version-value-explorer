@@ -50,5 +50,5 @@ reject(D[d],'recorded',{})
 print(json.dumps([len(a['documents']),len(targets),len(gap)]))
 `],{encoding:'utf8'}));
  // Unassigned sibling fragments remain independent of the new exact uses.
- assert.deepEqual(details,[192,209,11]);
+ assert.deepEqual(details,[192,209+2,11]);
 });

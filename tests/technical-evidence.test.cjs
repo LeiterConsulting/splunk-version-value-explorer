@@ -164,9 +164,15 @@ test('the same reader rejects later metadata drift without discarding undated pr
 test('the reviewed source assignment changes affect twelve exact records without changing claims',()=>{
   assert.equal(assignments.size,12);
   assert.equal(current.report.assignments,'64b69619c698d733ae3ad65618f7d36489c0e12a2a9778d159d0b40026ca152f');
-  assert.equal(current.report.retained,191);
-  assert.equal(current.report.held.length,1);
-  assert.match(current.report.held[0].id,/^technical-ea57e/);
+  // Only the prior forwarding record and the ITSI 5.0 runtime comparison
+  // are withheld. None of the twelve independent assignments may change.
+  assert.equal(current.report.observed,192);
+  assert.equal(current.report.retained,190);
+  assert.deepEqual(current.report.held,[
+    {id:'technical-c40095e5f66213c7c9ffc4eaba8e1eace65d6ab183f4b7cea9b9f088f071e523',reason:'evidence-change'},
+    {id:'technical-ea57e08e1a014bcff2a7f871048d58ed0322d250a4ed2057ef1700edceb96531',reason:'evidence-change'}
+  ]);
+  for(const h of current.report.held)assert(!Object.hasOwn(current.pins.records,h.id));
   for(const [id,r] of assignments){
     assert(!changed.has(id));
     assert.equal(src.baseline.records[id].default,r.priorPin);

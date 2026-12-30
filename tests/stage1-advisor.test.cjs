@@ -66,9 +66,11 @@ test('matching an ID alone cannot admit an altered, stale, or fallback Advisor r
   const {checkAdvisorScreen} = await verifier;
   const reader = window.VersionCompassRevision;
   setClock(asOf);
-  assert.equal(reader.id, 'vc-3fc8a3acc594d716');
+  assert.equal(reader.id, 'vc-6f84011e7abaa141');
   for (const [target, key, value] of [
     [reader, 'id', 'vc-b6fbbac9b26d521f'], [reader, 'id', 'vc-3fc8a3acc594d717'],
+    [reader, 'id', 'vc-3fc8a3acc594d716'], [reader, 'id', 'vc-6f84011e7abaa140'],
+    [reader.pin, 'recordCount', 1081], [reader.pin, 'revision', 'content-81759dca039b9a1ebc9aeada'],
     [reader, 'readerDigest', '0'.repeat(64)], [reader.pin, 'digest', '0'.repeat(64)],
     [content, 'loaded', false], [content, 'status', 'bundled-fallback'], [content, 'status', 'database'],
     [content, 'revision', 'stale'], [content, 'engineRevision', 'stale'],

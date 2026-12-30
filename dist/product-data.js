@@ -1113,7 +1113,7 @@ Object.assign(window.SPLUNK_DATA, {
           "requirements": [
             [
               "Align AI Toolkit and scientific Python",
-              "ITSI 4.20 is tested with AI Toolkit 5.5.0, and Splunk explicitly excludes several Python for Scientific Computing releases. Verify the exact supported pairing before installation.",
+              "The linked table covers ITSI 5.0.x only. For ITSI 4.20, the AI Toolkit and Python for Scientific Computing pairing is unverified here. Confirm the exact versions and exclusions with Splunk before installation.",
               "Blocker",
               "https://help.splunk.com/en/splunk-it-service-intelligence/splunk-it-service-intelligence/install-and-upgrade/5.0/planning/itsi-compatibility-with-related-apps-and-add-ons",
               true
@@ -1183,7 +1183,7 @@ Object.assign(window.SPLUNK_DATA, {
             ],
             [
               "Match Python mode to the platform",
-              "ITSI 4.21 uses Python 3.7 on Splunk 9.3/9.4 and Python 3.9 on Splunk 10.0/10.2 according to the tested compatibility table.",
+              "The linked table covers ITSI 5.0.x only. It does not establish the Python version for ITSI 4.21 on your host. Verify the Python mode for the exact ITSI and platform patches with Splunk before upgrading.",
               "Validate",
               "https://help.splunk.com/en/splunk-it-service-intelligence/splunk-it-service-intelligence/install-and-upgrade/5.0/planning/itsi-compatibility-with-related-apps-and-add-ons",
               true
@@ -1232,7 +1232,7 @@ Object.assign(window.SPLUNK_DATA, {
               "domain": "Runtime & apps",
               "changeType": "Runtime changed",
               "actionLevel": "Required",
-              "from": "Python 3.7 or 3.9 depending on the 4.x platform pairing",
+              "from": "Verify the installed Python runtime for the exact ITSI 4.x and platform patches",
               "to": "Python 3.13 for the ITSI 5.0 release line",
               "implication": "Private apps, algorithms, scripts, and packaged dependencies that are not Python 3.13-compatible can fail.",
               "action": "Run the documented Python migration assessment, update code and dependencies, and test every ITSI extension on the target platform.",

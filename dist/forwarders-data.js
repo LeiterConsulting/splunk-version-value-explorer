@@ -68,7 +68,7 @@ window.VersionCompassForwarderData = {
       "title": "Splunk Cloud Platform 10.7 Service Details: supported forwarder versions",
       "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.7/information-about-the-service/splunk-cloud-platform-service-details#supported-forwarder-versions-0",
       "reviewed": "2026-11-16",
-      "section": "Supported versions — Supported forwarder versions; 9.4.x, 10.0.x, 10.2.x, 10.4.x and 10.6.x rows naming Cloud 10.7.x; direct connection and Cloud-facing intermediate tier scope"
+      "section": "Supported versions — Supported forwarder versions; 9.4.x, 10.0.x, 10.2.x, 10.4.x and 10.6.x rows naming Cloud 10.7.x; direct connection and Cloud-facing intermediate tier scope; Heavy forwarder full support until and Universal forwarder P3 footnote"
     },
     "cloud": {
       "title": "Cloud service details: supported forwarders",
@@ -227,6 +227,17 @@ window.VersionCompassForwarderData = {
         "cloud",
         "cloud107"
       ]
+    },
+    "lifecycle.hf-cloud": {
+      "title": "Full support for Heavy Forwarders connecting to Cloud",
+      "src": "cloud107",
+      "fullSupportUntil": {
+        "9.4": "2026-12-16",
+        "10.0": "2027-07-28",
+        "10.2": "2028-01-15",
+        "10.4": "2028-05-18",
+        "10.6": "2028-09-21"
+      }
     },
     "topology.enterprise-intermediate": {
       "title": "Intermediate forwarding tier to Enterprise",

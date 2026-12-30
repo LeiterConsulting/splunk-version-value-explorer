@@ -21,6 +21,16 @@ test('the public question map reconciles with the entire plan without sharing sc
  }
  assert.equal(health.questions.unassignedCount,gaps.size);
  assert.equal(health.questions.documents,gaps.size+health.questions.assignedInUse);
+ const env=w.VersionCompassEnvironmentData.sources;
+ const azure=[env.federationService108.url,env.federationNotes108.url];
+ assert.equal(disputed.size,18);
+ for(const url of azure){
+   assert(new URL(url).hash);
+   assert(disputed.has(doc(url)));
+   assert.deepEqual(Array.from(api.describe(url).questions,id),['environment.federation-azure']);
+   assert.deepEqual(Array.from(api.describe(doc(url)).questions,id),[]);
+   disputed.delete(doc(url));
+ }
  assert.equal(disputed.size,16);
  const service=w.VersionCompassEnvironmentData.sources.service.url;
  const links=rows.filter(r=>doc(r.url)===service);

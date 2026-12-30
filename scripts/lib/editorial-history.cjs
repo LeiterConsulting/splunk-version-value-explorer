@@ -91,6 +91,10 @@ function reviewStatus(root = process.cwd()) {
   try {
     const c2 = require('./c2-review.cjs');
     const enterprise = require('./enterprise-104-review.cjs');
+    const successor=require('./stage2-review.cjs');
+    if (fs.existsSync(path.join(root,successor.record))) {
+      return {pending:[],assessment:successor.recognize(root,differences)};
+    }
     const stage=require('./stage1-review.cjs');
     if (fs.existsSync(path.join(root,stage.record))) {
       return {pending:[],assessment:stage.recognize(root,differences)};

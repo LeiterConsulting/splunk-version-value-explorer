@@ -26,9 +26,18 @@ test('document, location, issue gaps and formal holds remain different measures'
    if(s.usage==='In use'&&s.status==='Needs reconciliation')assert(d.questions.length);
    if(d.holds.length)assert(d.attention);
  }
- assert.equal(active.length,318);
+ // Two specific 10.8 Azure section links on existing, unassigned documents.
+ const anchors=api.questions('environment','federation-azure')[0].urls;
+ assert.equal(anchors.length,2);
+ for(const url of anchors){
+   assert(new URL(url).hash);
+   assert.equal(api.describe(url).coverage,'outside');
+   assert.equal(api.describe(base(url)).coverage,'outside');
+   assert.equal(api.describe(base(url)).questions.length,0);
+ }
+ assert.equal(active.length,318+2);
  assert.equal(all.filter(d=>d.coverage==='unassigned').length,11);
- assert.equal(all.filter(d=>d.coverage==='outside').length,198);
+ assert.equal(all.filter(d=>d.coverage==='outside').length,198+2);
  assert.equal(all.filter(d=>d.coverage==='limited').length,1);
  assert.equal(health.questions.cards.filter(c=>c.heldAt).length,8);
  assert.equal(all.filter(d=>d.holds.length).length,9);

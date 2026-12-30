@@ -47,8 +47,9 @@ test('candidate evidence requires complete routes, page renders, offline reopeni
 });
 test('candidate-bound CI verification can precede deployment; current failures still block',t=>{
   const f=fixture(t), validated=verify(f.dir);
-  const input={baseline:{deployedAt:'2026-12-29T20:00:00Z'},evaluatedAt:'2026-12-29T21:00:00Z',checks:Object.fromEntries(policy.requiredGates.map(g=>[g,{outcome:'passed',checkedAt:'2026-12-29T20:30:00Z',evidence:'Actual other check'}]))};
-  for(const g of gates)input.checks[g]={outcome:'blocked',checkedAt:'2026-12-29T20:30:00Z',evidence:'Interactive browser capability unavailable'};
+  const stamp=offset=>new Date(Date.parse(f.receipt.completedAt)+offset).toISOString();
+  const input={baseline:{deployedAt:stamp(1000)},evaluatedAt:stamp(3000),checks:Object.fromEntries(policy.requiredGates.map(g=>[g,{outcome:'passed',checkedAt:stamp(2000),evidence:'Actual other check'}]))};
+  for(const g of gates)input.checks[g]={outcome:'blocked',checkedAt:stamp(2000),evidence:'Interactive browser capability unavailable'};
   assert.equal(assess(input,policy).status,'hold'); assert.equal(assess(input,policy,validated).status,'eligible-to-advance');
   input.checks['pdf-rendering'].outcome='failed'; assert.equal(assess(input,policy,validated).status,'hold');
 });
@@ -103,14 +104,19 @@ test('RC2 separates real local results, hosted provenance and the reviewed proof
   const {dir,receipt,save}=fixture(t);
   const scope=require('../tools/export-verification/rc2-review.json');
   const files=new Set(receipt.target.inputs.map(x=>x.file));
-  for(const file of [...scope.receipts,'scripts/lib/rc2-review.cjs','tools/export-verification/rc2-review.json',
+  const successor=require('../docs/audits/stage2-assessment.json').scope;
+  assert.equal(Object.keys(successor.files).length,32);
+  for(const file of [...Object.keys(successor.files),...Object.keys(successor.controls),...scope.receipts,'scripts/lib/rc2-review.cjs','tools/export-verification/rc2-review.json',
     'scripts/lib/c2-review.cjs','docs/audits/c2-warning-assessment.json',
     'scripts/lib/enterprise-104-review.cjs','docs/audits/enterprise-104-assessment.json',
     'scripts/lib/technical-evidence.cjs','docs/audits/enterprise-104-bindings.json',
     'tools/export-verification/enterprise-104.mjs','scripts/lib/stage1-review.cjs','docs/audits/stage1-assessment.json',
     'tools/export-verification/snapshot-check.mjs','tests/stage1-exact.test.cjs',
+    'docs/audits/stage2-assessment.json','scripts/lib/stage2-review.cjs','scripts/lib/source-health.cjs',
+    'tests/regional-support-bindings.test.cjs','tests/daily-corrections.test.cjs','tests/host-corrections.test.cjs',
     'tools/export-verification/rc2-questions.json','content/source-health/policy.json'])assert(files.has(file));
-  assert.equal(receipt.editorial.decision,'accept-qualified-stage1');
+  assert.equal(receipt.editorial.decision,'accept-qualified-stage2');
+  assert.equal(receipt.editorial.stage1Scope,require('../docs/audits/stage1-assessment.json').audit.scopeSHA256);
   assert.equal(receipt.editorial.priorScope,require('../docs/audits/enterprise-104-assessment.json').audit.scopeSHA256);
   assert.equal(receipt.editorial.c2Scope,require('../docs/audits/c2-warning-assessment.json').audit.scopeSHA256);
   assert.equal(receipt.editorial.rc2Scope,scope.scopeSHA256);

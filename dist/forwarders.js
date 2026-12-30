@@ -22,19 +22,45 @@ const cloudLines={
 function listedCloudPair(line,stack){
  return stack==='10.7'?d.cloud107ForwarderLines.includes(line):cloudLines[line]?.includes(stack)===true;
 }
-function checkDirectPath(claim,path,receiver,statusFor){
+function senderRole(path,i){
+ return i===0?'current':i===path.length-1?'target':'intermediate';
+}
+function checkDirectPath(claim,path,receiver,statusFor,type){
  if(!path.length||receiver==='unspecified')return;
- claim.connections=path.map((sender,i)=>({
-  sender,receiver,role:i===0?'current':i===path.length-1?'target':'intermediate',
+ const checks=path.map((sender,i)=>({
+  sender,receiver,role:senderRole(path,i),
   status:statusFor(sender)
  }));
- const gaps=claim.connections.filter(c=>c.status==='not_established');
+ // Keep the original UF connection list separate from Enterprise-package senders.
+ if(type==='hf')claim.senderChecks=checks;
+ else claim.connections=checks;
+ const gaps=checks.filter(c=>c.status==='not_established');
  if(!gaps.length)return;
  claim.status='not_established';
- const lines=gaps.map(c=>c.role+' UF '+c.sender).join(' and ');
+ const lines=gaps.map(c=>c.role+' '+type.toUpperCase()+' '+c.sender).join(' and ');
  const detail='The table does not list '+lines+' for '+claim.title+' '+receiver+'. Confirm each version that will connect before relying on this route.';
  claim.condition={id:'unlisted-direct-pairing',status:'hold_for_verification',source:d.sources[claim.source].url,detail};
  claim.detail=detail+' '+claim.detail;
+}
+// The Cloud-facing HF support column is independent of stack version listings.
+// Only the sender actually connecting to Cloud can be assessed on this route.
+function heavyCloudSupport(path){
+ const rule=d.claimSources['lifecycle.hf-cloud'];
+ const asOf=window.VersionCompassGuidance?.today()||new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());
+ const senders=path.map((sender,i)=>{
+  const until=rule?.fullSupportUntil?.[sender]||null;
+  return {sender,role:senderRole(path,i),until,
+    status:!until?'not_established':until<=asOf?'expired':'within_window'};
+ });
+ const status=senders.some(c=>c.status==='expired')?'unavailable':
+   senders.some(c=>c.status==='not_established')?'not_established':'conditional';
+ const deadlines=senders.map(c=>{
+  const name='the '+c.role+' Heavy Forwarder '+c.sender+'.x';
+  if(!c.until)return 'Verify the full support deadline for '+name+'.';
+  return 'Full support for '+name+(c.until<asOf?' ended on ':' ends on ')+c.until+'.';
+ }).join(' ');
+ const detail=deadlines+' A listed Cloud connection does not extend full support. The P3 extension applies only to Universal Forwarders. Confirm support with Splunk for each sender before relying on this route.';
+ return {...claim(rule?.title||'Heavy Forwarder full support',status,detail,rule?.src||'cloud107'),asOf,senders,clearance:false};
 }
 function renewal(s){
  const region=window.VersionCompassEnvironmentData?.regions?.find(r=>r.id===s.region);
@@ -99,12 +125,15 @@ function assess(s){
  const commercialDirect=['cloud','hybrid'].includes(s.destination)&&s.topology==='direct';
  const cloudEvidence=cloud107?'Splunk Cloud Platform 10.7 Service Details lists '+d.cloud107ForwarderLines.map(line=>line+'.x').join(', ')+' for Cloud 10.7.x. ':'The versioned Cloud 10.6 service table supplies the earlier pairing rows. ';
  const cloudReceiver=claim('Splunk Cloud stack',commercialDirect&&listed?'conditional':'not_established',cloudEvidence+'The table applies to the forwarder directly connected to the stack. For an intermediate tier, assess that outgoing forwarder separately. In hybrid, confirm each receiving leg and the combined output configuration. The table does not establish exact patch support, tenant rollout, FR-M / FR-H pairing or authorization.',cloud107?'cloud107':'cloud');
- if(s.type==='uf'&&s.topology==='direct'){
+ if(s.topology==='direct'){
   if(commercialDirect)checkDirectPath(cloudReceiver,path,cloudVersion,
-    line=>listedCloudPair(line,cloudVersion)?'conditional':'not_established');
-  if(['cmp','hybrid'].includes(s.destination)&&listedEnterpriseReceiver)
+    line=>listedCloudPair(line,cloudVersion)?'conditional':'not_established',s.type);
+  if((s.destination==='hybrid'||(s.type==='uf'&&s.destination==='cmp'))&&listedEnterpriseReceiver)
    checkDirectPath(enterpriseReceiver,path,s.receiver,
-    line=>!axis.includes(line)?'not_established':positionOnly?'conditional':'available');
+    line=>!axis.includes(line)?'not_established':positionOnly?'conditional':'available',s.type);
+ }
+ if(s.type==='hf'&&['cloud','hybrid'].includes(s.destination)&&s.topology==='intermediate'){
+  cloudReceiver.detail+=' Verify the version and full support deadline of the outgoing tier that connects to Cloud.';
  }
  const authorization=claim('Authorization','not_established',s.destination==='cmp'?'Customer-managed Splunk Enterprise can run on premises or in your own cloud. No authorization determination is made for that deployment.':s.destination==='hybrid'?'Check the Enterprise deployment and the exact Cloud offering, region and entitlement independently. A supported receiver on either leg does not authorize the other.':'Confirm the exact '+s.destination.toUpperCase()+' offering boundary, region, feature and entitlement. Receiver compatibility and FIPS configuration do not establish FedRAMP authorization.',null);
  const routing=claim('Two destination routing','conditional','Multiple output groups can clone data to both destinations or route selected data. This comparison does not inspect outputs.conf or guarantee that the same events arrive in both places. Assess each leg and any intermediate tier separately.','routing');
@@ -147,6 +176,12 @@ function assess(s){
      ||{status:'mapping required',clearance:false,references:[],recorded:null};
  }
  const risks=[];
+ if(s.type==='hf'&&commercialDirect&&path.length){
+  const support=heavyCloudSupport(path);
+  if(support.status!=='conditional')risks.push(support);
+  else receivingClaims.push(support);
+  cloudReceiver.detail+=' Check full support separately for each Heavy Forwarder that connects to Cloud during the upgrade.';
+ }
  if(s.to==='10.4'){
   // A receiving heavy forwarder does not make this an HF sender issue.
   if(s.type==='uf')risks.push(claim('Universal Forwarder 10.4.2 acknowledged forwarding','conditional',
