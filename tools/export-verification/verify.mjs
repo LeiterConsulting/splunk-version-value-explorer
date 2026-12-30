@@ -26,6 +26,8 @@ if (hosted !== Boolean(process.env.GITHUB_RUN_ID)) throw Error('Inconsistent run
 const {proofs,editorial,expected:target} = reviewedInputs(root);
 const stage=require('../../scripts/lib/stage1-review.cjs');
 const successor=require('../../scripts/lib/stage2-review.cjs');
+const qualified=require('../../scripts/lib/qualified-review.cjs');
+if(editorial.decision===qualified.guidance)qualified.requireCurrent(editorial);
 if(editorial.decision===successor.guidance)successor.requireCurrent(editorial);
 if(editorial.decision===stage.guidance)stage.requireCurrent(editorial);
 fs.mkdirSync(output);
@@ -376,6 +378,15 @@ try {
     }
     const currentEs88Editions = route.id === 'editions' &&
       await page.evaluate(() => window.VersionCompassEditions.release === '8.8');
+    const qualifiedEditions=route.id==='editions' && editorial.decision===qualified.guidance;
+    let setup;
+    if(qualifiedEditions){
+      assert(currentEs88Editions,'Qualified Editions requires ES 8.8');
+      const note=page.locator('#note-cloud-connect');
+      assert(await note.isVisible());
+      setup=qualified.editionsCheck(await note.locator('details > p').textContent(),
+        await note.locator('a[href]').evaluateAll(links=>links.map(a=>a.href)));
+    }
     if (currentEs88Editions) {
       const exposure = page.locator('.edition-highlights article').filter({hasText:'Exposure Analytics in Essentials and Premier'});
       const spotlight = await exposure.innerText();
@@ -588,7 +599,7 @@ try {
         assert(normalize(expected.text).includes('the Response agent cannot rerun or process findings added after it has already processed the investigation'), 'The exact ES 8.8 Response limitation is missing from export');
       }
       if(route.id==='editions'){
-        expected.requiredText=['standalone agentic SOC setup link returned 404 on November 17','publisher-indexed text'];
+        expected.requiredText=qualifiedEditions ? [...setup.required] : ['standalone agentic SOC setup link returned 404 on November 17','publisher-indexed text'];
         if (currentEs88Editions) expected.requiredText.push('Exposure Analytics in Essentials and Premier','Entity actions automate configured follow-up');
         for(const phrase of expected.requiredText) assert(normalize(expected.text).includes(phrase),'Missing ES Editions report text: '+phrase);
         for(const text of ['Which TAXII protocol versions are supported?','The duplicate version leaves the current exact protocol list uncertain.','TIM Cloud TAXII2 sources','same page names TAXII 1.0 and 1.1'])assert(normalize(expected.text).includes(text),'Missing scoped TAXII report evidence');
@@ -627,7 +638,7 @@ try {
       if(route.id==='soar-cloud-86-export-fips') expected.paginationPairs=[{heading:'Requirements and integrations',following:'Automation runtime'}];
       if (route.sourceReadback) {
         (expected.requiredText ??= []).push(...route.sourceReadback.phrases);
-        expected.readerSourceUrls = route.sourceReadback.urls;
+        expected.readerSourceUrls = qualifiedEditions ? [...new Set([...route.sourceReadback.urls,...setup.sources])] : route.sourceReadback.urls;
         for (const phrase of route.sourceReadback.phrases) {
           assert(normalize(expected.text).includes(normalize(phrase)), 'Rendered report missing ' + phrase);
         }
@@ -661,6 +672,7 @@ try {
       if (esMaintenanceRoute(route) && new URLSearchParams(route.query).get('platform') === 'cloud') assert.doesNotMatch(reopenedText, esSelfManagedOnly);
       if (route.sourceReadback) {
         const links = await reopened.locator('a[href]').evaluateAll(anchors => anchors.map(anchor => anchor.href));
+        if(qualifiedEditions)qualified.editionsCheck(reopenedText,links);
         for (const url of route.sourceReadback.urls) assert(links.includes(url), 'Downloaded report missing ' + url);
       }
       entry.snapshotComparison=await checkSnapshot(page,reopened,expected,htmlFile,exact);
@@ -680,6 +692,11 @@ try {
       checkAdvisorPdf(pdf,advisorPause);
       const printed = fs.readFileSync(path.join(directory,'content.txt'),'utf8');
       rejectWithdrawn(printed,routeProofs);
+      if(qualifiedEditions){
+        // inspect-pdf.py also requires every readerSourceUrl in actual PDF annotations.
+        const links=execFileSync('pdfinfo',['-url',pdf],{encoding:'utf8'}).trim().split(/\r?\n/).map(line=>line.trim().split(/\s+/).at(-1));
+        qualified.editionsCheck(printed,links);
+      }
       checkEnterprisePdf(route,printed);
       entry.pdf = {...inspected,file:relative(pdf),inspection:relative(path.join(directory,'inspection.json')),pages:inspected.pages.map(p=>({...p,file:relative(p.file)}))};
       if(expected.paginationCoverage)entry.prep11PaginationCoverage={...expected.paginationCoverage,passed:true};

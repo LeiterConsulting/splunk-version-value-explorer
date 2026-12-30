@@ -24,18 +24,38 @@ test('The successor rejects modified decisions, sources, controls and historical
   }
 });
 test('Historical replay grants no future export credit outside the exact evidence window',t=>{
+  const qualified=require('../scripts/lib/qualified-review.cjs');
   const editorial=history.requireIndependentReview(root);
+  assert.equal(editorial.decision,qualified.guidance);
+  assert.throws(()=>stage.requireCurrent(editorial));
   const {checkedAt,expiresAt}=editorial;
   const end=Date.parse(expiresAt),start=Date.parse(checkedAt);
   const clock=t.mock.method(Date,'now',()=>start-1);
-  assert.throws(()=>stage.requireCurrent(editorial));
+  assert.throws(()=>qualified.requireCurrent(editorial));
   const last=new Date(end-1).toISOString(),before=new Date(start-1).toISOString();
   clock.mock.mockImplementation(()=>end-1);
-  assert.doesNotThrow(()=>stage.requireCurrent(editorial,{startedAt:checkedAt,completedAt:last}));
+  assert.doesNotThrow(()=>qualified.requireCurrent(editorial,{startedAt:checkedAt,completedAt:last}));
   for(const [startedAt,completedAt] of [[before,last],[last,checkedAt],[checkedAt,expiresAt]]){
-    assert.throws(()=>stage.requireCurrent(editorial,{startedAt,completedAt}));
+    assert.throws(()=>qualified.requireCurrent(editorial,{startedAt,completedAt}));
   }
   clock.mock.mockImplementation(()=>end);
-  assert.throws(()=>stage.requireCurrent(editorial));
+  assert.throws(()=>qualified.requireCurrent(editorial));
   assert.deepEqual(history.requireIndependentReview(root),editorial);
+});
+
+test('The previous reader still enforces its own evidence window',t=>{
+  const {scope,audit}=stage.load(root);
+  const editorial={decision:stage.guidance,checkedAt:audit.checkedAt,expiresAt:scope.expiresAt};
+  const end=Date.parse(scope.expiresAt),start=Date.parse(audit.checkedAt);
+  const clock=t.mock.method(Date,'now',()=>start-1);
+  assert.throws(()=>stage.requireCurrent(editorial));
+  clock.mock.mockImplementation(()=>end-1);
+  const valid={startedAt:audit.checkedAt,completedAt:new Date(end-1).toISOString()};
+  assert.doesNotThrow(()=>stage.requireCurrent(editorial,valid));
+  for(const invalid of [{startedAt:new Date(start-1).toISOString()},{completedAt:scope.expiresAt},
+    {startedAt:valid.completedAt,completedAt:valid.startedAt}])
+    assert.throws(()=>stage.requireCurrent(editorial,{...valid,...invalid}));
+  clock.mock.mockImplementation(()=>end);
+  assert.throws(()=>stage.requireCurrent(editorial));
+  assert.deepEqual(stage.load(root).audit,audit);
 });

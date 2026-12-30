@@ -232,13 +232,28 @@ test('Automation Builder keeps the documented global settings prerequisite in th
 test('Cloud Connect guidance distinguishes the current install path from feature rollout and authorization',()=>{
  const note=data.notes.find(x=>x.id==='cloud-connect');
  assert.match(data.sources.cloudcxAgentic88.t,/Cloud Connect setup for the agentic SOC/);
- assert.match(note.details,/directly retrieved on November 20/);
- assert.match(note.details,/establish the versioned installation chain/);
- for(const id of ['cloudcx88','socTask88','saiaCloudConnected']) assert(note.src.includes(id),id);
- assert.match(note.text,/current SAIA 2\.4\.0 installer documents that Cloud Connect path/);
- const html=runtime("?view=es-editions&theme=cisco").snapshot();
- assert.match(html,/agentic SOC setup page and the current SAIA 2\.4\.0 installer were directly retrieved on November 20/);
- assert(html.includes(data.sources.socTask88.u));
+ assert.match(note.details,/Platform 10\.4\+, ES 8\.8\+, Cloud Connect 2\.0\+ and Splunk AI Assistant 2\.4\+/);
+ assert.match(note.details,/do not confirm installation, rollout, entitlement or regulated use/);
+ assert.match(note.text,/Assistant for Security in both editions.*Agentic SOC under Premier/);
+ assert.match(note.text,/Verify individual agent and pairing requirements separately/);
+ const regional=data.notes.find(x=>x.id==='availability');
+ assert.match(regional.text,/TIM as an extension.*on-premises use unavailable/);
+ for(const id of ['cloudcx88','socTask88','saiaCloudConnected','saiaCloudConnect240']) assert(note.src.includes(id),id);
+ assert.equal(data.sources.saiaCloudConnect240.reviewed,'2026-11-20');
+ assert.match(data.sources.saiaCloudConnect240.u,/\/2\.4\.0\//);
+ for(const q of ['?view=es-editions&theme=cisco','?view=es-editions']){
+  const r=runtime(q),saved=r.snapshot();
+  for(const text of [note.details,saved]){
+   assert.match(text,/Check the 2\.4\.0 installer separately/);
+   assert.match(text,/2\.3\.6 reference is historical and cannot verify 2\.4\.0/);
+  }
+  for(const text of [note.text,note.details,r.html,saved]){
+   assert.doesNotMatch(text,/directly retrieved on November 20|establish the versioned installation chain|current SAIA 2\.4\.0 installer documents/i);
+  }
+  assert.match(saved,/Verify the separate Splunk AI Assistant installer/);
+  assert.match(saved,/TIM as an extension.*on-premises use unavailable/);
+  for(const id of ['socTask88','saiaCloudConnect240'])assert(saved.includes(data.sources[id].u));
+ }
 });
 
 test('both Triage limit statements and their own citations survive screen and saved reports',()=>{

@@ -411,18 +411,19 @@ window.VersionCompassEditions = {
       "lane": "Threat intelligence",
       "ess": {
         "v": "yes",
-        "n": "Cloud; on-prem via Cloud Connect"
+        "n": "Cloud. Confirm Cloud Connect access for on-premises ES."
       },
       "prem": {
         "v": "yes",
-        "n": "Cloud; on-prem via Cloud Connect"
+        "n": "Cloud. Confirm Cloud Connect access for on-premises ES."
       },
-      "desc": "Threat intelligence enrichment, including Cisco Talos. Detection Studio and TIM reach on-premises environments through Cloud Connect. ES 8.8 adds certificate, API-key and bearer-token authentication for TAXII2 Cloud data sources in both editions; the 8.7 notes retain the deprecated-feed context.",
+      "desc": "Threat intelligence enrichment, including Cisco Talos. Cloud Connect lists TIM as an extension. Confirm access for your deployment and region with Splunk. See the conflicting TIM guidance in the regional availability note. ES 8.8 adds certificate, API-key and bearer-token authentication for TAXII2 Cloud data sources in both editions; the 8.7 notes retain the deprecated-feed context.",
       "src": [
         "editions",
         "cloudcx",
         "rn87",
-        "rn88"
+        "rn88",
+        "cloudcx88"
       ],
       "reviewed": "2026-10-22"
     },
@@ -485,7 +486,7 @@ window.VersionCompassEditions = {
         "v": "yes",
         "n": "Cloud; on-prem via Cloud Connect"
       },
-      "flag": "The current editions overview lists the Security AI Assistant for both editions on Cloud and on-premises with Cloud Connect. The ES 8.8 setup requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. SAIA 2.4.0 separately requires a qualifying paid license, fresh setup, supported AWS commercial region, outbound HTTPS, STC/OAuth certificate setup, named administrator capabilities and license-contact-domain email verification. Exact feature regions, customer entitlement, enablement and authorization still require their own evidence; the retained regional policy does not establish every Essentials CMP intersection. The earlier Cloud-only Essentials summary is superseded by the current overview; SAIA 2.3.6 retains its historical version scope.",
+      "flag": "The current editions overview lists the Security AI Assistant for both editions on Cloud and on-premises with Cloud Connect. The ES 8.8 setup requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. Check the separate platform app installer for your exact version. Verify license, setup history, supported AWS commercial region, outbound HTTPS, certificates, administrator permissions and email requirements before planning. The 2.4.0 installation path needs separate verification. Exact feature regions, customer entitlement, enablement and authorization still require their own evidence; the retained regional policy does not establish every Essentials CMP intersection. The earlier Cloud-only Essentials summary is superseded by the current overview; SAIA 2.3.6 retains its historical version scope.",
       "desc": "The assistant embedded in ES, distinct from the separately versioned Splunk AI Assistant platform app.",
       "src": [
         "editions",
@@ -569,7 +570,7 @@ window.VersionCompassEditions = {
         "v": "yes",
         "n": "Cloud and Cloud Connected CMP"
       },
-      "desc": "Use agentic chat in the detection editor for event-based detections. Detection Builder is turned off for finding-based detections in ES 8.8. Cloud requires Platform 10.1.x+ and ES 8.6+. The documented Cloud Connected CMP path requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. The current SAIA 2.4.0 installer supplies that Cloud Connect path with additional license, network, certificate, administrator, email and supported-commercial-region conditions. Edition inclusion and installation prerequisites remain separate from regional rollout, entitlement, feature enablement and customer authorization.",
+      "desc": "Use agentic chat in the detection editor for event-based detections. Detection Builder is turned off for finding-based detections in ES 8.8. Cloud requires Platform 10.1.x+ and ES 8.6+. The documented Cloud Connected CMP path requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. Verify the 2.4.0 installer separately, including license, network, certificate, administrator, email and supported commercial region requirements. Edition inclusion and installation prerequisites remain separate from regional rollout, entitlement, feature enablement and customer authorization.",
       "src": [
         "agentic88",
         "agentic",
@@ -813,7 +814,7 @@ window.VersionCompassEditions = {
         "v": "yes",
         "n": "Triage: Cloud and Cloud Connected CMP; Autonomous Response: CA, Cloud only"
       },
-      "desc": "Assists investigation and response. The current 8.8 table separates the Triage agent from the Autonomous Response agent. Triage is Premier on Cloud and Cloud Connected CMP; Autonomous Response is explicitly Controlled Availability and its availability column says Cloud only. Both retain paired-SOAR and deployment-specific floors. Cloud compatibility lists Platform 10.2+ and ES 8.6+, while the detailed Triage and Autonomous Response task guides separately require ES 8.7+. CMP requires Platform 10.4+, ES 8.8+ and Cloud Connect 2.0+; the current SAIA 2.4.0 installer documents the associated Cloud Connected app path and its additional setup conditions. The current 8.8 parent workflow guide describes up to 200 analyses per tenant per day (a triage-enabled finding without aggregation, or an investigation with aggregation), with up to 20 triage revisions per investigation per day. Its linked 8.8 Triage task still says only existing findings, the first 10 findings from one detection, approximately 200 findings per tenant per day and no rerun. These same-version statements conflict; supported aggregation/revision behavior remains unresolved. The separate Autonomous Response task requires frontier models, connector and investigation permissions, and a finding with AI triage results. In ES 8.8, the Autonomous Response agent cannot rerun or process findings added after it has already processed the investigation.",
+      "desc": "Assists investigation and response. The current 8.8 table separates the Triage agent from the Autonomous Response agent. Triage is Premier on Cloud and Cloud Connected CMP; Autonomous Response is explicitly Controlled Availability and its availability column says Cloud only. Both retain paired-SOAR and deployment-specific floors. Cloud compatibility lists Platform 10.2+ and ES 8.6+, while the detailed Triage and Autonomous Response task guides separately require ES 8.7+. CMP requires Platform 10.4+, ES 8.8+ and Cloud Connect 2.0+. Verify the separate platform app installer and its setup conditions for the target version. The 2.3.6 page is historical only. The current 8.8 parent workflow guide describes up to 200 analyses per tenant per day (a triage-enabled finding without aggregation, or an investigation with aggregation), with up to 20 triage revisions per investigation per day. Its linked 8.8 Triage task still says only existing findings, the first 10 findings from one detection, approximately 200 findings per tenant per day and no rerun. These same-version statements conflict; supported aggregation/revision behavior remains unresolved. The separate Autonomous Response task requires frontier models, connector and investigation permissions, and a finding with AI triage results. In ES 8.8, the Autonomous Response agent cannot rerun or process findings added after it has already processed the investigation.",
       "flag": "Product 8.8 General Availability does not make Autonomous Response generally available: the current agent table and task page label that component Controlled Availability. The same table says Autonomous Response is Cloud only but includes a Cloud Connected CMP prerequisite bullet, so CMP response availability remains conflicting. The aggregate table and task guide also retain different Cloud ES minimums. Inherited SOAR connector permissions and the es_soar_integration_user_role for granular asset access do not establish compatible SOAR pairing, entitlement, region or customer authorization. The parent and detailed Triage guides disagree on aggregation, daily quota units and rerun coverage; do not infer usable revision behavior from either statement alone.",
       "src": [
         "agentic88",
@@ -943,7 +944,7 @@ window.VersionCompassEditions = {
     {
       "id": "cloud-connect",
       "title": "Cloud Connect and on-premises scope",
-      "text": "Detection Studio and TIM use Cloud Connect for on-premises access. The editions overview lists the ES AI Assistant through Cloud Connect under Premier. For the current ES 8.8 agentic SOC path on Cloud Connected CMP, the setup guide requires Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+. The current SAIA 2.4.0 installer documents that Cloud Connect path with additional paid-license, fresh-setup, network, certificate, administrator, verified-email and supported-commercial-region conditions. Earlier ES 8.9+ bundled-Cloud-Connect wording remains historical packaging evidence and does not establish an ES 8.9 release, rollout or entitlement. Cloud Connect supports private cloud and on-premises deployments; it does not turn Cloud-only agents into on-premises features.",
+      "text": "The overview lists Splunk AI Assistant for Security in both editions, subject to deployment and regional checks. The ES 8.8 matrix lists Cloud Connected Agentic SOC under Premier. Verify individual agent and pairing requirements separately. Detection Studio is a Cloud extension. The Cloud Connect guide lists TIM. See the regional availability note for a conflicting compatibility statement. Confirm Cloud Connect eligibility and TIM access for the exact deployment. Verify the separate Splunk AI Assistant installer against its own versioned guide.",
       "src": [
         "editions",
         "cloudcx88",
@@ -952,14 +953,16 @@ window.VersionCompassEditions = {
         "agentic",
         "agentic88",
         "socTask88",
-        "saiaCloudConnected"
+        "saiaCloudConnected",
+        "matrix88",
+        "saiaCloudConnect240"
       ],
-      "details": "The general Cloud Connect guide requires access to *api.scs.splunk.com:443 and *auth.scs.splunk.com:443, or proxy configuration. Proxy settings affect the whole platform. Full access requires cloud_connection_product_get, license_read and license_edit; the first two allow read-only connection status. The standalone agentic SOC setup link returned 404 on November 17. Its prerequisites were then readable only in publisher-indexed text. The agentic SOC setup page and the current SAIA 2.4.0 installer were directly retrieved on November 20. Together they establish the versioned installation chain, not universal feature rollout, edition entitlement, exact SOAR pairing, regulated authorization or customer enablement."
+      "details": "The general Cloud Connect guide requires access to *api.scs.splunk.com:443 and *auth.scs.splunk.com:443, or proxy configuration. Proxy settings affect the whole platform. Full access requires cloud_connection_product_get, license_read and license_edit; the first two allow read-only connection status. The 8.8 setup guide lists Platform 10.4+, ES 8.8+, Cloud Connect 2.0+ and Splunk AI Assistant 2.4+ for this Cloud Connected path. These prerequisites do not confirm installation, rollout, entitlement or regulated use. Check the 2.4.0 installer separately. The 2.3.6 reference is historical and cannot verify 2.4.0."
     },
     {
       "id": "availability",
       "title": "Edition inclusion is only one requirement",
-      "text": "Regional availability and ES–SOAR pairing must be checked separately. A Cloud listing does not establish availability on every stack, cloud provider or regulated deployment.",
+      "text": "Regional availability and ES–SOAR pairing must be checked separately. A Cloud listing does not establish availability on every stack, cloud provider or regulated deployment. Regional availability for TIM needs confirmation. The ES 8.8 Cloud Connect guide lists TIM as an extension, but the TIM (Cloud) table marks on-premises use unavailable. Ask Splunk which access model applies to your deployment.",
       "src": [
         "regions88",
         "regions",
@@ -970,7 +973,8 @@ window.VersionCompassEditions = {
         "soarExportCloud88",
         "soarExportCatalog88",
         "soarExportEnterprise87",
-        "soarExportCloud87"
+        "soarExportCloud87",
+        "cloudcx88"
       ],
       "details": "The current 8.8 guide preserves distinct SOAR pairing matrices and certificate rules, while the 8.7 guide remains historical evidence. Pairing is unsupported on Enterprise 9.4.0–9.4.2. Review the target-version source for exact SOAR versions, hybrid certificate requirements and government-cloud exclusions. The separate App for SOAR 8.8.0 functionality-tested row lists optional ES 8.8.0 or 8.7.0, Enterprise 10.4.2 or 10.2.2, Cloud Platform 10.5.2605 or 10.4.2604, SOAR Cloud 8.8.0 or 8.7.0, and SOAR on-premises 8.8.0 plus an unresolved entry printed as 8..0. The older App 8.7.0 row lists ES 8.7.0 or 8.6.1. The distinct SOAR Export 8.8.0 functionality-tested rows require Python 3.13 and CIM 8.5.0-1681, list optional ES 8.8.0 or 8.7.0, Enterprise 10.4.2 or 10.2.2, Cloud Platform 10.5.2605 or 10.4.2604, and SOAR Cloud or on-premises 8.8.0 or 8.7.0. The current 8.8.x documentation also lists SOAR Export 8.8.1 in the same tested row. Its release notes date 8.8.1 to November 19, 2026 and identify PAPP-38632, resolved November 16, for Send to SOAR and Run Playbook in SOAR failing to reach SOAR on large ES deployments. This Export patch does not establish an App for SOAR 8.8.1 release or a broader native pairing. The November 4 Export 8.8.0 release remains a maintenance release with no new features; the broader Splunkbase upgrade listing remains catalog scope rather than a substitute for the tested matrices. The SOAR Export 8.7.1 row lists ES 8.7.0 or 8.6.0, Python 3.13 and CIM 8.7.0-2335 or 8.5.0-1681. These tested app rows do not establish configured native pairing, feature entitlement or regulated authorization."
     },

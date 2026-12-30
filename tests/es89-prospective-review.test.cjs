@@ -32,6 +32,9 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 function historicalEditions(t, check) {
   const bytes = execFileSync('git',['show',engineeringBase+':'+editions]);
   assert.equal(sha(bytes),'332f372bfa397a4e5ccaa385c87dc96b34be7dc1eb107f3f666c08df311bd5c9');
+  withEditions(t,bytes,check);
+}
+function withEditions(t,bytes,check) {
   const read = fs.readFileSync;
   const mock = t.mock.method(fs,'readFileSync',(path,options)=>{
     if(path !== resolve(editions))return read(path,options);
@@ -122,11 +125,17 @@ test('an independent, scoped, bound fixture remains deferred and cannot earn nat
   assert(result.gaps.some(gap=>gap.capabilityId===capId));
 });
 
-test('a v344 ES 8.9 fixture cannot approve the dataset with corrected ES 8.7 history',()=>{
-  const {run,audit}=fixture();
-  assert.equal(sha(fs.readFileSync(editions)),'2a8cf28348d90382f4ca24ad42aefd4337994507da702602d9ed9159264e30c7');
-  assert.throws(()=>coverage.validateProspectiveEditorialReview(run,prospective,[audit]),
-    /Editorial approval must bind the exact engineering dataset/);
+test('a v344 ES 8.9 fixture cannot approve v345 or the qualified deployment correction',t=>{
+  const previous=execFileSync('git',['--no-replace-objects','show','7ac31ccd7c251fd79ad274326710b5867e8fed87:'+editions]);
+  assert.equal(sha(previous),'2a8cf28348d90382f4ca24ad42aefd4337994507da702602d9ed9159264e30c7');
+  const reject=()=>{
+    const {run,audit}=fixture();
+    assert.throws(()=>coverage.validateProspectiveEditorialReview(run,prospective,[audit]),
+      /Editorial approval must bind the exact engineering dataset/);
+  };
+  withEditions(t,previous,reject);
+  assert.equal(sha(fs.readFileSync(editions)),'259e2bb5ce8a6cdc2d84227e9a0d6899d8db69613f3e8416dbcf08b7f6fbf8af');
+  reject();
 });
 
 test('unreviewed, unaffiliated, stale, redirected and expanded review inputs fail closed',t=>{
