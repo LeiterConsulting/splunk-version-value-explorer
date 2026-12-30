@@ -122,6 +122,21 @@ test('ITSI managed references respect the release line and leave matrix-only gap
 // acquire a citation or clearance by inheriting the old row's evidence.
 function checkCitation(selection, section, index, item, citation) {
   const migration = selection.product === 'platform' && selection.platform === 'migration';
+  // The runtime comparison lost its 4.x baseline. A separate 5.0
+  // requirement still carries the Python 3.13 blocker. No inherited proof.
+  if (selection.product === 'itsi' && section === 'technicalChanges' &&
+      item.component === 'ITSI Python runtime') {
+    assert.match(selection.from, /^4\.(15|17|18|19|20|21)$/);
+    assert.match(selection.to, /^5\.0(?:\.[123])?$/);
+    assert.deepEqual(item, {
+      milestone: '5.0', component: 'ITSI Python runtime', held: true,
+      technicalEvidence: { status: 'unmapped', id: null, originalDate: null, sources: [], clearance: false },
+      domain: 'Evidence review', changeType: 'Withheld', actionLevel: 'Review',
+      action: 'Keep this step on hold. Confirm the original release record and its sources before proceeding.'
+    });
+    assert.deepEqual(citation, { index, held: true, clearance: false });
+    return 'withheld';
+  }
   if (migration && section === 'technicalChanges' && index === 2) {
     assert.deepEqual(item, {
       milestone: 'Enterprise → Cloud', component: 'Forwarding trust', held: true,
@@ -208,7 +223,7 @@ test('catalog and batches use current data, exact identifiers, citations, and is
     }
   }
   assert.deepEqual({ comparisons, migrations, withheld, cited },
-    { comparisons: 482, migrations: 110, withheld: 220, cited: 22241 });
+    { comparisons: 482, migrations: 110, withheld: 220 + 48, cited: 22241 - 48 });
   const before = plain(rt.window.VersionCompassPage.getSelection()), beforeUrl = rt.window.location.href;
   const batch = rt.run('compare_routes', { routes: routes.slice(0, 5) });
   assert.equal(batch.reports.length, 5);

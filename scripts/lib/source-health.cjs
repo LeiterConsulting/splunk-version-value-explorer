@@ -49,6 +49,44 @@ function validateDetail(model,family,detail,sources) {
     }
   }
 }
+// Existing registry pointers name the component and region lists. Their
+// decisions also depend on the reader rows below. Bind those values to the
+// same assignment without turning supplemental citations into monitored URLs.
+function heavyForwarderPayload(model,components,sources) {
+  const lifecycle=pointer(model,'/claimSources/lifecycle.hf-cloud');
+  const source=pointer(model,'/sources/cloud107');
+  assert.equal(lifecycle.src,'cloud107');
+  assert.equal(source.url,sources.find(s=>s.id==='cloud107')?.url);
+  assert(source.section?.trim(),'Missing Heavy Forwarder support section');
+  const senders=pointer(model,'/releases'),listed=pointer(model,'/cloud107ForwarderLines');
+  unique(senders,'sender line');unique(listed,'Cloud 10.7 sender line');
+  assert.deepEqual(Object.keys(lifecycle.fullSupportUntil).sort(),[...senders].sort());
+  for(const date of Object.values(lifecycle.fullSupportUntil))assert(stamp(date+'T00:00:00Z'),'Invalid support cutoff');
+  return hash({components,senders,listed,lifecycle,source});
+}
+function regionPayload(model,regions) {
+  // Resolve by stable ID so unrelated products and their ordering cannot
+  // renew a decision or cause a regional approval to be silently reused.
+  const ids=['victoria-aws','victoria-aws-israel','victoria-gcp','victoria-azure',
+    'classic-gcp','classic-aws','federation-azure'];
+  const records=ids.map(id=>{
+    const matches=model.records.filter(r=>r.id===id);
+    assert.equal(matches.length,1,'Expected one regional record '+id);
+    return matches[0];
+  });
+  const azure=records.find(r=>r.id==='federation-azure');
+  assert.equal(azure.src,'service');
+  assert.deepEqual(azure.sources,['federationNotes108','federationService108']);
+  assert.deepEqual(azure.claims.map(c=>c.source),[azure.src,...azure.sources]);
+  const idsUsed=new Set(records.flatMap(r=>r.sources).concat(azure.src));
+  const citations=Array.from(idsUsed,id=>{
+    const source=model.sources[id];
+    assert(source?.url && source.scope?.trim(),'Missing regional evidence '+id);
+    return [id,source];
+  });
+  return hash({regions,records,citations,providers:model.providers,
+    commercial:model.regimes.commercial,experiences:model.experiences});
+}
 function graph() {
   const registry=json('content/automation-coverage.json'), policy=json('content/source-health/policy.json');
   const {capabilities:caps,publicSourceHosts:hosts}=registry;
@@ -110,6 +148,14 @@ function graph() {
         // The release list alone cannot bind the wording of this individual issue.
         const {payload,issue}=project(key,sources);
         let claimPayload=payload;
+        if(scope==='release-guide.heavy-forwarder'){
+          assert.deepEqual([f.id,f.dataset,f.pointer],[scope,'forwarders','/hfComponents']);
+          claimPayload=heavyForwarderPayload(model,payload,sources);
+        }
+        if(scope==='cloud-environment.regions'){
+          assert.deepEqual([f.id,f.dataset,f.pointer],[scope,'environment','/regions']);
+          claimPayload=regionPayload(model,payload);
+        }
         if(scope==='release-guide.soar' && part==='Cloud availability'){
           const model=data.get(f.dataset), records=model.records.filter(r=>r.id==='cloud88-stage');
           assert.equal(records.length,1);

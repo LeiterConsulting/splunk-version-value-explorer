@@ -376,6 +376,12 @@ test('older ES regional rows preserve their dates and recorded restrictions with
    assert(!out.productNote.includes('current 8.7'));
    for(const row of out.records){
      const raw=e.data.records.find(v=>v.id===row.id);
+     if(row.id==='federation-azure'){
+       assert.equal(row.availability,'conflicting');
+       assert.equal(row.recommendation,'withhold');
+       assert(!raw.sources.includes('es'));
+       continue;
+     }
      if(!raw.sources.includes('es')){assert.equal(row.recommendation,undefined);continue}
      affected.add(row.id);assert.equal(row.checked,raw.checked);
      assert.equal(row.availability,'not_established');assert.equal(row.recommendation,'withhold');

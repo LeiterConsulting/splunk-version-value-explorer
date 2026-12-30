@@ -898,8 +898,10 @@ window.VersionCompassEditions = {
         "UEBA data-source and Entity Analysis performance improvements"
       ],
       "src": [
-        "matrix"
-      ]
+        "matrix",
+        "rn87"
+      ],
+      "qualification": "The Cloud matrix groups Automation Builder enhancements under Premier. The ES 8.7.0 release notes list improved playbook session and finding context for both Essentials and Premier. That specific improvement does not establish access to Connector Builder."
     },
     "8.8": {
       "e": [

@@ -1,6 +1,8 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const {execFileSync, spawnSync} = require('node:child_process');
+const {createHash} = require('node:crypto');
+const {resolve} = require('node:path');
 const test = require('node:test');
 const coverage = require('../scripts/lib/automation-coverage.cjs');
 const {ownerReaderRegistry, registeredReaderScope} = require('../scripts/lib/owner-reader-scope.cjs');
@@ -20,7 +22,24 @@ const assessedAt = '2026-12-21T02:43:00.100Z';
 const proof = {question:'Which deployment supports ES 8.9 Essentials phishing analysis?', routeId,
   region:'#edition-timeline', answer:'Essentials deployments can analyze up to 300 samples per day',
   sourceId:'rn89', sourceSection:sources[0].section, claimIds:[claimId], checkedAt:'2026-12-21T02:43:01Z'};
-const git = (...args) => execFileSync('git',args,{encoding:'utf8'}).trim();
+const engineeringBase = '4d917e2b04ab3f97b10ec5949047baa6d32286bc';
+const editions = 'content/datasets/editions.json';
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+
+// The synthetic success case belongs to the exact v344 dataset. Replay only
+// that file from Git, including its original serialization. The production
+// recorder and the current-dataset rejection below see the real worktree.
+function historicalEditions(t, check) {
+  const bytes = execFileSync('git',['show',engineeringBase+':'+editions]);
+  assert.equal(sha(bytes),'332f372bfa397a4e5ccaa385c87dc96b34be7dc1eb107f3f666c08df311bd5c9');
+  const read = fs.readFileSync;
+  const mock = t.mock.method(fs,'readFileSync',(path,options)=>{
+    if(path !== resolve(editions))return read(path,options);
+    assert(options === undefined || options === 'utf8');
+    return options ? bytes.toString('utf8') : Buffer.from(bytes);
+  });
+  try { check(); } finally { mock.mock.restore(); }
+}
 
 // Structural test fixture only. Never use as a review or write it as a repository receipt.
 function fixture() {
@@ -40,7 +59,7 @@ function fixture() {
     qualification:'Only the synthetic ES 8.9 history case.',evidence:'Synthetic fixture'}];
   row.readerReview = structuredClone(proof);
   row.additionalReaderReviews = [{...structuredClone(proof),sourceId:'matrix89',sourceSection:sources[1].section}];
-  const audit = {execution:structuredClone(execution),editorialAssessment:{disposition:'approved', assessedAt, engineeringBase:git('rev-parse','HEAD')},
+  const audit = {execution:structuredClone(execution),editorialAssessment:{disposition:'approved', assessedAt, engineeringBase},
     sourceChecks:{[capId]:sources.map(source=>({id:source.id,url:source.url,section:source.section,outcome:'retrieved',
       attempts:[{httpStatus:200,finalUrl:source.url,redirects:0,completedAt:checkedAt,bytes:42,sha256:'a'.repeat(64)}]}))}};
   return {run,row,audit,checks:audit.sourceChecks[capId]};
@@ -93,17 +112,24 @@ test('direct transport accepts the exact pair and never follows their broader re
   for(const source of sources) assert.equal(blocked.sources.find(row=>row.url===source.url).reason,'Exact review source redirected');
 });
 
-test('an independent, scoped, bound fixture remains deferred and cannot earn native or delivery credit',()=>{
+test('an independent, scoped, bound fixture remains deferred and cannot earn native or delivery credit',t=>{
   const {run,audit}=fixture();
   assert.equal(coverage.editorialReplay(run,audit),true);
   const result=structuralCheck(run);
-  coverage.validateProspectiveEditorialReview(run,prospective,[audit]);
+  historicalEditions(t,()=>coverage.validateProspectiveEditorialReview(run,prospective,[audit]));
   assert.equal(result.coverageComplete,false);
   assert.equal(result.deliveryComplete,false);
   assert(result.gaps.some(gap=>gap.capabilityId===capId));
 });
 
-test('unreviewed, unaffiliated, stale, redirected and expanded review inputs fail closed',()=>{
+test('a v344 ES 8.9 fixture cannot approve the dataset with corrected ES 8.7 history',()=>{
+  const {run,audit}=fixture();
+  assert.equal(sha(fs.readFileSync(editions)),'2a8cf28348d90382f4ca24ad42aefd4337994507da702602d9ed9159264e30c7');
+  assert.throws(()=>coverage.validateProspectiveEditorialReview(run,prospective,[audit]),
+    /Editorial approval must bind the exact engineering dataset/);
+});
+
+test('unreviewed, unaffiliated, stale, redirected and expanded review inputs fail closed',t=>{
   const cases=[
     ({audit})=>delete audit.editorialAssessment,
     ({audit})=>audit.editorialAssessment.disposition='pending',
@@ -122,11 +148,13 @@ test('unreviewed, unaffiliated, stale, redirected and expanded review inputs fai
     ({row})=>row.readerReview.claimIds=[capId],
     ({row})=>delete row.additionalReaderReviews,
   ];
-  for (const change of cases) {
-    const specimen=fixture();
-    change(specimen);
-    assert.throws(()=>coverage.validateProspectiveEditorialReview(specimen.run,prospective,[specimen.audit]));
-  }
+  historicalEditions(t,()=>{
+    for (const change of cases) {
+      const specimen=fixture();
+      change(specimen);
+      assert.throws(()=>coverage.validateProspectiveEditorialReview(specimen.run,prospective,[specimen.audit]));
+    }
+  });
   const {run,row}=fixture();
   row.assessments[0].sourceIds=['rn88','matrix89'];
   assert.throws(()=>structuralCheck(run),/exact mapped claim sources/);

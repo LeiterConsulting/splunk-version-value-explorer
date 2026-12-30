@@ -378,6 +378,20 @@
       "url": "https://help.splunk.com/en/splunk-cloud-platform/search/splunk-ai-assistant/2.4.0/release-notes/whats-new-in-splunk-ai-assistant",
       "scope": "Version 2.4.0: core SPL generation and explanation in supported FedRAMP High environments; Agent Mode explicitly excluded",
       "checked": "2026-11-25"
+    },
+    "federationNotes108": {
+      "title": "Cloud Platform 10.8 release notes",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.8/splunk-cloud-platform-release-notes/whats-new#r80c971b9-ca3c-11f1-abda-1905bbdc93b1--en",
+      "published": null,
+      "scope": "Validation of cross-cloud support for Federated Search for Splunk",
+      "checked": "2026-12-29"
+    },
+    "federationService108": {
+      "title": "Cloud Platform 10.8 Service Details",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.8/information-about-the-service/splunk-cloud-platform-service-details#id_599802a1_7358_493f_851f_15dfde0fbe0e--en__Available_regions_and_region_differences",
+      "published": null,
+      "scope": "Available regions and region differences, Federated Search for Splunk and topology",
+      "checked": "2026-12-29"
     }
   },
   "records": [
@@ -1352,14 +1366,30 @@
       "regimes": [
         "commercial"
       ],
-      "availability": "conditional",
+      "availability": "conflicting",
       "authorization": "not_established",
-      "detail": "Standard mode only.",
+      "detail": "The 10.8 release notes and regional table disagree about transparent mode on Azure. Verify both endpoints, versions and search direction with Splunk before choosing a mode.",
       "sources": [
-        "service"
+        "federationNotes108",
+        "federationService108"
       ],
       "checked": "2026-10-06",
-      "scope": "Current service guidance; not a historical availability guarantee"
+      "scope": "Azure commercial regions. The October 6 check applies to the historical 10.6 entry only. Confirm mode for the versions at both endpoints.",
+      "claims": [
+        {
+          "source": "service",
+          "text": "The October 6, 2026 record was for Cloud 10.6. It listed standard mode only."
+        },
+        {
+          "source": "federationNotes108",
+          "text": "The 10.8 release notes include both standard and transparent mode for Cloud-to-Cloud searches across AWS, Azure and Google Cloud."
+        },
+        {
+          "source": "federationService108",
+          "text": "The 10.8 regional table lists only standard mode for Azure. The topology section separately lists transparent searches from on-premises Enterprise into Azure. Contact Sales to enable transparent searches from Cloud to on-premises Enterprise."
+        }
+      ],
+      "src": "service"
     },
     {
       "id": "maintenance-gov",

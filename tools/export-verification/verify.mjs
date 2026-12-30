@@ -25,6 +25,8 @@ const hosted = process.env.GITHUB_ACTIONS === 'true';
 if (hosted !== Boolean(process.env.GITHUB_RUN_ID)) throw Error('Inconsistent run identity');
 const {proofs,editorial,expected:target} = reviewedInputs(root);
 const stage=require('../../scripts/lib/stage1-review.cjs');
+const successor=require('../../scripts/lib/stage2-review.cjs');
+if(editorial.decision===successor.guidance)successor.requireCurrent(editorial);
 if(editorial.decision===stage.guidance)stage.requireCurrent(editorial);
 fs.mkdirSync(output);
 const receipt = { schemaVersion: hosted ? 1 : 'local-rc2-v1', outcome: 'failed', target, editorial, publicationAllowed:false,

@@ -595,7 +595,7 @@
       sourceTitle.textContent = "Verify the product and its platform pairing.";
       let actions = externalLink(target.source, state.to + " release notes", "primary-link");
       if (state.product !== "es" || state.platform !== "cloud") actions += externalLink(track.compatibilitySource, "Platform compatibility", "secondary-link");
-      if (track.relatedAppsSource) actions += externalLink(track.relatedAppsSource, "Related apps", "secondary-link");
+      if (track.relatedAppsSource && (state.product !== "itsi" || /^5\.0(?:\.|$)/.test(state.to))) actions += externalLink(track.relatedAppsSource, "Related apps", "secondary-link");
       if (state.platform === "cloud") actions += externalLink(track.cloudServiceSource, "Cloud service versions", "secondary-link");
       sourceActions.innerHTML = actions;
       return;

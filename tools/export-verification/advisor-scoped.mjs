@@ -15,7 +15,10 @@ const json=name=>JSON.parse(read(name));
 // health bindings. A browser must match the exact build being verified.
 const reviewedReaders=new Map([
   ['vc-b6fbbac9b26d521f','4f4360b0f56c84b60309fcfe70828f3ab00c944cddfb0061a27fd7903c61e52c'],
-  ['vc-3fc8a3acc594d716','b45dc3deaf142b576295b6f52f0a27b657ad1a82985dd0d664f126d3a6a2ed84']
+  ['vc-3fc8a3acc594d716','b45dc3deaf142b576295b6f52f0a27b657ad1a82985dd0d664f126d3a6a2ed84'],
+  // Stage 2 can reproduce the same held decisions only. All goal, evidence,
+  // clock, output and no-handoff checks below are shared with prior readers.
+  ['vc-6f84011e7abaa141','067c5f39b5b54b47e531b329b9a1275efb71744d52d93339a8ad104c546f037a']
 ]);
 function checkedReader(){
   const match=/^window\.VersionCompassRevision = (\{.*\});\s*$/.exec(read('dist/content-revision.js'));

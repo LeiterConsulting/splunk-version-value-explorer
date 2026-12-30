@@ -2194,13 +2194,13 @@ window.SPLUNK_DATA = {
             "Machine Data Lake multi-search-head workflows",
             "Data management",
             "Operate promotions across search heads",
-            "Edit supported streaming promotions from multiple search heads while preserving the documented Machine Data Lake scope."
+            "Keep the selected scope and permissions across supported search heads. For a running streaming promotion to a Splunk index, you can edit supported processing settings without replacing the job."
           ],
           [
             "Continuous Machine Data Lake promotions",
             "Data management",
             "Keep eligible data moving",
-            "Run supported streaming promotions continuously rather than only through discrete promotion runs."
+            "Continuously promote selected Machine Data Lake data into an Analytics Table for recurring analysis, scheduled alerts or longer retention."
           ],
           [
             "Catalog-managed datasets and connections",
@@ -2372,7 +2372,7 @@ window.SPLUNK_DATA = {
             "Federated search workload admission",
             "Search & AI",
             "Protect remote search capacity",
-            "For supported standard and transparent federations, an administrator can apply rules on the remote search head based on whether the originating search was scheduled or ad hoc."
+            "For supported standard and transparent federations, an administrator can apply rules on the remote search head based on whether the originating search was scheduled or ad hoc. For Azure, confirm the endpoints and mode first. The 10.8 release notes include transparent Cloud-to-Cloud searches across providers. The 10.8 Service Details regional table lists only standard mode for Azure."
           ],
           [
             "Delegated DDAA restore permissions",
@@ -2681,7 +2681,7 @@ window.SPLUNK_DATA = {
       ],
       [
         "Run the Cloud Migration Assessment App",
-        "Install the current Splunk-supported SCMA on the Monitoring Console, review its directional KPI checks, and use its export only when you intentionally choose to share assessment results with Splunk.",
+        "Splunk recommends the Monitoring Console for the current Splunk-supported SCMA. If you have no Monitoring Console, install it on the search head with the widest access to indexes and peers. Check that the account can reach every source in Pre-Flight and run the required commands. Review the directional KPI results and share an export with Splunk only if you choose to.",
         "First",
         "Assess",
         "https://splunkbase.splunk.com/app/4974"

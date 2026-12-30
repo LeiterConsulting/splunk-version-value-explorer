@@ -37,7 +37,7 @@ test('report, dialog and read-only answer all disclose the same limits for the e
      assert(dialog.includes('Historical scope:</strong> '+esc(r.verificationScope)));
    }
  }
- assert.deepEqual(seen,{assigned:108,historical:11,limited:1,unassigned:11,outside:198});
+ assert.deepEqual(seen,{assigned:108,historical:11,limited:1,unassigned:11,outside:198+2});
 });
 test('a distinct selection keeps its separate history and does not inherit the old matrix scope',()=>{
  const r=sources.find(r=>r.verificationScope&&window.VersionCompassHealth.describe(r.url).outside);
