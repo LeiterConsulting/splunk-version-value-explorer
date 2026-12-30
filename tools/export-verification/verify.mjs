@@ -27,6 +27,8 @@ const {proofs,editorial,expected:target} = reviewedInputs(root);
 const stage=require('../../scripts/lib/stage1-review.cjs');
 const successor=require('../../scripts/lib/stage2-review.cjs');
 const qualified=require('../../scripts/lib/qualified-review.cjs');
+const soarReview=require('../../scripts/lib/soar-review.cjs');
+if(editorial.decision===soarReview.guidance)soarReview.requireCurrent(editorial);
 if(editorial.decision===qualified.guidance)qualified.requireCurrent(editorial);
 if(editorial.decision===successor.guidance)successor.requireCurrent(editorial);
 if(editorial.decision===stage.guidance)stage.requireCurrent(editorial);
@@ -378,7 +380,7 @@ try {
     }
     const currentEs88Editions = route.id === 'editions' &&
       await page.evaluate(() => window.VersionCompassEditions.release === '8.8');
-    const qualifiedEditions=route.id==='editions' && editorial.decision===qualified.guidance;
+    const qualifiedEditions=route.id==='editions' && [qualified.guidance,soarReview.guidance].includes(editorial.decision);
     let setup;
     if(qualifiedEditions){
       assert(currentEs88Editions,'Qualified Editions requires ES 8.8');

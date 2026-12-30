@@ -1,9 +1,9 @@
 {
   "manifest": {
     "schemaVersion": 1,
-    "revision": "content-1724772981e531e118d6e5ff",
-    "digest": "4563dc9e1982e16bfa2270dd4c673f2f56a23d775ec38d2b82d707c786e1ddb0",
-    "engineRevision": "engine-a7661f9c3ce79f345bd9",
+    "revision": "content-302754fa2d911d66d4e2571e",
+    "digest": "7d9874c1988445b3c57b15aa3ed02998e0f24fd942adaebb1f5f8da108e20c2f",
+    "engineRevision": "engine-9d330c7971f44c388f9c",
     "datasetHashes": {
       "platform": "d71320a1963dcf8e1567ffaae167c3cb93ec3b0a8a1b0a4db0c86aceb53d35dc",
       "products": "19402622f3d46a6f21ee568d73a5e7245d14afceae94c074fc729aa2a0736b61",
@@ -11,9 +11,9 @@
       "environment": "1a946efeaf5b527527ed85b2d049422ac5950ad39341ded1c861c8b219c993f8",
       "editions": "5dbcaeb82fc78bacc29eb2c2c32a3ab8127a61014a412a9f8c0cb7ecfdc2b510",
       "forwarders": "7e0156d4f2bdd11fa9d8eda57774c88e2c8fae0cc8efb4048318594ca0e62bad",
-      "soar": "0c20bf3f919cddd6c51bef5ac32d539cb8cee1810fde01f681e0c93094af9532"
+      "soar": "5d3990532ca22cd92538678ec4ed04969086b0fa03fe32a7d0f76995450d316b"
     },
-    "recordCount": 1084,
+    "recordCount": 1085,
     "provenance": "Canonical content/datasets JSON in the public VersionCompass repository",
     "verificationPolicy": "Migration and delivery do not create verification dates",
     "phase": "content-model-and-database-delivery"
@@ -13080,6 +13080,29 @@
           "checked": "2026-11-21",
           "reviewed": "2026-11-21",
           "outcome": "confirmed"
+        },
+        "awsCommercialAdditions": {
+          "title": "SOAR Cloud commercial AWS locations",
+          "url": "https://help.splunk.com/en/splunk-soar/soar-cloud/soar-cloud-service-description/the-splunk-soar-service/splunk-soar-cloud-introduction",
+          "section": "Available regions · AWS · Sweden-Stockholm, Indonesia-Jakarta and Brazil (Sao Paulo)",
+          "checked": "2026-12-30",
+          "reviewed": null,
+          "outcome": "pending-review",
+          "qualification": "Commercial listing only. Confirm region, tenant rollout and entitlement separately. No GovCloud or release timing inference.",
+          "locations": [
+            "Stockholm",
+            "Jakarta",
+            "São Paulo"
+          ]
+        },
+        "cloudFunction88": {
+          "title": "SOAR Cloud 8.8.0 custom functions",
+          "url": "https://help.splunk.com/en/splunk-soar/soar-cloud/release-notes/splunk-soar-cloud-release-notes/welcome-to-splunk-soar-cloud",
+          "section": "November 4, 2026 Release 8.8 · Custom functions",
+          "checked": "2026-12-30",
+          "reviewed": null,
+          "outcome": "pending-review",
+          "qualification": "Metadata size only. This release note does not establish tenant rollout or regulated deployment access."
         }
       },
       "records": [
@@ -13688,6 +13711,24 @@
           "status": "Historical evidence only",
           "verified": "2026-11-24",
           "target": true
+        },
+        {
+          "id": "cloud88-function",
+          "title": "Cloud custom-function metadata size",
+          "detail": "For new custom functions in SOAR Cloud 8.8.0, the combined size of names, descriptions and other metadata must be less than 512 KiB. Exactly 512 KiB is too large. The limit excludes runtime arguments, execution results and oversized metadata in functions created before 8.8.0.",
+          "kind": "technical",
+          "release": "8.8.0",
+          "src": [
+            "cloudFunction88"
+          ],
+          "deployments": [
+            "cloud"
+          ],
+          "status": "Pending review",
+          "verified": null,
+          "target": true,
+          "regions": [],
+          "qualification": "Metadata size only. This release note does not establish tenant rollout or regulated deployment access. No regional availability is asserted."
         }
       ],
       "regions": {
@@ -37691,6 +37732,50 @@
           "Cloud operating model",
           "https://lantern.splunk.com/Splunk_Cloud_Platform_Migration/Overview"
         ]
+      },
+      {
+        "id": "vc-cabfb883db5ee7627067",
+        "kind": "technical",
+        "dataset": "soar",
+        "scope": {
+          "regions": [],
+          "release": "8.8.0",
+          "deployments": [
+            "cloud"
+          ]
+        },
+        "evidence": [
+          {
+            "sourceId": "source-82e4d5d64919b192142d",
+            "url": "https://help.splunk.com/en/splunk-soar/soar-cloud/release-notes/splunk-soar-cloud-release-notes/welcome-to-splunk-soar-cloud",
+            "section": "November 4, 2026 Release 8.8 · Custom functions",
+            "sectionScope": "Recorded source section; claim-specific support is not inferred",
+            "sourceVerified": null,
+            "sourceChecked": "2026-12-30"
+          }
+        ],
+        "verification": {
+          "date": null,
+          "outcome": "Claim verification not recorded"
+        },
+        "payload": {
+          "id": "cloud88-function",
+          "title": "Cloud custom-function metadata size",
+          "detail": "For new custom functions in SOAR Cloud 8.8.0, the combined size of names, descriptions and other metadata must be less than 512 KiB. Exactly 512 KiB is too large. The limit excludes runtime arguments, execution results and oversized metadata in functions created before 8.8.0.",
+          "kind": "technical",
+          "release": "8.8.0",
+          "src": [
+            "cloudFunction88"
+          ],
+          "deployments": [
+            "cloud"
+          ],
+          "status": "Pending review",
+          "verified": null,
+          "target": true,
+          "regions": [],
+          "qualification": "Metadata size only. This release note does not establish tenant rollout or regulated deployment access. No regional availability is asserted."
+        }
       },
       {
         "id": "vc-cad898004fef968f5029",

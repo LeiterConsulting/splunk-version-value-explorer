@@ -20,7 +20,8 @@ const reviewedReaders=new Map([
   // clock, output and no-handoff checks below are shared with prior readers.
   ['vc-6f84011e7abaa141','067c5f39b5b54b47e531b329b9a1275efb71744d52d93339a8ad104c546f037a'],
   // Only this complete descriptor can exercise the same 14 held Advisor cases.
-  ['vc-9e3ecf632b98e10f','5fad1fa410b56d15a5d55f5c6071ce80a67452183ee0ca8ed93925074d5bb9fe']
+  ['vc-9e3ecf632b98e10f','5fad1fa410b56d15a5d55f5c6071ce80a67452183ee0ca8ed93925074d5bb9fe'],
+  ['vc-2e173e863f65620a','7fc3f1c46c14e2d89e502655b0dca3c13cb96470ee822e2cf42e0cfdb6dec9f4']
 ]);
 function checkedReader(){
   const match=/^window\.VersionCompassRevision = (\{.*\});\s*$/.exec(read('dist/content-revision.js'));

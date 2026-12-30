@@ -8,6 +8,7 @@ const enterprise = require('./lib/enterprise-104-review.cjs');
 const stage = require('./lib/stage1-review.cjs');
 const successor = require('./lib/stage2-review.cjs');
 const qualified = require('./lib/qualified-review.cjs');
+const soar = require('./lib/soar-review.cjs');
 const gates = ['html-reopen', 'pdf-rendering', 'themes-and-narrow-screens'];
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 function hasReaderContract(root) {
@@ -31,6 +32,10 @@ function target(root = process.cwd(), proofs = readerExpectations(root)) {
     for (const file of ['scripts/lib/reader-review.cjs','scripts/lib/editorial-history.cjs','scripts/lib/rc2-review.cjs',
       'scripts/lib/c2-review.cjs',c2.record,enterprise.gate,enterprise.record,...enterprise.inputs,
       'content/source-health/policy.json','content/source-health/observations.json']) readerFiles.add(file);
+  }
+  if (fs.existsSync(path.join(root,soar.record))) {
+    const {scope}=soar.load(root);
+    for(const file of [soar.record,soar.gate,...soar.inputs,...Object.keys(scope.application)]) readerFiles.add(file);
   }
   if (fs.existsSync(path.join(root,qualified.record))) {
     const {scope}=qualified.load(root);
@@ -86,7 +91,7 @@ function reviewedInputs(root = process.cwd()) {
   const expected = target(root,original);
   const assessment = require('./lib/editorial-history.cjs').requireIndependentReview(root);
   if (!assessment) throw Error('Missing RC2 assessment');
-  const reviewer = assessment.decision===qualified.guidance ? qualified : assessment.decision===successor.guidance ? successor : assessment.decision===stage.guidance ? stage : assessment.decision===enterprise.guidance ? enterprise :
+  const reviewer = assessment.decision===soar.guidance ? soar : assessment.decision===qualified.guidance ? qualified : assessment.decision===successor.guidance ? successor : assessment.decision===stage.guidance ? stage : assessment.decision===enterprise.guidance ? enterprise :
     assessment.decision==='accept-qualified-warning-only' ? c2 : rc2;
   const proofs = reviewer.project(root,original,exportReader(root));
   const revised = proofs.filter(p=>p.priorProofId).map(({proofId,priorProofId,routeId})=>({proofId,priorProofId,routeId}));
@@ -118,6 +123,7 @@ function validate(directory, root, local) {
   if (!mode || receipt.publicationAllowed!==false || receipt.error || !equal(receipt.target,expected) ||
       !equal(receipt.editorial,editorial) || identity!==receipt.commit+' '+receipt.tree)
     throw Error('Export evidence does not cover these report inputs or execution identity');
+  if (editorial.decision===soar.guidance) soar.requireCurrent(editorial,receipt);
   if (editorial.decision===qualified.guidance) qualified.requireCurrent(editorial,receipt);
   if (editorial.decision===successor.guidance) successor.requireCurrent(editorial,receipt);
   if (editorial.decision===stage.guidance) stage.requireCurrent(editorial,receipt);

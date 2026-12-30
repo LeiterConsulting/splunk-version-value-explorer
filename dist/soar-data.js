@@ -387,6 +387,29 @@ window.VersionCompassSOARData = {
       "checked": "2026-11-21",
       "reviewed": "2026-11-21",
       "outcome": "confirmed"
+    },
+    "awsCommercialAdditions": {
+      "title": "SOAR Cloud commercial AWS locations",
+      "url": "https://help.splunk.com/en/splunk-soar/soar-cloud/soar-cloud-service-description/the-splunk-soar-service/splunk-soar-cloud-introduction",
+      "section": "Available regions · AWS · Sweden-Stockholm, Indonesia-Jakarta and Brazil (Sao Paulo)",
+      "checked": "2026-12-30",
+      "reviewed": null,
+      "outcome": "pending-review",
+      "qualification": "Commercial listing only. Confirm region, tenant rollout and entitlement separately. No GovCloud or release timing inference.",
+      "locations": [
+        "Stockholm",
+        "Jakarta",
+        "São Paulo"
+      ]
+    },
+    "cloudFunction88": {
+      "title": "SOAR Cloud 8.8.0 custom functions",
+      "url": "https://help.splunk.com/en/splunk-soar/soar-cloud/release-notes/splunk-soar-cloud-release-notes/welcome-to-splunk-soar-cloud",
+      "section": "November 4, 2026 Release 8.8 · Custom functions",
+      "checked": "2026-12-30",
+      "reviewed": null,
+      "outcome": "pending-review",
+      "qualification": "Metadata size only. This release note does not establish tenant rollout or regulated deployment access."
     }
   },
   "records": [
@@ -995,6 +1018,24 @@ window.VersionCompassSOARData = {
       "status": "Historical evidence only",
       "verified": "2026-11-24",
       "target": true
+    },
+    {
+      "id": "cloud88-function",
+      "title": "Cloud custom-function metadata size",
+      "detail": "For new custom functions in SOAR Cloud 8.8.0, the combined size of names, descriptions and other metadata must be less than 512 KiB. Exactly 512 KiB is too large. The limit excludes runtime arguments, execution results and oversized metadata in functions created before 8.8.0.",
+      "kind": "technical",
+      "release": "8.8.0",
+      "src": [
+        "cloudFunction88"
+      ],
+      "deployments": [
+        "cloud"
+      ],
+      "status": "Pending review",
+      "verified": null,
+      "target": true,
+      "regions": [],
+      "qualification": "Metadata size only. This release note does not establish tenant rollout or regulated deployment access. No regional availability is asserted."
     }
   ],
   "regions": {
