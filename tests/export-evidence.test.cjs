@@ -7,14 +7,15 @@ function fixture(t) {
   const routes = JSON.parse(fs.readFileSync('tools/export-verification/routes.json'));
   fs.writeFileSync(path.join(dir,'fixture.txt'),'Synthetic integrity fixture, not browser verification');
   const {proofs,editorial}=reviewedInputs();
-  // Freeze the synthetic test clock inside the reviewed window. Real exports use real time.
-  const start=Date.parse(editorial.checkedAt);
-  t.mock.method(Date,'now',()=>start+5000);
+  // Only the clock and artifact bytes are fixtures. Use the intact reviewed window.
+  const start=Date.parse(editorial.checkedAt),end=Date.parse(editorial.expiresAt);
+  assert(start<end);
+  const clock=t.mock.method(Date,'now',()=>Math.min(start+5000,end-1));
   const scope=require('../tools/export-verification/rc2-review.json');
   const [commit,tree]=require('node:child_process').execFileSync('git',['show','-s','--format=%H %T','HEAD'],{encoding:'utf8'}).trim().split(' ');
   const cases=widths=>['default','cisco'].flatMap(t=>widths.map(w=>({id:t+'-'+w,passed:true})));
   const receipt = {schemaVersion:1,outcome:'passed',target:target(),commit,tree,runId:'123',editorial,publicationAllowed:false,
-    startedAt:editorial.checkedAt,completedAt:new Date(start+1000).toISOString(),
+    startedAt:editorial.checkedAt,completedAt:new Date(Math.min(start+1000,end-1)).toISOString(),
     navigation:{outcome:'passed',cases:cases([390,768,1220])},
     rippleScroll:{outcome:'passed',cases:cases(['1220x900','1440x560','768x900','390x844'])},
     advisor:{outcome:'passed',modelControls:scope.modelControls,cases:cases([390,768,1220]).map(c=>({...c,keyboard:true,privacy:true,
@@ -35,8 +36,29 @@ function fixture(t) {
   }
   for(const c of receipt.cases) if(c.html)c.snapshotComparison={units:1,uses:0,entries:0};
   for (const c of receipt.cases) c.readerChecks = proofs.filter(p => c.id === p.routeId+'-default' || c.id === p.routeId+'-cisco');
-  const save = ()=>fs.writeFileSync(path.join(dir,'evidence.json'),JSON.stringify(receipt)); save(); return {dir,receipt,save};
+  const save = ()=>fs.writeFileSync(path.join(dir,'evidence.json'),JSON.stringify(receipt)); save(); return {dir,receipt,save,clock};
 }
+test('both export modes enforce the intact SOAR window and reject inherited deadlines',t=>{
+  const {dir,receipt,save,clock}=fixture(t);
+  const {checkedAt,expiresAt}=receipt.editorial;
+  const start=Date.parse(checkedAt),end=Date.parse(expiresAt);
+  const inherited=require('../scripts/lib/qualified-review.cjs').load(process.cwd()).scope.expiresAt;
+  assert(Date.parse(inherited)<start);
+  for(const validate of [verify,verifyLocal]){
+    if(validate===verifyLocal)Object.assign(receipt,{schemaVersion:'local-rc2-v1',runId:null,outcome:'local-passed'});
+    clock.mock.mockImplementation(()=>start);
+    receipt.completedAt=checkedAt;save();
+    assert.doesNotThrow(()=>validate(dir));
+    clock.mock.mockImplementation(()=>end-1);
+    receipt.completedAt=new Date(end-1).toISOString();save();
+    assert.doesNotThrow(()=>validate(dir));
+    receipt.editorial.expiresAt=inherited;save();
+    assert.throws(()=>validate(dir),/execution identity/);
+    receipt.editorial.expiresAt=expiresAt;save();
+    clock.mock.mockImplementation(()=>end);
+    assert.throws(()=>validate(dir),/outside current window/);
+  }
+});
 test('candidate evidence requires complete routes, page renders, offline reopening and intact artifact bytes',t=>{
   const f=fixture(t); assert.deepEqual(Object.keys(verify(f.dir).checks),gates);
   for(const mutate of [r=>r.outcome='failed',r=>r.target.fingerprint='0'.repeat(64),r=>r.cases.pop(),r=>r.cases[0].html.offlineReopened=false,
@@ -119,7 +141,10 @@ test('RC2 separates real local results, hosted provenance and the reviewed proof
   const reviewed=current.load(process.cwd());
   for(const f of [current.record,current.gate,...current.inputs,...Object.keys(reviewed.scope.application)])assert(files.has(f),f);
   assert.equal(receipt.editorial.stage2Scope,require('../docs/audits/stage2-assessment.json').audit.scopeSHA256);
-  assert.equal(receipt.editorial.decision,'accept-qualified-local-345');
+  const soarGate=require('../scripts/lib/soar-review.cjs');
+  for (const f of [soarGate.record,soarGate.gate,...soarGate.inputs,...Object.keys(soarGate.load(process.cwd()).scope.application)]) assert(files.has(f),f);
+  assert.equal(receipt.editorial.qualifiedScope,reviewed.audit.scopeSHA256);
+  assert.equal(receipt.editorial.decision,'accept-local-soar-346');
   assert.equal(receipt.editorial.transfer,false);
   assert.equal(receipt.editorial.technicalApproval,false);
   assert.equal(receipt.editorial.stage1Scope,require('../docs/audits/stage1-assessment.json').audit.scopeSHA256);

@@ -25,7 +25,11 @@ test('The successor rejects modified decisions, sources, controls and historical
 });
 test('Historical replay grants no future export credit outside the exact evidence window',t=>{
   const qualified=require('../scripts/lib/qualified-review.cjs');
-  const editorial=history.requireIndependentReview(root);
+  const actual=history.requireIndependentReview(root);
+  const current=require('../scripts/lib/soar-review.cjs');
+  assert.equal(actual.decision,current.guidance);
+  const {scope,audit}=qualified.load(root);
+  const editorial={decision:qualified.guidance,checkedAt:audit.checkedAt,expiresAt:scope.expiresAt};
   assert.equal(editorial.decision,qualified.guidance);
   assert.throws(()=>stage.requireCurrent(editorial));
   const {checkedAt,expiresAt}=editorial;
@@ -40,7 +44,17 @@ test('Historical replay grants no future export credit outside the exact evidenc
   }
   clock.mock.mockImplementation(()=>end);
   assert.throws(()=>qualified.requireCurrent(editorial));
-  assert.deepEqual(history.requireIndependentReview(root),editorial);
+  assert.throws(()=>current.requireCurrent(actual),/outside current window/);
+  const renewed=Date.parse(actual.checkedAt);
+  assert(end<renewed && renewed<Date.parse(actual.expiresAt));
+  clock.mock.mockImplementation(()=>renewed);
+  assert.doesNotThrow(()=>current.requireCurrent(actual));
+  assert.throws(()=>qualified.requireCurrent(editorial));
+  assert.throws(()=>current.requireCurrent(actual,{startedAt:checkedAt,completedAt:last}),/outside reviewed window/);
+  clock.mock.mockImplementation(()=>Date.parse(actual.expiresAt));
+  assert.throws(()=>current.requireCurrent(actual),/outside current window/);
+  clock.mock.restore();
+  assert.deepEqual(history.requireIndependentReview(root),actual);
 });
 
 test('The previous reader still enforces its own evidence window',t=>{

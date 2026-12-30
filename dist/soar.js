@@ -3,10 +3,12 @@
 'use strict';
 const d=window.VersionCompassSOARData;
 const defaults={deployment:'cmp',from:'8.6.0',to:'8.7.0',installation:'unprivileged',os:'unspecified',compliance:'commercial',provider:'unspecified',region:'unspecified'};
-const options={deployment:['cmp','cloud'],installation:['unprivileged','privileged'],os:['unspecified','supported','rhel7','centos7','al2'],compliance:['commercial','fr-m','fr-h'],provider:['unspecified','aws','gcp','azure'],region:['unspecified',...new Set(Object.values(d.regions).flat())]};
+// Pending observations are selector choices only. The catalog inherits d.regions for every SOAR record.
+const pendingAWS=Array.isArray(d.sources.awsCommercialAdditions?.locations)?d.sources.awsCommercialAdditions.locations:[];
+const options={deployment:['cmp','cloud'],installation:['unprivileged','privileged'],os:['unspecified','supported','rhel7','centos7','al2'],compliance:['commercial','fr-m','fr-h'],provider:['unspecified','aws','gcp','azure'],region:['unspecified',...new Set([...Object.values(d.regions).flat(),...pendingAWS])]};
 const cmp=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]-y[i];return 0;};
 function targets(deployment){return d.targetsByDeployment?.[deployment]||d.targets;}
-function selectable(k,s){if(k==='from')return (d.releases[s.deployment]||[]).filter(v=>cmp(v,s.to)<0);if(k==='region')return s.compliance==='commercial'&&s.provider!=='unspecified'?['unspecified',...(d.regions[s.provider]||[])]:['unspecified'];if(k==='provider'&&s.compliance==='fr-m')return ['unspecified','aws'];return k==='to'?targets(s.deployment):options[k];}
+function selectable(k,s){if(k==='from')return (d.releases[s.deployment]||[]).filter(v=>cmp(v,s.to)<0);if(k==='region')return s.compliance==='commercial'&&s.provider!=='unspecified'?['unspecified',...(d.regions[s.provider]||[]),...(s.deployment==='cloud'&&s.provider==='aws'?pendingAWS:[])]:['unspecified'];if(k==='provider'&&s.compliance==='fr-m')return ['unspecified','aws'];return k==='to'?targets(s.deployment):options[k];}
 function validate(s){const errors=[];for(const k of Object.keys(defaults)){const allowed=k==='from'?d.releases[s.deployment]||[]:k==='to'?targets(s.deployment):options[k];if(!allowed.includes(s[k]))errors.push('Unrecognized '+k+': '+s[k]);}if(!errors.length&&cmp(s.from,s.to)>=0)errors.push('Choose a target newer than the current release.');return errors;}
 function read(search){const p=new URLSearchParams(search),state={...defaults},errors=[];if(p.has('platform')){if(p.getAll('platform').length>1||!['enterprise','cloud'].includes(p.get('platform')))errors.push('Unrecognized or repeated platform selection.');else if(!p.has('deployment'))state.deployment=p.get('platform')==='cloud'?'cloud':'cmp';else if((p.get('platform')==='cloud'?'cloud':'cmp')!==p.get('deployment'))errors.push('Conflicting deployment and platform selections.');}for(const k of Object.keys(defaults)){if(p.getAll(k).length>1)errors.push('Repeated '+k+' selection.');if(p.has(k))state[k]=p.get(k);}if(p.getAll('product').length>1)errors.push('Repeated product selection.');if(p.has('from')!==p.has('to'))errors.push('The shared link must include both current and target releases.');return {state,errors:[...errors,...validate(state)]};}
 function url(s){const p=new URLSearchParams({product:'soar'});for(const k of Object.keys(defaults))p.set(k,s[k]);return '?'+p;}
@@ -46,6 +48,13 @@ function assess(s){const errors=validate(s);if(errors.length)return {selection:{
  if(cloud){
   if(high){availability={status:'Not established',detail:'The exact High Marketplace Certified Services list does not name SOAR. Absence is not an exclusion claim, so High remains not established; Cloud Platform, ES and ITSI scope is not inherited by SOAR.',src:['fedrampHigh','restricted']};questions.push('Does the exact SOAR offering and feature belong to the required FR-H authorization boundary? Obtain explicit public evidence.');}
   else if(moderate){availability={...(d.sources.fedrampModerate.availabilitySummary||{status:'Restricted service documented',detail:d.sources.fedrampModerate.section}),src:['fedrampModerate','restricted']};if(s.provider!=='unspecified'&&s.provider!=='aws')availability.status='Not supported by cited scope';if(s.region!=='unspecified')questions.push('Commercial region selection does not identify a GovCloud destination. Confirm the exact FedRAMP Moderate region and tenant.');}
+  // Keep these additions separate from the October list even if the new receipt is missing.
+  else if(s.provider==='aws'&&pendingAWS.includes(s.region)){
+   const ref=d.sources.awsCommercialAdditions, date=ref?.checked;
+   const captured=ref?.outcome==='pending-review'&&ref.reviewed===null&&date==='2026-12-30'&&Date.parse(date)<=Date.now();
+   availability=captured?{status:'Pending review',detail:'Commercial AWS · '+s.region+' appears in the source checked '+date+'. Confirm current availability, tenant rollout and entitlement separately. This listing does not establish a release date or regulated availability.',src:['awsCommercialAdditions']}:
+    {status:'Not established for this region',detail:'The separate AWS source check is unavailable. Confirm this location directly. An omission does not establish unavailability.',src:[]};
+  }
   else {
    const reviewed=d.sources.regions?.reviewed;
    const dated=typeof reviewed==='string' && /^\d{4}-\d\d-\d\d$/.test(reviewed) &&

@@ -26,13 +26,18 @@ test('The qualified reader requires its own assessment and preserves prior scope
   const {scope:subject,audit}=successor.load(root);
   assert.equal(assessment.stage1Scope,priorAudit.scopeSHA256);
   const current=require('../scripts/lib/qualified-review.cjs');
-  const next=current.load(root);
+  const historical=current.load(root);
+  assert.throws(()=>current.recognize(root,before),/content\/identities\.json/);
+  const next=require('../scripts/lib/soar-review.cjs').load(root);
+  assert.equal(assessment.qualifiedScope,historical.audit.scopeSHA256);
+  assert.equal(historical.scope.approvedCorrections.length,5);
+  assert.equal(historical.scope.reassessOnly.length,6);
   assert.throws(()=>successor.recognize(root,before));
   assert.equal(assessment.stage2Scope,audit.scopeSHA256);
   assert.equal(subject.approvedCorrections.length,7);
   assert.equal(subject.reassessOnly.length,4);
-  assert.equal(assessment.proposals,5);
-  assert.equal(assessment.reassessed,6);
+  assert.equal(assessment.proposals,2);
+  assert.equal(assessment.reassessed,2);
   assert.equal(subject.evidence.length,44);
   assert.equal(new Set(subject.evidence.map(x=>x.urlSHA256)).size,44);
   assert.equal(subject.ownerDecisionSHA256,'e1cdf69e8119c49a666213a643a5163b2bb5188bc4f2ca7fc01b6dd90ee6819d');
@@ -43,12 +48,22 @@ test('The qualified reader requires its own assessment and preserves prior scope
   assert.equal(priorStage.evidence.length,28);
   assert.equal(new Set(priorStage.evidence.map(r=>r.urlSHA256)).size,27);
   assert.equal(assessment.checkedAt,next.audit.checkedAt);
-  assert(Date.parse(assessment.expiresAt)<=Date.parse(subject.expiresAt));
+  // The earlier cut retains the historical cap. Only the new comparison
+  // covers the interval after it, bounded by the original Stage 2 packet.
+  const integration=JSON.parse(fs.readFileSync('docs/audits/soar-integration-346.json'));
+  assert.equal(integration.scope.expiresAt,subject.expiresAt);
+  assert.equal(next.scope.renewal.inheritedExpiresAt,subject.expiresAt);
+  assert.equal(historical.scope.expiresAt,subject.expiresAt);
+  assert(Date.parse(subject.expiresAt)<Date.parse(assessment.checkedAt));
+  assert(Date.parse(assessment.checkedAt)<Date.parse(assessment.expiresAt));
+  assert.equal(assessment.expiresAt,next.scope.expiresAt);
+  assert.equal(assessment.expiresAt,subject.packetExpiresAt);
+  assert(Date.parse(assessment.expiresAt)<=Date.parse(next.scope.localExpiresAt));
   assert.notEqual(assessment.scopeSHA256, scope);
   assert.equal(assessment.c2Scope, previous.audit.scopeSHA256);
   assert.equal(assessment.rc2Scope, scope);
   assert.equal(audit.guidance,'accept-qualified-stage2');
-  assert.equal(assessment.decision, 'accept-qualified-local-345');
+  assert.equal(assessment.decision, 'accept-local-soar-346');
   assert.equal(record.scope.decision, 'approve-private-preparation-only');
   assert.equal(record.scope.expiresAt, previous.scope.expiresAt);
   assert.deepEqual([assessment.holds, assessment.pauses, assessment.restrictedArchives], [8, 14, 2]);
@@ -66,6 +81,10 @@ test('RC2 approval cannot follow changed evidence, holds, answer checks or reade
     return JSON.stringify(value, null, 2) + '\n';
   };
   const changes = [
+    ['docs/audits/soar-assessment.json',json(r=>{r.audit.publicationAllowed=true;})],
+    ['docs/audits/soar-assessment.json',json(r=>{r.scope.bindings.S1.uses.pop();})],
+    ...['scripts/lib/soar-review.cjs','tests/soar-review.test.cjs','content/identities.json',
+      'dist/soar.js','dist/soar-ui.js','dist/soar-data.js'].map(f=>[f,s=>s+' ']),
     ['docs/audits/qualified-assessment.json',json(r=>{r.scope.bindings.I3.verdict='qualified';})],
     ['docs/audits/qualified-assessment.json',json(r=>{r.audit.transfer=true;})],
     ...['scripts/lib/qualified-review.cjs','tests/qualified-review.test.cjs','tests/editions.test.cjs',
