@@ -21,9 +21,9 @@
     },
     "acceptanceSHA256": "43300c189e6fbd7db3ae3fbee6eca6462f3e71ceed8266319bd4f3c0e1c244fc",
     "expiresAt": "2027-01-01T15:12:53Z",
-    "sourceRecheckSHA256": "654982a1c51e159b7d57940ea4a906d0decbac97f94e43219f7735017919f903",
-    "recheckedAt": "2026-12-31T18:45:43.777Z",
-    "preparedAt": "2026-12-31T18:50:53.209Z",
+    "sourceRecheckSHA256": "2252d930c0316cc46082c4d8f723c427b93d4e4887ac189863406a50014b47c6",
+    "recheckedAt": "2026-12-31T19:23:04.897Z",
+    "preparedAt": "2026-12-31T19:24:25.858Z",
     "schemas": {
       "draft": "milestone-b-453-draft-v1",
       "main": "milestone-b-453-main-v1"
@@ -49,23 +49,35 @@
       "scripts/check-soak.cjs": "d78d359c922b9860a1d8e1ab4adbfd8b865a931ee3ea38f5542112b3e0da1716",
       "scripts/export-evidence.cjs": "f3252aa0842646f9e17f48ccbf0fd5cec84091013c880bf9486d86311f32c114",
       "scripts/lib/milestone-b-pr.cjs": "52be154eaa5086bf76c1fa52a558bc5d92ae1be66272a9f539e0f5be73518718",
-      "tests/milestone-b-main.test.cjs": "f198732ffd0044c9bbce7183e65722dbe4e850c69a85314a9286bc380269c109",
+      "tests/milestone-b-main.test.cjs": "f55f9423caf175f41f86de06489d3f2958790344e8803a72bc1dde0c70f3dd89",
       "tools/export-verification/verify.mjs": "b2eb5697453224307032d9625e9bbca077b810a3d3220f8fa19fe68283a6d4ed"
     },
-    "template": "8247b1dff1558006260ba7773b92a3a419f72d681c85b8682ee895e85261b6c7",
+    "template": "ca81b5987e28e649c0c2334083c755fec72df63db2cf5afac2f993a79c67a206",
     "inputsSHA256": "dd511280d1ae5a1fa4e5d5f282f73de92ea49eb5ae1acf0696a0f741c19ce74b",
-    "unchangedTreeSHA256": "99fce6380a955f8d019016a208ac6810e368702cb49647f2728ce339e06b45ac"
+    "unchangedTreeSHA256": "99fce6380a955f8d019016a208ac6810e368702cb49647f2728ce339e06b45ac",
+    "failed": {
+      "head": "652ffb5a784a13cbc474587987383fbe988f4be2",
+      "tree": "39cd6f63bde0584bda489aac45e4837616285486",
+      "merge": "a69215f69592cc747e3bc909dcc1cb3c6f19c01d",
+      "run": "53023393443",
+      "job": "164181861916",
+      "attempt": 1,
+      "outcome": "failed-before-render",
+      "record": "731f373b7a20907022b17af8b9124a35d4dddbb50e49e36b3259a9f3d738e6e0",
+      "log": "71e1aae6d610c2909fed8aaca53aeb97c754af34c73236dc6385bf74e8b86b88"
+    }
   },
   "audit": {
     "role": "Independent Codex Guidance Audit",
-    "decision": "qualified-453-verification-only",
-    "scopeSHA256": "298f009cc7f8a3c757a7574e7dff2d8c1abb10de5acdd06cb96d97a581af4450",
-    "checkedAt": "2026-12-31T18:51:48Z",
+    "decision": "qualified-453-sync-fix-only",
+    "scopeSHA256": "a5ea8bca93871f780e8db4d2dd6c503ae4b1f9ccd5652e7eb1cc3b0325f1ba17",
+    "checkedAt": "2026-12-31T19:25:24Z",
     "findings": [
-      "Recomputed the two 187-input digests and the unchanged inventory of 3,627 entries. The seven-file scope preserves the reader, content, Worker, workflows and publisher.",
-      "Verified the original draft archive and receipt hashes. All eight holds, the deferred citation and the original evidence cutoff remain in force.",
-      "Separate draft and main receipts require first-attempt execution, reviewed ancestry, identical trees, current evidence and complete interaction checks. Both paths retain the publication hold.",
-      "This local assessment grants no editorial or operational authority. Future hosted provenance, successful draft validation, publisher isolation and any main signature require independent readback."
+      "Recomputed the scope, template, file hashes, 187 report inputs and 3,627 unchanged inventory entries against both prior heads.",
+      "Verified the failed run and immediate parent. Draft synchronization permits an absent, current or exact preceding merge hint. Only the checked-out merge binds the receipt.",
+      "Both historical run IDs remain excluded. Ordered ancestry, workflow identity, first-attempt enforcement, main checks and publication hold remain intact.",
+      "The accepted reader, eight holds, deferred SPL-313801, 14 Advisor pauses, two limited archive uses and original cutoff remain unchanged.",
+      "This review covers the local verifier and regression design. Fresh tests, external provenance and separate operational approval remain required."
     ],
     "limits": {
       "publicationAllowed": false,

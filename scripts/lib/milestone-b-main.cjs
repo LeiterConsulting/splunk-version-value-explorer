@@ -5,7 +5,7 @@
 const assert=require('node:assert/strict'), fs=require('node:fs'), path=require('node:path');
 const {createHash}=require('node:crypto'),{execFileSync}=require('node:child_process');
 const sha=x=>createHash('sha256').update(x).digest('hex');
-const pin='731f373b7a20907022b17af8b9124a35d4dddbb50e49e36b3259a9f3d738e6e0';
+const pin='5d7df74a4bbe2e706102c02bf57dea9382cd2b9027b74372233a42f666ddf1c5';
 const gate='scripts/lib/milestone-b-main.cjs',record='docs/audits/milestone-b-main.json';
 const additions=[gate,record,'tests/milestone-b-main.test.cjs'];
 const changes=['scripts/check-soak.cjs','scripts/export-evidence.cjs',
@@ -14,6 +14,16 @@ const delta=[...changes,...additions].sort();
 const repo='LeiterConsulting/splunk-version-value-explorer',branch='codex/milestone-b-header-2fc370f8e285';
 const base='202b19c77fe83f639c9038b3554e56ca4565199e',prior='8f07d5b3c1e4348629f2430a7753c4972faddcce';
 const previousTree='ba412f6c1c1467f7614095a78ab313f69886f732';
+// Keep the opening head as the inventory anchor. This correction must be a
+// direct child of the failed synchronization, whose checkout was verified.
+const failed=Object.freeze({
+  head:'652ffb5a784a13cbc474587987383fbe988f4be2',
+  tree:'39cd6f63bde0584bda489aac45e4837616285486',
+  merge:'a69215f69592cc747e3bc909dcc1cb3c6f19c01d',
+  run:'53023393443',job:'164181861916',attempt:1,outcome:'failed-before-render',
+  record:'731f373b7a20907022b17af8b9124a35d4dddbb50e49e36b3259a9f3d738e6e0',
+  log:'71e1aae6d610c2909fed8aaca53aeb97c754af34c73236dc6385bf74e8b86b88'
+});
 const workflow=repo+'/.github/workflows/validate.yml@';
 const schemas={draft:'milestone-b-453-draft-v1',main:'milestone-b-453-main-v1'};
 const limits={publicationAllowed:false,releaseApproval:false,exportCredit:false,reviewCredit:0,
@@ -30,10 +40,12 @@ function bytes(root,name){
   return fs.readFileSync(f);
 }
 function audit(s,a){
-  assert.deepEqual(a,{role:'Independent Codex Guidance Audit',decision:'qualified-453-verification-only',
+  assert.deepEqual(a,{role:'Independent Codex Guidance Audit',decision:'qualified-453-sync-fix-only',
     scopeSHA256:sha(JSON.stringify(s)),checkedAt:a.checkedAt,findings:a.findings,limits});
   assert(Array.isArray(a.findings)&&a.findings.length&&a.findings.every(x=>typeof x==='string'&&x.trim()));
   assert.deepEqual([s.pr,s.branch,s.base,s.prior,s.previousTree,s.schemas,s.limits],[453,branch,base,prior,previousTree,schemas,limits]);
+  assert.deepEqual(s.failed,failed);
+  assert.equal(s.previousMerge,'ebc174a9d3d7061aea30a94c9a54df745d48a8b7');
   assert.deepEqual([s.previousRun,s.previousReceipt,s.expiresAt],['53013462466',
     '62369f1451bae3d73d6dbb90d12ac46ff81d1d00e0cf7f9543e11f0a1903cc5b','2027-01-01T15:12:53Z']);
   assert(time(s.recheckedAt)<=time(s.preparedAt)&&time(s.preparedAt)<=time(a.checkedAt)&&time(a.checkedAt)<time(s.expiresAt));
@@ -58,8 +70,8 @@ function git(root,...args){
 function commitBody(tree,at){
   assert.match(tree,/^[0-9a-f]{40}$/);
   const who='VersionCompass local engineering <engineering@localhost.invalid> '+Math.floor(time(at)/1000)+' +0000';
-  return ['tree '+tree,'parent '+prior,'author '+who,'committer '+who,'',
-    'Verify the reviewed #453 reader on draft update and main. Hold publication.',''].join('\n');
+  return ['tree '+tree,'parent '+failed.head,'author '+who,'committer '+who,'',
+    'Verify the checked-out merge on draft #453 synchronization. Hold publication.',''].join('\n');
 }
 function inventory(root,s){
   const legacy=require('./milestone-b-pr.cjs');
@@ -69,6 +81,9 @@ function inventory(root,s){
     assert.equal(git(root,'ls-files','--',source).trim(),source);
   }
   assert.equal(git(root,'show','-s','--format=%T %P',prior).trim(),previousTree+' '+base);
+  assert.equal(git(root,'show','-s','--format=%T %P',failed.head).trim(),failed.tree+' '+prior);
+  assert.equal(sha(git(root,'show',failed.head+':'+record)),failed.record);
+  assert.deepEqual(git(root,'diff','--no-renames','--name-only',failed.head,'HEAD').trim().split('\n'),[...additions].sort());
   assert.deepEqual(git(root,'diff','--no-renames','--name-only',prior,'HEAD').trim().split('\n'),delta);
   const tree=git(root,'ls-tree','-rz','HEAD').split('\0'),found=[];
   const kept=tree.filter(line=>{
@@ -92,10 +107,10 @@ function context(env,event,frame,review,now){
   assert(time(a.checkedAt)<=now&&now<time(s.expiresAt),'Outside #453 verification window');
   const {merge,tree,head,parents,headTree,headParents}=frame;
   for(const value of [merge,head,tree])assert.match(value,/^[a-f0-9]{40}$/);
-  assert.equal(new Set([prior,base,merge,head]).size,4);
-  assert.deepEqual([parents,headTree,headParents],[[base,head],tree,[prior]]);
+  assert.equal(new Set([prior,base,s.previousMerge,failed.head,failed.merge,merge,head]).size,7);
+  assert.deepEqual([parents,headTree,headParents],[[base,head],tree,[failed.head]]);
   const id=env.GITHUB_RUN_ID;
-  assert(typeof id==='string'&&/^[1-9]\d{0,19}$/.test(id)&&id!==s.previousRun);
+  assert(typeof id==='string'&&/^[1-9]\d{0,19}$/.test(id)&&id!==s.previousRun&&id!==failed.run);
   const repository=r=>assert.deepEqual([r.id,r.full_name,r.owner.id],[1366223729,repo,152733483]);
   repository(event.repository);
   const isDraft=env.GITHUB_EVENT_NAME==='pull_request';
@@ -109,8 +124,11 @@ function context(env,event,frame,review,now){
     repository(pr.base.repo);repository(pr.head.repo);
     assert.deepEqual([event.action,event.number,event.before,event.after,pr.number,pr.state,pr.draft,pr.merged,
       pr.base.ref,pr.base.sha,pr.head.ref,pr.head.sha,env.GITHUB_HEAD_REF,env.GITHUB_BASE_REF],
-      ['synchronize',453,prior,head,453,'open',true,false,'main',base,branch,head,branch,'main']);
-    if(pr.merge_commit_sha!=null)assert.equal(pr.merge_commit_sha,merge);
+      ['synchronize',453,failed.head,head,453,'open',true,false,'main',base,branch,head,branch,'main']);
+    // GitHub can snapshot the preceding test merge before recomputing it.
+    // This hint never supplies the checkout, tree, parents or receipt identity.
+    const hint=pr.merge_commit_sha;
+    assert(hint==null||hint===merge||hint===failed.merge,'Unrecognized #453 merge hint');
   }else{
     assert(!env.GITHUB_HEAD_REF&&!env.GITHUB_BASE_REF&&!event.pull_request);
     assert.deepEqual([event.ref,event.before,event.after,event.head_commit.id,event.created,event.deleted,event.forced],
@@ -118,7 +136,7 @@ function context(env,event,frame,review,now){
     assert.equal(frame.subject,title);
     assert.equal(event.head_commit.message.split('\n')[0],title);
   }
-  return {schema:schemas[phase],phase,repository:repo,pr:453,ref,base,prior,head,merge,tree,runId:id,attempt:1,
+  return {schema:schemas[phase],phase,repository:repo,pr:453,ref,base,prior:failed.head,head,merge,tree,runId:id,attempt:1,
     scopeSHA256:a.scopeSHA256,checkedAt:a.checkedAt,expiresAt:s.expiresAt,...limits};
 }
 function current(root){

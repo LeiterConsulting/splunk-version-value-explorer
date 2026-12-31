@@ -6,7 +6,7 @@ const baseline=require('../docs/audits/2026-10-10-version-release-watch-soak.jso
 const policy=require('../content/soak-policy.json');
 
 function fixture(phase){
-  const review=gate.load('.'),{branch,base,prior}=review.s;
+  const review=gate.load('.'),{branch,base,failed:{head:prior}}=review.s;
   const repo='LeiterConsulting/splunk-version-value-explorer';
   const repository={id:1366223729,full_name:repo,owner:{id:152733483}};
   const isDraft=phase==='draft',ref=isDraft?'refs/pull/453/merge':'refs/heads/main';
@@ -45,6 +45,73 @@ test('The successor binds only verification inputs and gives no decision or rele
   }
   assert.throws(()=>gate.audit(s,{...a,checkedAt:s.expiresAt}));
   assert.throws(()=>gate.audit(s,{...a,decision:'approved'}));
+});
+test('A lagging synchronize hint has no authority over the checkout or receipt',()=>{
+  const f=fixture('draft'),{failed,previousMerge,prior}=f.review.s;
+  assert.equal(previousMerge,'ebc174a9d3d7061aea30a94c9a54df745d48a8b7');
+  assert.equal(failed.merge,'a69215f69592cc747e3bc909dcc1cb3c6f19c01d');
+  assert.equal(failed.head,'652ffb5a784a13cbc474587987383fbe988f4be2');
+  assert.equal(failed.run,'53023393443');
+  const pr=f.event.pull_request;
+  delete pr.merge_commit_sha;
+  const b=bind(f);
+  assert.equal(b.merge,f.env.GITHUB_SHA);
+  assert.equal(b.prior,failed.head);
+  for(const hint of [null,f.frame.merge,failed.merge]){
+    pr.merge_commit_sha=hint;
+    assert.deepEqual(bind(f),b);
+    const receipt=make(f);
+    gate.receiptMatches(receipt,b,f.now);
+    assert.throws(()=>gate.receiptMatches({...receipt,commit:failed.merge},b,f.now));
+    assert.throws(()=>gate.receiptMatches({...receipt,verification:{...b,merge:failed.merge}},b,f.now));
+  }
+  for(const hint of [previousMerge,prior,failed.head,f.frame.head,f.frame.tree,f.review.s.base,
+    '1'.repeat(40),failed.merge.slice(0,12),failed.merge.toUpperCase(),'',false,0,[failed.merge],{}]){
+    pr.merge_commit_sha=hint;
+    assert.throws(()=>bind(f),/Unrecognized #453 merge hint/);
+  }
+});
+test('A preceding hint cannot excuse any drift in a synchronize event',()=>{
+  const f=fixture('draft'),{failed,prior}=f.review.s;
+  f.event.pull_request.merge_commit_sha=failed.merge;
+  const b=bind(f);
+  assert.equal(b.merge,f.frame.merge);
+  for(const patch of [
+    x=>x.env.GITHUB_SHA=failed.merge,x=>x.env.GITHUB_WORKFLOW_SHA=failed.merge,
+    x=>x.event.before=prior,x=>x.event.after=failed.head,x=>x.frame.headParents=[prior],
+    x=>x.frame.parents.reverse(),x=>x.frame.headTree=failed.tree,x=>x.frame.tree=failed.tree,
+    x=>x.event.pull_request.head.sha=failed.head,x=>x.event.pull_request.head.repo.id++,
+    x=>x.event.action='opened',x=>x.event.pull_request.draft=false,x=>x.event.number=452,
+    x=>x.env.GITHUB_RUN_ATTEMPT='2',x=>x.now=Date.parse(x.review.s.expiresAt)]){
+    const x=structuredClone(f);patch(x);assert.throws(()=>bind(x),patch.toString());
+  }
+});
+test('Both phases refuse historical runs, commits, and test merges even with consistent event fields',()=>{
+  for(const phase of ['draft','main']){
+    const f=fixture(phase),{prior,previousRun,previousMerge,failed}=f.review.s;
+    assert.equal(bind(f).prior,failed.head);
+    assert(gate.commitBody(f.frame.tree,f.review.a.checkedAt).includes('\nparent '+failed.head+'\n'));
+    for(const run of [previousRun,failed.run]){
+      const x=structuredClone(f);x.env.GITHUB_RUN_ID=run;assert.throws(()=>bind(x));
+    }
+    for(const id of [prior,previousMerge,failed.head,failed.merge]){
+      const x=structuredClone(f);
+      x.frame.merge=x.env.GITHUB_SHA=x.env.GITHUB_WORKFLOW_SHA=id;
+      if(phase==='main')x.event.after=x.event.head_commit.id=id;
+      else x.event.pull_request.merge_commit_sha=id;
+      assert.throws(()=>bind(x));
+      const y=structuredClone(f);
+      y.frame.head=y.frame.parents[1]=id;
+      if(phase==='draft')y.event.after=y.event.pull_request.head.sha=id;
+      assert.throws(()=>bind(y));
+    }
+    const z=structuredClone(f);z.frame.headParents=[prior];assert.throws(()=>bind(z));
+    if(phase==='main'){
+      z.frame.headParents=[failed.head];
+      z.event.pull_request={merge_commit_sha:failed.merge};
+      assert.throws(()=>bind(z));
+    }
+  }
 });
 for(const phase of ['draft','main']){
   test(phase+' requires exact first-attempt execution, reviewed ancestry and current evidence',()=>{
