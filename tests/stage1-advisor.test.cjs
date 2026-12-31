@@ -41,12 +41,17 @@ function fixturePage() {
 test('all 14 source holds stay pinned across three goals, plus overdue and changed evidence', async () => {
   const {page, window, setClock} = fixturePage();
   const {checkAdvisorScreen} = await verifier;
+  assert.equal(asOf, '2026-11-24T18:00:00.000Z');
   setClock(asOf);
   const counts = {};
   for (const [id, fixture] of Object.entries(fixtures)) {
     if (fixture.evidenceChanged) continue;
     const goal = new URLSearchParams(routes.find(r => r.id === id).query).get('goal');
     const {receipt} = await checkAdvisorScreen(page, goal, 'source-hold', fixture.input);
+    assert.equal(receipt.created, asOf);
+    assert.equal(receipt.reason, 'source-hold');
+    assert.equal(receipt.due, goal === 'itsi-versions' ? '2026-12-05' : '2026-12-04');
+    assert.equal(receipt.syntheticMutation, false);
     assert.equal(receipt.recommendation, false);
     assert.equal(receipt.handoff, false);
     counts[goal] = (counts[goal] || 0) + 1;
@@ -66,11 +71,23 @@ test('matching an ID alone cannot admit an altered, stale, or fallback Advisor r
   const {checkAdvisorScreen} = await verifier;
   const reader = window.VersionCompassRevision;
   setClock(asOf);
-  assert.equal(reader.id, 'vc-9e3ecf632b98e10f');
+  assert.equal(reader.id, 'vc-2fc370f8e285d21e');
+  assert.equal(reader.publication, '2026-12-27');
+  assert.equal(reader.readerDigest, 'bb216d74dd85a25144bb51a7dab7c77842ecb6a48822ca3a7d44493c29e5cfbd');
+  assert.equal(reader.pin.revision, 'content-4aab0094bbc1d21611a9dc97');
+  assert.equal(reader.pin.engineRevision, 'engine-9d373bab781ebc16f58b');
+  assert.equal(reader.pin.recordCount, 1084);
   for (const [target, key, value] of [
     [reader, 'id', 'vc-b6fbbac9b26d521f'], [reader, 'id', 'vc-3fc8a3acc594d717'],
     [reader, 'id', 'vc-3fc8a3acc594d716'], [reader, 'id', 'vc-6f84011e7abaa140'],
     [reader,'id','vc-6f84011e7abaa141'], [reader,'id','vc-9e3ecf632b98e10e'],
+    [reader, 'id', 'vc-9e3ecf632b98e10f'], [reader, 'id', 'vc-3cfc5c0f81503fa4'],
+    [reader, 'id', 'vc-3cfc5c0f81503fa5'], [reader, 'id', 'vc-2fc370f8e285d21f'],
+    [reader, 'publication', '2026-12-28'],
+    [reader.pin, 'revision', 'content-1724772981e531e118d6e5ff'],
+    [reader.pin, 'engineRevision', 'engine-a7661f9c3ce79f345bd9'],
+    [reader.scripts, 'advisor-ui.js', 'sha256-' + 'A'.repeat(43) + '='],
+    [reader.healthScopes, 'advisor.agent-mode', '0'.repeat(64)],
     [reader.pin, 'recordCount', 1081], [reader.pin, 'revision', 'content-81759dca039b9a1ebc9aeada'],
     [reader, 'readerDigest', '0'.repeat(64)], [reader.pin, 'digest', '0'.repeat(64)],
     [content, 'loaded', false], [content, 'status', 'bundled-fallback'], [content, 'status', 'database'],

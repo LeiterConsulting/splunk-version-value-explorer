@@ -7,15 +7,15 @@ function fixture(t) {
   const routes = JSON.parse(fs.readFileSync('tools/export-verification/routes.json'));
   fs.writeFileSync(path.join(dir,'fixture.txt'),'Synthetic integrity fixture, not browser verification');
   const {proofs,editorial}=reviewedInputs();
-  // Freeze the synthetic test clock inside the reviewed window. Real exports use real time.
-  const start=Date.parse(editorial.checkedAt);
+  // Model a short diagnostic after the independent audit. The prior export cap stays expired.
+  const start=Date.parse(editorial.header.checkedAt);
   t.mock.method(Date,'now',()=>start+5000);
   const scope=require('../tools/export-verification/rc2-review.json');
   const [commit,tree]=require('node:child_process').execFileSync('git',['show','-s','--format=%H %T','HEAD'],{encoding:'utf8'}).trim().split(' ');
   const cases=widths=>['default','cisco'].flatMap(t=>widths.map(w=>({id:t+'-'+w,passed:true})));
-  const receipt = {schemaVersion:1,outcome:'passed',target:target(),commit,tree,runId:'123',editorial,publicationAllowed:false,
-    startedAt:editorial.checkedAt,completedAt:new Date(start+1000).toISOString(),
-    navigation:{outcome:'passed',cases:cases([390,768,1220])},
+  const receipt = {schemaVersion:'local-milestone-b-diagnostic-v1',outcome:'local-passed',target:target(),commit,tree,runId:null,editorial,publicationAllowed:false,
+    startedAt:editorial.header.checkedAt,completedAt:new Date(start+1000).toISOString(),
+    navigation:{outcome:'passed',cases:cases([390,768,1220]).map(c=>({...c,headerDisclosure:true}))},
     rippleScroll:{outcome:'passed',cases:cases(['1220x900','1440x560','768x900','390x844'])},
     advisor:{outcome:'passed',modelControls:scope.modelControls,cases:cases([390,768,1220]).map(c=>({...c,keyboard:true,privacy:true,
       handoffBlocked:true,conflictHeld:true,evidenceChangeFailClosed:true,overdueEvidenceFailClosed:true,scopedPauses:scope.interactionPauses}))},
@@ -38,28 +38,35 @@ function fixture(t) {
   const save = ()=>fs.writeFileSync(path.join(dir,'evidence.json'),JSON.stringify(receipt)); save(); return {dir,receipt,save};
 }
 test('candidate evidence requires complete routes, page renders, offline reopening and intact artifact bytes',t=>{
-  const f=fixture(t); assert.deepEqual(Object.keys(verify(f.dir).checks),gates);
+  const f=fixture(t), local=verifyLocal(f.dir);
+  assert.equal(local.diagnosticOnly,true);assert.equal('checks' in local,false);
   for(const mutate of [r=>r.outcome='failed',r=>r.target.fingerprint='0'.repeat(64),r=>r.cases.pop(),r=>r.cases[0].html.offlineReopened=false,
     r=>r.cases[0].pdf.pageCount=2,r=>r.cases[0].pdf.pages[0].passed=false,r=>r.artifacts[0].file='../escape.txt',r=>r.artifacts[0].sha256='0'.repeat(64)]) {
-    const original=JSON.stringify(f.receipt); mutate(f.receipt); f.save(); assert.throws(()=>verify(f.dir)); Object.assign(f.receipt,JSON.parse(original)); f.save();
+    const original=JSON.stringify(f.receipt); mutate(f.receipt); f.save(); assert.throws(()=>verifyLocal(f.dir)); Object.assign(f.receipt,JSON.parse(original)); f.save();
   }
-  fs.writeFileSync(path.join(f.dir,'fixture.txt'),'Changed bytes'); assert.throws(()=>verify(f.dir),/digest mismatch/);
+  fs.writeFileSync(path.join(f.dir,'fixture.txt'),'Changed bytes'); assert.throws(()=>verifyLocal(f.dir),/digest mismatch/);
 });
 test('candidate-bound CI verification can precede deployment; current failures still block',t=>{
-  const f=fixture(t), validated=verify(f.dir);
-  const stamp=offset=>new Date(Date.parse(f.receipt.completedAt)+offset).toISOString();
+  const diagnostic=verifyLocal(fixture(t).dir);
+  assert.equal('checks' in diagnostic,false);
+  // Independent synthetic CI control for assess(). No diagnostic fields are promoted.
+  const stamp=offset=>new Date(Date.parse('2026-12-27T12:00:00Z')+offset).toISOString();
+  const validated={checks:Object.fromEntries(gates.map(g=>[g,{outcome:'passed',checkedAt:stamp(0),evidence:'Synthetic pre-deployment CI control'}]))};
+  assert.deepEqual(Object.keys(validated.checks),gates);
   const input={baseline:{deployedAt:stamp(1000)},evaluatedAt:stamp(3000),checks:Object.fromEntries(policy.requiredGates.map(g=>[g,{outcome:'passed',checkedAt:stamp(2000),evidence:'Actual other check'}]))};
   for(const g of gates)input.checks[g]={outcome:'blocked',checkedAt:stamp(2000),evidence:'Interactive browser capability unavailable'};
-  assert.equal(assess(input,policy).status,'hold'); assert.equal(assess(input,policy,validated).status,'eligible-to-advance');
+  assert.equal(assess(input,policy).status,'hold');
+  assert.equal(assess(input,policy,diagnostic).status,'hold');
+  assert.equal(assess(input,policy,validated).status,'eligible-to-advance');
   input.checks['pdf-rendering'].outcome='failed'; assert.equal(assess(input,policy,validated).status,'hold');
 });
 test('an invalid SOAR route cannot borrow validation from a shorter valid route ID',t=>{
   const f=fixture(t);
   const bad=f.receipt.cases.find(c=>c.id==='soar-invalid-cisco');
   assert(bad);
-  assert.doesNotThrow(()=>verify(f.dir));
+  assert.doesNotThrow(()=>verifyLocal(f.dir));
   bad.exportsBlocked=false;f.save();
-  assert.throws(()=>verify(f.dir),/Invalid route exports were not blocked/);
+  assert.throws(()=>verifyLocal(f.dir),/Invalid route exports were not blocked/);
 });
 test('export evidence binds every selection, navigation, reload and refused report to the compact preview',t=>{
  const {receipt,dir,save}=fixture(t);
@@ -68,7 +75,7 @@ test('export evidence binds every selection, navigation, reload and refused repo
  assert.deepEqual(exact.publications.map(p=>p.step),['selection','reload']);
  assert.deepEqual(recovery.publications.map(p=>p.step),['selection','recovery']);
  assert.deepEqual(menu.publications.map(p=>p.step),['home','menu','selection']);
- assert(verify(dir).receipt.target.inputs.some(row=>row.file==='scripts/preview.cjs'));
+ assert(verifyLocal(dir).receipt.target.inputs.some(row=>row.file==='scripts/preview.cjs'));
  for(const mutate of [
    ()=>delete recovery.publications,()=>exact.publications.pop(),()=>menu.publications.reverse(),
    ()=>get('soar-invalid-cisco').publications=[],
@@ -78,7 +85,7 @@ test('export evidence binds every selection, navigation, reload and refused repo
    ()=>exact.publications[0].raw='private'
  ]) {
    const saved=structuredClone(receipt.cases);
-   mutate();save();assert.throws(()=>verify(dir),/browser publication evidence/);
+   mutate();save();assert.throws(()=>verifyLocal(dir),/browser publication evidence/);
    receipt.cases.forEach((c,i)=>Object.assign(c,saved[i]));
  }
 });
@@ -88,7 +95,7 @@ test('publisher provenance requires the successful rendered-export CI step',asyn
 test('Advisor evidence cannot omit containment, negative replay or oversized completeness checks',t=>{
  const f=fixture(t);
  for(const mutate of [c=>delete c.advisorPaginationCoverage,c=>c.pdf.pagination.pop(),c=>c.paginationRegression.passed=false,c=>c.advisorOversized.complete=false,c=>c.advisorOversized.pages.pop(),c=>c.advisorOversized.firstPageHasContent=false]) {
-  const original=JSON.stringify(f.receipt),c=f.receipt.cases.find(c=>c.id==='advisor-agent-known-cisco');mutate(c);f.save();assert.throws(()=>verify(f.dir),/Advisor/);Object.assign(f.receipt,JSON.parse(original));f.save();
+  const original=JSON.stringify(f.receipt),c=f.receipt.cases.find(c=>c.id==='advisor-agent-known-cisco');mutate(c);f.save();assert.throws(()=>verifyLocal(f.dir),/Advisor/);Object.assign(f.receipt,JSON.parse(original));f.save();
  }
 });
 
@@ -114,12 +121,20 @@ test('RC2 separates real local results, hosted provenance and the reviewed proof
     'tools/export-verification/snapshot-check.mjs','tests/stage1-exact.test.cjs',
     'docs/audits/stage2-assessment.json','scripts/lib/stage2-review.cjs','scripts/lib/source-health.cjs',
     'tests/regional-support-bindings.test.cjs','tests/daily-corrections.test.cjs','tests/host-corrections.test.cjs',
+    'scripts/lib/milestone-b-review.cjs','docs/audits/milestone-b-assessment.json',
     'tools/export-verification/rc2-questions.json','content/source-health/policy.json'])assert(files.has(file));
   const current=require('../scripts/lib/qualified-review.cjs');
   const reviewed=current.load(process.cwd());
   for(const f of [current.record,current.gate,...current.inputs,...Object.keys(reviewed.scope.application)])assert(files.has(f),f);
   assert.equal(receipt.editorial.stage2Scope,require('../docs/audits/stage2-assessment.json').audit.scopeSHA256);
-  assert.equal(receipt.editorial.decision,'accept-qualified-local-345');
+  assert.equal(receipt.editorial.decision,'accept-milestone-b-local-only');
+  assert.equal(receipt.editorial.diagnosticOnly,true);
+  assert.equal(receipt.editorial.qualifiedScope,reviewed.audit.scopeSHA256);
+  assert.equal(receipt.editorial.checkedAt,require('../docs/audits/milestone-b-assessment.json').audit.checkedAt);
+  assert.equal(receipt.editorial.expiresAt,reviewed.scope.expiresAt);
+  assert(Date.parse(receipt.editorial.checkedAt)>Date.parse(receipt.editorial.expiresAt));
+  assert.equal(receipt.editorial.holds,8);
+  assert.equal(receipt.editorial.pauses,14);
   assert.equal(receipt.editorial.transfer,false);
   assert.equal(receipt.editorial.technicalApproval,false);
   assert.equal(receipt.editorial.stage1Scope,require('../docs/audits/stage1-assessment.json').audit.scopeSHA256);
@@ -131,7 +146,10 @@ test('RC2 separates real local results, hosted provenance and the reviewed proof
   const checks=receipt.cases.flatMap(c=>c.readerChecks);
   assert.equal(checks.length,156);
   const revised=checks.filter(x=>x.priorProofId);
-  assert.equal(revised.length,22);
+  const discovery=revised.filter(p=>p.capabilityId==='prep11.discovery');
+  assert.equal(discovery.length,2);
+  assert.equal(revised.length-discovery.length,22);
+  assert.equal(revised.length,24);
   assert(revised.every(x=>x.checkedAt===null && x.receipt===null && x.proofId!==x.priorProofId));
   const original=require('../scripts/lib/reader-review.cjs').inventory().proofs;
   const prior=original.find(x=>x.proofId===revised[0].priorProofId);
@@ -139,9 +157,15 @@ test('RC2 separates real local results, hosted provenance and the reviewed proof
   const pause=r=>r.cases.find(c=>c.advisorPause?.reason==='source-hold').advisorPause;
   const baseline=JSON.stringify(receipt);
   for(const mutate of [
-    r=>r.editorial.revised.pop(),r=>r.editorial.holds--,r=>r.editorial.guidanceAuditSHA256='0'.repeat(64),
+    r=>r.editorial.revised.pop(),
+    r=>r.cases.flatMap(c=>c.readerChecks).find(p=>p.capabilityId==='prep11.discovery').receipt=prior.receipt,r=>r.editorial.holds--,r=>r.editorial.guidanceAuditSHA256='0'.repeat(64),
+    r=>delete r.navigation.cases[0].headerDisclosure,r=>r.startedAt=r.editorial.checkedAt,
     r=>r.startedAt='2026-01-01T00:00:00Z',r=>r.completedAt=r.editorial.expiresAt,
-    r=>r.tree='0'.repeat(40),r=>r.commit='0'.repeat(40),r=>r.runId=null,r=>r.publicationAllowed=true,
+    r=>r.tree='0'.repeat(40),r=>r.commit='0'.repeat(40),r=>r.runId='123',r=>r.publicationAllowed=true,
+    r=>r.editorial.diagnosticOnly=false,r=>r.editorial.qualifiedScope='0'.repeat(64),
+    r=>r.editorial.expiresAt=r.completedAt,r=>r.editorial.checkedAt=reviewed.audit.checkedAt,
+    r=>r.completedAt=new Date(Date.now()+1000).toISOString(),
+    r=>r.startedAt=new Date(Date.parse(r.completedAt)+1000).toISOString(),
     r=>delete change(r).receipt,r=>delete change(r).checkedAt,r=>Object.assign(change(r),prior),
     r=>change(r).receipt=prior.receipt,r=>change(r).checkedAt=prior.checkedAt,
     r=>pause(r).recommendation=true,r=>pause(r).handoff=true,r=>pause(r).reason='overdue',
@@ -150,14 +174,19 @@ test('RC2 separates real local results, hosted provenance and the reviewed proof
   ]){
     const copy=JSON.parse(baseline);
     mutate(copy);fs.writeFileSync(path.join(dir,'evidence.json'),JSON.stringify(copy));
-    assert.throws(()=>verify(dir),undefined,mutate.toString());
+    assert.throws(()=>verifyLocal(dir),undefined,mutate.toString());
   }
-  save();assert.throws(()=>verifyLocal(dir),/execution identity/);
-  Object.assign(receipt,{schemaVersion:'local-rc2-v1',outcome:'local-passed',runId:null});save();
-  assert.throws(()=>verify(dir),/execution identity/);
+  save();
   const local=verifyLocal(dir);
+  assert(local.localOnly && local.diagnosticOnly && local.publicationAllowed===false && !('checks' in local));
+  assert.throws(()=>verify(dir),/execution identity/);
+  Object.assign(receipt,{schemaVersion:1,outcome:'passed',runId:'123'});save();
+  assert.throws(()=>verifyLocal(dir),/execution identity/);
+  assert.throws(()=>verify(dir),/diagnostic only/);
+  Object.assign(receipt,{schemaVersion:'local-rc2-v1',outcome:'local-passed',runId:null});save();
+  assert.throws(()=>verifyLocal(dir),/execution identity/);
+  assert.throws(()=>verify(dir),/execution identity/);
   Object.assign(receipt,{schemaVersion:'local-stage1-v1',commit:null,tree:null});save();
   assert.throws(()=>verifyLocal(dir),/execution identity/);
   assert.throws(()=>verify(dir),/execution identity/);
-  assert(local.localOnly && local.publicationAllowed===false && !local.checks);
 });

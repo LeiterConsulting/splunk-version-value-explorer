@@ -75,3 +75,416 @@
   }
 }
 @media print { .compass-masthead,.report-toolbar { display:none!important; } }
+
+/* VC2.1 • shared decision presentation. The print layouts and independent
+   Ripple shell deliberately do not inherit these screen rules. */
+@media screen {
+  html.vc21 {
+    --ink:#112922; --muted:#4b625b; --paper:#f6f8f6; --line:#dce5df;
+    --vc-forest:#092f27; --vc-mint:#71efba; --vc-pond:#155646; --vc-map:#64c48e35;
+    --vc-accent:#08664e; --vc-tint:#e6f5ef; --vc-frost:#c8e7dd;
+    --vc-width:min(1190px,92%); --vc-gutter:max(4%,calc((100% - 1190px)/2));
+    --green-dark:var(--vc-accent); --chrome-bg:#fff; --chrome-paper:#fff;
+    --chrome-ink:var(--ink); --chrome-accent:var(--vc-accent); --chrome-text:var(--ink);
+    --chrome-muted:var(--muted); --chrome-selected:var(--vc-tint); --chrome-line:var(--line);
+  }
+  html.vc21.theme-cisco {
+    color-scheme:dark; --ink:#edf4ff; --muted:#b1c3de; --paper:#070f20; --line:#344763; --white:#111e33;
+    --green-dark:#8bc6ff; --chrome-bg:var(--white); --chrome-paper:var(--white);
+    --vc-forest:#0b1b38; --vc-mint:#69d6ff; --vc-pond:#50365c; --vc-map:#afb6ff38;
+    --vc-accent:#83d6ff; --vc-tint:#16334e; --vc-frost:#d1e2ff;
+  }
+  html.vc21 body { color:var(--ink); background:var(--paper); padding-top:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif }
+  html.vc21 body .compass-masthead.site-header { display:flex; align-items:center; gap:16px; background:var(--white); border-bottom:1px solid var(--line); box-shadow:none; min-height:70px; height:auto; padding:9px var(--vc-gutter) }
+  html.vc21 .compass-masthead .brand { color:var(--ink); gap:0; font-size:21px; font-weight:740; letter-spacing:-.055em }
+  html.vc21 .brand svg { margin-right:9px }
+  html.vc21 .brand b { color:var(--vc-accent); font-weight:620 }
+  /* Keep every shortcut reachable with wider system fonts. Let whole links
+     wrap before the adjacent navigation and theme control lose space. */
+  .vc21-shortcuts { display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:12px 16px; margin-left:auto }
+  .vc21-direct { font-size:14px; white-space:nowrap; line-height:46px; text-decoration:none; color:var(--muted); font-weight:560; letter-spacing:-.01em; position:relative }
+  .vc21-direct:hover,.vc21-direct[aria-current] { color:var(--vc-accent) }
+  .vc21-direct[aria-current]::after { content:""; position:absolute; bottom:-12px; height:3px; left:0; right:0; background:var(--vc-accent); border-radius:3px }
+  .vc21-theme { color:var(--vc-accent); background:transparent; display:grid; place-items:center; width:38px; min-height:40px; border:0; border-radius:9px; cursor:pointer; flex:none }
+  html.vc21 .compass-masthead .site-nav { gap:2px }
+  html.vc21 .compass-masthead .site-nav>a,html.vc21 .explore-trigger { padding:6px 9px; color:var(--ink); font-size:14px;line-height:1.25; font-weight:560 }
+  html.vc21 .compass-masthead .site-nav>a:hover,html.vc21 .explore-trigger:hover,.vc21-theme:hover,
+  html.vc21 .site-nav>a[aria-current] { background:var(--vc-tint); color:var(--vc-accent) }
+  html.vc21 .compass-masthead .site-nav a small { color:var(--muted) }
+  html.vc21 .compass-masthead .reviewed { color:var(--muted); font-weight:550; letter-spacing:0; margin-left:auto; max-width:150px }
+  html.vc21 .compass-masthead .reviewed span { color:inherit }
+  html.vc21 .report-toolbar { width:var(--vc-width); margin:0 auto; padding:20px 0 16px; background:transparent; border:none; color:var(--ink); min-height:0; gap:16px; flex-wrap:wrap }
+  html.vc21 .report-toolbar-title { font-size:clamp(24px,2.3vw,32px); font-weight:670; letter-spacing:-.05em; line-height:1.25 }
+  html.vc21 .report-toolbar .header-actions { margin-left:auto; gap:8px; justify-content:flex-end; max-width:100% }
+  html.vc21 .report-toolbar .header-action { background:var(--white); border:1px solid var(--line); border-radius:9px; color:var(--ink); min-height:40px; font-size:13px; font-weight:600 }
+  html.vc21 .report-toolbar .header-action[data-save-snapshot] { color:var(--white); background:var(--vc-accent); border-color:var(--vc-accent) }
+  html.vc21 .report-toolbar .header-action:not(:disabled):hover {color:white; background:var(--vc-forest)}
+  .vc21-sharing { color:var(--muted); max-width:100%; font-size:13px; line-height:1.5 }
+  .vc21-sharing summary { color:var(--vc-accent); cursor:pointer; font-weight:560; padding:8px 0 }
+  .vc21-sharing[open] {order:3; width:100%; padding:6px 16px; border-radius:10px; background:var(--white); border:1px solid var(--line)}
+  .vc21-sharing p { margin:0 0 9px }
+  html.vc21 .daily-review-link { background:transparent; padding:16px var(--vc-gutter); color:var(--vc-accent) }
+  html.vc21 .report-navigator { padding:7px var(--vc-gutter); border-bottom:1px solid var(--line); background:var(--paper); color:var(--muted); z-index:930; scroll-padding-inline:20px; margin:6px 0 0 }
+  html.vc21 .report-navigator button { color:var(--muted); font:550 14px/1.35 -apple-system,system-ui,sans-serif; border-radius:8px; background:transparent }
+  html.vc21 .report-navigator button:is(:hover,[aria-current]) { color:var(--vc-accent); background:var(--vc-tint) }
+  html.vc21 body main { max-width:none; width:auto }
+  html.vc21 body main > .hero {
+    width:var(--vc-width); max-width:none; min-height:0; margin:0 auto; padding:29px 35px!important;
+    position:relative; isolation:isolate; background:radial-gradient(ellipse 65% 150% at 83% 4%,var(--vc-pond),transparent),var(--vc-forest);
+    color:#fff; border-radius:20px; text-align:left; overflow:clip
+  }
+  html.vc21 body main > .hero::before {
+    content:""; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:1;
+    mask-image:linear-gradient(105deg,transparent 20%,#000 88%);
+    background:repeating-radial-gradient(ellipse 45% 130% at 85% 125%,transparent 0 10px,var(--vc-map) 11px,transparent 12px),
+      repeating-radial-gradient(ellipse 32% 130% at 45% -48%,transparent 0 12px,var(--vc-map) 13px,transparent 14px);
+    transform:skewX(-18deg) scale(1.15)
+  }
+  html.vc21 body main > .hero::after { display:none }
+  html.vc21 body main > .hero .eyebrow { color:var(--vc-mint); font:680 11px/1.4 -apple-system,system-ui,sans-serif; letter-spacing:.11em; text-transform:uppercase; margin:0 0 8px }
+  html.vc21 body main > .hero h1 {color:white; font-size:clamp(28px,3vw,39px)!important; letter-spacing:-.049em; line-height:1.14!important; font-weight:640; margin:0; max-width:none }
+  html.vc21 body main > .hero h1 span {color:var(--vc-mint)}
+  html.vc21 body main > .hero .dek {font-size:15px; line-height:1.52; color:var(--vc-frost); max-width:76ch; margin:10px 0 0}
+  html.vc21 main .hero .scroll-cue {display:none}
+  html.vc21 .vc21-note,html.vc21 .vc21-next {border-radius:15px; background:var(--vc-tint); padding:19px 22px; color:var(--ink); line-height:1.52; text-align:left; overflow-wrap:anywhere}
+  html.vc21 .vc21-note.warning,.vc21-caution .route-brief {background:#fff7e9; border:1px solid #efd1a6; color:#643709}
+  html.vc21 .vc21-note :is(h2,h3),html.vc21 .vc21-next :is(h2,h3) {font-size:19px; margin:0 0 7px; letter-spacing:-.025em; line-height:1.3; color:inherit}
+  html.vc21 .vc21-note p,html.vc21 .vc21-next p {font-size:15px; color:inherit; margin:5px 0}
+  .vc21-tag {display:inline-flex; color:var(--vc-accent); background:var(--vc-tint); font-size:12px; font-weight:600; padding:3px 8px; border-radius:7px}
+  .vc21-route {display:block; width:100%; max-width:500px; min-width:0; color:var(--vc-mint); margin:auto}
+  .vc21-route text {font:650 24px/1 system-ui,sans-serif; fill:white; text-anchor:middle; letter-spacing:-.5px }
+  .vc21-route text.vc21-sub {font-size:14px; fill:var(--vc-frost); font-weight:500; letter-spacing:0}
+  html.vc21 main .vc21-list {background:var(--white); padding:20px 22px; border:1px solid var(--line); border-radius:16px; box-shadow:0 1px 3px #092f2707; color:var(--ink); min-width:0; text-align:left; overflow-wrap:anywhere}
+  .vc21-list>div {display:flex; align-items:center; justify-content:space-between; gap:8px}
+  html.vc21 main .vc21-list h3 {font-size:18px; margin:0; line-height:1.3; letter-spacing:-.028em; color:var(--ink)}
+  .vc21-list [aria-live] {border-radius:6px; color:var(--vc-accent); background:var(--vc-tint); font-size:13px; padding:2px 8px; font-weight:650}
+  .vc21-list progress {display:block; height:6px; width:100%; margin:14px 0 12px; accent-color:var(--vc-accent); border:0; border-radius:8px; overflow:hidden; appearance:none; background:var(--paper)}
+  .vc21-list progress::-webkit-progress-bar {background:var(--paper)}
+  .vc21-list progress::-webkit-progress-value {background:var(--vc-accent)}
+  html.vc21 main .vc21-list label {display:flex; align-items:flex-start; gap:11px; padding:10px 0; cursor:pointer; color:var(--ink); font:450 14px/1.45 -apple-system,system-ui,sans-serif; text-transform:none; letter-spacing:0}
+  html.vc21 main .vc21-list input {width:17px; height:17px; min-height:0; margin:2px 0 0; flex:none; accent-color:var(--vc-accent)}
+  .vc21-list input:checked+span {color:var(--muted); text-decoration:line-through}
+  .vc21-list small {display:block; color:var(--muted); border-top:1px solid var(--line); margin:10px 0 0; padding-top:14px; font-size:12px; line-height:1.5}
+  html.vc21 :is(a,button,input,select,summary):focus-visible {outline:3px solid #2682dc; outline-offset:3px}
+  html.vc21 .hero :is(a,button,input,select,summary):focus-visible {outline:3px solid var(--vc-mint); outline-offset:3px}
+  @media(width > 1160px){
+    html.vc21 body .compass-masthead.site-header {gap:12px; padding-inline:max(14px,calc((100% - 1190px)/2))}
+    html.vc21 .compass-masthead .site-nav>a,html.vc21 .explore-trigger {padding-inline:6px}
+  }
+  @media(max-width:1210px){
+    .vc21-shortcuts {column-gap:13px}
+    .vc21-direct {font-size:13px}
+    html.vc21 .compass-masthead .reviewed {display:none}
+    html.vc21 body .compass-masthead.site-header {gap:10px}
+  }
+  @media(max-width:1080px){
+    .vc21-shortcuts {display:none}
+    html.vc21 .compass-masthead .global-navigation {margin-left:auto}
+    html.vc21 .report-toolbar {gap:12px}
+  }
+  @media(max-width:760px){
+    html.vc21 {--vc-width:calc(100% - 34px);--vc-gutter:17px}
+    html.vc21 body .compass-masthead.site-header {min-height:61px; gap:8px; padding:8px var(--vc-gutter)}
+    html.vc21 .compass-masthead .brand {font-size:19px}
+    html.vc21 .brand svg {width:30px}
+    html.vc21 .global-menu-toggle {color:var(--vc-accent); border-color:var(--line); font-size:14px}
+    .vc21-theme {margin-left:auto}
+    html.vc21 .report-toolbar {padding:13px 0; gap:7px; justify-content:space-between}
+    html.vc21 .report-toolbar-title {width:auto; font-size:23px}
+    html.vc21 .report-toolbar .header-actions {gap:5px; margin:0}
+    html.vc21 .report-toolbar .header-action {min-height:37px; padding:6px 9px; gap:6px; font-size:12px}
+    html.vc21 .report-toolbar .header-action-label {display:inline}
+    .vc21-sharing summary {font-size:12px; padding:5px 0}
+    html.vc21 body main > .hero {padding:20px!important; border-radius:16px}
+    html.vc21 body main > .hero h1 {font-size:26px!important}
+    html.vc21 body main > .hero .dek {font-size:14px}
+    html.vc21 .report-navigator button {font-size:13px; padding:6px 10px}
+    html.vc21 .vc21-note,html.vc21 main .vc21-list {padding:16px}
+    .vc21-route text.vc21-sub {font-size:18px}
+  }
+}
+@media print { .vc21-route,.vc21-list,.vc21-shortcuts,.vc21-theme,.vc21-sharing {display:none!important} }
+
+@media screen {
+  html.vc21 main .vc21-comparison .dek {position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%)}
+  html.vc21 main .vc21-comparison .selector-card {
+    display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); align-items:center; gap:16px 36px;
+    width:100%; margin:20px 0 0; padding:0; background:transparent; box-shadow:none; border:0; max-width:none;
+  }
+  html.vc21 .vc21-comparison .selector-card>* {grid-column:1/-1; min-width:0; margin:0}
+  html.vc21 .vc21-comparison .selector-card>:empty:not(.vc21-diagram) {display:none}
+  html.vc21 .vc21-comparison .product-switcher {border:0; padding:0}
+  html.vc21 .vc21-comparison fieldset legend {position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden}
+  html.vc21 .vc21-comparison :is(.product-options,.toggle-options) {display:flex; gap:7px; flex-wrap:wrap; background:none; border:0; padding:0}
+  html.vc21 .vc21-comparison :is(.product-options,.toggle-options) label {flex:0 1 auto}
+  html.vc21 .vc21-comparison :is(.product-options,.toggle-options) label>span {
+    display:flex; justify-content:center; align-items:center; padding:7px 13px; border-radius:9px; min-height:37px;
+    font:520 14px/1.25 -apple-system,system-ui,sans-serif; letter-spacing:0; color:#f3fffa; border:1px solid #ffffff45; background:#00251928
+  }
+  html.vc21 .vc21-comparison .product-options strong {font:inherit;color:inherit}
+  html.vc21 .vc21-comparison .product-options small {position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden}
+  html.vc21 .vc21-comparison :is(.product-options,.toggle-options) input:checked+span {background:var(--vc-mint);border-color:transparent; color:var(--vc-forest); font-weight:680}
+  html.vc21 .vc21-comparison :is(.product-options,.toggle-options) input:focus-visible+span {outline:3px solid white;outline-offset:2px}
+  html.vc21 .vc21-comparison .toggle-options label>span {border:0; background:transparent; color:var(--vc-frost); padding:6px 10px}
+  html.vc21 .vc21-comparison .toggle-options input:checked+span {color:white; background:#ffffff20; box-shadow:none}
+  html.vc21 .vc21-comparison :is(.product-options,.toggle-options) label:hover>span {border-color:var(--vc-mint); text-decoration:underline}
+  html.vc21 .vc21-comparison .release-selectors {gap:15px}
+  html.vc21 .vc21-enterprise #release-selectors:has(+.vc21-diagram:not([hidden])) {grid-column:1}
+  html.vc21 .vc21-enterprise .selector-card .vc21-diagram {grid-column:2; grid-row:2/4}
+  html.vc21 .vc21-comparison .release-selectors label {min-width:0; color:var(--vc-frost);font-size:14px; text-align:left}
+  html.vc21 .vc21-comparison .release-selectors label>span {color:inherit;font-size:14px; letter-spacing:0; text-transform:none}
+  html.vc21 .vc21-comparison .release-selectors select {
+    min-width:0; width:100%; min-height:50px; color:white; background-color:#ffffff10; border:1px solid #ffffff66;
+    font-size:20px; box-shadow:none; border-radius:10px; appearance:auto; padding:8px 10px; background-image:none
+  }
+  html.vc21 .vc21-comparison .release-selectors option {background:#fff;color:#152932}
+  html.vc21 .vc21-comparison .release-selectors .arrow {color:var(--vc-mint);font-size:25px}
+  html.vc21 .vc21-comparison .selection-note {color:var(--vc-frost); font-size:14px; text-align:left}
+  html.vc21 .vc21-comparison .selection-note a {color:var(--vc-mint)}
+  html.vc21 .vc21-comparison :is(.compatibility-gate,.link-notice,#environment-controls-mount) {color:var(--ink);text-align:left}
+  /* Wrapped copy can cross both bright contour lines on the hero. */
+  html.vc21 .vc21-comparison .es-editions-promo {color:#fff;text-align:left}
+  html.vc21 .vc21-comparison .es-editions-promo a {color:inherit;text-decoration-color:var(--vc-mint)}
+  html.vc21 .route-overview {width:var(--vc-width); max-width:none; margin:0 auto; padding:14px 0}
+  html.vc21 .vc21-overview {display:grid; grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr); gap:20px; align-items:start; margin-bottom:18px}
+  html.vc21 .vc21-overview .route-brief {margin:0; min-width:0; padding:22px; border-radius:16px}
+  @media(max-width:970px) {
+    html.vc21 .vc21-comparison .selector-card, html.vc21 .vc21-overview {grid-template-columns:minmax(0,1fr); gap:14px}
+    html.vc21 .vc21-enterprise .selector-card .vc21-diagram {grid-area:auto}
+    html.vc21 .vc21-comparison .toggle-options {gap:3px}
+  }
+  @media(max-width:640px){
+    html.vc21 .vc21-comparison .release-selectors {gap:8px; grid-template-columns:minmax(0,1fr) 17px minmax(0,1fr)}
+    html.vc21 .vc21-comparison #host-release-field {grid-column:1/-1}
+    html.vc21 .vc21-comparison .release-selectors label>span {font-size:13px}
+    html.vc21 .vc21-comparison .release-selectors select {font-size:17px; padding:7px 4px}
+    html.vc21 .vc21-comparison .release-selectors .arrow {font-size:17px}
+    html.vc21 .vc21-comparison :is(.product-options,.toggle-options) label>span {font-size:13px;padding:6px 8px}
+    html.vc21 .vc21-overview .route-brief {padding:16px}
+  }
+}
+
+@media screen {
+  .vc21-evidence {font-size:13px; color:var(--vc-accent)}
+  .vc21-evidence summary {cursor:pointer; font-weight:560; padding:8px 0}
+  .vc21-evidence[open] {order:4; width:100%; padding:6px 16px 14px; background:var(--white); border:1px solid var(--line); border-radius:10px}
+  html.vc21 .vc21-evidence :is(.daily-review-link,.reviewed) {display:block; color:var(--ink); padding:5px 0; font:550 14px/1.45 system-ui,sans-serif; text-decoration:underline; white-space:normal; text-transform:none; letter-spacing:0}
+  html.vc21 .vc21-evidence .reviewed-compact {display:none}
+  html.vc21 .vc21-evidence .reviewed-full {display:block}
+  html.vc21 .compass-masthead .global-navigation {min-width:max-content}
+  html.vc21 main .hero .vc-tools {margin:11px 0; max-width:none; gap:7px}
+  html.vc21 main .hero .vc-tools button {color:var(--vc-frost);background:#00142033; border:1px solid #ffffff55; font-size:13px; padding:6px 10px; min-height:36px; border-radius:9px}
+  html.vc21 main .hero .vc-tools button:is(:hover,[aria-expanded=true]) {color:var(--vc-forest); background:var(--vc-mint)}
+  html.vc21 .hero .vc21-route-alert {margin:12px 0; max-width:86ch; border-left:3px solid #ffc362; padding:0 0 0 14px; line-height:1.48; color:#fff2ce; font-size:15px}
+  html.vc21 .hero .link-notice {font-size:14px; margin:12px 0; padding:12px 16px}
+  html.vc21 .vc21-comparison .platform-toggle {grid-row:2; min-width:0}
+  html.vc21 .vc21-enterprise .selector-card:has(.vc21-diagram:not([hidden])) .platform-toggle {grid-column:1}
+  html.vc21 .vc21-comparison .selector-card .release-selectors {grid-row:3}
+  html.vc21.theme-cisco .vc21-note.warning,html.vc21.theme-cisco .vc21-caution .route-brief {background:#302619; border-color:#835725; color:#ffe1b0}
+  html.vc21.theme-cisco .vc21-note.warning a {color:#b2e6ff}
+  html.vc21.theme-cisco body main > .hero::before {display:block}
+  html.vc21.theme-cisco body .compass-masthead .global-navigation {color:var(--ink)}
+  html.vc21 .compass-masthead .site-nav>a[href*="ripple"] small {display:none}
+  @media(max-width:1160px) { .vc21-shortcuts {display:none} html.vc21 .compass-masthead .global-navigation {margin-left:auto} }
+  @media(max-width:970px) {
+    html.vc21 .vc21-comparison .selector-card .vc21-diagram:not([hidden]) {grid-column:1/-1; grid-row:4}
+    html.vc21 .vc21-comparison .selector-card .platform-toggle {grid-column:1/-1}
+    html.vc21 .compass-masthead .site-nav>a small {display:none}
+    html.vc21 .report-toolbar {gap:10px}
+    html.vc21 .report-toolbar .header-action {padding:6px 8px}
+  }
+  @media(max-width:760px) {
+    html.vc21 .compass-masthead .global-navigation {min-width:0}
+    html.vc21 .vc21-evidence summary {padding:4px 0; font-size:12px}
+    html.vc21 .report-toolbar {justify-content:flex-start;gap:5px 12px}
+    html.vc21 .report-toolbar .report-toolbar-title {width:100%}
+    html.vc21 .vc21-comparison .selector-card {margin-top:14px}
+    html.vc21 .hero .vc21-route-alert {font-size:14px}
+    html.vc21 main .hero .vc-tools button {font-size:12px; padding:6px 8px}
+    html.vc21 .vc21-comparison .release-selectors {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+    html.vc21 .vc21-comparison .release-selectors #host-release-field {grid-column:1/-1}
+  }
+  @media(max-width:375px) {
+    html.vc21 body .compass-masthead.site-header {gap:6px; padding-inline:8px}
+    html.vc21 .compass-masthead .brand {font-size:17px}
+  }
+}
+@media print { .vc21-evidence, .vc21-route-alert, .vc21-diagram {display:none!important} }
+
+@media screen {
+  html.vc21 .vc21-comparison .selector-card {gap:12px 35px; margin-top:12px}
+  html.vc21 .vc21-comparison .vc21-switch {grid-row:1; color:var(--vc-frost)}
+  .vc21-switch summary {cursor:pointer; font-size:14px; font-weight:570; width:fit-content; padding:5px 0}
+  .vc21-switch summary:hover {text-decoration:underline}
+  .vc21-switch[open] {padding-bottom:12px; border-bottom:1px solid #ffffff35}
+  html.vc21 .vc21-comparison .vc21-switch .product-options {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr)); gap:8px; margin:10px 0}
+  html.vc21 .vc21-switch .product-options label>span {height:100%; align-items:start; flex-direction:column; gap:3px}
+  html.vc21 .vc21-switch .product-options :is(small,strong) {display:block; position:static; clip-path:none; height:auto; width:100%; min-width:0; max-width:100%; font-size:14px; font-weight:620; overflow:visible; overflow-wrap:anywhere; white-space:normal; text-align:left}
+  html.vc21 .vc21-switch .product-options small {font-size:12px; font-weight:500}
+  html.vc21 .vc21-comparison .selector-card .release-selectors {grid-row:auto}
+  html.vc21 .vc21-comparison .selector-card .vc21-diagram:not([hidden]) {grid-row:auto; grid-column:auto}
+  html.vc21 .vc21-comparison .selector-card .vc21-diagram .vc21-route {max-width:415px}
+  html.vc21 .vc21-comparison .selector-card .selection-note {font-weight:430; margin-bottom:1px}
+  html.vc21 .hero .vc21-route-alert:not([hidden]) {margin:14px 0 0; padding:14px 18px; max-width:100%; border:1px solid #f2d6ac; border-radius:12px; background:#fff6e7; color:#643709}
+  html.vc21 .hero :is(.link-notice,.vc21-route-alert) {overflow-wrap:anywhere}
+  html.vc21 .hero .link-notice p {display:inline; margin-left:8px}
+  html.vc21 .hero .link-notice ul {margin:5px 0 0}
+  html.vc21 .hero .link-notice {font-size:13px}
+  html.vc21.theme-cisco .hero .vc21-route-alert:not([hidden]) {background:#302619; color:#ffe1b0; border-color:#835725}
+  html.vc21.theme-cisco .exact-view .exact-controls :is(input,select) {background:#111e33; color:#edf4ff; color-scheme:dark}
+  html.vc21.theme-cisco .exact-view main .exact-section :is(button,summary) {color:var(--vc-accent)}
+  html.vc21.theme-cisco .exact-view main .exact-section button {background:var(--vc-tint)}
+  @media(min-width:971px) {
+    html.vc21 .vc21-enterprise:has(.vc21-diagram:not([hidden])):has(#link-notice[hidden]) .selector-card:has(.vc21-switch:not([open])) .vc21-diagram {position:absolute; right:4%; top:42px; width:39%}
+    html.vc21 .vc21-comparison .selector-card:has(.vc21-diagram:not([hidden])) .vc21-switch:not([open]) {grid-column:1}
+    html.vc21 .vc21-comparison .selector-card:has(.vc21-diagram:not([hidden])) .vc21-switch:not([open]) ~ .vc21-diagram {grid-row:1/3; grid-column:2}
+  }
+  @media(max-width:970px) {
+    html.vc21 .vc21-comparison .vc21-switch .product-options {grid-template-columns:repeat(2,minmax(0,1fr))}
+    html.vc21 .vc21-comparison .selector-card #release-selectors {grid-column:1/-1}
+  }
+  @media(max-width:600px) {
+    html.vc21 .vc21-comparison .selector-card .release-selectors {gap:8px}
+    html.vc21 .vc21-comparison .selector-card {gap:10px}
+    html.vc21 .hero .vc21-route-alert:not([hidden]) {padding:12px}
+    html.vc21 .vc21-comparison .release-selectors select {text-overflow:ellipsis}
+  }
+}
+
+@media screen {
+  html.vc21 .ai-controls label, html.vc21 .ai-controls :is(select,input) {min-width:0; width:100%; max-width:100%; overflow-wrap:anywhere}
+  html.vc21 .ai-controls label {display:flex; flex-direction:column; justify-content:flex-end}
+  html.vc21 .exact-view main .exact-controls :is(input,select) {background-color:var(--white); color:var(--ink)}
+  html.vc21.theme-cisco .exact-view main .exact-controls :is(input,select) {background-color:#111e33; color:#edf4ff}
+  html.vc21 .vc21-comparison .vc21-switch .product-options :is(strong,small) {word-break:normal; overflow-wrap:anywhere}
+  @media(max-width:970px) {
+    html.vc21 body main .vc21-comparison .selector-card {grid-template-columns:minmax(0,1fr); gap:10px}
+    html.vc21 body main .vc21-comparison .selector-card .vc21-diagram:not([hidden]) {grid-area:auto / 1 / auto / -1}
+    html.vc21 .vc21-comparison .release-selectors label {grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+  }
+  @media(max-width:540px){
+    html.vc21 body main .vc21-comparison .selector-card .release-selectors {grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr); gap:7px}
+    html.vc21 body main .vc21-comparison .selector-card .release-selectors select {width:100%;max-width:100%;min-width:0}
+    html.vc21 main .technical-item-head,html.vc21 main .technical-badges {flex-wrap:wrap; max-width:100%; min-width:0; overflow-wrap:anywhere}
+    html.vc21 main .technical-badges>* {white-space:normal; min-width:0; max-width:100%}
+    html.vc21 main .hero .vc-tools button {font-size:12px; min-height:38px; padding:5px 6px}
+  }
+  @media(max-width:375px){html.vc21 body main .ai-controls {grid-template-columns:minmax(0,1fr)}}
+}
+
+@media screen and (max-width:970px) {
+  /* A native WebKit popup can ignore min-height on a narrow screen.
+     Keep the native picker, but give the control a visible 44px target. */
+  html.vc21 body main :is(.release-selectors,.forwarder-primary,.exact-controls,.ai-controls,.ai-lens,.advisor-fields,.prep11-controls) select {
+    appearance:none; -webkit-appearance:none; height:44px; min-height:44px; padding-right:26px;
+    background-image:linear-gradient(45deg,transparent 49%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 51%);
+    background-size:5px 5px,5px 5px; background-position:right 14px center,right 9px center; background-repeat:no-repeat;
+    text-overflow:ellipsis
+  }
+  html.vc21 .vc21-comparison .selector-card #release-selectors .arrow {display:block; align-self:end}
+  html.vc21 .vc21-comparison .selector-card #release-selectors.has-host #host-release-field {grid-column:1/-1}
+}
+@media screen and (max-width:760px) {
+  html.vc21 .vc21-comparison .selector-card #release-selectors {grid-template-columns:minmax(0,1fr) 17px minmax(0,1fr); gap:7px}
+  html.vc21 .vc21-comparison .selector-card #release-selectors label:last-child {grid-column:3}
+  html.vc21 .vc21-comparison .selector-card #release-selectors select {min-width:0; padding-right:23px}
+  html.vc21 .vc21-comparison .selector-card .selection-note {font-size:13px}
+}
+/* The screen handoff keeps the exact pair outside the line assessment. */
+@media screen {
+  html.vc21 .forwarders-view #forwarder-return:not([hidden]),
+  html.vc21 .exact-view .exact-pair {
+    display:flex;align-items:baseline;justify-content:space-between;gap:.6rem 1rem;
+    flex-wrap:wrap;padding:1rem 1.15rem;border-radius:12px;
+    background:var(--vc-forest);color:white;font-size:.94rem;font-variant-numeric:tabular-nums;
+  }
+  html.vc21 .forwarders-view #forwarder-return {max-width:1120px;margin:1rem auto}
+  html.vc21 .forwarders-view #forwarder-return a {font-weight:700;color:var(--vc-mint);text-decoration:underline;text-underline-offset:.22em}
+  html.vc21 .forwarders-view .forwarder-intro {
+    display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:1rem;margin-bottom:1rem;
+  }
+  html.vc21 .forwarders-view #forwarder-map:empty {display:none}
+  html.vc21 .forwarders-view #forwarder-map {min-width:0}
+  html.vc21 .forwarders-view .selector-card {width:100%;border-radius:15px;box-shadow:none}
+  html.vc21 .forwarders-view :is(.forwarder-primary,.forwarder-controls) label {align-content:end}
+  html.vc21 .forwarders-view .forwarder-status {max-width:100%;white-space:normal}
+  html.vc21 .forwarders-view .forwarder-leg-summary {margin-block:1rem 1.5rem}
+  html.vc21 .forwarders-view .forwarder-leg-summary h4 {margin:1rem 0 .35rem;font-size:1rem;color:inherit}
+  html.vc21 .forwarders-view .forwarder-leg-summary ul {list-style:none;padding:0;margin:.35rem 0}
+  html.vc21 .forwarders-view .forwarder-leg-summary li {
+    display:flex;gap:.4rem 1rem;align-items:center;justify-content:space-between;
+    margin:0;flex-wrap:wrap;padding:.6rem 0;border-top:1px solid #7b85794d;
+  }
+  html.vc21 .forwarders-view .forwarder-leg-summary .status-not_established {background:#ffe0c3;color:#7b3516}
+  html.vc21 .forwarders-view .forwarder-leg-summary .status-conditional {background:#fff1cd;color:#6c4817}
+  html.vc21 .forwarders-view .forwarder-leg-source {font-size:.9rem;overflow-wrap:anywhere}
+  html.vc21 .forwarders-view :is(.forwarder-scope,.forwarder-coverage,.forwarder-step-sources) {color:var(--muted)}
+  html.vc21 .forwarders-view :is(.forwarder-leg-source a,.forwarder-step-sources a,.forwarder-path) {color:var(--vc-accent)}
+  html.vc21 .forwarders-view .forwarder-path>span:nth-child(odd) {background:var(--vc-tint);border-color:var(--line)}
+  html.vc21 .forwarders-view .forwarder-fact {background:white;color:var(--ink);border-color:var(--line);box-shadow:none}
+  html.vc21 .exact-view main {padding:0}
+  html.vc21 .exact-view main>:is(#exact-content,#exact-selection,#exact-warning) {
+    width:var(--vc-width);margin-inline:auto;padding-inline:clamp(.4rem,2.4vw,2rem);
+  }
+  html.vc21 .exact-view .exact-pair {margin:1rem 0}
+  html.vc21 .exact-view .exact-pair strong {font-size:clamp(1rem,2.4vw,1.5rem);line-height:1.3}
+  html.vc21 .exact-view .exact-controls {grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr)) minmax(0,1.2fr)}
+  html.vc21 .exact-view .exact-controls label {min-width:0}
+  html.vc21 .exact-view .exact-controls :is(select,input) {box-sizing:border-box;min-height:44px;max-width:100%;color-scheme:light;background:white;color:var(--ink)}
+  html.vc21 .exact-view .vc21-exact-limits,
+  html.vc21 .exact-view #exact-line-choice {
+    margin-block:1.2rem;padding:1rem 1.2rem;border:1px solid #7b85797a;border-radius:12px;
+  }
+  html.vc21 .exact-view .vc21-exact-limits h3 {margin-top:0}
+  html.vc21 .exact-view .vc21-exact-limits .exact-refs {font-size:.94rem;margin-bottom:0}
+  html.vc21 .exact-view .exact-line-links {display:flex;flex-wrap:wrap;gap:.6rem}
+  html.vc21 .exact-view .exact-line-links button {
+    font:inherit;font-weight:700;padding:.65rem 1rem;min-height:44px;border-radius:9px;
+    color:var(--vc-mint);background:var(--vc-forest);cursor:pointer;
+    border:1px solid var(--vc-forest);white-space:normal;
+  }
+  html.vc21 .exact-view .exact-line-links button:hover {text-decoration:underline;text-underline-offset:.24em}
+  html.vc21 .exact-view #exact-line-choice summary {font-size:1.08rem;line-height:1.35}
+  html.vc21 .exact-view :is(.exact-states,.exact-evidence,.exact-card) {min-width:0;overflow-wrap:anywhere}
+}
+@media screen and (min-width:1001px) {
+  html.vc21 .forwarders-view .forwarder-primary {grid-template-columns:1.5fr repeat(2,minmax(0,1fr)) 1.4fr 1fr}
+  html.vc21 .forwarders-view .forwarder-primary:has([data-forwarder-field="cloudReceiver"]:not([hidden])) {
+    grid-template-columns:1.5fr repeat(2,minmax(0,.78fr)) 1.4fr repeat(2,minmax(0,1fr));
+  }
+}
+@media screen and (max-width:820px) {
+  html.vc21 .forwarders-view .forwarder-intro {grid-template-columns:minmax(0,1fr);gap:0}
+  html.vc21 .forwarders-view #forwarder-map {justify-self:center;width:min(100%,400px)}
+  html.vc21 .forwarders-view #forwarder-return {margin-inline:1rem}
+  html.vc21 .exact-view .exact-controls {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:540px) {
+  html.vc21 .exact-view .exact-controls label:is(:first-child,:last-child) {grid-column:1/-1}
+  html.vc21 .exact-view .exact-line-links button {width:100%}
+}
+@media screen {
+  html.vc21 .exact-view #exact-finding,
+  html.vc21 .forwarders-view #forwarder-answer {margin:.65rem 0 0;max-width:60ch;line-height:1.4}
+  html.vc21 .exact-view #exact-finding p,
+  html.vc21 .forwarders-view #forwarder-answer p {margin:.45rem 0;color:var(--vc-frost);font-size:.94rem}
+  html.vc21 .exact-view #exact-finding strong {display:block;color:#fff;font-size:1.08rem;font-weight:580}
+  html.vc21 .exact-view #exact-finding a,
+  html.vc21 .forwarders-view #forwarder-answer a {
+    display:inline-block;font-size:.96rem;padding:.5rem 0;color:var(--vc-mint);
+    text-decoration:underline;text-underline-offset:.24em;font-weight:650;
+  }
+  html.vc21 .exact-view :is(#exact-defaults,#exact-decision,#exact-warning),
+  html.vc21 .forwarders-view :is(#route-takeaway,#forwarder-warnings) {scroll-margin-top:155px}
+  html.vc21 .forwarders-view .forwarder-deployment-note {margin-top:.65rem}
+}
+@media screen and (max-width:700px) {
+  html.vc21 .forwarders-view .selector-card {padding:14px}
+  html.vc21 .forwarders-view .product-options label>span {padding:7px 5px;min-height:44px;line-height:1.25}
+  html.vc21 .forwarders-view .product-options label>span>small {display:none}
+  html.vc21 .forwarders-view .product-options strong {font-size:13px;letter-spacing:-.02em}
+  html.vc21 .forwarders-view .forwarder-primary {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  html.vc21 .forwarders-view .forwarder-primary label:is([data-forwarder-field="type"],[data-forwarder-field="destination"],[data-forwarder-field="receiver"]:last-of-type) {grid-column:1/-1}
+  html.vc21 .forwarders-view .forwarder-primary:not(:has([data-forwarder-field="cloudReceiver"]:not([hidden]))) [data-forwarder-field="receiver"] {grid-column:1/-1}
+  html.vc21 .forwarders-view .forwarder-primary select {min-width:0;padding-inline:6px}
+}

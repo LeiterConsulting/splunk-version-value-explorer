@@ -28,6 +28,26 @@ export async function verifyNavigation(browser, output, base='http://127.0.0.1:4
     async function shot(name){const file=id+'-'+name+'.png';await page.screenshot({path:path.join(output,file)});result.screenshots.push(file);}
     try {
       await page.goto(themed('/?product=es&platform=enterprise&host=10.4&from=8.0&to=8.1'));await ready();await fit('VC');
+      // Milestone B moves both dates to an operable disclosure. Do not let
+      // the former masthead overlap check silently skip the replacement.
+      assert.equal(require('../../scripts/export-evidence.cjs').exportReader().reader,'vc-2fc370f8e285d21e');
+      let headerDisclosure=false;
+      {
+        const details=page.locator('.report-toolbar .vc21-evidence'), toggle=details.locator('summary');
+        assert(await toggle.isVisible());
+        const link=details.locator('.daily-review-link'), release=details.locator('.reviewed');
+        assert(await link.isHidden());
+        await toggle.press('Enter');
+        assert(await link.isVisible() && await release.isVisible());
+        assert.equal(await link.locator('time').getAttribute('datetime'),reviewDate);
+        assert.match(await link.innerText(),/Partial.*7 of 42 sections complete/);
+        assert.equal(await link.evaluate(a=>a.href),themed('/?view=about')+'#daily-section-reviews');
+        assert((await release.getAttribute('href')).endsWith('/2026/12/2026-12-27.md'));
+        assert.match(await release.getAttribute('aria-label'),/December 27, 2026/);
+        await fit('Review dates');
+        await toggle.press('Enter');
+        assert(await link.isHidden() && await release.isHidden());headerDisclosure=true;
+      }
       assert.equal(await page.locator('[data-destination="advisor"]').getAttribute('href'),'/?view=advisor'+(theme==='cisco'?'&theme=cisco':''));assert.equal(await page.locator('[data-destination="advisor"] .nav-status').innerText(),'Work in progress');
       for(let cycle=0;cycle<3;cycle++) {await openExplore();assert(await page.locator('#explore-destinations').isVisible());await page.keyboard.press('Escape');assert(await page.locator('#explore-destinations').isHidden());assert(await page.locator(width<=760?'.global-menu-toggle':'.explore-trigger').evaluate(el=>el===document.activeElement));}
       await openExplore();await page.locator('.explore-trigger').press('ArrowDown');assert(await page.locator('[data-destination="release-guide"]').evaluate(el=>el===document.activeElement));await page.keyboard.press('End');assert(await page.locator('[data-destination="splunk-11"]').evaluate(el=>el===document.activeElement));await shot('explore');
@@ -79,7 +99,7 @@ export async function verifyNavigation(browser, output, base='http://127.0.0.1:4
       const before=page.url();await page.emulateMedia({media:'print'});assert(await page.locator('.site-header').isHidden());assert(await page.locator('.ripple-tools').isHidden());await page.pdf({path:path.join(output,id+'-ripple.pdf'),format:'A4',printBackground:true});await page.emulateMedia({media:'screen'});assert.equal(page.url(),before);
       await page.goto(themed('/?platform=enterprise&from=9.4&to=10.6'));await ready();const save=page.locator('.report-toolbar [data-save-snapshot]');assert(await save.isEnabled(),'Valid snapshot action disabled');const [snapshot]=await Promise.all([page.waitForEvent('download'),save.click()]);await snapshot.saveAs(path.join(output,id+'-snapshot.html'));
       await page.locator('.report-navigator button[data-target="technical-title"]').click();await page.waitForFunction(()=>{const top=document.getElementById('technical-title').getBoundingClientRect().top,edge=document.querySelector('.report-navigator').getBoundingClientRect().bottom;return top>=edge-3&&top<=edge+45;});
-      assert.deepEqual(errors,[]);result.cases.push({id,passed:true,prep11Navigation:{passed:true,comparisonInputPreserved:true,contentVisible:true,exportsEnabled:true,backForward:true}});
+      assert.deepEqual(errors,[]);result.cases.push({id,passed:true,headerDisclosure,prep11Navigation:{passed:true,comparisonInputPreserved:true,contentVisible:true,exportsEnabled:true,backForward:true}});
     } catch(error) {await page.screenshot({path:path.join(output,id+'-failure.png'),fullPage:true});throw new Error(id+': '+error.stack);}
     finally {await context.close();}
   }

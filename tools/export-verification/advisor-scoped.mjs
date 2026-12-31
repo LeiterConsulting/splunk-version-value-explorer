@@ -14,19 +14,24 @@ const json=name=>JSON.parse(read(name));
 // Pin the complete revision descriptor, including reader digest, script and
 // health bindings. A browser must match the exact build being verified.
 const reviewedReaders=new Map([
-  ['vc-b6fbbac9b26d521f','4f4360b0f56c84b60309fcfe70828f3ab00c944cddfb0061a27fd7903c61e52c'],
-  ['vc-3fc8a3acc594d716','b45dc3deaf142b576295b6f52f0a27b657ad1a82985dd0d664f126d3a6a2ed84'],
-  // Stage 2 can reproduce the same held decisions only. All goal, evidence,
-  // clock, output and no-handoff checks below are shared with prior readers.
-  ['vc-6f84011e7abaa141','067c5f39b5b54b47e531b329b9a1275efb71744d52d93339a8ad104c546f037a'],
-  // Only this complete descriptor can exercise the same 14 held Advisor cases.
-  ['vc-9e3ecf632b98e10f','5fad1fa410b56d15a5d55f5c6071ce80a67452183ee0ca8ed93925074d5bb9fe']
+ ['vc-2fc370f8e285d21e','90ac90906a149da0db407acb11c6a03653ec7c16ce3a45861480c43c2f82688c']
 ]);
 function checkedReader(){
-  const match=/^window\.VersionCompassRevision = (\{.*\});\s*$/.exec(read('dist/content-revision.js'));
+  const bytes=readFileSync(new URL('../../dist/content-revision.js',import.meta.url));
+  const match=/^window\.VersionCompassRevision = (\{.*\});\s*$/.exec(bytes.toString('utf8'));
   assert(match,'Unexpected Advisor revision descriptor');
   const reader=JSON.parse(match[1]),manifest=json('dist/content-manifest.json');
   assert.equal(digest(reader),reviewedReaders.get(reader.id),'Unexpected Advisor reader');
+  assert.equal(reader.id,'vc-2fc370f8e285d21e');
+  {
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),
+      '21a82203ee78d5927b4b49403ac0e29bafc465dd14b52a075f3d0234c4eba901','Changed Advisor descriptor bytes');
+    assert.equal(fixtureAsOf,'2026-11-24T18:00:00.000Z','Changed Advisor fixture clock');
+    for(const [name,integrity] of Object.entries(reader.scripts)){
+      const script=readFileSync(new URL('../../dist/'+name,import.meta.url));
+      assert.equal('sha256-'+createHash('sha256').update(script).digest('base64'),integrity,'Changed Advisor reader script: '+name);
+    }
+  }
   for(const [key,value] of Object.entries(reader.pin))
     assert.equal(manifest[key],value,'Advisor manifest mismatch: '+key);
   return JSON.stringify(reader);

@@ -642,6 +642,62 @@
     }
   }
 
+  // Desktop and phone share the same evaluated path. The picture cannot
+  // participate in a saved report or authorize an exact-build upgrade.
+  function showSelection(blocked) {
+    const ui = window.VC21;
+    if (!ui) return;
+    const enterprise = isCore() && state.platform === 'enterprise';
+    const title = document.getElementById('page-title');
+    const hero = title.closest('.hero');
+    hero.classList.add('vc21-comparison');
+    hero.classList.toggle('vc21-enterprise', enterprise);
+    title.textContent = isMigration() ? 'Enterprise to Cloud' : activeTrack().label;
+    hero.querySelector('.eyebrow').textContent = enterprise ? 'Customer-managed' :
+      isMigration() ? 'Migration planning' : isObservability() ? 'Service milestones' :
+      state.platform === 'cloud' ? 'Cloud' : 'Customer-managed';
+    let picker = hero.querySelector('.vc21-switch');
+    if (!picker) {
+      picker = document.createElement('details');
+      picker.className = 'vc21-switch';
+      const summary = document.createElement('summary');
+      summary.textContent = 'Change product or journey';
+      picker.append(summary);
+      const products = hero.querySelector('.product-switcher');
+      products.before(picker);
+      picker.append(products, hero.querySelector('.platform-toggle'));
+    }
+    if (blocked) picker.open = true;
+    let diagram = hero.querySelector('.vc21-diagram');
+    if (!diagram) {
+      diagram = document.createElement('div');
+      diagram.className = 'vc21-diagram';
+      releaseSelectors.after(diagram);
+    }
+    let alert = hero.querySelector('.vc21-route-alert');
+    if (!alert) {
+      alert = document.createElement('p');
+      alert.className = 'vc21-route-alert';
+      alert.setAttribute('role', 'status');
+      title.after(alert);
+    }
+    alert.hidden = true;
+    alert.textContent = '';
+    diagram.replaceChildren();
+    diagram.hidden = true;
+    if (!enterprise || blocked || state.environmentErrors?.length) return;
+    const path = selectedPath();
+    const condition = routeCondition(path);
+    if (condition) {
+      alert.hidden = false;
+      alert.textContent = condition.status === 'hold_for_verification' && condition.id === 'kv-store-bridge'
+        ? 'If you use KV Store, hold the final step. Confirm the bridge and exact builds with Splunk.'
+        : condition.title + '. ' + condition.detail;
+    }
+    diagram.innerHTML = ui.route(path, Boolean(condition), condition?.id === 'kv-store-bridge');
+    diagram.hidden = !diagram.childElementCount;
+  }
+
   let printRequest = 0;
   function renderAll() {
     // A pending print and the dialog's private DOM copy belong to the old
@@ -657,6 +713,7 @@
     document.getElementById("results").hidden = blocked;
     copyLinkButton.disabled = blocked || Boolean(state.environmentErrors?.length);
     printButton.disabled = blocked || Boolean(state.environmentErrors?.length);
+    showSelection(blocked);
     if (blocked) { note.textContent = "Choose or confirm the comparison releases to continue."; return; }
     renderEnvironment();
     const view = renderRouteGuidance();
