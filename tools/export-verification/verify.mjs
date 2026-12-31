@@ -29,14 +29,14 @@ const successor=require('../../scripts/lib/stage2-review.cjs');
 const qualified=require('../../scripts/lib/qualified-review.cjs');
 const milestone=require('../../scripts/lib/milestone-b-review.cjs');
 const diagnostic=editorial.decision===milestone.guidance;
-const draft=diagnostic && hosted ? require('../../scripts/lib/milestone-b-pr.cjs').current(root) : null;
-if(diagnostic&&!draft)milestone.requireDiagnostic(editorial,!hosted);
+const verification=diagnostic && hosted ? require('../../scripts/lib/milestone-b-main.cjs').current(root) : null;
+if(diagnostic&&!verification)milestone.requireDiagnostic(editorial,!hosted);
 if(editorial.decision===qualified.guidance)qualified.requireCurrent(editorial);
 if(editorial.decision===successor.guidance)successor.requireCurrent(editorial);
 if(editorial.decision===stage.guidance)stage.requireCurrent(editorial);
 fs.mkdirSync(output);
-const receipt = { schemaVersion: draft ? draft.schema : hosted ? 1 : diagnostic ? milestone.schema : 'local-rc2-v1',
-  ...(draft ? {draft} : {}), outcome: 'failed', target, editorial, publicationAllowed:false,
+const receipt = { schemaVersion: verification ? verification.schema : hosted ? 1 : diagnostic ? milestone.schema : 'local-rc2-v1',
+  ...(verification ? {verification} : {}), outcome: 'failed', target, editorial, publicationAllowed:false,
   commit: execFileSync('git', ['rev-parse', 'HEAD'], {encoding:'utf8'}).trim(),
   tree: execFileSync('git', ['rev-parse', 'HEAD^{tree}'], {encoding:'utf8'}).trim(),
   runId: process.env.GITHUB_RUN_ID || null, startedAt: new Date().toISOString(), cases: [], artifacts: [] };
@@ -768,7 +768,7 @@ finally {
   receipt.artifacts=collect(output).filter(f=>!f.endsWith('/evidence.json')).map(file=>({file:relative(file),sha256:hash(fs.readFileSync(file))}));
   receipt.completedAt=new Date().toISOString(); fs.writeFileSync(path.join(output,'evidence.json'),JSON.stringify(receipt,null,2)+'\n');
   if (receipt.outcome!=='failed') {
-    if (draft) require('../../scripts/export-evidence.cjs').verifyDraft(output);
+    if (verification) require('../../scripts/export-evidence.cjs').verifyFollowup(output);
     else if (hosted) verify(output); else verifyLocal(output);
     console.log('Verified '+receipt.cases.length+' rendered export cases ('+(hosted?'CI':diagnostic?'local diagnostic only':'local only')+'): '+receipt.target.fingerprint);
   }

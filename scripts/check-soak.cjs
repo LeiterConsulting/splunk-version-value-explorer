@@ -45,10 +45,10 @@ if (require.main === module) {
   const flag = process.argv.indexOf('--exports');
   const input=JSON.parse(fs.readFileSync(file,'utf8'));
   if (flag===3 && process.argv.length===5 && assessment?.diagnosticOnly && process.env.GITHUB_ACTIONS==='true'
-      && process.env.GITHUB_EVENT_NAME==='pull_request') {
-    const {receipt}=require('./export-evidence.cjs').verifyDraft(process.argv[flag+1]);
+      && ['pull_request','push'].includes(process.env.GITHUB_EVENT_NAME)) {
+    const {receipt,execution}=require('./export-evidence.cjs').verifyFollowup(process.argv[flag+1]);
     const baseline=require('../docs/audits/2026-10-10-version-release-watch-soak.json');
-    const result=require('./lib/milestone-b-pr.cjs').evaluate(input,receipt,assess,undefined,baseline,Date.now());
+    const result=require('./lib/milestone-b-main.cjs').evaluate(input,receipt,execution,assess,undefined,baseline,Date.now());
     console.log(JSON.stringify(result,null,2));
   } else {
     const verifiedExports = flag < 0 ? null : require('./export-evidence.cjs').verify(process.argv[flag + 1]);

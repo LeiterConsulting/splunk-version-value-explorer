@@ -39,12 +39,17 @@ function load(root){
   assert.equal(sha(raw),pin,'Unexpected PR assessment');
   const {scope:s,audit:a}=JSON.parse(raw);
   audit(s,a);
-  const token="const pin='"+pin+"';",code=bytes(root,gate).toString();
-  assert.equal(code.split(token).length,2);
-  assert.equal(sha(code.replace(token,"const pin='"+'0'.repeat(64)+"';")),s.template);
+  // The opening assessment is immutable. The follow-up pins this adapter,
+  // the prior template, and every changed input. CI also reads the original blobs.
+  const {s:next}=require('./milestone-b-main.cjs').load(root);
+  assert.deepEqual([next.previousRecord,next.previousTemplate,next.previousInputs,next.reader,next.worker,next.expiresAt],
+    [pin,s.template,s.inputsSHA256,s.reader,s.worker,s.expiresAt]);
   assert.deepEqual([s.base,s.branch,s.schema,s.limits],[base,branch,schema,limits]);
   assert.deepEqual(Object.keys(s.files).sort(),[original,...amended,...application,tests].sort());
-  for(const [file,h] of Object.entries(s.files))assert.equal(sha(bytes(root,file)),h,file);
+  for(const [file,h] of Object.entries(s.files)){
+    if(file==='scripts/export-evidence.cjs')assert.equal(next.before[file],h);
+    else assert.equal(sha(bytes(root,file)),h,file);
+  }
   const old=bytes(root,candidate);
   assert.equal(sha(old),'34cb49bb9f3e732cc5b67f35a827598566386237eb0583da46072ef7c3091e66');
   const {scope:c,audit:prior}=JSON.parse(old);
@@ -56,7 +61,7 @@ function load(root){
   assert.deepEqual([s.localScope,s.localCommit,s.expiresAt,c.base,s.previousInputsSHA256],
     [prior.scopeSHA256,p.localCommit,c.expiresAt,base,p.inputsSHA256]);
   for(const f of ['scripts/check-soak.cjs','tools/export-verification/verify.mjs'])
-    assert.equal(sha(bytes(root,f)),p.files[f],f);
+    assert.equal(next.before[f],p.files[f],f);
   assert.deepEqual(s.reader,{...c.reader,reader:'vc-2fc370f8e285d21e'});
   assert.equal(s.worker,'134efbae122d42aa75af7be93b5f87333ca2756d4d16525d375cacb3a62008d8');
   assert.equal(s.files[application[0]],'5795cf88d50b22d1fa8a2151c624612ab1b463a481903d009e3abcc4509dde5d');
@@ -71,20 +76,22 @@ function load(root){
   assert.equal(prior.scopeSHA256,digest(c));
   assert.equal(time(s.expiresAt),time(c.firstStarted)+86400000);
   assert(time(prior.checkedAt)<=time(s.acceptedAt)&&time(s.acceptedAt)<=time(s.preparedAt));
-  return {s,a,c,p};
+  return {s,a,c,p,next};
 }
 // Only these two reviewed interface files can supersede the original reader.
 // The original scope and its expired assessment remain unchanged.
 function controls(root,historical,inputDigest){
-  const {s,c,p,a}=load(root);
+  const {s,c,p,a,next}=load(root);
   assert.equal(digest(historical),c.originalScope);
   assert.equal(historical.inputsSHA256,p.previousInputsSHA256);
-  assert.equal(inputDigest,s.inputsSHA256,'Milestone B report inputs changed');
+  assert.equal(inputDigest,next.inputsSHA256,'Milestone B report inputs changed');
   const active={...historical.application};
   for(const file of application)active[file]=s.files[file];
   const controls={...historical.controls};
   for(const f of ['scripts/check-soak.cjs','tools/export-verification/verify.mjs'])controls[f]=p.files[f];
   for(const f of amended)controls[f]=s.files[f];
+  for(const f of ['scripts/check-soak.cjs','tools/export-verification/verify.mjs','scripts/export-evidence.cjs'])
+    controls[f]=next.files[f];
   return {application:active,controls,header:{reader:s.reader,scope:s.headerScope,audit:s.headerAudit,
     acceptance:s.acceptanceSHA256,verifier:a.scopeSHA256,checkedAt:a.checkedAt}};
 }
