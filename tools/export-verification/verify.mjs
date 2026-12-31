@@ -27,11 +27,16 @@ const {proofs,editorial,expected:target} = reviewedInputs(root);
 const stage=require('../../scripts/lib/stage1-review.cjs');
 const successor=require('../../scripts/lib/stage2-review.cjs');
 const qualified=require('../../scripts/lib/qualified-review.cjs');
+const milestone=require('../../scripts/lib/milestone-b-review.cjs');
+const diagnostic=editorial.decision===milestone.guidance;
+const draft=diagnostic && hosted ? require('../../scripts/lib/milestone-b-pr.cjs').current(root) : null;
+if(diagnostic&&!draft)milestone.requireDiagnostic(editorial,!hosted);
 if(editorial.decision===qualified.guidance)qualified.requireCurrent(editorial);
 if(editorial.decision===successor.guidance)successor.requireCurrent(editorial);
 if(editorial.decision===stage.guidance)stage.requireCurrent(editorial);
 fs.mkdirSync(output);
-const receipt = { schemaVersion: hosted ? 1 : 'local-rc2-v1', outcome: 'failed', target, editorial, publicationAllowed:false,
+const receipt = { schemaVersion: draft ? draft.schema : hosted ? 1 : diagnostic ? milestone.schema : 'local-rc2-v1',
+  ...(draft ? {draft} : {}), outcome: 'failed', target, editorial, publicationAllowed:false,
   commit: execFileSync('git', ['rev-parse', 'HEAD'], {encoding:'utf8'}).trim(),
   tree: execFileSync('git', ['rev-parse', 'HEAD^{tree}'], {encoding:'utf8'}).trim(),
   runId: process.env.GITHUB_RUN_ID || null, startedAt: new Date().toISOString(), cases: [], artifacts: [] };
@@ -113,8 +118,12 @@ async function keyboardReach(page, locator) {
   // Comparison reports can legitimately contain more than 180 cited links.
   // Bound the journey to the rendered focus order so a finite, reachable
   // action passes while a focus trap or missing action still fails.
-  const focusable = await page.evaluate(() => [...document.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')]
-    .filter(el => !el.disabled && el.tabIndex >= 0 && el.checkVisibility({visibilityProperty:true,opacityProperty:true})).length);
+  // Native disclosure summaries are real stops. Count the first summary
+  // per details element exactly once, without changing the legacy budget.
+  const selector = 'a[href],button,input,select,textarea,[tabindex]' +
+    (diagnostic ? ',details > summary:first-of-type' : '');
+  const focusable = await page.evaluate(selector => [...document.querySelectorAll(selector)]
+    .filter(el => !el.disabled && el.tabIndex >= 0 && el.checkVisibility({visibilityProperty:true,opacityProperty:true})).length,selector);
   const limit = Math.max(180, focusable + 2);
   for (let tabs = 0; tabs < limit; tabs++) {
     if (await locator.evaluate(el => el === document.activeElement)) return tabs;
@@ -378,7 +387,7 @@ try {
     }
     const currentEs88Editions = route.id === 'editions' &&
       await page.evaluate(() => window.VersionCompassEditions.release === '8.8');
-    const qualifiedEditions=route.id==='editions' && editorial.decision===qualified.guidance;
+    const qualifiedEditions=route.id==='editions' && (diagnostic || editorial.decision===qualified.guidance);
     let setup;
     if(qualifiedEditions){
       assert(currentEs88Editions,'Qualified Editions requires ES 8.8');
@@ -759,7 +768,8 @@ finally {
   receipt.artifacts=collect(output).filter(f=>!f.endsWith('/evidence.json')).map(file=>({file:relative(file),sha256:hash(fs.readFileSync(file))}));
   receipt.completedAt=new Date().toISOString(); fs.writeFileSync(path.join(output,'evidence.json'),JSON.stringify(receipt,null,2)+'\n');
   if (receipt.outcome!=='failed') {
-    if (hosted) verify(output); else verifyLocal(output);
-    console.log('Verified '+receipt.cases.length+' rendered export cases ('+(hosted?'CI':'local only')+'): '+receipt.target.fingerprint);
+    if (draft) require('../../scripts/export-evidence.cjs').verifyDraft(output);
+    else if (hosted) verify(output); else verifyLocal(output);
+    console.log('Verified '+receipt.cases.length+' rendered export cases ('+(hosted?'CI':diagnostic?'local diagnostic only':'local only')+'): '+receipt.target.fingerprint);
   }
 }
