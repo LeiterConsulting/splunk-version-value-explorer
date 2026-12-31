@@ -6,7 +6,7 @@ const baseline=require('../docs/audits/2026-10-10-version-release-watch-soak.jso
 const policy=require('../content/soak-policy.json');
 
 function fixture(phase){
-  const review=gate.load('.'),{branch,base,failed:{head:prior}}=review.s;
+  const review=require('../scripts/lib/milestone-b-cloud.cjs').historical('.'),{branch,base,failed:{head:prior}}=review.s;
   const repo='LeiterConsulting/splunk-version-value-explorer';
   const repository={id:1366223729,full_name:repo,owner:{id:152733483}};
   const isDraft=phase==='draft',ref=isDraft?'refs/pull/453/merge':'refs/heads/main';
@@ -33,10 +33,12 @@ function make(f){
       {keyboard:{passed:true,printTabs:6,saveTabs:1,downloadActivation:'Enter'}})};
 }
 test('The successor binds only verification inputs and gives no decision or release credit',()=>{
-  const {s,a}=gate.load('.');
+  const {s,a,active}=require('../scripts/lib/milestone-b-cloud.cjs').historical('.');
+  assert.throws(()=>gate.load('.'),/scripts\/check-soak.cjs/);
   assert.equal(s.pr,453);
   assert.equal(s.prior,'8f07d5b3c1e4348629f2430a7753c4972faddcce');
-  assert.deepEqual(s.reader,require('../scripts/export-evidence.cjs').exportReader());
+  assert.equal(s.reader.reader,'vc-2fc370f8e285d21e');
+  assert.deepEqual(active.reader,require('../scripts/export-evidence.cjs').exportReader());
   assert.equal(gate.delta.length,7);
   assert(gate.delta.every(f=>/^(scripts|tests|docs\/audits|tools\/export-verification)\//.test(f)));
   for(const key of Object.keys(s))assert.throws(()=>gate.audit({...s,[key]:null},a));

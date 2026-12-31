@@ -41,13 +41,14 @@ function load(root){
   audit(s,a);
   // The opening assessment is immutable. The follow-up pins this adapter,
   // the prior template, and every changed input. CI also reads the original blobs.
-  const {s:next}=require('./milestone-b-main.cjs').load(root);
+  const {s:next,active}=require('./milestone-b-cloud.cjs').historical(root);
   assert.deepEqual([next.previousRecord,next.previousTemplate,next.previousInputs,next.reader,next.worker,next.expiresAt],
     [pin,s.template,s.inputsSHA256,s.reader,s.worker,s.expiresAt]);
   assert.deepEqual([s.base,s.branch,s.schema,s.limits],[base,branch,schema,limits]);
   assert.deepEqual(Object.keys(s.files).sort(),[original,...amended,...application,tests].sort());
   for(const [file,h] of Object.entries(s.files)){
     if(file==='scripts/export-evidence.cjs')assert.equal(next.before[file],h);
+    else if(Object.hasOwn(active.before,file))assert.equal(active.before[file],h,file);
     else assert.equal(sha(bytes(root,file)),h,file);
   }
   const old=bytes(root,candidate);
@@ -76,24 +77,26 @@ function load(root){
   assert.equal(prior.scopeSHA256,digest(c));
   assert.equal(time(s.expiresAt),time(c.firstStarted)+86400000);
   assert(time(prior.checkedAt)<=time(s.acceptedAt)&&time(s.acceptedAt)<=time(s.preparedAt));
-  return {s,a,c,p,next};
+  return {s,a,c,p,next,active};
 }
 // Only these two reviewed interface files can supersede the original reader.
 // The original scope and its expired assessment remain unchanged.
 function controls(root,historical,inputDigest){
-  const {s,c,p,a,next}=load(root);
+  const {s,c,p,next,active:current}=load(root);
   assert.equal(digest(historical),c.originalScope);
   assert.equal(historical.inputsSHA256,p.previousInputsSHA256);
-  assert.equal(inputDigest,next.inputsSHA256,'Milestone B report inputs changed');
+  assert.equal(inputDigest,current.inputsSHA256,'Milestone B report inputs changed');
   const active={...historical.application};
-  for(const file of application)active[file]=s.files[file];
+  for(const file of application)active[file]=current.files[file];
   const controls={...historical.controls};
   for(const f of ['scripts/check-soak.cjs','tools/export-verification/verify.mjs'])controls[f]=p.files[f];
   for(const f of amended)controls[f]=s.files[f];
   for(const f of ['scripts/check-soak.cjs','tools/export-verification/verify.mjs','scripts/export-evidence.cjs'])
     controls[f]=next.files[f];
-  return {application:active,controls,header:{reader:s.reader,scope:s.headerScope,audit:s.headerAudit,
-    acceptance:s.acceptanceSHA256,verifier:a.scopeSHA256,checkedAt:a.checkedAt}};
+  const {a}=require('./milestone-b-cloud.cjs').load(root);
+  for(const f of Object.keys(controls))if(Object.hasOwn(current.files,f))controls[f]=current.files[f];
+  return {application:active,controls,header:{reader:current.reader,scope:current.localScope,audit:current.localAudit,
+    acceptance:current.acceptance,verifier:a.scopeSHA256,checkedAt:a.checkedAt}};
 }
 function git(root,...args){
   return execFileSync('git',['--no-replace-objects',...args],{cwd:root,encoding:'utf8',

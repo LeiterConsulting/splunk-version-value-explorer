@@ -48,7 +48,7 @@ if (require.main === module) {
       && ['pull_request','push'].includes(process.env.GITHUB_EVENT_NAME)) {
     const {receipt,execution}=require('./export-evidence.cjs').verifyFollowup(process.argv[flag+1]);
     const baseline=require('../docs/audits/2026-10-10-version-release-watch-soak.json');
-    const result=require('./lib/milestone-b-main.cjs').evaluate(input,receipt,execution,assess,undefined,baseline,Date.now());
+    const result=require('./lib/milestone-b-cloud.cjs').evaluate(input,receipt,execution,assess,undefined,baseline,Date.now());
     console.log(JSON.stringify(result,null,2));
   } else {
     const verifiedExports = flag < 0 ? null : require('./export-evidence.cjs').verify(process.argv[flag + 1]);

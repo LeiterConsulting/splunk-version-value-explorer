@@ -40,7 +40,7 @@ jobs:
       - run: node scripts/check-native-issue-feed.cjs
       - run: node scripts/check-automation-coverage.cjs
       - run: node --test tests/*.test.cjs
-      - run: PYTHONPATH=scripts python3 -m unittest discover -s tests -p 'test_*attestation*.py'
+      - run: PYTHONPATH=scripts python3 -B -m unittest discover -s tests -p 'test_*attestation*.py'
       - run: node scripts/build-worker.cjs
       - run: npm ci --prefix tools/export-verification
       - name: Use direct official Ubuntu HTTPS package transport
@@ -55,14 +55,26 @@ jobs:
         run: |
           node -e 'const fs=require("node:fs");const input=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));input.evaluatedAt=new Date().toISOString();fs.writeFileSync(process.argv[2],JSON.stringify(input,null,2)+"\n")' docs/audits/2026-10-10-version-release-watch-soak.json /tmp/version-release-watch-soak.json
           node scripts/check-soak.cjs /tmp/version-release-watch-soak.json --exports export-artifacts
+      - name: Prepare lossless export upload
+        id: compact
+        run: python3 -B scripts/compact_exports.py pack --exports export-artifacts --output "$RUNNER_TEMP/vc-export-upload"
       - name: Retain candidate export evidence
         id: export_upload
-        if: always() && steps.exports.outcome != 'skipped' && steps.exports.outcome != ''
+        if: success() && steps.compact.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: export-evidence-${{ github.sha }}
-          path: export-artifacts/
+          path: ${{ runner.temp }}/vc-export-upload/versioncompass-exports.vce
           if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - name: Retain incomplete exports for diagnosis only
+        if: always() && steps.exports.outcome != 'skipped' && steps.exports.outcome != '' && steps.export_upload.outcome != 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: export-diagnostics-${{ github.sha }}
+          path: export-artifacts/
+          if-no-files-found: warn
           retention-days: 30
           compression-level: 9
       - name: Retain affected route images for visual review

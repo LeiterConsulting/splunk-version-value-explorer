@@ -9,7 +9,8 @@ const stage = require('./lib/stage1-review.cjs');
 const successor = require('./lib/stage2-review.cjs');
 const milestone = require('./lib/milestone-b-review.cjs');
 const draft = require('./lib/milestone-b-pr.cjs');
-const followup = require('./lib/milestone-b-main.cjs');
+const historical = require('./lib/milestone-b-main.cjs');
+const followup = require('./lib/milestone-b-cloud.cjs');
 const qualified = require('./lib/qualified-review.cjs');
 const gates = ['html-reopen', 'pdf-rendering', 'themes-and-narrow-screens'];
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
@@ -37,7 +38,7 @@ function target(root = process.cwd(), proofs = readerExpectations(root)) {
   }
   if (fs.existsSync(path.join(root,milestone.record))) {
     const {scope}=milestone.load(root);
-    for (const file of [milestone.record,milestone.gate,...milestone.inputs,...draft.additions,...followup.additions,draft.candidate,...Object.keys(scope.application),
+    for (const file of [milestone.record,milestone.gate,...milestone.inputs,...draft.additions,...historical.additions,...followup.delta,draft.candidate,...Object.keys(scope.application),
       ...Object.keys(scope.protected)]) readerFiles.add(file);
   }
   if (fs.existsSync(path.join(root,qualified.record))) {
@@ -191,6 +192,7 @@ function validate(directory, root, local, binding = null, execution = null) {
     }
   }
   if (execution) {
+    followup.frames(receipt,directory);
     draft.keyboard(receipt.cases);
     followup.receiptMatches(receipt,followup.current(root),Date.now());
     return {receipt,execution,diagnosticOnly:true,publicationAllowed:false};

@@ -104,7 +104,7 @@ function project(root,original,actual){
   return projectFor(root,original,reader);
 }
 function projectHeader(root,original,actual){
-  const {s}=require('./milestone-b-pr.cjs').load(root);
+  const {active:s}=require('./milestone-b-pr.cjs').load(root);
   assert.deepEqual(actual,s.reader);
   return projectFor(root,original,s.reader);
 }

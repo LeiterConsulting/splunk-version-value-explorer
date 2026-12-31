@@ -71,7 +71,7 @@ test('matching an ID alone cannot admit an altered, stale, or fallback Advisor r
   const {checkAdvisorScreen} = await verifier;
   const reader = window.VersionCompassRevision;
   setClock(asOf);
-  assert.equal(reader.id, 'vc-2fc370f8e285d21e');
+  assert.equal(reader.id, 'vc-41bb5422d30a2b5d');
   assert.equal(reader.publication, '2026-12-27');
   assert.equal(reader.readerDigest, 'bb216d74dd85a25144bb51a7dab7c77842ecb6a48822ca3a7d44493c29e5cfbd');
   assert.equal(reader.pin.revision, 'content-4aab0094bbc1d21611a9dc97');
@@ -83,6 +83,7 @@ test('matching an ID alone cannot admit an altered, stale, or fallback Advisor r
     [reader,'id','vc-6f84011e7abaa141'], [reader,'id','vc-9e3ecf632b98e10e'],
     [reader, 'id', 'vc-9e3ecf632b98e10f'], [reader, 'id', 'vc-3cfc5c0f81503fa4'],
     [reader, 'id', 'vc-3cfc5c0f81503fa5'], [reader, 'id', 'vc-2fc370f8e285d21f'],
+    [reader, 'id', 'vc-2fc370f8e285d21e'], [reader, 'id', 'vc-41bb5422d30a2b5e'],
     [reader, 'publication', '2026-12-28'],
     [reader.pin, 'revision', 'content-1724772981e531e118d6e5ff'],
     [reader.pin, 'engineRevision', 'engine-a7661f9c3ce79f345bd9'],
