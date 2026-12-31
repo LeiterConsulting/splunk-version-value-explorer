@@ -19,3 +19,54 @@
   .prep11-report .prep11-section-lead :is(ol,ul) { margin-bottom: 0; }
   .prep11-report .prep11-source-continuation { margin-top: 0; }
 }
+
+/* The preparation plan is local to this reading session. Every official
+   source and every unresolved question still belongs to the complete report. */
+@media screen {
+  html.vc21 .prep11-body {width:var(--vc-width); max-width:none; margin:24px auto 0; padding:0 0 38px}
+  html.vc21 #prep11-content {display:grid; gap:20px 24px; align-items:start; grid-template-columns:minmax(0,2.05fr) minmax(310px,1fr)}
+  html.vc21 #prep11-content>* {min-width:0; overflow-wrap:anywhere}
+  html.vc21 .prep11-boundary {grid-column:1; grid-row:1; margin:0}
+  html.vc21 .prep11-boundary h2 {margin:0 0 6px; font-size:19px; line-height:1.35; letter-spacing:-.03em}
+  html.vc21 .prep11-boundary p {font-size:15px; line-height:1.55; margin:8px 0 0}
+  html.vc21 .prep11-boundary .prep11-independent {color:inherit; font-size:13px; font-weight:590}
+  html.vc21 .prep11-plan {display:grid; grid-column:2; grid-row:1 / span 2; gap:20px}
+  html.vc21 .prep11-plan :is(h2,h3) {font-size:19px; line-height:1.3; letter-spacing:-.03em}
+  html.vc21 .prep11-plan .vc21-next h2 {font-size:12px; text-transform:uppercase; letter-spacing:.09em; margin:0}
+  html.vc21 .prep11-plan .vc21-next p {margin:10px 0}
+  html.vc21 .prep11-plan .vc21-next a {display:inline-block; font-size:14px; font-weight:630; color:var(--vc-accent); padding:6px 0}
+  html.vc21 .prep11-section {grid-column:1 / -1; padding:22px 24px; background:var(--white); color:var(--ink); border:1px solid var(--line); border-radius:16px}
+  html.vc21 #prep11-prepare {grid-column:1; grid-row:2}
+  html.vc21 .prep11-section h2 {margin:0; font-size:1.22rem; letter-spacing:-.03em}
+  html.vc21 .prep11-section p {font-size:15px; line-height:1.55; margin:9px 0}
+  html.vc21 .prep11-section p:last-child {margin-bottom:0}
+  html.vc21 .prep11-section .prep11-controls {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:17px 0 10px}
+  html.vc21 .prep11-controls label {font-size:13px; line-height:1.35; font-weight:570; min-width:0; max-width:none; color:var(--ink)}
+  html.vc21 .prep11-controls :is(select,input) {border-radius:8px; min-width:0; border:1px solid color-mix(in srgb,var(--line),var(--muted) 42%); font-size:15px; font-weight:470; color:var(--ink); background:var(--white); text-overflow:ellipsis}
+  html.vc21 #prep11-count {font-size:13px; margin:0 0 12px; color:var(--muted)}
+  html.vc21 .prep11-section :is(.prep11-record,.prep11-question) {min-width:0; padding:17px 0}
+  html.vc21 .prep11-record:last-child {padding-bottom:0}
+  html.vc21 .prep11-section :is(.prep11-label,.prep11-question h3) {margin:0}
+  html.vc21 .prep11-section h3 {font-size:17px; color:var(--ink); letter-spacing:-.021em}
+  html.vc21 .prep11-section .prep11-qualification {border:0; background:var(--paper); color:var(--ink); border-radius:9px; padding:12px 15px; font-size:14px}
+  html.vc21 #prep11-operator-baseline .prep11-qualification {background:#fff5e5; border:1px solid #efd5a7; color:#683700}
+  html.vc21 #prep11-records .prep11-qualification + p {margin:13px 0; padding-left:13px; border-left:3px solid var(--vc-accent)}
+  html.vc21 #prep11-records .prep11-qualification + p strong {color:var(--vc-accent)}
+  html.vc21 .prep11-section .prep11-evidence {font-size:13px!important}
+  html.vc21 .prep11-question-grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 30px; margin-top:14px}
+  html.vc21 .prep11-section .prep11-source-entry p {font-size:14px}
+}
+@media screen and (max-width:890px) {
+  html.vc21 #prep11-content {grid-template-columns:minmax(0,1fr); gap:16px}
+  html.vc21 .prep11-plan {grid-column:1; grid-row:3; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:15px}
+}
+@media screen and (max-width:740px) {
+  html.vc21 .prep11-body {margin-top:16px}
+  html.vc21 .prep11-section {padding:16px}
+  html.vc21 .prep11-section h2,html.vc21 .prep11-boundary h2 {font-size:18px}
+  html.vc21 .prep11-section h3 {font-size:16px}
+  html.vc21 .prep11-section p,html.vc21 .prep11-boundary p {font-size:14px}
+  html.vc21 .prep11-section .prep11-controls {grid-template-columns:minmax(0,1fr); gap:10px}
+  html.vc21 .prep11-controls :is(select,input) {font-size:16px}
+  html.vc21 .prep11-question-grid,html.vc21 .prep11-plan {grid-template-columns:minmax(0,1fr)}
+}

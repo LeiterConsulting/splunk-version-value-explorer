@@ -39,13 +39,47 @@ if(header&&copy&&print){
  const title=document.createElement('span');title.className='report-toolbar-title';
  const registry=window.VersionCompassNavigation;title.textContent=registry?.destinations.find(item=>item.id===registry.selected(new URL(location.href)))?.label||'Release Guide';
  toolbar.append(title,actions);nav.before(toolbar);
+ if(window.VC21){
+   if(document.body.classList.contains('forwarders-view'))title.textContent='Forwarders';
+   const info=document.createElement('details');
+   info.className='vc21-sharing';
+   const disclosure=document.createElement('summary');
+   disclosure.textContent='Sharing details';
+   const scope=document.createElement('p');
+   scope.textContent=advisor?'A link includes the goal and theme only. The standard PDF and snapshot include your reported values. A review-only brief omits those values.':
+    ai?'Links include your filters, search and selected capability. Reports cover matching capabilities and sources.':
+    prep11?'Links include filters and search. Reports cover all updates, actions, questions and sources, even when filtered.':
+    exact?'Links preserve the component, both versions and the evidence cutoff. Saved reports use that same cutoff.':
+    'Links include the selected comparison and environment filters. Saved reports include the full comparison and citations.';
+   if(ai||prep11)scope.textContent+=' The report body and HTML snapshot omit the search text. Turn off browser print headers and footers to keep the URL out of a PDF.';
+   scope.textContent+=' Private checklist marks stay on this page.';
+   info.append(disclosure,scope);toolbar.insertBefore(info,actions);
+   copy.setAttribute('aria-description',scope.textContent);
+   save.setAttribute('aria-description',scope.textContent);
+   print.setAttribute('aria-description',scope.textContent);
+   const hero=main.querySelector('.hero');
+   if(hero?.parentElement===main)hero.after(nav);
+   const review=document.querySelector('.daily-review-link');
+   const updated=header.querySelector('.reviewed');
+   if(review || updated){
+     const status=document.createElement('details');
+     status.className='vc21-evidence';
+     const summary=document.createElement('summary');
+     const parts=review?.textContent.split('·')||[];
+     summary.textContent=parts.length>1?'Source review · '+parts[1].trim():'Review dates';
+     status.append(summary);
+     if(review)status.append(review);
+     if(updated)status.append(updated);
+     toolbar.insertBefore(status,actions);
+   }
+ }
  const empty=document.querySelector('.report-actions');if(empty&&!empty.children.length)empty.remove();
 }
 
-const scope=document.createElement('p');scope.className='export-scope';scope.textContent=advisor?'The link shares your decision only. Print / PDF and the dated snapshot include your self-reported context and sources.':'The link keeps your selections. Print / PDF and the dated snapshot include the complete report and sources.';document.querySelector('.hero')?.append(scope);
+if(!window.VC21){const scope=document.createElement('p');scope.className='export-scope';scope.textContent=advisor?'The link shares your decision only. Print / PDF and the dated snapshot include your self-reported context and sources.':'The link keeps your selections. Print / PDF and the dated snapshot include the complete report and sources.';document.querySelector('.hero')?.append(scope);}
 const forwarders=new URLSearchParams(location.search).get('product')==='forwarders';
 const soar=new URLSearchParams(location.search).get('product')==='soar';
-const specs=exact?[['#exact-selection','Selection'],['#exact-results','Endpoint states'],['#exact-timeline','Timeline'],['#exact-route','Upgrade route'],['#exact-sources','Sources']]:advisor?[['.advisor-hero','Overview'],['#advisor-decisions','Decisions'],['#advisor-context','Context'],['#advisor-results','Decision brief'],['#advisor-sources','Evidence'],['#advisor-scope','Scope']]:ai?[['.ai-hero','Overview'],['#ai-selection','Environment'],['#ai-results','Capabilities'],['#ai-boundaries','Scope'],['#ai-sources','Sources']]:prep11?[['.prep11-hero','Overview'],['#prep11-updates','Public updates'],['#prep11-prepare','Prepare now'],['#prep11-questions','Open questions'],['#prep11-sources','Sources']]:soar?[['.hero','Select'],['#path-title','Route'],['#environment-overview','Cloud scope'],['#value-title','Features'],['#technical-title','Requirements'],['#breaking-title','Issues'],['#source-title','Sources']]:about?[['#about-title','Overview'],['#automation-title','Automation'],['#maintenance-title','Maintenance'],['#sources-title','Sources']]:edition?[['.edition-hero','Selection'],['#environment-overview','Cloud scope'],['#edition-matrix-title','Comparison'],['#edition-conflicts','Source questions'],['#edition-workflows','Workflows'],['#edition-deployment','Deployment'],['#edition-history-title','History']]:forwarders?[['.hero','Select'],['#route-takeaway','Route'],['#compatibility-title','Compatibility'],['#readiness-title','Before upgrading'],['#technical-title','Technical']]:[['.hero','Selection'],['#route-takeaway','Summary'],['#environment-overview','Cloud scope'],['#path-title','Upgrade path'],['#migration-approaches','Migration'],['#value-title','Benefits'],['#technical-title','Technical'],['#breaking-title','Risks'],['#readiness-title','Readiness'],['#source-title','Sources']];
+const specs=exact?[['#exact-selection','Selection'],['#exact-results','Endpoint states'],['#exact-timeline','Timeline'],['#exact-route','Upgrade route'],['#exact-sources','Sources']]:advisor?[['.advisor-hero','Overview'],['#advisor-decisions','Decisions'],['#advisor-context','Context'],['#advisor-results','Decision brief'],['#advisor-sources','Evidence'],['#advisor-scope','Scope']]:ai?[['.ai-hero','Overview'],['#ai-selection','Environment'],['#ai-results','Capabilities'],['#ai-boundaries','Scope'],['#ai-sources','Sources']]:prep11?[['.prep11-hero','Overview'],['#prep11-prepare','Prepare now'],['#prep11-questions','Open questions'],['#prep11-updates','Public updates'],['#prep11-sources','Sources']]:soar?[['.hero','Select'],['#path-title','Route'],['#environment-overview','Cloud scope'],['#value-title','Features'],['#technical-title','Requirements'],['#breaking-title','Issues'],['#source-title','Sources']]:about?[['#about-title','Overview'],['#automation-title','Automation'],['#maintenance-title','Maintenance'],['#sources-title','Sources']]:edition?[['.edition-hero','Selection'],['#environment-overview','Cloud scope'],['#edition-matrix-title','Comparison'],['#edition-conflicts','Source questions'],['#edition-workflows','Workflows'],['#edition-deployment','Deployment'],['#edition-history-title','History']]:forwarders?[['.hero','Select'],['#route-takeaway','Route'],['#compatibility-title','Compatibility'],['#readiness-title','Before upgrading'],['#technical-title','Technical']]:[['.hero','Selection'],['#route-takeaway','Summary'],['#environment-overview','Cloud scope'],['#path-title','Upgrade path'],['#migration-approaches','Migration'],['#value-title','Benefits'],['#technical-title','Technical'],['#breaking-title','Risks'],['#readiness-title','Readiness'],['#source-title','Sources']];
 // In-page keyboard navigation must not rewrite a shared comparison URL.
 // Use the live warning if the requested comparison was withheld. Never
 // activate a replacement selection or manufacture a new report here.

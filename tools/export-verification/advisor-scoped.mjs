@@ -20,13 +20,25 @@ const reviewedReaders=new Map([
   // clock, output and no-handoff checks below are shared with prior readers.
   ['vc-6f84011e7abaa141','067c5f39b5b54b47e531b329b9a1275efb71744d52d93339a8ad104c546f037a'],
   // Only this complete descriptor can exercise the same 14 held Advisor cases.
-  ['vc-9e3ecf632b98e10f','5fad1fa410b56d15a5d55f5c6071ce80a67452183ee0ca8ed93925074d5bb9fe']
+  ['vc-9e3ecf632b98e10f','5fad1fa410b56d15a5d55f5c6071ce80a67452183ee0ca8ed93925074d5bb9fe'],
+  // Milestone B exercises the original held decisions at the original clock.
+  ['vc-3cfc5c0f81503fa5','b9f9e6a445eabd1841ff0101db50ea8bf10f35dd71230e53b6a2b557efd7b16c']
 ]);
 function checkedReader(){
-  const match=/^window\.VersionCompassRevision = (\{.*\});\s*$/.exec(read('dist/content-revision.js'));
+  const bytes=readFileSync(new URL('../../dist/content-revision.js',import.meta.url));
+  const match=/^window\.VersionCompassRevision = (\{.*\});\s*$/.exec(bytes.toString('utf8'));
   assert(match,'Unexpected Advisor revision descriptor');
   const reader=JSON.parse(match[1]),manifest=json('dist/content-manifest.json');
   assert.equal(digest(reader),reviewedReaders.get(reader.id),'Unexpected Advisor reader');
+  if(reader.id==='vc-3cfc5c0f81503fa5'){
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),
+      'e122cfe8034a924f1b7291ea0fee24f7447d91ac3a18689ad675fd9b949cbb89','Changed Advisor descriptor bytes');
+    assert.equal(fixtureAsOf,'2026-11-24T18:00:00.000Z','Changed Advisor fixture clock');
+    for(const [name,integrity] of Object.entries(reader.scripts)){
+      const script=readFileSync(new URL('../../dist/'+name,import.meta.url));
+      assert.equal('sha256-'+createHash('sha256').update(script).digest('base64'),integrity,'Changed Advisor reader script: '+name);
+    }
+  }
   for(const [key,value] of Object.entries(reader.pin))
     assert.equal(manifest[key],value,'Advisor manifest mismatch: '+key);
   return JSON.stringify(reader);

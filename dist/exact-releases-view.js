@@ -10,6 +10,29 @@ function releaseLineLink(component,theme=''){
  const query=component==='universal-forwarder'?'product=forwarders&type=uf':'product=platform&platform=enterprise';
  return '/?'+query+(theme==='cisco'?'&theme=cisco':'');
 }
+// Screen only. Use the evaluator's cutoff-filtered claims, never current source metadata.
+function exactSummary(r){
+ const title=(r.to.release.component==='universal-forwarder'?'UF ':'Enterprise ')+
+   r.from.release.version+' → '+r.to.release.version;
+ const row=r.rows.find(item=>item.entity==='uf-useack-default');
+ const items=row?[...row.from.claims,...row.to.claims].filter(c=>c.entity===row.entity && c.assessment.status==='supported' && c.brief):[];
+ const notes=[...new Set(items.map(c=>c.qualification).filter(Boolean))];
+ const sources=[...new Set(items.flatMap(c=>c.assessment.src))];
+ const summaries=items.map(c=>'<p>'+esc(c.brief)+' <small>Assessed '+esc(c.assessment.date)+'</small></p>').join('');
+ return '<div class="exact-pair"><strong>'+esc(title)+'</strong><span>Evidence through '+esc(r.to.asOf)+'</span></div>'+
+  (r.path.status==='unknown'?'<div class="vc21-note warning"><h3>Exact upgrade path unverified</h3><p>Check the target upgrade instructions and the exact builds separately. The comparison covers only the catalog topics below.</p></div>':'')+
+  (items.length?'<div class="vc21-exact-limits" id="exact-defaults"><h3>'+esc(row.title)+'</h3>'+summaries+
+    notes.map(note=>'<p>'+esc(note)+'</p>').join('')+'<p class="exact-refs">'+refs(sources)+'</p></div>':'');
+}
+function separateGuide(r,theme){
+ const component=r.to.release.component;
+ if(component!=='universal-forwarder')return '<p><a href="'+esc(releaseLineLink(component,theme))+'">Open the broader release-line guide</a> for a separate comparison. Choose your own release lines there. Its initial selections are independent of these exact builds.</p>';
+ // A component-specific destination, never an inferred patch-to-line mapping.
+ // Create the new comparison only after a reader selects an example.
+ return '<details id="exact-line-choice" data-guide="'+esc(releaseLineLink(component,theme))+'"><summary>Choose a separate Forwarder comparison</summary>'+
+  '<p>The release-line guide cannot check a same-line patch change. Start a separate UF 9.4 → 10.4 example, then adjust the sender and receiver there. That guide uses its own evidence dates. Return here to keep this exact pair and cutoff.</p>'+
+  '<div class="exact-line-links">'+['10.4','10.5'].map(receiver=>'<button type="button" data-line-receiver="'+receiver+'">Check direct to Cloud '+receiver+' →</button>').join('')+'</div></details>';
+}
 function decision(r,{theme='',includeGuide=true}={}){
  const changed=r.rows.filter(row=>row.net==='different assessed state');
  const stable=r.rows.filter(row=>row.net==='same assessed state');
@@ -33,11 +56,11 @@ function decision(r,{theme='',includeGuide=true}={}){
    return '<p><strong>'+esc(row.title)+'</strong> · '+notes.map(esc).join(' ')+' '+refs(links)+'</p>';
  }).join('');
  const gaps=unresolved.length?'<p><strong>Not settled for both releases:</strong> '+unresolved.map(row=>esc(row.title)+' ('+esc(label(row.from))+' → '+esc(label(row.to))+')').join('; ')+'.</p>':'';
- return '<p><strong>'+outcome+'</strong> · '+stable.length+' matching assessed '+(stable.length===1?'state':'states')+' · '+(unresolved.length+missing)+' unresolved '+(unresolved.length+missing===1?'topic':'topics')+'.</p>'+summary+cautions+gaps+
+ return (includeGuide?exactSummary(r):'')+'<p><strong>'+outcome+'</strong> · '+stable.length+' matching assessed '+(stable.length===1?'state':'states')+' · '+(unresolved.length+missing)+' unresolved '+(unresolved.length+missing===1?'topic':'topics')+'.</p>'+summary+cautions+gaps+
   (missing?'<p>'+missing+' '+(missing===1?'catalog topic has':'catalog topics have')+' no exact evidence for either release.</p>':'')+
   (stale?'<p><strong>Review overdue:</strong> Some cited evidence is outside its review window. Treat it as a retained finding, not current upgrade clearance.</p>':'')+
   '<p><strong>Upgrade path:</strong> '+(r.path.status==='unknown'?'Not verified for this exact pair.':esc(r.path.reason))+' This compares only the catalog topics shown, not every change.</p>'+
-  (includeGuide?'<p><a href="'+esc(releaseLineLink(r.to.release.component,theme))+'">Open the broader release-line guide</a> for planning context, not proof about this exact pair.</p>':'');
+  (includeGuide?separateGuide(r,theme):'');
 }
 function specificationBrief(row){
  const claims=[...row.from.claims,...row.to.claims].filter(c=>c.entity==='uf-useack-default'&&c.brief);

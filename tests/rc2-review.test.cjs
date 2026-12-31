@@ -31,24 +31,32 @@ test('The qualified reader requires its own assessment and preserves prior scope
   assert.equal(assessment.stage2Scope,audit.scopeSHA256);
   assert.equal(subject.approvedCorrections.length,7);
   assert.equal(subject.reassessOnly.length,4);
-  assert.equal(assessment.proposals,5);
-  assert.equal(assessment.reassessed,6);
+  assert.equal(next.scope.approvedCorrections.length,5);
+  assert.equal(next.scope.reassessOnly.length,6);
+  assert.throws(()=>current.recognize(root,before));
+  const milestone=require('../scripts/lib/milestone-b-review.cjs');
+  const reviewed=milestone.load(root);
   assert.equal(subject.evidence.length,44);
   assert.equal(new Set(subject.evidence.map(x=>x.urlSHA256)).size,44);
   assert.equal(subject.ownerDecisionSHA256,'e1cdf69e8119c49a666213a643a5163b2bb5188bc4f2ca7fc01b6dd90ee6819d');
   assert.throws(()=>require('../scripts/lib/enterprise-104-review.cjs').recognize(root,before),/Enterprise reader or evidence changed/);
-  assert.equal(assessment.scopeSHA256,next.audit.scopeSHA256);
+  assert.equal(assessment.qualifiedScope,next.audit.scopeSHA256);
+  assert.equal(assessment.scopeSHA256,reviewed.audit.scopeSHA256);
   assert.equal(assessment.priorScope,record.audit.scopeSHA256);
-  assert.equal(assessment.ownerDecisionSHA256,next.scope.ownerDecisionSHA256);
+  assert.equal(assessment.historicalOwnerDecisionSHA256,next.scope.ownerDecisionSHA256);
   assert.equal(priorStage.evidence.length,28);
   assert.equal(new Set(priorStage.evidence.map(r=>r.urlSHA256)).size,27);
-  assert.equal(assessment.checkedAt,next.audit.checkedAt);
+  assert.equal(assessment.checkedAt,reviewed.audit.checkedAt);
   assert(Date.parse(assessment.expiresAt)<=Date.parse(subject.expiresAt));
   assert.notEqual(assessment.scopeSHA256, scope);
   assert.equal(assessment.c2Scope, previous.audit.scopeSHA256);
   assert.equal(assessment.rc2Scope, scope);
   assert.equal(audit.guidance,'accept-qualified-stage2');
-  assert.equal(assessment.decision, 'accept-qualified-local-345');
+  assert.equal(next.audit.guidance,'accept-qualified-local-345');
+  assert.equal(assessment.decision,'accept-milestone-b-local-only');
+  assert.equal(assessment.expiresAt,next.scope.expiresAt);
+  assert.equal(assessment.diagnosticOnly,true);
+  assert.equal(assessment.editorialAuthority,false);
   assert.equal(record.scope.decision, 'approve-private-preparation-only');
   assert.equal(record.scope.expiresAt, previous.scope.expiresAt);
   assert.deepEqual([assessment.holds, assessment.pauses, assessment.restrictedArchives], [8, 14, 2]);
@@ -66,6 +74,11 @@ test('RC2 approval cannot follow changed evidence, holds, answer checks or reade
     return JSON.stringify(value, null, 2) + '\n';
   };
   const changes = [
+    ['docs/audits/milestone-b-assessment.json',json(r=>{r.audit.publicationAllowed=true;})],
+    ...['scripts/lib/milestone-b-review.cjs','tests/milestone-b-review.test.cjs',
+      'tools/export-verification/navigation.mjs','tests/vc21-views.test.cjs',
+      'dist/advisor-report.js','dist/ai-availability-ui.js','dist/exact-releases-ui.js',
+      'dist/forwarders-ui.js','dist/navigation.js','dist/prep11-ui.js'].map(f=>[f,s=>s+' ']),
     ['docs/audits/qualified-assessment.json',json(r=>{r.scope.bindings.I3.verdict='qualified';})],
     ['docs/audits/qualified-assessment.json',json(r=>{r.audit.transfer=true;})],
     ...['scripts/lib/qualified-review.cjs','tests/qualified-review.test.cjs','tests/editions.test.cjs',
