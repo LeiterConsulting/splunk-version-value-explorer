@@ -35,7 +35,37 @@ function fixture(t) {
   const reader=exportReader();
   for(const c of receipt.cases) {
     const route=routes.find(r=>c.id===r.id+'-default'||c.id===r.id+'-cisco');
+    if (route.query.startsWith('product=forwarders&') && !route.invalid && !route.exportsBlocked) {
+      const params=new URLSearchParams(route.query.split('#')[0]);
+      const hybrid=params.get('destination')==='hybrid';
+      const theme=c.id.slice(route.id.length+1);
+      const titles=[(params.get('destination')==='cloud'?'Splunk Cloud stack ':'Splunk Enterprise receiver ')+params.get('receiver')];
+      if(hybrid) titles.push('Splunk Cloud stack '+params.get('cloudReceiver'));
+      titles.push('Authorization');
+      if(hybrid) titles.push('Two destination routing');
+      titles.push('OS and architecture');
+      // Synthetic positive controls only. Real rendering uses computed styles.
+      const [ink,surface]=theme==='cisco'?['rgb(237, 244, 255)','rgb(17, 30, 51)']:['rgb(17, 41, 34)','rgb(255, 255, 255)'];
+      const sample=()=>({ink,fill:surface,visible:true});
+      const view=(width,height)=>({width,height,theme,cards:titles.map(title=>{
+        const card={title,surface,heading:sample(),guidance:sample(),status:sample()};
+        if(title!=='Authorization' && (title!=='OS and architecture'||params.has('os')))
+          Object.assign(card,{source:sample(),context:sample(),health:title==='Two destination routing'?null:sample()});
+        return card;
+      })});
+      c.forwarderContrast={caseId:c.id,reader:reader.reader,desktop:view(1440,1000),narrow:view(390,844)};
+    }
     c.publications=deliverySteps(route).map(step=>({caseId:c.id,step,...reader,delivery:'bundled',representation:'compact'}));
+    if (route.query?.endsWith('#technical-title')) {
+      const sample=(kind,width,height)=>{
+        const state={width,height,frames:12,top:145,bottom:178,edge:110,y:1400,tabOffset:0,
+          hash:'#technical-title',visible:true,label:/^(soar-|hf-|forwarder-)/.test(route.id)?null:true,
+          active:true,overflow:false,open:false,focus:'body'};
+        return {publication:{caseId:c.id,step:'technical-'+kind,...reader,delivery:'bundled',representation:'compact'},
+          arrival:state,activated:{...state,open:true,focus:'heading'},activation:'Enter',tabs:1};
+      };
+      c.technicalLink={caseId:c.id,desktop:sample('desktop',1440,1000),phone:sample('phone',390,844)};
+    }
     if (['cloud-107','cloud-108-service-table','observability-october','observability-november'].includes(route.id))
       c.technicalLanding={hash:'#technical-title',activeVisible:true,frames:8,height:1000,bar:110,label:114,title:145,bottom:185};
     if (c.technicalLanding) {
@@ -50,6 +80,35 @@ function fixture(t) {
   for (const c of receipt.cases) c.readerChecks = proofs.filter(p => c.id === p.routeId+'-default' || c.id === p.routeId+'-cisco');
   const save = ()=>fs.writeFileSync(path.join(dir,'evidence.json'),JSON.stringify(receipt)); save(); return {dir,receipt,save};
 }
+test('Technical links bind both first loads and keyboard activations to their exact route and theme',t=>{
+  const {check}=require('../scripts/lib/links-landing.cjs');
+  const routes=require('../tools/export-verification/routes.json');
+  const {receipt}=fixture(t), reader=exportReader();
+  const routeFor=c=>routes.find(r=>c.id===r.id+'-default'||c.id===r.id+'-cisco');
+  assert.equal(reader.reader,'vc-05e8a856683ddb8f');
+  assert.equal(receipt.cases.filter(c=>c.technicalLink).length,22);
+  for(const c of receipt.cases)check(c,routeFor(c),reader);
+  const original=receipt.cases.find(c=>c.id==='enterprise-cisco'), route=routeFor(original);
+  for(const mutate of [
+    x=>delete x.desktop, x=>delete x.phone, x=>x.caseId='enterprise-default',
+    x=>x.phone.publication.caseId='legacy-cisco', x=>x.desktop.publication.step='technical-phone',
+    x=>x.desktop.publication.reader='vc-3dda4ea72eed8223', x=>x.phone.publication.representation='full',
+    x=>x.phone.publication.delivery='bundled-fallback', x=>x.phone.activation='click', x=>x.desktop.tabs=0,
+    x=>x.phone.arrival.width=1440, x=>x.desktop.activated.height=844, x=>x.phone.arrival.frames=7,
+    x=>x.desktop.arrival.hash='', x=>x.phone.activated.hash='#results', x=>x.phone.arrival.visible=false,
+    x=>x.desktop.arrival.label=null, x=>x.phone.activated.active=false, x=>x.desktop.activated.overflow=true,
+    x=>x.phone.arrival.y=0, x=>x.desktop.activated.tabOffset=-1, x=>x.phone.arrival.top=40,
+    x=>x.desktop.activated.bottom=1001, x=>x.phone.arrival.focus='heading', x=>x.phone.arrival.open=true,
+    x=>x.desktop.activated.focus='body', x=>x.phone.activated.open=false, x=>x.desktop.activated.bottom=100
+  ]) {
+    const c=structuredClone(original);
+    mutate(c.technicalLink);
+    assert.throws(()=>check(c,route,reader),undefined,mutate.toString());
+  }
+  const other=structuredClone(receipt.cases.find(c=>!c.technicalLink));
+  other.technicalLink=original.technicalLink;
+  assert.throws(()=>check(other,routeFor(other),reader));
+});
 test('candidate evidence requires complete routes, page renders, offline reopening and intact artifact bytes',t=>{
   const f=fixture(t), local=verifyLocal(f.dir);
   assert.equal(local.diagnosticOnly,true);assert.equal('checks' in local,false);
@@ -135,6 +194,7 @@ test('RC2 separates real local results, hosted provenance and the reviewed proof
     'docs/audits/stage2-assessment.json','scripts/lib/stage2-review.cjs','scripts/lib/source-health.cjs',
     'tests/regional-support-bindings.test.cjs','tests/daily-corrections.test.cjs','tests/host-corrections.test.cjs',
     'scripts/lib/milestone-b-review.cjs','docs/audits/milestone-b-assessment.json',
+    'scripts/lib/links-technical.cjs','scripts/lib/links-landing.cjs','tools/export-verification/technical-links.mjs',
     'tools/export-verification/rc2-questions.json','content/source-health/policy.json'])assert(files.has(file));
   const current=require('../scripts/lib/qualified-review.cjs');
   const reviewed=current.load(process.cwd());
@@ -171,6 +231,10 @@ test('RC2 separates real local results, hosted provenance and the reviewed proof
   const baseline=JSON.stringify(receipt);
   for(const mutate of [
     ...['checks','approval','admission','execution','synthetic','simulated','signed','releaseApproval','hostedAllowed'].map(k=>r=>r[k]=true),
+    r=>delete r.cases.find(c=>c.id==='enterprise-default').technicalLink,
+    r=>delete r.cases.find(c=>c.id==='uf-default').forwarderContrast,
+    r=>r.cases.find(c=>c.id==='hf-hybrid-cisco').forwarderContrast.narrow.cards[0].guidance.ink='rgb(17, 30, 51)',
+    r=>r.cases.find(c=>c.id==='forwarder-cloud-107-cisco').technicalLink.phone.activated.visible=false,
     r=>delete r.cases.find(c=>c.id==='cloud-107-default').cloudLanding,
     r=>r.cases.find(c=>c.id==='cloud-108-service-table-cisco').cloudLanding.phone.intro.top=100,
     r=>r.cases.find(c=>c.id==='cloud-107-cisco').cloudLanding.desktop.intro.visible=false,

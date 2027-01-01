@@ -1,5 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
+const {createHash} = require('node:crypto');
 const fs = require('node:fs');
 const test = require('node:test');
 const vm = require('node:vm');
@@ -71,13 +72,42 @@ test('matching an ID alone cannot admit an altered, stale, or fallback Advisor r
   const {checkAdvisorScreen} = await verifier;
   const reader = window.VersionCompassRevision;
   setClock(asOf);
-  assert.equal(reader.id, 'vc-3dda4ea72eed8223');
+  assert.equal(reader.id, 'vc-05e8a856683ddb8f');
   assert.equal(reader.publication, '2026-12-27');
-  assert.equal(reader.readerDigest, 'b62af27ae6e06b395401c96c0057aebfa1b6aa18532b8d0ef99e25e2954166ab');
-  assert.equal(reader.pin.revision, 'content-f8719d6a8ee63828166a1d6f');
-  assert.equal(reader.pin.engineRevision, 'engine-a41b4d9246085c2081db');
+  assert.equal(reader.readerDigest, 'feedd15f5191a248b18014e2d4260886668383ce7d06b7fa5d11b6e1dc791023');
+  assert.equal(reader.pin.revision, 'content-b8a5f5761939ca62b2fec681');
+  assert.equal(reader.pin.engineRevision, 'engine-b17a8e2f0ae13e40e243');
   assert.equal(reader.pin.recordCount, 1084);
+  // Reconstruct the exact archived descriptor from the six changed fields.
+  // Test both a consistent previous reader and individual mixed inputs.
+  const previous = JSON.parse(JSON.stringify(reader));
+  previous.id = 'vc-3dda4ea72eed8223';
+  previous.readerDigest = 'b62af27ae6e06b395401c96c0057aebfa1b6aa18532b8d0ef99e25e2954166ab';
+  previous.pin.revision = 'content-f8719d6a8ee63828166a1d6f';
+  previous.pin.engineRevision = 'engine-a41b4d9246085c2081db';
+  previous.scripts['navigation.js'] = 'sha256-vMFsiZJ1J8kBeI5ZZ/v1PhfUN4o5t91kjG5avvBtWaA=';
+  previous.scripts['site-router.js'] = 'sha256-HYt40Rr6matCsIVudzW7xW4vtJQmUsUDhVRUAHpCyRM=';
+  const sha = value => createHash('sha256').update(value).digest('hex');
+  const descriptor = JSON.stringify(previous);
+  assert.equal(sha(descriptor), 'a741806a56933653f36fff6655208ac575b80790f56421ddd9ad54b428d340ac');
+  assert.equal(sha('window.VersionCompassRevision = ' + descriptor + ';\n'),
+    'a33e2b6ac6e1cfbd0919142a62ba24a79c2a12d4b0356176e39807a42d342045');
+  window.VersionCompassRevision = previous;
+  content.revision = dataset.contentRevision = previous.pin.revision;
+  content.engineRevision = previous.pin.engineRevision;
+  await assert.rejects(checkAdvisorScreen(page, 'itsi-versions'), /Unexpected Advisor reader/);
+  window.VersionCompassRevision = reader;
+  content.revision = dataset.contentRevision = reader.pin.revision;
+  content.engineRevision = reader.pin.engineRevision;
   for (const [target, key, value] of [
+    [reader, 'id', previous.id], [reader, 'id', 'vc-11ff72557f94fe5e'],
+    [reader, 'readerDigest', '78b4de5e79d4d792a7372661a8ae542b253146d78b71f60ae20e3c9625377f96'],
+    [reader.pin, 'revision', 'content-bd527de18800e4dffc21ca93'], [reader.pin, 'engineRevision', 'engine-27daa328cc21c34d1203'],
+    [reader.scripts, 'site-router.js', 'sha256-Zje7N1wgqMVuDTg4qSks3rGJdkvt+kxbCQ9FmFrh2ok='], [reader, 'id', 'vc-bdd2c1668d948866'], [reader, 'id', 'vc-bdd2c1668d948865'],
+    [reader, 'readerDigest', previous.readerDigest],
+    [reader.pin, 'revision', previous.pin.revision], [reader.pin, 'engineRevision', previous.pin.engineRevision],
+    [reader.scripts, 'navigation.js', previous.scripts['navigation.js']],
+    [reader.scripts, 'site-router.js', previous.scripts['site-router.js']],
     [reader,'id','vc-6d04da73e29cb24c'], [reader,'id','vc-3dda4ea72eed8224'],
     [reader,'readerDigest','97cffcf10de64d872ecb4daa546a684ca1fa7955a22866d4e4dbee46112516e9'],
     [reader.pin,'revision','content-39b4cc8c04f206cd50d64ad5'], [reader.pin,'engineRevision','engine-73a8e6ad2ecd18142e21'],

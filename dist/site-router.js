@@ -42,15 +42,41 @@
   // The browser first jumps into the empty comparison. Correct the heading
   // after rendering, without changing focus, history or disclosure state.
   function pendingTechnicalLink() {
-    if (section !== 'comparison' || window.location.hash !== '#technical-title' ||
-        params.get('platform') !== 'cloud' ||
-        !['platform', 'observability'].includes(params.get('product')) ||
+    const source = params.get('product') ?? 'platform';
+    const platform = params.get('platform') ?? 'enterprise';
+    const supported = section === 'comparison' ||
+      (['soar', 'forwarders'].includes(section) && section === source);
+    if (!supported || window.location.hash !== '#technical-title' ||
+        params.getAll('product').length > 1 ||
+        !['from','to'].every(key => params.getAll(key).length === 1 && params.get(key)) ||
         window.performance?.getEntriesByType?.('navigation')?.[0]?.type !== 'navigate') return;
+    // Trust the rendered reader's own admission checks. An invalid URL can
+    // still have a default selection, or a hidden heading from an earlier view.
+    function ready(title) {
+      if (!window.VersionCompassContent?.loaded || document.hidden ||
+          window.location.hash !== '#technical-title' ||
+          !title?.getClientRects().length || title.closest('[hidden],[inert]') ||
+          !title.closest('#results') ||
+          !['copy-link','print-report'].every(id => document.getElementById(id)?.disabled === false) ||
+          (document.activeElement !== document.body && document.activeElement !== title)) return false;
+      // Forwarders clears the report and disables both actions when blocked.
+      // It does not expose the comparison page's selection API.
+      if (section === 'forwarders') return title.closest('.forwarder-technical-section') !== null;
+      const selection = window.VersionCompassPage?.getSelection();
+      const link = window.VersionCompassPage?.getLinkContext();
+      return selection?.product === source && link?.needsConfirmation === false &&
+        (section === 'soar' || (link.hasRoute && !selection.environmentErrors?.length &&
+          selection.platform === platform));
+    }
     const stop = new AbortController();
     const cancel = () => stop.abort();
     const options = { capture: true, passive: true, signal: stop.signal };
     for (const type of ['keydown', 'pointerdown', 'wheel', 'touchstart', 'hashchange', 'popstate', 'pagehide']) {
       window.addEventListener(type, cancel, options);
+    }
+    // Assistive activation need not produce a key or pointer event first.
+    for (const type of ['click', 'input', 'change', 'visibilitychange']) {
+      document.addEventListener(type, cancel, options);
     }
     return {
       cancel,
@@ -68,24 +94,29 @@
         }
         if (stop.signal.aborted) return;
         await document.fonts.ready;
-        // Let the initial fragment motion finish before moving the final heading.
-        const end = performance.now() + 2400;
-        let y = window.scrollY, quiet = performance.now();
+        if (stop.signal.aborted) return;
+        const latest = performance.now() + 4800;
+        let end, y, last, quiet, samples;
         do {
           await new Promise(resolve => requestAnimationFrame(resolve));
           if (stop.signal.aborted) return;
-          if (performance.now() >= end) return cancel();
-          if (window.scrollY !== y) { y = window.scrollY; quiet = performance.now(); }
-        } while (performance.now() - quiet < 100);
+          // Start the motion budget at the first observed frame. A suspended
+          // callback proves neither scrolling nor rest. Never jump indefinitely late.
+          const now = performance.now();
+          end ??= Math.min(latest, now + 2400);
+          if (now >= end) return cancel();
+          if (last === undefined || now - last > 250 || window.scrollY !== y) {
+            quiet = now;
+            samples = 0;
+          }
+          y = window.scrollY;
+          last = now;
+          samples++;
+        } while (samples < 3 || last - quiet < 100);
         if (stop.signal.aborted) return;
         const title = document.getElementById('technical-title');
-        const selection = window.VersionCompassPage?.getSelection();
-        const link = window.VersionCompassPage?.getLinkContext();
-        if (!selection || !link?.hasRoute || link.needsConfirmation || selection.environmentErrors?.length ||
-            selection.platform !== 'cloud' || selection.product !== params.get('product') ||
-            window.location.hash !== '#technical-title' || !title?.getClientRects().length ||
-            title.closest('[hidden],[inert]') || !window.VersionCompassContent?.loaded ||
-            (document.activeElement !== document.body && document.activeElement !== title)) return cancel();
+        const panel = document.getElementById('technical-panel');
+        if (!panel || panel.open || !ready(title)) return cancel();
         function reveal() {
           title.scrollIntoView({block:'start', behavior:'instant'});
           // Reveal the matching tab without focusing it or opening the panel.
@@ -99,11 +130,9 @@
           }
         }
         reveal();
-        // A width change reflows the sections above a Cloud comparison.
+        // A width change reflows the sections above the requested heading.
         // Follow only the untouched arrival, never a reader who moved on.
-        const panel = document.getElementById('technical-panel');
-        if (selection.product !== 'platform' || !panel || panel.open) return cancel();
-        const url = location.href, route = JSON.stringify(selection);
+        const url = location.href, route = JSON.stringify(window.VersionCompassPage?.getSelection());
         const nav = document.querySelector('.report-navigator');
         if (!nav) return cancel();
         let width = innerWidth, yAtRest = scrollY, tabOffset = nav.scrollLeft, generation = 0;
@@ -112,9 +141,7 @@
           yAtRest = scrollY;
           tabOffset = nav.scrollLeft;
         }
-        for (const type of ['focusin', 'click', 'input', 'change', 'visibilitychange']) {
-          document.addEventListener(type, cancel, options);
-        }
+        document.addEventListener('focusin', cancel, options);
         panel.addEventListener('toggle', cancel, options);
         window.addEventListener('scroll', () => {
           if (innerWidth === width && moved()) cancel();
@@ -130,12 +157,8 @@
           const request = ++generation;
           requestAnimationFrame(() => requestAnimationFrame(() => {
             if (stop.signal.aborted || request !== generation || width !== innerWidth) return;
-            const current = window.VersionCompassPage?.getLinkContext();
-            if (moved() || document.hidden || location.href !== url || !current?.hasRoute || current.needsConfirmation ||
-                JSON.stringify(window.VersionCompassPage?.getSelection()) !== route ||
-                !window.VersionCompassContent?.loaded || panel.open || !title.getClientRects().length ||
-                title.closest('[hidden],[inert]') || (document.activeElement !== document.body &&
-                document.activeElement !== title)) return cancel();
+            if (moved() || location.href !== url || !ready(title) || panel.open ||
+                JSON.stringify(window.VersionCompassPage?.getSelection()) !== route) return cancel();
             reveal();
             rememberPosition();
           }));

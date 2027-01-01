@@ -128,7 +128,21 @@ if(about){
 let targets=[],signature='',queued=false;
 function available(el){return el&&!el.closest('[hidden]')&&getComputedStyle(el).display!=='none';}
 function rebuild(){queued=false;const next=specs.map(([selector,label],i)=>{const el=main.querySelector(selector);if(!available(el))return null;if(!el.id)el.id='report-section-'+i;return {el,label,id:el.id};}).filter(Boolean);const key=next.map(x=>x.id).join('|');targets=next;if(key!==signature){signature=key;nav.replaceChildren(...next.map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.label;b.dataset.target=x.id;return b;}));}mark();}
-function mark(){const edge=nav.getBoundingClientRect().bottom+36;let active=targets[0];for(const t of targets)if(t.el.getBoundingClientRect().top<=edge)active=t;nav.querySelectorAll('button').forEach(b=>{if(b.dataset.target===active?.id)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current')});}
+function mark(){
+ const edge=nav.getBoundingClientRect().bottom+36;
+ let active=targets[0];
+ for(const t of targets)if(t.el.getBoundingClientRect().top<=edge)active=t;
+ // The closed Forwarder summary is the final target. On a tall screen the
+ // document ends before the shared heading can reach the navigation bar.
+ const last=targets.at(-1);
+ if(forwarders && last?.id==='technical-title' && location.hash==='#technical-title' &&
+    (document.activeElement===document.body || document.activeElement===last.el) &&
+    scrollY+innerHeight>=document.documentElement.scrollHeight-1){
+  const box=last.el.getBoundingClientRect();
+  if(box.top>edge && box.bottom<=innerHeight)active=last;
+ }
+ nav.querySelectorAll('button').forEach(b=>{if(b.dataset.target===active?.id)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current')});
+}
 nav.addEventListener('click',e=>{const b=e.target.closest('button[data-target]');if(!b)return;const t=document.getElementById(b.dataset.target);if(!t)return;if(t.id==='technical-title')document.getElementById('technical-panel').open=true;if(t.id==='environment-overview'){const d=t.querySelector('.perspective-full');if(d)d.open=true;}t.setAttribute('tabindex','-1');t.focus({preventScroll:true});t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});});
 new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(rebuild);}}).observe(main,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
 new ResizeObserver(()=>document.documentElement.style.setProperty('--report-nav-height',nav.getBoundingClientRect().height+'px')).observe(nav);

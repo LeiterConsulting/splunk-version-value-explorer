@@ -48,7 +48,8 @@ if (require.main === module) {
       && ['pull_request','push'].includes(process.env.GITHUB_EVENT_NAME)) {
     const {receipt,execution}=require('./export-evidence.cjs').verifyFollowup(process.argv[flag+1]);
     const baseline=require('../docs/audits/2026-10-10-version-release-watch-soak.json');
-    const verifier=assessment.header?.cloudDraft ? require('./lib/cloud-technical-draft.cjs') :
+    const verifier=assessment.header?.linksTechnical ? require('./lib/links-technical.cjs') :
+      assessment.header?.cloudDraft ? require('./lib/cloud-technical-draft.cjs') :
       assessment.header?.technicalDraft ? require('./lib/technical-draft.cjs') : require('./lib/milestone-b-cloud.cjs');
     const result=verifier.evaluate(input,receipt,execution,assess,undefined,baseline,Date.now());
     console.log(JSON.stringify(result,null,2));
