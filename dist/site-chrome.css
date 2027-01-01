@@ -53,6 +53,11 @@
   .report-toolbar .header-action:disabled { cursor:not-allowed; opacity:.45; }
   .report-navigator { top:var(--compass-header-height)!important; }
   html main [id], html main .route-brief { scroll-margin-top:calc(var(--compass-header-height) + var(--report-nav-height,50px) + 20px)!important; }
+  /* Keep the first line of the Cloud introduction level with the label.
+     Both must clear the sticky bar without moving the active title down. */
+  html:has(input[name="platform"][value="cloud"]:checked):has(input[name="product"][value="platform"]:checked) main .technical-heading {
+    align-items: start;
+  }
   /* Leave room for the numbered label on a shared link and a Technical tab jump. */
   html:has(input[name="platform"][value="cloud"]:checked):has(input[name="product"]:is([value="platform"],[value="observability"]):checked) main #technical-title {
     scroll-margin-top:calc(var(--compass-header-height) + var(--report-nav-height,50px) + 34px)!important;

@@ -41,6 +41,10 @@ function target(root = process.cwd(), proofs = readerExpectations(root)) {
     for (const file of [milestone.record,milestone.gate,...milestone.inputs,...draft.additions,...historical.additions,...followup.delta,draft.candidate,...Object.keys(scope.application),
       ...Object.keys(scope.protected)]) readerFiles.add(file);
   }
+  if (fs.existsSync(path.join(root,'docs/audits/cloud-technical-local.json')))
+    for (const f of require('./lib/cloud-technical-local.cjs').additions) readerFiles.add(f);
+  if (fs.existsSync(path.join(root,'docs/audits/cloud-technical-draft.json')))
+    for (const f of require('./lib/cloud-technical-draft.cjs').additions) readerFiles.add(f);
   const technical='docs/audits/technical-link-local.json';
   if (fs.existsSync(path.join(root,technical))) {
     if (fs.existsSync(path.join(root,'docs/audits/technical-draft.json')))
@@ -129,6 +133,7 @@ function verifyDraft(directory, root = process.cwd()) {
   return validate(directory,root,false,draft.current(root));
 }
 function executionGate(root) {
+  if (fs.existsSync(path.join(root,'docs/audits/cloud-technical-draft.json'))) return require('./lib/cloud-technical-draft.cjs');
   return fs.existsSync(path.join(root,'docs/audits/technical-draft.json')) ? require('./lib/technical-draft.cjs') : followup;
 }
 function verifyFollowup(directory, root = process.cwd()) {
@@ -153,12 +158,13 @@ function validate(directory, root, local, binding = null, execution = null) {
   if (editorial.decision===qualified.guidance) qualified.requireCurrent(editorial,receipt);
   if (editorial.decision===successor.guidance) successor.requireCurrent(editorial,receipt);
   if (editorial.decision===stage.guidance) stage.requireCurrent(editorial,receipt);
-  if (editorial.header?.technicalDraft && execution) {
+  if ((editorial.header?.cloudDraft || editorial.header?.technicalDraft) && execution) {
     if (local || binding || execution.phase!=='draft' || execution.schema!==executionGate(root).schema ||
         execution.scopeSHA256!==editorial.header.verifier) throw Error('Incorrect technical draft binding');
   } else if (editorial.header?.technicalRecord) {
     if (!local || execution || binding) throw Error('Technical link review is local only');
     require('./lib/technical-local.cjs').requireLocal(editorial.header,receipt);
+    if (editorial.header.cloudLocal) require('./lib/cloud-technical-local.cjs').requireLocal(editorial.header,receipt);
   }
   assertInteractions(receipt,scope);
   if (diagnostic) {
@@ -183,6 +189,7 @@ function validate(directory, root, local, binding = null, execution = null) {
   for (const c of receipt.cases) {
     const route = routes.find(r => c.id === r.id + '-default' || c.id === r.id + '-cisco');
     assertDelivery(c, route, reader);
+    if (editorial.header?.cloudLocal) require('./lib/cloud-technical-local.cjs').checkCloudLanding(c,reader);
     if (editorial.header?.technicalRecord && ['cloud-107','cloud-108-service-table','observability-october','observability-november'].includes(route.id)) {
       const l=c.technicalLanding;
       if (!l || l.hash!=='#technical-title' || l.activeVisible!==true || l.frames!==8 || l.height!==1000 ||

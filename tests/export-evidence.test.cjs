@@ -38,6 +38,13 @@ function fixture(t) {
     c.publications=deliverySteps(route).map(step=>({caseId:c.id,step,...reader,delivery:'bundled',representation:'compact'}));
     if (['cloud-107','cloud-108-service-table','observability-october','observability-november'].includes(route.id))
       c.technicalLanding={hash:'#technical-title',activeVisible:true,frames:8,height:1000,bar:110,label:114,title:145,bottom:185};
+    if (c.technicalLanding) {
+      const box=top=>({top,bottom:top+20,lines:1,visible:true});
+      const state=(width,height)=>({width,height,y:1400,edge:110,hash:'#technical-title',
+        label:box(115),title:box(145),intro:box(185),active:true,overflow:false,open:false,tabOffset:0,focus:'body',frames:12});
+      c.cloudLanding={caseId:c.id,desktop:state(1440,1000),phone:state(390,844),phonePublication:{
+        caseId:c.id,step:'direct-phone',...reader,delivery:'bundled',representation:'compact'}};
+    }
   }
   for(const c of receipt.cases) if(c.html)c.snapshotComparison={units:1,uses:0,entries:0};
   for (const c of receipt.cases) c.readerChecks = proofs.filter(p => c.id === p.routeId+'-default' || c.id === p.routeId+'-cisco');
@@ -163,6 +170,17 @@ test('RC2 separates real local results, hosted provenance and the reviewed proof
   const pause=r=>r.cases.find(c=>c.advisorPause?.reason==='source-hold').advisorPause;
   const baseline=JSON.stringify(receipt);
   for(const mutate of [
+    ...['checks','approval','admission','execution','synthetic','simulated','signed','releaseApproval','hostedAllowed'].map(k=>r=>r[k]=true),
+    r=>delete r.cases.find(c=>c.id==='cloud-107-default').cloudLanding,
+    r=>r.cases.find(c=>c.id==='cloud-108-service-table-cisco').cloudLanding.phone.intro.top=100,
+    r=>r.cases.find(c=>c.id==='cloud-107-cisco').cloudLanding.desktop.intro.visible=false,
+    r=>r.cases.find(c=>c.id==='observability-october-cisco').cloudLanding.phone.active=false,
+    r=>r.cases.find(c=>c.id==='observability-november-default').cloudLanding.phonePublication.step='selection',
+    r=>r.cases.find(c=>c.id==='cloud-107-default').cloudLanding.phonePublication.caseId='cloud-107-cisco',
+    r=>r.cases.find(c=>c.id==='cloud-108-service-table-default').cloudLanding.phonePublication.representation='full',
+    r=>r.cases.find(c=>c.id==='observability-october-default').cloudLanding.phone.open=true,
+    r=>r.cases.find(c=>c.id==='observability-november-cisco').cloudLanding.phone.focus='button',
+    r=>r.cases.find(c=>!c.cloudLanding).cloudLanding=r.cases.find(c=>c.cloudLanding).cloudLanding,
     r=>delete r.cases.find(c=>c.id==='cloud-107-default').technicalLanding,
     r=>r.cases.find(c=>c.id==='observability-october-cisco').technicalLanding.label=80,
     r=>r.cases.find(c=>c.id==='cloud-108-service-table-cisco').technicalLanding.bottom=1001,

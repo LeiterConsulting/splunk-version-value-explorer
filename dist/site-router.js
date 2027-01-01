@@ -40,7 +40,7 @@
   }
   const section = sectionForSelection();
   // The browser first jumps into the empty comparison. Correct the heading
-  // once after rendering, without changing focus, history or disclosure state.
+  // after rendering, without changing focus, history or disclosure state.
   function pendingTechnicalLink() {
     if (section !== 'comparison' || window.location.hash !== '#technical-title' ||
         params.get('platform') !== 'cloud' ||
@@ -78,7 +78,6 @@
           if (window.scrollY !== y) { y = window.scrollY; quiet = performance.now(); }
         } while (performance.now() - quiet < 100);
         if (stop.signal.aborted) return;
-        cancel();
         const title = document.getElementById('technical-title');
         const selection = window.VersionCompassPage?.getSelection();
         const link = window.VersionCompassPage?.getLinkContext();
@@ -86,17 +85,61 @@
             selection.platform !== 'cloud' || selection.product !== params.get('product') ||
             window.location.hash !== '#technical-title' || !title?.getClientRects().length ||
             title.closest('[hidden],[inert]') || !window.VersionCompassContent?.loaded ||
-            (document.activeElement !== document.body && document.activeElement !== title)) return;
-        title.scrollIntoView({block:'start', behavior:'instant'});
-        // Reveal the matching tab without focusing it or opening the panel.
-        const nav = document.querySelector('.report-navigator');
-        const tab = nav?.querySelector('button[data-target="technical-title"]');
-        if (tab) {
-          const bar = nav.getBoundingClientRect(), button = tab.getBoundingClientRect();
-          if (button.right > bar.right || button.left < bar.left) {
-            nav.scrollBy({left: button.left + button.width / 2 - bar.left - bar.width / 2, behavior:'instant'});
+            (document.activeElement !== document.body && document.activeElement !== title)) return cancel();
+        function reveal() {
+          title.scrollIntoView({block:'start', behavior:'instant'});
+          // Reveal the matching tab without focusing it or opening the panel.
+          const nav = document.querySelector('.report-navigator');
+          const tab = nav?.querySelector('button[data-target="technical-title"]');
+          if (tab) {
+            const bar = nav.getBoundingClientRect(), button = tab.getBoundingClientRect();
+            if (button.right > bar.right || button.left < bar.left) {
+              nav.scrollBy({left: button.left + button.width / 2 - bar.left - bar.width / 2, behavior:'instant'});
+            }
           }
         }
+        reveal();
+        // A width change reflows the sections above a Cloud comparison.
+        // Follow only the untouched arrival, never a reader who moved on.
+        const panel = document.getElementById('technical-panel');
+        if (selection.product !== 'platform' || !panel || panel.open) return cancel();
+        const url = location.href, route = JSON.stringify(selection);
+        const nav = document.querySelector('.report-navigator');
+        if (!nav) return cancel();
+        let width = innerWidth, yAtRest = scrollY, tabOffset = nav.scrollLeft, generation = 0;
+        const moved = () => scrollY !== yAtRest || nav.scrollLeft !== tabOffset;
+        function rememberPosition() {
+          yAtRest = scrollY;
+          tabOffset = nav.scrollLeft;
+        }
+        for (const type of ['focusin', 'click', 'input', 'change', 'visibilitychange']) {
+          document.addEventListener(type, cancel, options);
+        }
+        panel.addEventListener('toggle', cancel, options);
+        window.addEventListener('scroll', () => {
+          if (innerWidth === width && moved()) cancel();
+        }, options);
+        window.addEventListener('resize', () => {
+          if (innerWidth === width) return;
+          // A narrower or shorter document can clamp either scroll offset.
+          // Yield to any further movement, including during the queued frames.
+          width = innerWidth;
+          rememberPosition();
+          // Wait for both bar heights after the last width change. A frame
+          // scheduled at an intermediate breakpoint can still see the old masthead.
+          const request = ++generation;
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            if (stop.signal.aborted || request !== generation || width !== innerWidth) return;
+            const current = window.VersionCompassPage?.getLinkContext();
+            if (moved() || document.hidden || location.href !== url || !current?.hasRoute || current.needsConfirmation ||
+                JSON.stringify(window.VersionCompassPage?.getSelection()) !== route ||
+                !window.VersionCompassContent?.loaded || panel.open || !title.getClientRects().length ||
+                title.closest('[hidden],[inert]') || (document.activeElement !== document.body &&
+                document.activeElement !== title)) return cancel();
+            reveal();
+            rememberPosition();
+          }));
+        }, options);
       }
     };
   }

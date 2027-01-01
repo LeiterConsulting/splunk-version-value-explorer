@@ -14,7 +14,7 @@ const json=name=>JSON.parse(read(name));
 // Pin the complete revision descriptor, including reader digest, script and
 // health bindings. A browser must match the exact build being verified.
 const reviewedReaders=new Map([
- ['vc-6d04da73e29cb24c','640560b8fef4d7cfa58c39a9193f359a135f6b2664f325547378e1717bf7ee15']
+ ['vc-3dda4ea72eed8223','a741806a56933653f36fff6655208ac575b80790f56421ddd9ad54b428d340ac']
 ]);
 function checkedReader(){
   const bytes=readFileSync(new URL('../../dist/content-revision.js',import.meta.url));
@@ -22,10 +22,10 @@ function checkedReader(){
   assert(match,'Unexpected Advisor revision descriptor');
   const reader=JSON.parse(match[1]),manifest=json('dist/content-manifest.json');
   assert.equal(digest(reader),reviewedReaders.get(reader.id),'Unexpected Advisor reader');
-  assert.equal(reader.id,'vc-6d04da73e29cb24c');
+  assert.equal(reader.id,'vc-3dda4ea72eed8223');
   {
     assert.equal(createHash('sha256').update(bytes).digest('hex'),
-      '75e741b4cb8b46d459f34ea9e7c7449f2445fb4612c77b227f60355d0fb0c3a8','Changed Advisor descriptor bytes');
+      'a33e2b6ac6e1cfbd0919142a62ba24a79c2a12d4b0356176e39807a42d342045','Changed Advisor descriptor bytes');
     assert.equal(fixtureAsOf,'2026-11-24T18:00:00.000Z','Changed Advisor fixture clock');
     for(const [name,integrity] of Object.entries(reader.scripts)){
       const script=readFileSync(new URL('../../dist/'+name,import.meta.url));

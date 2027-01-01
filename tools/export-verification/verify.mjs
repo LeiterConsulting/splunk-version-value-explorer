@@ -35,8 +35,9 @@ if(editorial.header?.technicalRecord) {
   assert(fs.lstatSync(worker).isFile()&&fs.realpathSync(worker)===path.join(fs.realpathSync(root),worker));
   assert.equal(hash(fs.readFileSync(worker)),editorial.header.worker);
 }
-const executionGate=editorial.header?.technicalDraft ? require('../../scripts/lib/technical-draft.cjs') : require('../../scripts/lib/milestone-b-cloud.cjs');
-if(editorial.header?.technicalDraft&&!hosted)require('../../scripts/lib/technical-local.cjs').local(process.env);
+const executionGate=editorial.header?.cloudDraft ? require('../../scripts/lib/cloud-technical-draft.cjs') :
+  editorial.header?.technicalDraft ? require('../../scripts/lib/technical-draft.cjs') : require('../../scripts/lib/milestone-b-cloud.cjs');
+if((editorial.header?.cloudDraft||editorial.header?.technicalDraft)&&!hosted)require('../../scripts/lib/technical-local.cjs').local(process.env);
 const verification=diagnostic && hosted ? executionGate.current(root) : null;
 if(diagnostic&&!verification)milestone.requireDiagnostic(editorial,!hosted);
 if(editorial.decision===qualified.guidance)qualified.requireCurrent(editorial);
@@ -217,6 +218,51 @@ try {
         }
         throw Error('The Technical label, active tab and title did not settle together in view');
       });
+      if (editorial.header?.cloudLocal) {
+        if(hosted)assert(editorial.header.cloudDraft && verification?.phase==='draft' &&
+          verification.schema===executionGate.schema && verification.pr===454 &&
+          verification.scopeSHA256===editorial.header.verifier);
+        assert.equal(reader.reader,'vc-3dda4ea72eed8223');
+        const {landing,checkLanding}=await import('./cloud-technical.mjs');
+        const measure=async view=>{
+          await view.locator('.report-navigator button[data-target="technical-title"]').waitFor();
+          await view.evaluate(()=>document.fonts.ready);
+          const before=view.url();
+          const state=await landing(view);
+          checkLanding(state);
+          assert.equal(view.url(),before);
+          assert.equal(await view.evaluate(()=>document.documentElement.classList.contains('theme-cisco')),theme==='cisco');
+          assert((await view.locator('#technical-intro').innerText()).startsWith(
+            route.id.startsWith('cloud-')?'Splunk manages the underlying service.':'SaaS milestones are separated'));
+          assert(await view.evaluate(()=>['#technical-kicker','#technical-title','#technical-intro'].every(
+            s=>document.querySelector(s).checkVisibility({opacityProperty:true,visibilityProperty:true}))));
+          return state;
+        };
+        const desktop=await measure(page);
+        // A desktop resize cannot prove a narrow first load. Verify a separate
+        // compact response without moving focus, clicking or scrolling either page.
+        const narrow=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block',acceptDownloads:false});
+        let watch;
+        try {
+          const mobile=await narrow.newPage(), faults=[];
+          watch=watchExportReader(mobile,reader,routeUrl.origin);
+          mobile.on('pageerror',()=>faults.push('page error'));
+          await narrow.route('**/*',r=>{
+            if(new URL(r.request().url()).origin===routeUrl.origin && r.request().method()==='GET')return r.continue();
+            faults.push('unexpected request');
+            return r.abort();
+          });
+          await mobile.goto(url);
+          const phonePublication=await watch.capture(id,'direct-phone');
+          const phone=await measure(mobile);
+          await watch.confirm();
+          assert.deepEqual(faults,[]);
+          entry.cloudLanding={caseId:id,desktop,phone,phonePublication};
+        } finally {
+          watch?.dispose();
+          await narrow.close();
+        }
+      }
     }
     const advisorPause = await configureAdvisorRoute(page,route,{verifyScopedPause:true});
     if(advisorPause?.receipt)entry.advisorPause=advisorPause.receipt;
