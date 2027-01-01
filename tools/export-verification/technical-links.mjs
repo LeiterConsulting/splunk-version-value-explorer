@@ -16,10 +16,23 @@ const ids = [
   'cloud-107', 'cloud-108-service-table', 'observability-october', 'observability-november'
 ];
 
+// Only SOAR and Forwarders use a different heading without an introduction.
+// Require the scope statement for each shared heading, even if its label or
+// paragraph is missing from the DOM. An unknown route cannot opt out.
+function introStart(id) {
+  if (/^(soar-|hf-|forwarder-)/.test(id)) return null;
+  if (id==='enterprise'||id==='legacy') return 'Only technical transitions encountered across the selected route are shown.';
+  if (id==='migration') return 'The migration view focuses on customer-actionable differences';
+  if (id.startsWith('cloud-')) return 'Splunk manages the underlying service.';
+  if (id.startsWith('observability-')) return 'SaaS milestones are separated';
+  if (/^(?:es-|itsi)/.test(id)) return 'A collapsed, route-specific view';
+  throw Error('No Technical introduction check for '+id);
+}
+
 // A matching URL and an element in the DOM can still leave the reader
 // several screens away. Test actual glyph lines against both sticky bars.
-async function measure(page, expectedOpen) {
-  return page.evaluate(async ([selector, open]) => {
+async function measure(page, expectedOpen, prefix = null) {
+  return page.evaluate(async ([selector, open, expected]) => {
     const heading = document.getElementById('technical-title');
     const label = document.getElementById('technical-kicker');
     const panel = document.getElementById('technical-panel');
@@ -42,12 +55,30 @@ async function measure(page, expectedOpen) {
       if (!tab) { last = undefined; continue; }
       const nav = bar.getBoundingClientRect(), b = tab.getBoundingClientRect();
       const edge = Math.max(nav.bottom, mast.getBoundingClientRect().bottom);
-      function shown(el) {
+      function fragments(el) {
         const range = document.createRange();
         range.selectNodeContents(el);
-        const lines = [...range.getClientRects()].filter(r => r.width && r.height);
+        return [...range.getClientRects()].filter(r => r.width && r.height);
+      }
+      function shown(el, lines = fragments(el)) {
         return lines.length > 0 && lines.every(r => r.top >= edge && r.bottom <= innerHeight &&
           r.left >= 0 && r.right <= innerWidth && hit(el, r));
+      }
+      // The introduction can begin above the heading. Include its exact
+      // line boxes in the stability check without changing the receipt.
+      let intro;
+      if (expected !== null) {
+        const el = document.getElementById('technical-intro');
+        if (!label || !el || !el.checkVisibility({opacityProperty:true,visibilityProperty:true})) {
+          last = undefined;
+          continue;
+        }
+        const text = el.innerText.trim(), lines = fragments(el);
+        if (!text || !text.startsWith(expected) || !shown(el,lines)) {
+          last = undefined;
+          continue;
+        }
+        intro = [text,lines.map(r=>[r.left,r.top,r.right,r.bottom])];
       }
       const title = heading.getBoundingClientRect();
       const state = {
@@ -68,14 +99,14 @@ async function measure(page, expectedOpen) {
         last = undefined;
         continue;
       }
-      const current = JSON.stringify(state);
+      const current = JSON.stringify([state,intro]);
       const sampled = performance.now();
       if (sampled >= deadline) break;
       if (current !== last) { last = current; changed = sampled; frames = 0; }
       if (++frames >= 8 && sampled-changed >= 170 && sampled-start >= 350) return {...state,frames};
     }
-    throw Error('Technical heading never settled');
-  }, [button, expectedOpen]);
+    throw Error('Technical heading never settled'+(expected===null?'':' with a clear introduction'));
+  }, [button, expectedOpen, prefix]);
 }
 
 // On a fresh Cloud or Observability load, verify the actual destination
@@ -83,7 +114,7 @@ async function measure(page, expectedOpen) {
 // five-second budget. Neither observation can move or focus the document.
 export async function settledCloud(view, landing) {
   const started = performance.now();
-  const target = await measure(view, false);
+  const target = await measure(view, false, '');
   assert.equal(target.label, true);
   const state = await landing(view);
   assert(performance.now() - started < 5000, 'Technical landing exceeded five seconds');
@@ -102,11 +133,16 @@ export function technicalRoutes(registry) {
 // Use two fresh loads for each registered link. Activating a disclosure in
 // the export page itself would change the rest of that report's checks.
 export async function verifyTechnicalLink(browser, origin, reader, route, theme) {
+  assert(ids.includes(route.id));
+  return checkLink(browser,origin,reader,route,theme);
+}
+
+async function checkLink(browser, origin, reader, route, theme) {
   const local = new URL(origin);
   assert(local.origin === origin && local.protocol === 'http:' && local.hostname === '127.0.0.1');
   assert.equal(browser.browserType().name(),'chromium');
-  assert.equal(reader.reader,'vc-bed0b619714ddeda');
-  assert(ids.includes(route.id) && !route.invalid && !route.exportsBlocked);
+  assert.equal(reader.reader,'vc-05e8a856683ddb8f');
+  assert(!route.invalid && !route.exportsBlocked);
   assert(['default','cisco'].includes(theme));
   const url = new URL('/?' + route.query,origin), caseId = route.id + '-' + theme;
   if (theme === 'cisco') url.searchParams.set('theme',theme);
@@ -131,7 +167,7 @@ export async function verifyTechnicalLink(browser, origin, reader, route, theme)
       await tab.waitFor();
       const resolved = page.url();
       async function check(open) {
-        const state = await measure(page,open);
+        const state = await measure(page,open,introStart(route.id));
         assert.equal(page.url(),resolved);
         assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('theme-cisco')),theme==='cisco');
         assert.deepEqual([state.width,state.height,state.hash,state.active,state.visible,state.overflow,state.open,state.focus],
@@ -164,10 +200,36 @@ export async function verifyTechnicalLink(browser, origin, reader, route, theme)
   return result;
 }
 
+function additionalRoutes(registry) {
+  const routes = [];
+  // Include the same heading on eligible comparisons whose export fixtures
+  // do not already exercise a Technical fragment. Leave the registry unchanged.
+  for (const id of ['migration','itsi','itsi-503-cloud-scope','es-88-controlled-availability-cloud']) {
+    const route = registry.find(r=>r.id===id);
+    assert(route && !route.query.includes('#'));
+    routes.push({...route,query:route.query+fragment});
+  }
+  const other = registry.find(r=>r.id==='observability-october');
+  assert(other && other.query.endsWith(fragment) && other.query.includes('platform=cloud'));
+  routes.push({...other,id:'observability-enterprise',query:other.query.replace('platform=cloud','platform=enterprise')});
+  assert.equal(routes.length,5);
+  return routes;
+}
+
+// These routes have no Technical fragment in their canonical report URL.
+// Exercise separate, fresh links without altering the stored URL, normal
+// export checks, or the 22 registered Technical link receipts.
+export async function verifyAdditionalTechnicalLinks(browser,origin,reader,registry) {
+  for (const route of additionalRoutes(registry)) for (const theme of ['default','cisco'])
+    await checkLink(browser,origin,reader,route,theme);
+}
+
 export async function exportSuite(origin, reader, observe = () => {}) {
-  const routes = technicalRoutes(JSON.parse(fs.readFileSync('tools/export-verification/routes.json')));
+  const registry = JSON.parse(fs.readFileSync('tools/export-verification/routes.json'));
+  const routes = technicalRoutes(registry);
   const browser = await chromium.launch();
   try {
+    await verifyAdditionalTechnicalLinks(browser,origin,reader,registry);
     for (const route of routes) for (const theme of ['default','cisco'])
       await observe(await verifyTechnicalLink(browser,origin,reader,route,theme));
   } finally { await browser.close(); }
@@ -249,16 +311,7 @@ export async function suite(origin, reader, observe = () => {}) {
   assert(local.origin === origin && local.protocol === 'http:' && local.hostname === '127.0.0.1');
   const registry = JSON.parse(fs.readFileSync('tools/export-verification/routes.json'));
   const routes = technicalRoutes(registry);
-  // Include the same heading on eligible comparisons whose export fixtures
-  // do not already exercise a Technical fragment. Leave the registry unchanged.
-  for (const id of ['migration','itsi','itsi-503-cloud-scope','es-88-controlled-availability-cloud']) {
-    const route = registry.find(r=>r.id===id);
-    assert(route && !route.query.includes('#'));
-    routes.push({...route,query:route.query+fragment});
-  }
-  const other = routes.find(r=>r.id==='observability-october');
-  assert(other.query.includes('platform=cloud'));
-  routes.push({...other,id:'observability-enterprise',query:other.query.replace('platform=cloud','platform=enterprise')});
+  routes.push(...additionalRoutes(registry));
   let total = 0;
   for (const engine of [chromium,webkit]) {
     const browser = await engine.launch();
@@ -287,7 +340,7 @@ export async function suite(origin, reader, observe = () => {}) {
           assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('theme-cisco')), theme==='cisco');
           const resolved = page.url();
           async function check(step) {
-            const state = await measure(page,step==='click');
+            const state = await measure(page,step==='click',introStart(route.id));
             await observe({key,step,state});
             assert.equal(page.url(),resolved);
             assert.equal(state.hash,fragment);

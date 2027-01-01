@@ -14,7 +14,7 @@ import { watchExportReader } from './reader-publication.mjs';
 import { checkReaderSurface } from './reader-checks.mjs';
 import { checkEnterpriseView, requireEnterprisePdf, checkEnterprisePdf } from './enterprise-104.mjs';
 import { verifyNavigation } from './navigation.mjs';
-import { technicalRoutes, verifyTechnicalLink, settledCloud } from './technical-links.mjs';
+import { technicalRoutes, verifyTechnicalLink, verifyAdditionalTechnicalLinks, settledCloud } from './technical-links.mjs';
 import { verifyRippleScroll } from './ripple-scroll.mjs';
 import { verifyAdvisor, configureAdvisorRoute, setAdvisorFixtureTime } from './advisor.mjs';
 import { captureAdvisor } from './visual-evidence.mjs';
@@ -33,7 +33,7 @@ const qualified=require('../../scripts/lib/qualified-review.cjs');
 const milestone=require('../../scripts/lib/milestone-b-review.cjs');
 const diagnostic=editorial.decision===milestone.guidance;
 const reader = exportReader(root);
-assert.equal(reader.reader,'vc-bed0b619714ddeda');
+assert.equal(reader.reader,'vc-05e8a856683ddb8f');
 assert(editorial.header?.linksTechnical && editorial.header.technicalRecord &&
   editorial.header.cloudLocal && editorial.header.cloudDraft && !editorial.header.technicalDraft,
   'Missing Technical reader checks');
@@ -164,6 +164,8 @@ try {
   receipt.advisor = await verifyAdvisor(browser,path.join(output,'advisor'));
   const routes = JSON.parse(fs.readFileSync('tools/export-verification/routes.json'));
   const sharedLinks = new Set(technicalRoutes(routes));
+  // Also check the Technical destinations that do not start with that fragment.
+  await verifyAdditionalTechnicalLinks(browser,'http://127.0.0.1:4173',reader,routes);
   for (const route of routes) for (const theme of ['default', 'cisco']) {
     const id = route.id + '-' + theme, directory = path.join(output, id); fs.mkdirSync(directory);
     const entry = { id, outcome: 'failed', publications: [] };
@@ -226,7 +228,7 @@ try {
         throw Error('The Technical label, active tab and title did not settle together in view');
       });
       if (editorial.header?.cloudLocal) {
-        assert.equal(reader.reader,'vc-bed0b619714ddeda');
+        assert.equal(reader.reader,'vc-05e8a856683ddb8f');
         const {landing,checkLanding}=await import('./cloud-technical.mjs');
         const measure=async view=>{
           await view.locator('.report-navigator button[data-target="technical-title"]').waitFor();

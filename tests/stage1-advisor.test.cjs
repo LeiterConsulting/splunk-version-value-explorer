@@ -72,7 +72,7 @@ test('matching an ID alone cannot admit an altered, stale, or fallback Advisor r
   const {checkAdvisorScreen} = await verifier;
   const reader = window.VersionCompassRevision;
   setClock(asOf);
-  assert.equal(reader.id, 'vc-bed0b619714ddeda');
+  assert.equal(reader.id, 'vc-05e8a856683ddb8f');
   assert.equal(reader.publication, '2026-12-27');
   assert.equal(reader.readerDigest, 'feedd15f5191a248b18014e2d4260886668383ce7d06b7fa5d11b6e1dc791023');
   assert.equal(reader.pin.revision, 'content-b8a5f5761939ca62b2fec681');

@@ -8,11 +8,11 @@ const digest = x=>sha(JSON.stringify(x));
 const original = require('./cloud-technical-draft.cjs');
 const record='docs/audits/links-technical.json';
 const gate='scripts/lib/links-binding.cjs';
-const pin='18f7e53821f718d73de11afed4611a07c71a0d4eb7b3d31820621656701da9ff';
+const pin='8046d4f34b5f25cf3b1f52ed54e6749d7cf0170992df71647fc8a5e405247618';
 const limits=Object.freeze({...original.limits});
 const additions=[record,gate,'scripts/lib/links-technical.cjs','scripts/lib/links-landing.cjs',
   'scripts/lib/forwarder-contrast.cjs','tools/export-verification/forwarder-contrast.mjs',
-  'tests/forwarder-contrast.test.cjs','tests/timing.test.cjs','tests/settle.test.cjs','tests/helpers/links-history.cjs','tests/links-technical.test.cjs','tools/export-verification/technical-links.mjs'];
+  'tests/forwarder-contrast.test.cjs','tests/timing.test.cjs','tests/settle.test.cjs','tests/intro-visibility.test.cjs','tests/helpers/links-history.cjs','tests/links-technical.test.cjs','tools/export-verification/technical-links.mjs'];
 function bytes(root,name) {
   const f=path.resolve(root,name);
   assert(fs.lstatSync(f).isFile() && fs.realpathSync(f)===path.join(fs.realpathSync(root),name),name);
@@ -25,8 +25,15 @@ function load(root) {
   const token="const pin='"+pin+"';", code=bytes(root,gate).toString();
   assert.equal(code.split(token).length,2);
   assert.equal(sha(code.replace(token,"const pin='"+'0'.repeat(64)+"';")),s.template);
-  assert.equal(s.schema,'forwarder-stability-verification-v1');
-  assert.deepEqual(a,{role:'Independent Codex Guidance Audit',decision:'qualified-forwarder-stability-verification-only',
+  assert.equal(s.schema,'technical-intro-455-verification-v2');
+  // The prior local acceptance is lineage only. It cannot stand in for an execution.
+  assert.deepEqual(s.update.accepted,{
+    commit:'faa70cbbc2682c7ecf2b2cd735aab77cf0a4f9cd',tree:'0c1196d7f742571b434d19a9aa0608feb53fd4d9',
+    record:'6761236e6baeb174fcca822c89ed779a97e6bacd4ab61ff50c6254ff11cdce2d',
+    scope:'50c89fb1b451c650915056ff027ca2e1257580c7d3a065bbe68c0693419d8613',
+    receipt:'ebdf49691c9ccd247d540735cad05265be130717920147ca6e299c92db003dc3'
+  });
+  assert.deepEqual(a,{role:'Independent Codex Guidance Audit',decision:'qualified-technical-intro-455-update-only',
     scopeSHA256:digest(s),checkedAt:a.checkedAt,findings:a.findings,limits});
   assert(Array.isArray(a.findings)&&a.findings.length&&a.findings.every(x=>typeof x==='string'&&x.trim()));
   assert.deepEqual(s.limits,limits);
@@ -36,17 +43,34 @@ function load(root) {
   assert.equal(s.continuitySHA256,'a6949a064d8c51cbcec0494e5dc5d6949ae73ed9ceda878cc7e9146b73badbd6');
   assert.equal(s.refreshDigest,'3c9fcff195669b89678bad26a71a87d7c54d8cff2c8b31f3643610a45a1b7a6e');
   assert.deepEqual([s.contrast.from,s.contrast.to,s.contrast.checked,s.contrast.priorFailures],
-    [r.reader,s.reader.reader,64,32]);
+    [r.reader,'vc-bed0b619714ddeda',64,32]);
   assert.deepEqual(s.contrast.original,{css:'80447f122616360a932225ed23437fc58ea52361ce831a3a4a64af52de7c00dc',
     descriptor:'82dbc3bc4a13f6e78d64723aada49522af5c87259e2201e574582fa882b7a99c',worker:r.workerSHA256});
-  const css=bytes(root,'dist/site-chrome.css').toString();
+  // The previous contrast and timing probes remain bound to the reader tested.
+  // Reverse only the reviewed screen alignment and ID for the historical checks.
+  assert.deepEqual(s.introduction,{
+    from:'vc-bed0b619714ddeda',to:s.reader.reader,
+    priorRecord:'18f7e53821f718d73de11afed4611a07c71a0d4eb7b3d31820621656701da9ff',
+    auditSHA256:'056f932e221c09ae7548b78e4b0126cc70319fdb4e00d64e0ee9ea3ac5b92bf0',
+    comparisonSHA256:'de2e9a3fd7aafa56e1abe6b6d7232f8ddbc1cd3210dfd87532be4773e8ca7914',
+    packageSHA256:'d0d0771adbbeffca26d39f5f6dbadae3fa545b0b986af41cbb05e11176671485',
+    testSHA256:sha(bytes(root,'tests/intro-visibility.test.cjs')),
+    checkSHA256:sha(bytes(root,'tools/export-verification/technical-links.mjs'))
+  });
+  assert.equal(s.reader.reader,'vc-05e8a856683ddb8f');
+  const activeCSS=bytes(root,'dist/site-chrome.css').toString();
+  assert.equal(sha(activeCSS),'aaac930d71c59d8a87bd4a53c01b8e829e2562e3d3a39be7313283a6aba37079');
+  const css=activeCSS.replace("  /* A long Technical introduction can otherwise start above the title\n     and land behind the sticky bar on a shared link or a tab jump. */\n  html main .technical-heading:has(#technical-intro) {\n    ",
+    "  /* Keep the first line of the Cloud introduction level with the label.\n     Both must clear the sticky bar without moving the active title down. */\n  html:has(input[name=\"platform\"][value=\"cloud\"]:checked):has(input[name=\"product\"][value=\"platform\"]:checked) main .technical-heading {\n    ");
+  assert.equal(sha(css),'bef7ca9fbabfb5e89b378ec7cdd37d16e01216e7f8c304b0a47a5344c4fab144');
   const card='html.vc21 .forwarders-view .forwarder-fact {background:';
   assert.equal(css.split(card).length,2);
   assert.equal(sha(css.replace(card+'var(--white);',card+'white;')),s.contrast.original.css);
   const descriptor=bytes(root,'dist/content-revision.js').toString();
   // Reconstruct the unchanged source reader from the five timing-related
   // descriptor fields. All other script, catalog and health fields must match.
-  assert.equal(sha(descriptor),'0cd8f68679b05337aad8de01c879004e244cf7c1eca958223b75169c487a476e');
+  assert.equal(sha(descriptor),'3972c65b3ef7ddf6d471a8306d3f85cd0b08e31149d36d983b5934bbca64f57e');
+  assert.equal(sha(descriptor.replace(s.reader.reader,s.introduction.from)),'0cd8f68679b05337aad8de01c879004e244cf7c1eca958223b75169c487a476e');
   const revision=JSON.parse(descriptor.slice('window.VersionCompassRevision = '.length,-2));
   assert.deepEqual([revision.id,revision.pin.revision,revision.pin.engineRevision],
     [s.reader.reader,s.reader.revision,s.reader.engineRevision]);

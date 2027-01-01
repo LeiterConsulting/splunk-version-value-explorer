@@ -31,7 +31,7 @@ export async function verifyNavigation(browser, output, base='http://127.0.0.1:4
       // Milestone B moves both dates to an operable disclosure. Do not let
       // the former masthead overlap check silently skip the replacement.
       const reader=require('../../scripts/export-evidence.cjs').exportReader();
-      assert.equal(reader.reader,'vc-bed0b619714ddeda');
+      assert.equal(reader.reader,'vc-05e8a856683ddb8f');
       assert.equal(await page.evaluate(()=>window.VersionCompassRevision?.id),reader.reader);
       let headerDisclosure=false;
       {

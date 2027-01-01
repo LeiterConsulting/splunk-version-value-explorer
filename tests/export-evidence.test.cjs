@@ -85,7 +85,7 @@ test('Technical links bind both first loads and keyboard activations to their ex
   const routes=require('../tools/export-verification/routes.json');
   const {receipt}=fixture(t), reader=exportReader();
   const routeFor=c=>routes.find(r=>c.id===r.id+'-default'||c.id===r.id+'-cisco');
-  assert.equal(reader.reader,'vc-bed0b619714ddeda');
+  assert.equal(reader.reader,'vc-05e8a856683ddb8f');
   assert.equal(receipt.cases.filter(c=>c.technicalLink).length,22);
   for(const c of receipt.cases)check(c,routeFor(c),reader);
   const original=receipt.cases.find(c=>c.id==='enterprise-cisco'), route=routeFor(original);

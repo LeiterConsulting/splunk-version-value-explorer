@@ -143,11 +143,16 @@ function executionGate(root) {
 function assertCloudExecution(header, execution) {
   const next=!!header?.linksTechnical;
   const {schemas}=next ? require('./lib/links-technical.cjs') : require('./lib/cloud-technical-draft.cjs');
-  const number=next ? execution?.pr : 454;
-  if(next && (!Number.isSafeInteger(number)||number<=454||header.linksTechnical!==header.cloudDraft||
-      header.reader?.reader!=='vc-bed0b619714ddeda'))throw Error('Incorrect Technical verification binding');
+  const number=next ? 455 : 454;
+  if(next && (execution?.pr!==455||header.linksTechnical!==header.cloudDraft||
+      header.reader?.reader!=='vc-05e8a856683ddb8f'))throw Error('Incorrect Technical verification binding');
   const {GITHUB_EVENT_NAME:event,GITHUB_REF:ref,GITHUB_RUN_ID:run,GITHUB_SHA:sha}=process.env;
   const phase=event==='pull_request'?'draft':event==='push'?'main':null;
+  if(next){
+    const gate=require('./lib/links-technical.cjs');
+    if(execution.base!==gate.base || execution.before!==(phase==='draft'?gate.previousHead:gate.base))
+      throw Error('Incorrect #455 history');
+  }
   if (!phase || !header?.cloudDraft || !header.cloudLocal || header.technicalDraft ||
       execution?.pr!==number || execution.phase!==phase || execution.schema!==schemas[phase] ||
       execution.ref!==ref || ref!==(phase==='draft'?'refs/pull/'+number+'/merge':'refs/heads/main') ||

@@ -15,7 +15,7 @@ const json=name=>JSON.parse(read(name));
 // health bindings. A browser must match the exact build being verified.
 // #454 stays verifiable in its historical checkout only.
 const reviewedReaders=new Map([
- ['vc-bed0b619714ddeda','c7b660f6a1c8adf23c6b018585cc187e17f4cbd58047ce599ba4ed4f137931c1']
+ ['vc-05e8a856683ddb8f','1f699c22a2388f2050afc73b87f1eac2a64151c95109ea6db0fb3e25e4c6cee0']
 ]);
 function checkedReader(){
   const bytes=readFileSync(new URL('../../dist/content-revision.js',import.meta.url));
@@ -24,15 +24,15 @@ function checkedReader(){
   const reader=JSON.parse(match[1]),manifestText=read('dist/content-manifest.json');
   const manifest=JSON.parse(manifestText);
   assert.equal(digest(reader),reviewedReaders.get(reader.id),'Unexpected Advisor reader');
-  assert.equal(reader.id,'vc-bed0b619714ddeda');
+  assert.equal(reader.id,'vc-05e8a856683ddb8f');
   {
     assert.equal(createHash('sha256').update(bytes).digest('hex'),
-      '0cd8f68679b05337aad8de01c879004e244cf7c1eca958223b75169c487a476e','Changed Advisor descriptor bytes');
+      '3972c65b3ef7ddf6d471a8306d3f85cd0b08e31149d36d983b5934bbca64f57e','Changed Advisor descriptor bytes');
     assert.equal(createHash('sha256').update(manifestText).digest('hex'),
       'f30af9a19e63ef8fa507ba17327bbb08f75504305ea43ba09481dd4148554e80','Changed Advisor manifest bytes');
     // The Technical heading repair also depends on CSS outside reader.scripts.
     assert.equal(createHash('sha256').update(read('dist/site-chrome.css')).digest('hex'),
-      'bef7ca9fbabfb5e89b378ec7cdd37d16e01216e7f8c304b0a47a5344c4fab144','Changed Advisor site chrome');
+      'aaac930d71c59d8a87bd4a53c01b8e829e2562e3d3a39be7313283a6aba37079','Changed Advisor site chrome');
     assert.equal(fixtureAsOf,'2026-11-24T18:00:00.000Z','Changed Advisor fixture clock');
     for(const [name,integrity] of Object.entries(reader.scripts)){
       const script=readFileSync(new URL('../../dist/'+name,import.meta.url));

@@ -11,7 +11,7 @@ function checkCloudLanding(c,reader) {
     assert.deepEqual(Object.keys(v).sort(),names.split(' ').sort());
   };
   const x=c.cloudLanding;
-  assert.equal(reader.reader,'vc-bed0b619714ddeda');
+  assert.equal(reader.reader,'vc-05e8a856683ddb8f');
   shape(x,'caseId desktop phone phonePublication');
   assert.equal(x.caseId,c.id);
   assert.deepEqual(x.phonePublication,{caseId:c.id,step:'direct-phone',reader:reader.reader,
@@ -37,7 +37,7 @@ function shape(x,keys) {
   assert.deepEqual(Object.keys(x).sort(),keys.split(' ').sort());
 }
 function check(c,route,reader) {
-  assert.deepEqual(reader,{reader:'vc-bed0b619714ddeda',revision:'content-b8a5f5761939ca62b2fec681',engineRevision:'engine-b17a8e2f0ae13e40e243'});
+  assert.deepEqual(reader,{reader:'vc-05e8a856683ddb8f',revision:'content-b8a5f5761939ca62b2fec681',engineRevision:'engine-b17a8e2f0ae13e40e243'});
   assert([route.id+'-default',route.id+'-cisco'].includes(c.id));
   checkCloudLanding(c,reader);
   if (!route.query?.endsWith('#technical-title')) {
