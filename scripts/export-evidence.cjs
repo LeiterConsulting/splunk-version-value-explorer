@@ -136,6 +136,19 @@ function executionGate(root) {
   if (fs.existsSync(path.join(root,'docs/audits/cloud-technical-draft.json'))) return require('./lib/cloud-technical-draft.cjs');
   return fs.existsSync(path.join(root,'docs/audits/technical-draft.json')) ? require('./lib/technical-draft.cjs') : followup;
 }
+// The event and the reviewed checkout select the phase. Never select it from uploaded bytes.
+function assertCloudExecution(header, execution) {
+  const {schemas}=require('./lib/cloud-technical-draft.cjs');
+  const {GITHUB_EVENT_NAME:event,GITHUB_REF:ref,GITHUB_RUN_ID:run,GITHUB_SHA:sha}=process.env;
+  const phase=event==='pull_request'?'draft':event==='push'?'main':null;
+  if (!phase || !header?.cloudDraft || !header.cloudLocal || header.technicalDraft ||
+      execution?.pr!==454 || execution.phase!==phase || execution.schema!==schemas[phase] ||
+      execution.ref!==ref || ref!==(phase==='draft'?'refs/pull/454/merge':'refs/heads/main') ||
+      execution.merge!==sha || execution.runId!==run || execution.attempt!==1 ||
+      execution.scopeSHA256!==header.verifier || execution.checkedAt!==header.checkedAt ||
+      execution.expiresAt!==header.cutoff || execution.publicationAllowed!==false)
+    throw Error('Incorrect Cloud verification binding');
+}
 function verifyFollowup(directory, root = process.cwd()) {
   return validate(directory,root,false,null,executionGate(root).current(root));
 }
@@ -158,7 +171,10 @@ function validate(directory, root, local, binding = null, execution = null) {
   if (editorial.decision===qualified.guidance) qualified.requireCurrent(editorial,receipt);
   if (editorial.decision===successor.guidance) successor.requireCurrent(editorial,receipt);
   if (editorial.decision===stage.guidance) stage.requireCurrent(editorial,receipt);
-  if ((editorial.header?.cloudDraft || editorial.header?.technicalDraft) && execution) {
+  if (editorial.header?.cloudDraft && execution) {
+    if (local || binding) throw Error('Mixed Cloud verification modes');
+    assertCloudExecution(editorial.header,execution);
+  } else if (editorial.header?.technicalDraft && execution) {
     if (local || binding || execution.phase!=='draft' || execution.schema!==executionGate(root).schema ||
         execution.scopeSHA256!==editorial.header.verifier) throw Error('Incorrect technical draft binding');
   } else if (editorial.header?.technicalRecord) {
@@ -244,4 +260,4 @@ if (require.main === module) {
   try { const args = process.argv.slice(2); console.log(JSON.stringify(args[0] === 'target' ? target() : verify(args[0]), null, 2)); }
   catch (error) { console.error(error.message); process.exitCode = 1; }
 }
-module.exports = { target, verify, verifyLocal, verifyDraft, verifyFollowup, reviewedInputs, hash, gates, assertReaderAssertions, exportReader, deliverySteps, assertDelivery };
+module.exports = { target, verify, verifyLocal, verifyDraft, verifyFollowup, assertCloudExecution, reviewedInputs, hash, gates, assertReaderAssertions, exportReader, deliverySteps, assertDelivery };

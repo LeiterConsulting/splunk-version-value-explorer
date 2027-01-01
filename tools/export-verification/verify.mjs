@@ -19,7 +19,7 @@ import { captureAdvisor } from './visual-evidence.mjs';
 import { prepareReadOnlyTools, soarReadOnlyRecord, esMaintenanceRoute, verifyExact } from './exact-releases.mjs';
 import { verifyPrep11Oversized } from './prep11-print.mjs';
 import { verifyAdvisorOversized } from './advisor-print.mjs';
-const require = createRequire(import.meta.url), { hash, verify, verifyLocal, reviewedInputs, exportReader, assertDelivery } = require('../../scripts/export-evidence.cjs');
+const require = createRequire(import.meta.url), { hash, verify, verifyLocal, reviewedInputs, exportReader, assertDelivery, assertCloudExecution } = require('../../scripts/export-evidence.cjs');
 if (process.env.SITES_MANAGED_LINUX_CONTAINER === '1') throw Error('Run export verification in dedicated application CI, not managed Sites preview.');
 const root = process.cwd(), output = path.resolve('export-artifacts');
 const hosted = process.env.GITHUB_ACTIONS === 'true';
@@ -39,6 +39,7 @@ const executionGate=editorial.header?.cloudDraft ? require('../../scripts/lib/cl
   editorial.header?.technicalDraft ? require('../../scripts/lib/technical-draft.cjs') : require('../../scripts/lib/milestone-b-cloud.cjs');
 if((editorial.header?.cloudDraft||editorial.header?.technicalDraft)&&!hosted)require('../../scripts/lib/technical-local.cjs').local(process.env);
 const verification=diagnostic && hosted ? executionGate.current(root) : null;
+if(hosted&&editorial.header?.cloudLocal)assertCloudExecution(editorial.header,verification);
 if(diagnostic&&!verification)milestone.requireDiagnostic(editorial,!hosted);
 if(editorial.decision===qualified.guidance)qualified.requireCurrent(editorial);
 if(editorial.decision===successor.guidance)successor.requireCurrent(editorial);
@@ -219,9 +220,6 @@ try {
         throw Error('The Technical label, active tab and title did not settle together in view');
       });
       if (editorial.header?.cloudLocal) {
-        if(hosted)assert(editorial.header.cloudDraft && verification?.phase==='draft' &&
-          verification.schema===executionGate.schema && verification.pr===454 &&
-          verification.scopeSHA256===editorial.header.verifier);
         assert.equal(reader.reader,'vc-3dda4ea72eed8223');
         const {landing,checkLanding}=await import('./cloud-technical.mjs');
         const measure=async view=>{

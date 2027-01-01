@@ -19,5 +19,18 @@ module.exports = function historicalFixture(file) {
   const original=path.join(target,path.relative(root,file));
   assert.equal(fs.readFileSync(file,'utf8'),"'use strict';\nrequire('./helpers/cloud-history.cjs')(__filename);\n");
   process.chdir(target);
+  // Only this detached historical fixture uses the recorded draft readback time.
+  // Always exercise the original gate's refusal at its own expiry first.
+  const gate=require(path.join(target,'scripts/lib/technical-draft.cjs'));
+  const at=Date.parse('2027-01-01T04:01:30.162Z');
+  const end=Date.parse('2027-01-01T15:12:53Z');
+  const originalNow=Date.now;
+  const clock=require('node:test').mock.method(Date,'now',()=>end);
+  after(()=>{clock.mock.restore();assert.equal(Date.now,originalNow);});
+  assert.throws(()=>gate.load(target),/Outside technical draft window/);
+  clock.mock.mockImplementation(()=>at);
+  const {s,a}=gate.load(target);
+  assert.equal(Date.parse(s.expiresAt),end);
+  assert(Date.parse(a.checkedAt)<=at&&at<end);
   require(original);
 };

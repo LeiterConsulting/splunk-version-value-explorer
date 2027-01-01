@@ -19,7 +19,9 @@ test('Only the independently reviewed Cloud reader is eligible for draft diagnos
   assert.deepEqual([e.holds,e.pauses,e.restrictedArchives,e.deferred],[8,14,2,'SPL-313801']);
   assert.deepEqual([e.sourceDatesAdvanced,e.reviewCredit,e.exportCredit,e.signed,e.releaseApproval,e.hostedAllowed,e.publicationAllowed],[0,0,false,false,false,false,false]);
   assert.equal(e.expiresAt,'2026-12-30T14:18:51Z');
-  assert.equal(e.header.cutoff,'2027-01-01T15:12:53Z');
+  assert.equal(s.refresh.priorCutoff,'2027-01-01T15:12:53Z');
+  assert.equal(e.header.cutoff,'2027-01-02T06:26:21Z');
+  assert.equal(Date.parse(e.header.cutoff)-Date.parse(s.refresh.firstObserved),86400000);
   assert.equal(proofs.length,78);
   const revised=proofs.filter(p=>p.priorProofId);
   assert.equal(revised.length,12);
@@ -32,6 +34,11 @@ test('Only the independently reviewed Cloud reader is eligible for draft diagnos
 });
 test('Reject CI for local evidence, expired or future observations, and changes to either audit or the reader',t=>{
   const {a,s}=gate.load(root);
+  const rollover=t.mock.method(Date,'now',()=>Date.parse(s.refresh.priorCutoff)+1);
+  try{
+    assert.equal(gate.load(root).s.expiresAt,s.refresh.recheckBy);
+    assert.throws(()=>require('../scripts/lib/technical-draft.cjs').load(root),/Outside technical draft window/);
+  }finally{rollover.mock.restore();}
   const env=process.env;
   for(const k of ['CI','GITHUB_ACTIONS','GITHUB_SHA','GITHUB_RUN_ID','ACTIONS_RUNTIME_TOKEN','SITES_MANAGED_LINUX_CONTAINER']){
     try{
