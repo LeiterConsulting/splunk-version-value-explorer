@@ -13,29 +13,38 @@ const branch='codex/technical-link-6d04da73e29c';
 const openingHead='56e8ee4d05e491bccc1dd53a0f1f6ddbcfdd9f19';
 const openingTree='69896747da7d2e2e4e56241e735e2809c4563aed';
 const openingMerge='33493dbea9e4b0e03b7b8eee862837ae9af872a7';
-const failed=Object.freeze({
+const earlier=Object.freeze({
   head:'b6538b40499afefdb58af5eb997b2858088a2729',
   tree:'dbe16f375adfc35a9a2443122e1fcefa43d9adff',
   merge:'5cb5ee793f5b5a5ea7d754d91f474cb20170ac98',
   run:'53097552392'
 });
+const failed=Object.freeze({
+  head:'673b459c2d6cb903ba5d2d93421466a5a384f12b',
+  tree:'b9f5247019b4c23e19de25ffbbf82f754f8b372a',
+  merge:'93c1443ba797f7f9d8823c64b21096c30f5d9ccd',
+  run:'53141730575'
+});
 const previousHead=failed.head;
-const priorRuns=['53013462466','53023393443','53031567027','53063466261','53070720797','53083859148',failed.run];
-const schema='cloud-technical-454-draft-v3',mainSchema='cloud-technical-454-main-v3';
+const priorRuns=['53013462466','53023393443','53031567027','53063466261','53070720797','53083859148',earlier.run,failed.run];
+const schema='cloud-technical-454-draft-v4',mainSchema='cloud-technical-454-main-v4';
 const schemas=Object.freeze({draft:schema,main:mainSchema});
 const title='Merge pull request #454 from LeiterConsulting/'+branch;
 const hintRecord='docs/audits/cloud-technical-hint.json';
 const hintPin='6363f07cc8044645341e2eab7990bec91ea5d3d7f28ad0079e3def4394fcfc5b';
 const predecessor='docs/audits/cloud-technical-draft.json';
 const predecessorPin='e26ac0eee6683273ffaa1ddfd2e405239cbc160e7b33b1263ffb5cfbb95d6a83';
-const record='docs/audits/cloud-technical-combined.json',gate='scripts/lib/cloud-technical-draft.cjs';
+const combined='docs/audits/cloud-technical-combined.json';
+const combinedPin='ee268bbaad950afe8f33db62524ec2e97c8bd35f8b2dd785fec68b3fb7d6ad1a';
+const record='docs/audits/cloud-technical-successor.json',gate='scripts/lib/cloud-technical-draft.cjs';
 const test='tests/cloud-technical-draft.test.cjs';
-const controls=['scripts/export-evidence.cjs',test,'tests/cloud-technical-local.test.cjs',
+const controls=[test,'tests/cloud-technical-local.test.cjs'];
+const priorControls=['scripts/export-evidence.cjs',...controls,
   'tests/helpers/cloud-history.cjs','tools/export-verification/verify.mjs'];
-const additions=[predecessor,hintRecord,record,gate,...controls];
+const additions=[predecessor,hintRecord,combined,record,gate,...priorControls];
 const local=require('./cloud-technical-local.cjs');
 const limits={...local.limits,hostedRunAuthorized:false};
-const pin='ee268bbaad950afe8f33db62524ec2e97c8bd35f8b2dd785fec68b3fb7d6ad1a';
+const pin='4c76f525bd186e040d80981a263ea59c0261ba93eb1cdf621b12e294b78e71d3';
 function git(root,...args){
   return execFileSync('git',['--no-replace-objects',...args],{cwd:root,encoding:'utf8',maxBuffer:8*1024*1024,
     env:{...process.env,GIT_NO_LAZY_FETCH:'1',GIT_OPTIONAL_LOCKS:'0',GIT_ALLOW_PROTOCOL:''}});
@@ -72,14 +81,15 @@ function audit(s,a){
   assert(time(r.oldestRetainedExpiry)>time(r.recheckBy));
   assert.deepEqual(s.failed,failed);
   assert.deepEqual(s.priorRuns,priorRuns);
-  assert.deepEqual(s.patch,[hintRecord,record,gate,...controls].sort());
+  assert.deepEqual(s.patch,[record,gate,...controls].sort());
+  assert.equal(s.combined,combinedPin);
   assert.equal(s.predecessor,predecessorPin);
   assert.deepEqual([s.accepted.commit,s.accepted.tree,s.accepted.package,s.accepted.receipt,s.accepted.record],
     ['79d99493e654207db5ee30000017f8d3760eb751','8299c1a154d8dc66f72964e9f5a57c226265427e',
      '5f1a971e6dcfa5024d6ffe56d95d246465a0f065ee7d3e2c4100503a2b66bc18',
      '927b5dc2cdeaee675554bd2083f89da15ebd5d198dd09635e9e6ab1c692659fc',
      'b6a7705717c2ff92e9b52ee093e8884833e89cf64c94dfb8b3db54f8502fd2c2']);
-  assert.deepEqual(a,{role:'Independent Codex Guidance Audit',decision:'qualified-cloud-combined-verification-only',
+  assert.deepEqual(a,{role:'Independent Codex Guidance Audit',decision:'qualified-cloud-successor-verification-only',
     scopeSHA256:digest(s),checkedAt:a.checkedAt,findings:a.findings,limits});
   assert(a.findings.length&&a.findings.every(x=>typeof x==='string'&&x.trim()));
   const dates=[s.accepted.reviewedAt,s.accepted.acceptedAt,s.preparedAt,a.checkedAt,s.expiresAt].map(time);
@@ -94,23 +104,36 @@ function load(root){
   assert.equal(sha(code.replace(token,"const pin='"+'0'.repeat(64)+"';")),s.template);
   audit(s,a);
   previous.interval(a.checkedAt,a.checkedAt,Date.now(),s.preparedAt,s.expiresAt);
+  const history=bytes(root,combined);
+  assert.equal(sha(history),combinedPin);
+  const {scope:v3,audit:last}=JSON.parse(history);
+  assert.deepEqual([v3.schema,v3.mainSchema,v3.before,v3.failed,last.decision,last.scopeSHA256],
+    ['cloud-technical-454-draft-v3','cloud-technical-454-main-v3',earlier.head,earlier,
+      'qualified-cloud-combined-verification-only',digest(v3)]);
+  assert(time(last.checkedAt)<=time(s.preparedAt));
+  assert.deepEqual([...v3.priorRuns,failed.run],s.priorRuns);
+  assert.deepEqual(v3.patch,[hintRecord,combined,gate,...priorControls].sort());
+  // The predecessor already changed the export consumers. This update changes only verification.
+  for(const key of ['base','baseTree','pr','branch','accepted','reader','worker','limits','previousProofs',
+    'inputsSHA256','refresh','observations','expiresAt','hint','hintTest','hintTemplate','predecessor'])
+    assert.deepEqual(s[key],v3[key],key);
   const hint=bytes(root,hintRecord);
   assert.equal(sha(hint),hintPin);
   const {scope:h,audit:ha}=JSON.parse(hint);
   assert.deepEqual([h.schema,h.before,ha.scopeSHA256,ha.decision],
-    ['cloud-technical-draft-update-v2',previousHead,digest(h),'qualified-cloud-hint-verification-only']);
+    ['cloud-technical-draft-update-v2',earlier.head,digest(h),'qualified-cloud-hint-verification-only']);
   assert(time(ha.checkedAt)<=time(s.refresh.firstObserved));
   assert.deepEqual([h.expiresAt,h.observations,h.test,h.template],
     [s.refresh.priorCutoff,s.refresh.priorComparisonsSHA256,s.hintTest,s.hintTemplate]);
   for(const key of ['base','baseTree','pr','branch','accepted','reader','worker','limits','priorRuns','failed','previousProofs'])
-    assert.deepEqual(s[key],h[key],key);
+    assert.deepEqual(v3[key],h[key],key);
   const original=bytes(root,predecessor);
   assert.equal(sha(original),predecessorPin);
   const {scope:first,audit:firstAudit}=JSON.parse(original);
   assert.deepEqual([first.schema,first.before,firstAudit.scopeSHA256,firstAudit.decision],
     ['cloud-technical-draft-update-v1',openingHead,digest(first),'qualified-cloud-draft-verification-only']);
   assert(time(firstAudit.checkedAt)<=time(s.preparedAt));
-  assert.deepEqual([...first.priorRuns,failed.run],s.priorRuns);
+  assert.deepEqual([...first.priorRuns,earlier.run],v3.priorRuns);
   for(const key of ['base','baseTree','pr','branch','accepted','reader','worker','limits',
     'previousProofs','observations','expiresAt','inputsSHA256'])assert.deepEqual(h[key],first[key],key);
   const accepted=bytes(root,local.record);
@@ -148,17 +171,25 @@ function load(root){
   assert.deepEqual(Object.keys(first.changed).sort(),[...Object.keys(first.replaced),test].sort());
   assert.deepEqual(first.delta,[...new Set([...b.delta,...Object.keys(first.changed),predecessor,gate])].sort());
   assert.deepEqual(h.delta,[...first.delta,hintRecord].sort());
-  assert.deepEqual(s.delta,[...new Set([...first.delta,...s.patch])].sort());
-  assert.equal(s.previousTest,first.changed[test]);
+  assert.deepEqual(v3.delta,[...new Set([...first.delta,...v3.patch])].sort());
+  assert.deepEqual(s.delta,[...v3.delta,record].sort());
+  assert.equal(v3.previousTest,first.changed[test]);
+  assert.equal(s.previousTest,v3.test);
   const approved={...first.guard,...first.changed};
+  assert.deepEqual(Object.keys(v3.updated).sort(),priorControls);
+  assert.deepEqual(Object.keys(v3.replaced).sort(),priorControls);
+  for(const f of priorControls){
+    assert.equal(v3.replaced[f],approved[f],f);
+    assert.notEqual(v3.updated[f],v3.replaced[f],f);
+  }
   assert.deepEqual(Object.keys(s.updated).sort(),controls);
   assert.deepEqual(Object.keys(s.replaced).sort(),controls);
   for(const f of controls){
-    assert.equal(s.replaced[f],approved[f],f);
+    assert.equal(s.replaced[f],v3.updated[f],f);
     assert.notEqual(s.updated[f],s.replaced[f]);
   }
   assert.equal(s.test,s.updated[test]);
-  for(const [f,v] of Object.entries({...approved,...s.updated}))
+  for(const [f,v] of Object.entries({...approved,...v3.updated,...s.updated}))
     assert.equal(sha(bytes(root,f)),v,f);
   return {s,a,b};
 }
@@ -172,7 +203,11 @@ function inventory(root,s){
   }
   assert.equal(git(root,'rev-parse',base+'^{tree}').trim(),baseTree);
   assert.equal(git(root,'show','-s','--format=%T %P',openingHead).trim(),openingTree+' '+base);
-  assert.equal(git(root,'show','-s','--format=%T %P',previousHead).trim(),failed.tree+' '+openingHead);
+  assert.equal(git(root,'show','-s','--format=%T %P',earlier.head).trim(),earlier.tree+' '+openingHead);
+  assert.equal(git(root,'show','-s','--format=%T %P',previousHead).trim(),failed.tree+' '+earlier.head);
+  const prior=JSON.parse(bytes(root,combined)).scope;
+  assert.deepEqual(git(root,'diff','--no-renames','--name-only',earlier.head,previousHead).trim().split('\n'),prior.patch);
+  for(const f of priorControls)assert.equal(sha(git(root,'show',earlier.head+':'+f)),prior.replaced[f],f);
   assert.deepEqual(git(root,'diff','--no-renames','--name-only',previousHead,'HEAD').trim().split('\n'),s.patch);
   assert.deepEqual(git(root,'diff','--no-renames','--name-only',openingHead,'HEAD').trim().split('\n'),s.delta);
   for(const f of controls)assert.equal(sha(git(root,'show',previousHead+':'+f)),s.replaced[f],f);
@@ -193,7 +228,7 @@ function commitBody(tree,at){
   assert.match(tree,/^[0-9a-f]{40}$/);
   const who='VersionCompass local engineering <engineering@localhost.invalid> '+Math.floor(time(at)/1000)+' +0000';
   return ['tree '+tree,'parent '+previousHead,'author '+who,'committer '+who,'',
-    'Verify the reviewed Cloud reader separately on draft 454 and main. Hold publication.',''].join('\n');
+    'Isolate the Cloud verifier test from runner settings on draft 454 and main. Hold publication.',''].join('\n');
 }
 function validate(root,differences){
   const {s,a,b}=load(root);
@@ -222,7 +257,7 @@ function validate(root,differences){
 // A hint can never supply an execution identity, including in the receipt.
 function freshExecution({merge,head,tree,runId}){
   for(const value of [merge,head,tree])assert.match(value,/^[a-f0-9]{40}$/);
-  const history=[base,baseTree,openingHead,openingTree,openingMerge,failed.head,failed.tree,failed.merge,
+  const history=[base,baseTree,openingHead,openingTree,openingMerge,earlier.head,earlier.tree,earlier.merge,failed.head,failed.tree,failed.merge,
     '823255c8edfca60fa256f4cb49a5258a33ba9b6a','8da5696a55d9f87b67301309d9779c846056353b',
     '79d99493e654207db5ee30000017f8d3760eb751','8299c1a154d8dc66f72964e9f5a57c226265427e'];
   assert.equal(new Set([...history,merge,head,tree]).size,history.length+3);

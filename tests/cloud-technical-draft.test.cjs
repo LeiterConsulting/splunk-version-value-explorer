@@ -6,19 +6,22 @@ const previous=require('../scripts/lib/technical-draft.cjs');
 const base='93dd195a0deddcd80af0ea0153be86120b19ed2e';
 const opening='56e8ee4d05e491bccc1dd53a0f1f6ddbcfdd9f19';
 const openingTree='69896747da7d2e2e4e56241e735e2809c4563aed';
-const prior='b6538b40499afefdb58af5eb997b2858088a2729';
-const failed={head:prior,tree:'dbe16f375adfc35a9a2443122e1fcefa43d9adff',
+const earlier={head:'b6538b40499afefdb58af5eb997b2858088a2729',tree:'dbe16f375adfc35a9a2443122e1fcefa43d9adff',
   merge:'5cb5ee793f5b5a5ea7d754d91f474cb20170ac98',run:'53097552392'};
+const prior='673b459c2d6cb903ba5d2d93421466a5a384f12b';
+const failed={head:prior,tree:'b9f5247019b4c23e19de25ffbbf82f754f8b372a',
+  merge:'93c1443ba797f7f9d8823c64b21096c30f5d9ccd',run:'53141730575'};
 const local='79d99493e654207db5ee30000017f8d3760eb751';
 const oldMerge='33493dbea9e4b0e03b7b8eee862837ae9af872a7', oldRun='53083859148';
 const repo='LeiterConsulting/splunk-version-value-explorer', branch='codex/technical-link-6d04da73e29c';
 const ref='refs/pull/454/merge',mainRef='refs/heads/main';
 const title='Merge pull request #454 from LeiterConsulting/'+branch;
-const schema='cloud-technical-454-draft-v3',mainSchema='cloud-technical-454-main-v3';
+const schema='cloud-technical-454-draft-v4',mainSchema='cloud-technical-454-main-v4';
+const combinedDraft='cloud-technical-454-draft-v3',combinedMain='cloud-technical-454-main-v3';
 const hintSchema='cloud-technical-draft-update-v2';
 const hintHead='823255c8edfca60fa256f4cb49a5258a33ba9b6a',hintTree='8da5696a55d9f87b67301309d9779c846056353b';
 const history=[base,'fda6797214aefa0425b3a834a58e93ddb0724904',opening,openingTree,oldMerge,
-  prior,failed.tree,failed.merge,local,'8299c1a154d8dc66f72964e9f5a57c226265427e',hintHead,hintTree];
+  earlier.head,earlier.tree,earlier.merge,prior,failed.tree,failed.merge,local,'8299c1a154d8dc66f72964e9f5a57c226265427e',hintHead,hintTree];
 const superseded='cloud-technical-draft-update-v1';
 const forbidden={holds:8,restrictedArchives:2,diagnosticOnly:true,publicationAllowed:false,releaseApproval:false,exportCredit:false,reviewCredit:0,
   sourceDatesAdvanced:0,transfer:false,signed:false,editorialAuthority:false,hostedRunAuthorized:false,
@@ -71,20 +74,20 @@ test('Only draft #454 can synchronize from the exact earlier head on the first v
       [env,'GITHUB_EVENT_NAME',['push','pull_request_target','workflow_dispatch']],
       [env,'GITHUB_RUN_ATTEMPT',['0','2',undefined,1]],[env,'GITHUB_JOB',['attest-export','publish']],
       [env,'GITHUB_ACTIONS',['false']],[env,'CI',['false']],
-      [env,'GITHUB_SHA',[head,base,oldMerge,failed.merge]],[env,'GITHUB_WORKFLOW_SHA',[head,oldMerge,failed.merge]],
+      [env,'GITHUB_SHA',[head,base,oldMerge,earlier.merge,failed.merge]],[env,'GITHUB_WORKFLOW_SHA',[head,oldMerge,earlier.merge,failed.merge]],
       [env,'GITHUB_WORKFLOW_REF',[repo+'/.github/workflows/validate.yml@refs/heads/main']],
       [env,'GITHUB_REF',['refs/pull/453/merge','refs/heads/main']],
       [env,'GITHUB_HEAD_REF',['main']],[env,'GITHUB_BASE_REF',[branch]],
       [env,'GITHUB_REPOSITORY_ID',['1']],[env,'GITHUB_REPOSITORY_OWNER_ID',['1']],
-      [env,'GITHUB_RUN_ID',[oldRun,failed.run,'0','01','1.5',undefined,...(review.s.priorRuns||[])]],
+      [env,'GITHUB_RUN_ID',[oldRun,earlier.run,failed.run,'0','01','1.5',undefined,...(review.s.priorRuns||[])]],
       [event,'action',['opened','reopened','ready_for_review','closed']],
-      [event,'number',[453,455,'454']],[event,'before',[undefined,local,base,oldMerge,head,opening,failed.merge]],
-      [event,'after',[undefined,prior,opening,merge,local]],[pr,'number',[453,455]],
+      [event,'number',[453,455,'454']],[event,'before',[undefined,local,base,oldMerge,head,opening,earlier.head,earlier.merge,failed.merge]],
+      [event,'after',[undefined,earlier.head,prior,opening,merge,local]],[pr,'number',[453,455]],
       [pr,'state',['closed']],[pr,'draft',[false,undefined]],[pr,'merged',[true]],
       [pr,'auto_merge',[{}]],[pr,'merge_commit_sha',[head,local]],
-      [pr.base,'ref',[branch]],[pr.base,'sha',[prior,head]],[pr.head,'ref',['main']],
-      [pr.head,'sha',[prior,opening,local]],[frame,'parents',[[head,base],[base,prior],[head],[base,head,head]]],
-      [frame,'headParents',[[base],[opening],[local],[prior,base],[]]],[frame,'headTree',[review.s.accepted.tree]]
+      [pr.base,'ref',[branch]],[pr.base,'sha',[earlier.head,prior,head]],[pr.head,'ref',['main']],
+      [pr.head,'sha',[earlier.head,prior,opening,local]],[frame,'parents',[[head,base],[base,earlier.head],[base,prior],[head],[base,head,head]]],
+      [frame,'headParents',[[base],[opening],[local],[earlier.head],[prior,base],[]]],[frame,'headTree',[review.s.accepted.tree]]
     ]){
       const original=obj[key];
       try{
@@ -101,8 +104,10 @@ test('Only draft #454 can synchronize from the exact earlier head on the first v
       }
     }
     // A stale checkout must fail even when both workflow SHAs point to it.
-    frame.merge=env.GITHUB_SHA=env.GITHUB_WORKFLOW_SHA=oldMerge;
-    assert.throws(()=>context());
+    for(const stale of [oldMerge,earlier.merge,failed.merge]){
+      frame.merge=env.GITHUB_SHA=env.GITHUB_WORKFLOW_SHA=stale;
+      assert.throws(()=>context());
+    }
     frame.merge=env.GITHUB_SHA=env.GITHUB_WORKFLOW_SHA=merge;
     // A different PR is invalid even if its event, checkout and workflow references agree.
     event.number=pr.number=455;
@@ -132,7 +137,7 @@ test('Only the immediate preceding test merge can lag the current #454 checkout'
   const {context,env,pr,frame,review}=fixture();
   assert.deepEqual(review.s.failed,failed);
   assert.equal(review.s.before,prior);
-  for(const run of [oldRun,failed.run])assert(review.s.priorRuns.includes(run));
+  for(const run of [oldRun,earlier.run,failed.run])assert(review.s.priorRuns.includes(run));
   delete pr.merge_commit_sha;
   const bound=context(), now=Date.parse(bound.checkedAt)+2000;
   assert.equal(bound.merge,env.GITHUB_SHA);
@@ -145,12 +150,12 @@ test('Only the immediate preceding test merge can lag the current #454 checkout'
     const actual=context();
     assert.deepEqual(actual,bound);
     gate.receiptMatches(r,actual,now);
-    for(const stale of [oldMerge,failed.merge]){
+    for(const stale of [oldMerge,earlier.merge,failed.merge]){
       assert.throws(()=>gate.receiptMatches({...r,commit:stale},actual,now));
       assert.throws(()=>gate.receiptMatches({...r,verification:{...actual,merge:stale}},actual,now));
     }
   }
-  for(const hint of [oldMerge,opening,openingTree,prior,failed.tree,frame.head,frame.tree,base,local,hintHead,hintTree,
+  for(const hint of [oldMerge,opening,openingTree,earlier.head,earlier.merge,earlier.tree,prior,failed.tree,frame.head,frame.tree,base,local,hintHead,hintTree,
     '1'.repeat(40),failed.merge.slice(0,12),failed.merge.toUpperCase(),failed.merge+' ','',false,0,[failed.merge],{}]){
     pr.merge_commit_sha=hint;
     assert.throws(()=>context(),/Unrecognized #454 merge hint/);
@@ -179,15 +184,15 @@ test('Main requires the exact #454 merge on an ordinary first-attempt push from 
     [env,'GITHUB_REPOSITORY_ID',['1']],[env,'GITHUB_REPOSITORY_OWNER_ID',['1']],
     [env,'GITHUB_REF',[ref,'refs/heads/'+branch]],[env,'GITHUB_HEAD_REF',[branch]],[env,'GITHUB_BASE_REF',['main']],
     [env,'GITHUB_WORKFLOW_REF',[repo+'/.github/workflows/validate.yml@'+ref,repo+'/.github/workflows/publish-content.yml@'+mainRef]],
-    [env,'GITHUB_SHA',[head,tree,failed.merge]],[env,'GITHUB_WORKFLOW_SHA',[head,tree,failed.merge]],
+    [env,'GITHUB_SHA',[head,tree,earlier.merge,failed.merge]],[env,'GITHUB_WORKFLOW_SHA',[head,tree,earlier.merge,failed.merge]],
     [env,'GITHUB_RUN_ID',['0','01','1.5','1'.repeat(21),123]],
     [event.repository,'id',[1]],[event.repository,'full_name',['fork/other']],[event.repository.owner,'id',[1]],
-    [event,'ref',[ref,undefined]],[event,'before',[undefined,prior,head,merge]],[event,'after',[undefined,head,base]],
+    [event,'ref',[ref,undefined]],[event,'before',[undefined,earlier.head,prior,head,merge]],[event,'after',[undefined,head,base]],
     [event,'created',[true,undefined]],[event,'deleted',[true,undefined]],[event,'forced',[true,undefined]],
-    [event,'pull_request',[{merge_commit_sha:failed.merge}]],[event,'number',[454]],[event,'action',['synchronize']],
-    [event.head_commit,'id',[head,base,failed.merge]],[event.head_commit,'message',[title+'-other','Other\n'+title]],
-    [frame,'subject',[undefined,title+'-other']],[frame,'parents',[[head,base],[base,prior],[head],[base,head,head]]],
-    [frame,'headParents',[[base],[opening],[hintHead],[prior,base],[]]],[frame,'headTree',[review.s.accepted.tree]]
+    [event,'pull_request',[{merge_commit_sha:earlier.merge},{merge_commit_sha:failed.merge}]],[event,'number',[454]],[event,'action',['synchronize']],
+    [event.head_commit,'id',[head,base,earlier.merge,failed.merge]],[event.head_commit,'message',[title+'-other','Other\n'+title]],
+    [frame,'subject',[undefined,title+'-other']],[frame,'parents',[[head,base],[base,earlier.head],[base,prior],[head],[base,head,head]]],
+    [frame,'headParents',[[base],[opening],[hintHead],[earlier.head],[prior,base],[]]],[frame,'headTree',[review.s.accepted.tree]]
   ]){
     const present=Object.hasOwn(obj,key),old=obj[key];
     try{
@@ -212,12 +217,19 @@ test(phase+' rejects historical checkouts, heads, trees and runs even with consi
   const {context,env,event,pr,frame,review,now}=fixture(phase);
   if(phase==='draft')pr.merge_commit_sha=failed.merge;
   const bound=context();
+  // Extra runner markers do not invalidate an otherwise complete event.
+  for(const key of ['ACTIONS_RUNTIME_TOKEN','SITES_MANAGED_LINUX_CONTAINER']){
+    assert.deepEqual(gate.context({...env,[key]:'1'},event,frame,review,now),bound);
+    const incomplete={...env,[key]:'1'};
+    delete incomplete.GITHUB_SHA;
+    assert.throws(()=>gate.context(incomplete,event,frame,review,now));
+  }
   const forged=change=>{
     const binding={...bound,...change};
     assert.throws(()=>gate.receiptMatches(receipt(binding,now),binding,now),JSON.stringify(change));
   };
   gate.receiptMatches(receipt(bound,now),bound,now);
-  for(const id of new Set([oldRun,failed.run,...review.s.priorRuns])){
+  for(const id of new Set([oldRun,earlier.run,failed.run,...review.s.priorRuns])){
     assert.throws(()=>gate.context({...env,GITHUB_RUN_ID:id},event,frame,review,now));
     forged({runId:id});
   }
@@ -234,6 +246,13 @@ test(phase+' rejects historical checkouts, heads, trees and runs even with consi
   }
   forged({schema:superseded});
   forged({schema:hintSchema});
+  forged({schema:combinedDraft});
+  forged({schema:combinedMain});
+  // An old run cannot be repackaged by replacing the schema and run ID alone.
+  for(const stale of [earlier,failed]){
+    forged({head:stale.head,tree:stale.tree,merge:stale.merge});
+    forged({before:stale.merge});
+  }
   forged({schema:phase==='draft'?mainSchema:schema});
   forged({ref:phase==='draft'?mainRef:ref});
   forged({before:phase==='draft'?base:prior});
@@ -256,15 +275,15 @@ test(phase+' evidence cannot be replayed, mixed with local receipts or assigned 
     assert.throws(()=>gate.receiptMatches(copy,bound,now),key);
   }
   for(const fields of [
-    {schemaVersion:superseded},{schemaVersion:hintSchema},{schemaVersion:other.schema},
+    {schemaVersion:superseded},{schemaVersion:hintSchema},{schemaVersion:combinedDraft},{schemaVersion:combinedMain},{schemaVersion:other.schema},
     {schemaVersion:previous.schema},{schemaVersion:'local-milestone-b-diagnostic-v1'},
-    {schemaVersion:1},{outcome:'local-passed'},{outcome:'failed'},{runId:null},{runId:oldRun},{runId:failed.run},
-    {commit:oldMerge},{commit:opening},{commit:failed.merge},{commit:prior},{commit:bound.head},{commit:local},{tree:merge},
+    {schemaVersion:1},{outcome:'local-passed'},{outcome:'failed'},{runId:null},{runId:oldRun},{runId:earlier.run},{runId:failed.run},
+    {commit:oldMerge},{commit:opening},{commit:earlier.merge},{commit:earlier.head},{commit:failed.merge},{commit:prior},{commit:bound.head},{commit:local},{tree:merge},
     {admission:{}},{checks:{}},{draft:{}},{error:'failed'},{simulated:true},{synthetic:true},
     {unrecognized:false},{approval:false},{execution:null},
     {verification:{...bound,attempt:2}},{verification:{...bound,phase:other.phase}},
     {verification:{...bound,scopeSHA256:'0'.repeat(64)}},{verification:{...bound,pr:455}},
-    {verification:{...bound,before:local}},{verification:{...bound,head:prior}},
+    {verification:{...bound,before:local}},{verification:{...bound,head:earlier.head}},{verification:{...bound,head:prior}},
     {startedAt:r.completedAt},{startedAt:new Date(Date.parse(r.startedAt)-1).toISOString()},
     {navigation:{cases:[]}},{navigation:{cases:r.navigation.cases.map(x=>({...x,headerDisclosure:false}))}}
   ])assert.throws(()=>match(fields),JSON.stringify(fields));
@@ -317,7 +336,7 @@ test('The combined reader keeps the same holds, uncredited proof dates and histo
   assert.equal(e.header.reader.reader,'vc-3dda4ea72eed8223');
   assert.deepEqual(e.header.reader,api.exportReader());
   const fs=require('node:fs');
-  assert.equal(gate.record,'docs/audits/cloud-technical-combined.json');
+  assert.equal(gate.record,'docs/audits/cloud-technical-successor.json');
   const original='docs/audits/cloud-technical-draft.json';
   assert.equal(api.hash(fs.readFileSync(original)),'e26ac0eee6683273ffaa1ddfd2e405239cbc160e7b33b1263ffb5cfbb95d6a83');
   const parent=JSON.parse(fs.readFileSync(original)).scope;
@@ -330,12 +349,33 @@ test('The combined reader keeps the same holds, uncredited proof dates and histo
   const reviewed=JSON.parse(fs.readFileSync(hint)).scope;
   const verifier='scripts/lib/cloud-technical-draft.cjs',testFile='tests/cloud-technical-draft.test.cjs';
   assert.deepEqual([reviewed.before,reviewed.schema,reviewed.accepted,reviewed.expiresAt],
-    [prior,hintSchema,s.accepted,'2027-01-01T15:12:53Z']);
+    [earlier.head,hintSchema,s.accepted,'2027-01-01T15:12:53Z']);
   assert.deepEqual(reviewed.patch,[hint,verifier,testFile]);
   assert.deepEqual(reviewed.delta,[...parent.delta,hint].sort());
-  assert.deepEqual(s.patch,[gate.record,hint,'scripts/export-evidence.cjs',verifier,testFile,
+  const combined='docs/audits/cloud-technical-combined.json';
+  assert.equal(api.hash(fs.readFileSync(combined)),'ee268bbaad950afe8f33db62524ec2e97c8bd35f8b2dd785fec68b3fb7d6ad1a');
+  assert.equal(s.combined,api.hash(fs.readFileSync(combined)));
+  const v3=JSON.parse(fs.readFileSync(combined)).scope;
+  assert.deepEqual([v3.before,v3.failed,v3.schema,v3.mainSchema],[earlier.head,earlier,combinedDraft,combinedMain]);
+  assert.deepEqual(v3.patch,[combined,hint,'scripts/export-evidence.cjs',verifier,testFile,
     'tests/cloud-technical-local.test.cjs','tests/helpers/cloud-history.cjs','tools/export-verification/verify.mjs'].sort());
-  assert.deepEqual(s.delta,[...new Set([...parent.delta,...s.patch])].sort());
+  assert.deepEqual(v3.delta,[...new Set([...parent.delta,...v3.patch])].sort());
+  for(const k of ['accepted','reader','worker','limits','previousProofs','refresh','observations','expiresAt'])
+    assert.deepEqual(s[k],v3[k],k);
+  assert.deepEqual(s.priorRuns,[...v3.priorRuns,failed.run]);
+  const tests=[testFile,'tests/cloud-technical-local.test.cjs'];
+  assert.deepEqual(s.patch,[gate.record,verifier,...tests].sort());
+  assert.deepEqual(s.delta,[...v3.delta,gate.record].sort());
+  assert.deepEqual(Object.keys(s.replaced).sort(),tests);
+  assert.deepEqual(Object.keys(s.updated).sort(),tests);
+  for(const f of tests){
+    assert.equal(s.replaced[f],v3.updated[f]);
+    assert.equal(s.updated[f],api.hash(fs.readFileSync(f)));
+    assert.notEqual(s.updated[f],s.replaced[f]);
+  }
+  for(const [f,hash] of Object.entries(v3.updated))
+    if(!tests.includes(f))assert.equal(api.hash(fs.readFileSync(f)),hash,f);
+  assert.equal(s.test,s.updated[testFile]);
   assert.equal(e.header.cloudDraft,api.hash(fs.readFileSync(gate.record)));
   const historical=require('../scripts/lib/cloud-technical-local.cjs');
   assert.equal(e.header.cloudLocal,api.hash(fs.readFileSync(historical.record)));

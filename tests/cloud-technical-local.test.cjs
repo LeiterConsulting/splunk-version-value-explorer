@@ -32,23 +32,26 @@ test('Only the independently reviewed Cloud reader is eligible for draft diagnos
   assert.throws(()=>require('../scripts/lib/technical-draft.cjs').load(root));
   assert.throws(()=>require('../scripts/lib/technical-draft.cjs').current(root));
 });
-test('Reject CI for local evidence, expired or future observations, and changes to either audit or the reader',t=>{
+test('Each isolated runner marker blocks local evidence and cannot supply a hosted event',()=>{
+  // The complete runner may already be valid. Supply only the marker under test.
+  const original=process.env;
+  for(const key of ['CI','GITHUB_ACTIONS','GITHUB_SHA','GITHUB_RUN_ID','ACTIONS_RUNTIME_TOKEN','SITES_MANAGED_LINUX_CONTAINER']){
+    try{
+      process.env={[key]:'1'};
+      assert.throws(()=>historical.load(root),/Local verification only/,key);
+      assert.throws(()=>historical.requireLocal({},{}),/Local verification only/,key);
+      assert.throws(()=>gate.current(root),/Only #454 validation/,key);
+    }finally{process.env=original;}
+    assert.equal(process.env,original);
+  }
+});
+test('Reject expired or future observations and changes to either audit or the reader',t=>{
   const {a,s}=gate.load(root);
   const rollover=t.mock.method(Date,'now',()=>Date.parse(s.refresh.priorCutoff)+1);
   try{
     assert.equal(gate.load(root).s.expiresAt,s.refresh.recheckBy);
     assert.throws(()=>require('../scripts/lib/technical-draft.cjs').load(root),/Outside technical draft window/);
   }finally{rollover.mock.restore();}
-  const env=process.env;
-  for(const k of ['CI','GITHUB_ACTIONS','GITHUB_SHA','GITHUB_RUN_ID','ACTIONS_RUNTIME_TOKEN','SITES_MANAGED_LINUX_CONTAINER']){
-    try{
-      process.env={...env,[k]:'1'};
-      assert.throws(()=>historical.load(root),/Local verification only/);
-      assert.throws(()=>historical.requireLocal({},{}),/Local verification only/);
-      assert.throws(()=>gate.current(root));
-    }
-    finally{process.env=env;}
-  }
   for(const ms of [Date.parse(a.checkedAt)-1,Date.parse(s.expiresAt)]){
     const clock=t.mock.method(Date,'now',()=>ms);
     try{assert.throws(()=>gate.load(root),/Outside local technical/);}finally{clock.mock.restore();}
