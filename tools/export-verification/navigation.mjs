@@ -30,7 +30,9 @@ export async function verifyNavigation(browser, output, base='http://127.0.0.1:4
       await page.goto(themed('/?product=es&platform=enterprise&host=10.4&from=8.0&to=8.1'));await ready();await fit('VC');
       // Milestone B moves both dates to an operable disclosure. Do not let
       // the former masthead overlap check silently skip the replacement.
-      assert.equal(require('../../scripts/export-evidence.cjs').exportReader().reader,'vc-3dda4ea72eed8223');
+      const reader=require('../../scripts/export-evidence.cjs').exportReader();
+      assert.equal(reader.reader,'vc-bed0b619714ddeda');
+      assert.equal(await page.evaluate(()=>window.VersionCompassRevision?.id),reader.reader);
       let headerDisclosure=false;
       {
         const details=page.locator('.report-toolbar .vc21-evidence'), toggle=details.locator('summary');

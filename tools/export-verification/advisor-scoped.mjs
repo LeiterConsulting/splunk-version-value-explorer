@@ -13,19 +13,26 @@ const read=name=>readFileSync(new URL('../../'+name,import.meta.url),'utf8');
 const json=name=>JSON.parse(read(name));
 // Pin the complete revision descriptor, including reader digest, script and
 // health bindings. A browser must match the exact build being verified.
+// #454 stays verifiable in its historical checkout only.
 const reviewedReaders=new Map([
- ['vc-3dda4ea72eed8223','a741806a56933653f36fff6655208ac575b80790f56421ddd9ad54b428d340ac']
+ ['vc-bed0b619714ddeda','c7b660f6a1c8adf23c6b018585cc187e17f4cbd58047ce599ba4ed4f137931c1']
 ]);
 function checkedReader(){
   const bytes=readFileSync(new URL('../../dist/content-revision.js',import.meta.url));
   const match=/^window\.VersionCompassRevision = (\{.*\});\s*$/.exec(bytes.toString('utf8'));
   assert(match,'Unexpected Advisor revision descriptor');
-  const reader=JSON.parse(match[1]),manifest=json('dist/content-manifest.json');
+  const reader=JSON.parse(match[1]),manifestText=read('dist/content-manifest.json');
+  const manifest=JSON.parse(manifestText);
   assert.equal(digest(reader),reviewedReaders.get(reader.id),'Unexpected Advisor reader');
-  assert.equal(reader.id,'vc-3dda4ea72eed8223');
+  assert.equal(reader.id,'vc-bed0b619714ddeda');
   {
     assert.equal(createHash('sha256').update(bytes).digest('hex'),
-      'a33e2b6ac6e1cfbd0919142a62ba24a79c2a12d4b0356176e39807a42d342045','Changed Advisor descriptor bytes');
+      '0cd8f68679b05337aad8de01c879004e244cf7c1eca958223b75169c487a476e','Changed Advisor descriptor bytes');
+    assert.equal(createHash('sha256').update(manifestText).digest('hex'),
+      'f30af9a19e63ef8fa507ba17327bbb08f75504305ea43ba09481dd4148554e80','Changed Advisor manifest bytes');
+    // The Technical heading repair also depends on CSS outside reader.scripts.
+    assert.equal(createHash('sha256').update(read('dist/site-chrome.css')).digest('hex'),
+      'bef7ca9fbabfb5e89b378ec7cdd37d16e01216e7f8c304b0a47a5344c4fab144','Changed Advisor site chrome');
     assert.equal(fixtureAsOf,'2026-11-24T18:00:00.000Z','Changed Advisor fixture clock');
     for(const [name,integrity] of Object.entries(reader.scripts)){
       const script=readFileSync(new URL('../../dist/'+name,import.meta.url));

@@ -45,6 +45,8 @@ function target(root = process.cwd(), proofs = readerExpectations(root)) {
     for (const f of require('./lib/cloud-technical-local.cjs').additions) readerFiles.add(f);
   if (fs.existsSync(path.join(root,'docs/audits/cloud-technical-draft.json')))
     for (const f of require('./lib/cloud-technical-draft.cjs').additions) readerFiles.add(f);
+  if (fs.existsSync(path.join(root,'docs/audits/links-technical.json')))
+    for (const f of require('./lib/links-technical.cjs').additions) readerFiles.add(f);
   const technical='docs/audits/technical-link-local.json';
   if (fs.existsSync(path.join(root,technical))) {
     if (fs.existsSync(path.join(root,'docs/audits/technical-draft.json')))
@@ -133,17 +135,22 @@ function verifyDraft(directory, root = process.cwd()) {
   return validate(directory,root,false,draft.current(root));
 }
 function executionGate(root) {
+  if (fs.existsSync(path.join(root,'docs/audits/links-technical.json'))) return require('./lib/links-technical.cjs');
   if (fs.existsSync(path.join(root,'docs/audits/cloud-technical-draft.json'))) return require('./lib/cloud-technical-draft.cjs');
   return fs.existsSync(path.join(root,'docs/audits/technical-draft.json')) ? require('./lib/technical-draft.cjs') : followup;
 }
 // The event and the reviewed checkout select the phase. Never select it from uploaded bytes.
 function assertCloudExecution(header, execution) {
-  const {schemas}=require('./lib/cloud-technical-draft.cjs');
+  const next=!!header?.linksTechnical;
+  const {schemas}=next ? require('./lib/links-technical.cjs') : require('./lib/cloud-technical-draft.cjs');
+  const number=next ? execution?.pr : 454;
+  if(next && (!Number.isSafeInteger(number)||number<=454||header.linksTechnical!==header.cloudDraft||
+      header.reader?.reader!=='vc-bed0b619714ddeda'))throw Error('Incorrect Technical verification binding');
   const {GITHUB_EVENT_NAME:event,GITHUB_REF:ref,GITHUB_RUN_ID:run,GITHUB_SHA:sha}=process.env;
   const phase=event==='pull_request'?'draft':event==='push'?'main':null;
   if (!phase || !header?.cloudDraft || !header.cloudLocal || header.technicalDraft ||
-      execution?.pr!==454 || execution.phase!==phase || execution.schema!==schemas[phase] ||
-      execution.ref!==ref || ref!==(phase==='draft'?'refs/pull/454/merge':'refs/heads/main') ||
+      execution?.pr!==number || execution.phase!==phase || execution.schema!==schemas[phase] ||
+      execution.ref!==ref || ref!==(phase==='draft'?'refs/pull/'+number+'/merge':'refs/heads/main') ||
       execution.merge!==sha || execution.runId!==run || execution.attempt!==1 ||
       execution.scopeSHA256!==header.verifier || execution.checkedAt!==header.checkedAt ||
       execution.expiresAt!==header.cutoff || execution.publicationAllowed!==false)
@@ -205,7 +212,11 @@ function validate(directory, root, local, binding = null, execution = null) {
   for (const c of receipt.cases) {
     const route = routes.find(r => c.id === r.id + '-default' || c.id === r.id + '-cisco');
     assertDelivery(c, route, reader);
-    if (editorial.header?.cloudLocal) require('./lib/cloud-technical-local.cjs').checkCloudLanding(c,reader);
+    if (editorial.header?.linksTechnical) {
+      require('./lib/links-landing.cjs').check(c,route,reader);
+      require('./lib/forwarder-contrast.cjs').check(c,route,reader);
+    }
+    else if (editorial.header?.cloudLocal) require('./lib/cloud-technical-local.cjs').checkCloudLanding(c,reader);
     if (editorial.header?.technicalRecord && ['cloud-107','cloud-108-service-table','observability-october','observability-november'].includes(route.id)) {
       const l=c.technicalLanding;
       if (!l || l.hash!=='#technical-title' || l.activeVisible!==true || l.frames!==8 || l.height!==1000 ||

@@ -1,5 +1,6 @@
 /* Dedicated application CI, independent of the managed interactive browser. */
 import fs from 'node:fs';
+import {checkForwarderContrast} from './forwarder-contrast.mjs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
@@ -13,6 +14,7 @@ import { watchExportReader } from './reader-publication.mjs';
 import { checkReaderSurface } from './reader-checks.mjs';
 import { checkEnterpriseView, requireEnterprisePdf, checkEnterprisePdf } from './enterprise-104.mjs';
 import { verifyNavigation } from './navigation.mjs';
+import { technicalRoutes, verifyTechnicalLink, settledCloud } from './technical-links.mjs';
 import { verifyRippleScroll } from './ripple-scroll.mjs';
 import { verifyAdvisor, configureAdvisorRoute, setAdvisorFixtureTime } from './advisor.mjs';
 import { captureAdvisor } from './visual-evidence.mjs';
@@ -30,14 +32,18 @@ const successor=require('../../scripts/lib/stage2-review.cjs');
 const qualified=require('../../scripts/lib/qualified-review.cjs');
 const milestone=require('../../scripts/lib/milestone-b-review.cjs');
 const diagnostic=editorial.decision===milestone.guidance;
-if(editorial.header?.technicalRecord) {
+const reader = exportReader(root);
+assert.equal(reader.reader,'vc-bed0b619714ddeda');
+assert(editorial.header?.linksTechnical && editorial.header.technicalRecord &&
+  editorial.header.cloudLocal && editorial.header.cloudDraft && !editorial.header.technicalDraft,
+  'Missing Technical reader checks');
+{
   const worker='dist/server/index.js';
   assert(fs.lstatSync(worker).isFile()&&fs.realpathSync(worker)===path.join(fs.realpathSync(root),worker));
   assert.equal(hash(fs.readFileSync(worker)),editorial.header.worker);
 }
-const executionGate=editorial.header?.cloudDraft ? require('../../scripts/lib/cloud-technical-draft.cjs') :
-  editorial.header?.technicalDraft ? require('../../scripts/lib/technical-draft.cjs') : require('../../scripts/lib/milestone-b-cloud.cjs');
-if((editorial.header?.cloudDraft||editorial.header?.technicalDraft)&&!hosted)require('../../scripts/lib/technical-local.cjs').local(process.env);
+const executionGate=require('../../scripts/lib/links-technical.cjs');
+if(!hosted)require('../../scripts/lib/technical-local.cjs').local(process.env);
 const verification=diagnostic && hosted ? executionGate.current(root) : null;
 if(hosted&&editorial.header?.cloudLocal)assertCloudExecution(editorial.header,verification);
 if(diagnostic&&!verification)milestone.requireDiagnostic(editorial,!hosted);
@@ -156,8 +162,8 @@ try {
   receipt.navigation = await verifyNavigation(browser,path.join(output,'navigation'));
   receipt.rippleScroll = await verifyRippleScroll(browser,path.join(output,'ripple-scroll'));
   receipt.advisor = await verifyAdvisor(browser,path.join(output,'advisor'));
-  const reader = exportReader(root);
   const routes = JSON.parse(fs.readFileSync('tools/export-verification/routes.json'));
+  const sharedLinks = new Set(technicalRoutes(routes));
   for (const route of routes) for (const theme of ['default', 'cisco']) {
     const id = route.id + '-' + theme, directory = path.join(output, id); fs.mkdirSync(directory);
     const entry = { id, outcome: 'failed', publications: [] };
@@ -220,13 +226,13 @@ try {
         throw Error('The Technical label, active tab and title did not settle together in view');
       });
       if (editorial.header?.cloudLocal) {
-        assert.equal(reader.reader,'vc-3dda4ea72eed8223');
+        assert.equal(reader.reader,'vc-bed0b619714ddeda');
         const {landing,checkLanding}=await import('./cloud-technical.mjs');
         const measure=async view=>{
           await view.locator('.report-navigator button[data-target="technical-title"]').waitFor();
           await view.evaluate(()=>document.fonts.ready);
           const before=view.url();
-          const state=await landing(view);
+          const state=await settledCloud(view,landing);
           checkLanding(state);
           assert.equal(view.url(),before);
           assert.equal(await view.evaluate(()=>document.documentElement.classList.contains('theme-cisco')),theme==='cisco');
@@ -262,6 +268,8 @@ try {
         }
       }
     }
+    if (sharedLinks.has(route))
+      entry.technicalLink=await verifyTechnicalLink(browser,routeUrl.origin,reader,route,theme);
     const advisorPause = await configureAdvisorRoute(page,route,{verifyScopedPause:true});
     if(advisorPause?.receipt)entry.advisorPause=advisorPause.receipt;
     const routeProofs = proofs.filter(proof => proof.routeId === route.id);
@@ -521,6 +529,7 @@ try {
     }
     const print = page.locator('#print-report, #edition-print').first();
     assert.equal(await page.evaluate(() => document.documentElement.classList.contains('theme-cisco')), theme === 'cisco');
+    await checkForwarderContrast(page,route,theme,entry,'desktop');
     entry.screen = relative(path.join(directory, 'desktop.png'));
     if (route.id.startsWith('advisor')) {
       entry.advisorFrames = {desktop:await captureAdvisor(page,route,path.join(output,entry.screen))};
@@ -548,6 +557,7 @@ try {
     if(route.id==='enterprise-102-security-notice') {
       entry.productLabels.legacyReplay=await replayLegacyProductLabel(page);
     }
+    await checkForwarderContrast(page,route,theme,entry,'narrow');
     const narrow = await checkLayout(page);
     await checkEnterpriseView(page, route);
     if(narrow.scroll > narrow.width + 3 || narrow.overflow.length) {
