@@ -2,9 +2,10 @@
 Manual qualification-only workflow integration; no OIDC, HTTP mutations or D1.
 """
 import argparse, hashlib, json, os, pathlib, re, resource, shutil, signal, subprocess, sys, tempfile, time, zipfile
-from prepare_export_attestation import Acquisition, REPO, WORKFLOW, require
+from prepare_export_attestation import Acquisition, REPO, WORKFLOW, PUBLISHER_ZIP_LIMIT, require
 from attestation_zip import inspect
-from verify_export_attestation import validate_expected, _run
+from verify_export_attestation import file_digest, parse, validate_expected, _run
+from compact_exports import unpack
 
 SHA=re.compile(r'[a-f0-9]{40}\Z'); ID=re.compile(r'[1-9][0-9]{0,19}\Z')
 
@@ -47,12 +48,26 @@ def checkout(root):
     sha=git(root,'rev-parse','HEAD');tree=git(root,'rev-parse','HEAD^{tree}')
     require(SHA.fullmatch(sha) and SHA.fullmatch(tree) and not git(root,'status','--porcelain','--untracked-files=no'),'checkout')
     require(pathlib.Path(__file__).resolve()==root/'scripts/qualify_admission_exports.py','producer-source-root')
-    for name in ['qualify_admission_exports.py','prepare_export_attestation.py','attestation_zip.py','verify_export_attestation.py','export-evidence.cjs']:
+    for name in ['qualify_admission_exports.py','prepare_export_attestation.py','attestation_zip.py',
+                 'verify_export_attestation.py','export-evidence.cjs','compact_exports.py','compact_codec.py']:
         p=root/'scripts'/name
         require(p.is_file() and not p.is_symlink(),'source-file')
         # hash-object compares exact bytes, including hidden index/worktree flags.
-        require(git(root,'hash-object',str(p))==git(root,'rev-parse',sha+':scripts/'+name),'source-bytes')
+        require(git(root,'hash-object','--no-filters',str(p))==git(root,'rev-parse',sha+':scripts/'+name),'source-bytes')
     return sha,tree
+
+def verified_binding(raw, expected):
+    """Accept only the pinned verifier's exact, successful original-archive result."""
+    require(len(raw)<=8192,'signature-output')
+    report=parse(raw)
+    binding={'schemaVersion':1,'status':'signature-and-exact-attempt-bound',
+             'signatureVerified':True,'certificateRunAttemptBound':True,
+             'artifactUploadAttemptVerified':True,'admission':'held',
+             'productionActionAllowed':False,'deliveryVerified':False,
+             **{k:expected[k] for k in ('runId','runAttempt','artifactId','zipSha256','payloadManifestSha256')}}
+    require(type(report) is dict and set(report)==set(binding) and
+            all(type(report[k]) is type(v) and report[k]==v for k,v in binding.items()),'signature-binding')
+    return report
 
 def run_verifier(argv,env):
     # The verifier CLI establishes its own CPU/address-space limits. Do not wrap
@@ -84,6 +99,7 @@ def _qualify(root, run_id, gh, acquisition, output, *, node, created):
         jobs=acquisition.api('/actions/runs/'+run_id+'/attempts/1/jobs');job=validation_job(jobs,sha)
         artifacts=acquisition.api('/actions/runs/'+run_id+'/artifacts')
         export=select_artifact(artifacts,'export-evidence-'+sha,run_id,sha)
+        require(export['size_in_bytes']<=PUBLISHER_ZIP_LIMIT,'publisher-archive-budget')
         bundle=select_artifact(artifacts,'export-attestation-'+run_id+'-1',run_id,sha)
         require(bundle['size_in_bytes']<=8*1024*1024,'bundle-limit')
         return {'main':main,'run':current,'attempt':attempt,'jobs':jobs,'artifacts':artifacts},job,export,bundle
@@ -96,7 +112,10 @@ def _qualify(root, run_id, gh, acquisition, output, *, node, created):
     paths=[]
     for meta,name in [(export,'original-export.zip'),(bundle,'original-attestation.zip')]:
         p=output/name;require(acquisition.download(str(meta['id']),p,meta['size_in_bytes'])==meta['digest'][7:],'download-digest');paths.append(p)
+        require(not p.is_symlink() and p.is_file() and p.stat().st_size==meta['size_in_bytes'],'download-size')
     measured,manifest=inspect(paths[0]);bm,bmanifest=inspect(paths[1]);require(bm['expandedBytes']<=8*1024*1024 and bm['fileCount']==3,'attestation-contents')
+    for record,meta in ((measured,export),(bm,bundle)):
+        require(record['zipBytes']==meta['size_in_bytes'] and record['zipSha256']==meta['digest'][7:],'download-binding')
     manifest_rows=json.loads(bmanifest)['files'];names=[r['path'] for r in manifest_rows if r['path'].endswith('/attestation.json')];require(len(names)==1,'attestation-ambiguous')
     require(sorted(r['path'].split('/')[-1] for r in manifest_rows)==['attestation.json','payload-manifest.json','predicate.json'],'attestation-contents')
     with zipfile.ZipFile(paths[1]) as z:(output/'attestation.json').write_bytes(z.read(names[0]))
@@ -104,15 +123,23 @@ def _qualify(root, run_id, gh, acquisition, output, *, node, created):
     validate_expected(expected);(output/'expected.json').write_text(json.dumps(expected));(output/'payload-manifest.json').write_bytes(manifest)
     clean={'PATH':'/usr/bin:/bin','HOME':str(output),'PYTHONDONTWRITEBYTECODE':'1'}
     signed=run_verifier([sys.executable,str(root/'scripts/verify_export_attestation.py'),'--gh',str(gh),'--root',str(root/'verifier-assets/trusted-root.jsonl'),'--archive',str(paths[0]),'--bundle',str(output/'attestation.json'),'--expected',str(output/'expected.json')],clean)
-    require(len(signed)<=8192,'signature-output');verification=json.loads(signed)
-    # ZIP inspector rejected unsafe paths, aliases, symlinks and oversized data.
-    extracted=output/'exports';extracted.mkdir();zipfile.ZipFile(paths[0]).extractall(extracted)
+    verification=verified_binding(signed,expected)
+    # The signature covers the original outer ZIP and its physical manifest.
+    # This checkout requires the compact format. Never retry as a direct ZIP.
+    extracted=output/'exports'
+    logical=unpack(paths[0],extracted,verification['zipSha256'],'compact',
+                   expected_physical=verification['payloadManifestSha256'])
+    require(logical['format']=='compact-v1' and
+            hashlib.sha256((extracted/'evidence.json').read_bytes()).hexdigest()==logical['receiptSha256'],
+            'logical-receipt')
     js="const v=require(process.argv[1]).verify(process.argv[2],process.argv[3]);const r=v.receipt;process.stdout.write(JSON.stringify({commit:r.commit,tree:r.tree,runId:r.runId,cases:r.cases.length,checks:Object.fromEntries(Object.entries(v.checks).map(([k,v])=>[k,v.outcome]))}));"
     exports=_run([str(node),'--max-old-space-size=512','-e',js,str(root/'scripts/export-evidence.cjs'),str(extracted),str(root)],clean,deadline_seconds=120)
     require(len(exports)<=8192,'export-output');checked=json.loads(exports)
-    require(checked['commit']==sha and checked['tree']==tree and str(checked['runId'])==run_id,'export-provenance')
+    require(checked['commit']==sha and checked['tree']==tree and checked['runId']==run_id,'export-provenance')
     after,job2,export2,bundle2=observe();require(job==job2 and export==export2 and bundle==bundle2,'service-drift')
     require(checkout(root)==(sha,tree),'source-drift')
+    require(file_digest(paths[0],PUBLISHER_ZIP_LIMIT)==(expected['zipSha256'],expected['zipBytes']),'archive-drift')
+    require(hashlib.sha256((extracted/'evidence.json').read_bytes()).hexdigest()==logical['receiptSha256'],'receipt-drift')
     evidence={'schemaVersion':1,'kind':'original-export-qualification','producer':producer,'validation':expected,'signature':verification,'exports':checked,'admission':'held','productionActionAllowed':False,'missingAuthorities':['semantic-review','runtime-and-head','rollback','policy-and-stop','server-owned-admission']}
     (output/'service-after.json').write_text(json.dumps({'observedAt':time.time(),'service':after}));(output/'qualification.json').write_text(json.dumps(evidence,sort_keys=True)+'\n')
     return evidence

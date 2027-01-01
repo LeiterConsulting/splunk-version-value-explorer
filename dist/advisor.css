@@ -76,3 +76,69 @@
     }
   }
 }
+
+/* Screen-only. Print and saved briefs retain the date-bound Advisor templates. */
+@media screen {
+  html.vc21 .advisor-body { max-width:1190px; width:92%; padding:0 0 36px }
+  html.vc21 .advisor-body :is(p,li,button,h2,h3) { overflow-wrap:anywhere }
+  html.vc21 .advisor-section { padding:24px 0 }
+  html.vc21 .advisor-section>h2 { font-size:clamp(1.25rem,2.3vw,1.6rem); letter-spacing:-.03em; max-width:48ch }
+  html.vc21 .advisor-decision-grid { margin-top:16px; gap:14px }
+  html.vc21 .advisor-decision-card { border-radius:16px; padding:20px; gap:10px; align-items:start }
+  html.vc21 .advisor-decision-card[aria-pressed=true] { padding:19px; border-color:var(--green-dark) }
+  html.vc21 .advisor-card-status { font-size:12px; font-weight:600; text-transform:none; letter-spacing:0; line-height:1.45 }
+  html.vc21 .advisor-card-status[data-paused=true] { background:var(--risk-soft); color:var(--risk); border-radius:6px; padding:4px 8px }
+  html.vc21 .advisor-card-title { font-size:1.1rem; letter-spacing:-.025em; font-weight:650 }
+  html.vc21 .advisor-card-question { font-size:.94rem }
+  html.vc21 .advisor-card-action { color:var(--green-dark) }
+  html.vc21 #advisor-card-toggle { padding:6px 0; border:0; background:none; color:var(--green-dark); cursor:pointer; font:inherit; font-size:14px; font-weight:610; min-height:40px }
+  html.vc21 #advisor-card-toggle:hover { text-decoration:underline }
+  html.vc21 .advisor-compact :is(.advisor-card-scope,.advisor-card-boundary,.advisor-card-question,.advisor-card-action),
+  html.vc21 .advisor-compact>p { display:none }
+  html.vc21 .advisor-compact>h2 { font-size:1.15rem; display:inline-block; margin:0 18px 0 0 }
+  html.vc21 .advisor-compact .advisor-decision-grid { margin:6px 0 }
+  html.vc21 .advisor-compact .advisor-decision-card { padding:13px 16px; gap:6px }
+  html.vc21 .advisor-compact .advisor-decision-card[aria-pressed=true] { padding:12px 15px }
+  html.vc21 .advisor-compact .advisor-card-title { font-size:1rem }
+  html.vc21 .advisor-view:has(#advisor-preflight:not([hidden])) .advisor-hero :is(.dek,.advisor-hero-note) { display:none }
+  html.vc21 #advisor-preflight[hidden] { display:none }
+  html.vc21 #advisor-preflight { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:16px; align-items:start; margin:18px 0 0; scroll-margin-top:9rem }
+  html.vc21 #advisor-preflight>*,html.vc21 #advisor-tasks>* { margin:0; min-width:0 }
+  html.vc21 #advisor-preflight h2 { font-size:1.14rem; margin:0 0 8px; line-height:1.3; letter-spacing:-.02em }
+  html.vc21 #advisor-preflight p { margin:6px 0; line-height:1.55; font-size:.95rem }
+  html.vc21 #advisor-preflight #advisor-skip-privacy { margin:9px 0 0; font-size:.84rem }
+  html.vc21 #advisor-tasks:not(:empty) { margin-top:14px }
+  html.vc21 #advisor-review-only { margin-top:10px; border-radius:9px; padding:11px 15px; min-height:44px; cursor:pointer; font:inherit; font-weight:640; background:var(--green-dark); color:var(--white); border:none }
+  html.vc21 .advisor-section :is(.advisor-fineprint,.advisor-coverage) { margin:12px 0 }
+  html.vc21 #advisor-input-title { color:var(--ink); font-size:1.08rem; margin:0 0 8px }
+  html.vc21 #advisor-context-scope { color:var(--muted); font-size:.94rem; margin:0 0 16px }
+  html.vc21 .advisor-field :is(input,select) { font-size:16px; border-radius:9px }
+  html.vc21 .advisor-section .advisor-primary { background:var(--green-dark); color:var(--white); border-radius:9px }
+  html.vc21 #advisor-preflight:not([hidden])~#advisor-context #advisor-build { background:var(--white); color:var(--ink); border:1px solid var(--line) }
+  html.vc21 .advisor-coverage { display:inline-block; vertical-align:middle; margin-right:20px !important }
+  html.vc21 .advisor-coverage[open] { display:block }
+  html.vc21 .advisor-resume { margin:0 }
+  html.vc21 #advisor-results .advisor-outcome { border-radius:14px; background:var(--white) }
+  html.vc21 #advisor-results .advisor-result[data-outcome=needs_review] .advisor-outcome { background:var(--risk-soft) }
+  html.vc21 #advisor-results .advisor-result[data-outcome=needs_review] .advisor-status { color:var(--risk) }
+  html.vc21 #advisor-results .advisor-next { background:var(--white); border-radius:16px }
+  html.vc21 .advisor-view :is(button,input,select,summary):focus-visible { outline-color:var(--green-dark) }
+}
+@media screen and (max-width:1000px) {
+  html.vc21 .advisor-compact .advisor-decision-card { display:flex; align-items:center; flex-direction:row-reverse; justify-content:space-between }
+  html.vc21 .advisor-compact .advisor-card-status { flex:none; max-width:47% }
+}
+@media screen and (max-width:760px) {
+  html.vc21 .advisor-body { width:calc(100% - 36px) }
+  html.vc21 #advisor-preflight { grid-template-columns:1fr; margin-top:12px; gap:10px }
+  html.vc21 #advisor-preflight>* { padding:14px 16px }
+  html.vc21 #advisor-preflight p { font-size:14px; line-height:1.45 }
+  html.vc21 .advisor-section { padding:18px 0 }
+  html.vc21 .advisor-decision-grid { gap:10px }
+  html.vc21 .advisor-compact .advisor-decision-card { padding:10px 11px; gap:10px }
+  html.vc21 .advisor-compact .advisor-decision-card[aria-pressed=true] { padding:9px 10px }
+  html.vc21 .advisor-compact .advisor-card-status { font-size:11px; padding:3px 6px }
+  html.vc21 .advisor-compact .advisor-card-title { font-size:15px }
+  html.vc21 .advisor-section .advisor-coverage { margin:0 !important }
+  html.vc21 .advisor-coverage>summary { font-size:14px }
+}

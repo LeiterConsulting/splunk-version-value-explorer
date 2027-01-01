@@ -15,6 +15,7 @@ import { checkEnterpriseView, requireEnterprisePdf, checkEnterprisePdf } from '.
 import { verifyNavigation } from './navigation.mjs';
 import { verifyRippleScroll } from './ripple-scroll.mjs';
 import { verifyAdvisor, configureAdvisorRoute, setAdvisorFixtureTime } from './advisor.mjs';
+import { captureAdvisor } from './visual-evidence.mjs';
 import { prepareReadOnlyTools, soarReadOnlyRecord, esMaintenanceRoute, verifyExact } from './exact-releases.mjs';
 import { verifyPrep11Oversized } from './prep11-print.mjs';
 import { verifyAdvisorOversized } from './advisor-print.mjs';
@@ -27,11 +28,16 @@ const {proofs,editorial,expected:target} = reviewedInputs(root);
 const stage=require('../../scripts/lib/stage1-review.cjs');
 const successor=require('../../scripts/lib/stage2-review.cjs');
 const qualified=require('../../scripts/lib/qualified-review.cjs');
+const milestone=require('../../scripts/lib/milestone-b-review.cjs');
+const diagnostic=editorial.decision===milestone.guidance;
+const verification=diagnostic && hosted ? require('../../scripts/lib/milestone-b-cloud.cjs').current(root) : null;
+if(diagnostic&&!verification)milestone.requireDiagnostic(editorial,!hosted);
 if(editorial.decision===qualified.guidance)qualified.requireCurrent(editorial);
 if(editorial.decision===successor.guidance)successor.requireCurrent(editorial);
 if(editorial.decision===stage.guidance)stage.requireCurrent(editorial);
 fs.mkdirSync(output);
-const receipt = { schemaVersion: hosted ? 1 : 'local-rc2-v1', outcome: 'failed', target, editorial, publicationAllowed:false,
+const receipt = { schemaVersion: verification ? verification.schema : hosted ? 1 : diagnostic ? milestone.schema : 'local-rc2-v1',
+  ...(verification ? {verification} : {}), outcome: 'failed', target, editorial, publicationAllowed:false,
   commit: execFileSync('git', ['rev-parse', 'HEAD'], {encoding:'utf8'}).trim(),
   tree: execFileSync('git', ['rev-parse', 'HEAD^{tree}'], {encoding:'utf8'}).trim(),
   runId: process.env.GITHUB_RUN_ID || null, startedAt: new Date().toISOString(), cases: [], artifacts: [] };
@@ -113,8 +119,12 @@ async function keyboardReach(page, locator) {
   // Comparison reports can legitimately contain more than 180 cited links.
   // Bound the journey to the rendered focus order so a finite, reachable
   // action passes while a focus trap or missing action still fails.
-  const focusable = await page.evaluate(() => [...document.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')]
-    .filter(el => !el.disabled && el.tabIndex >= 0 && el.checkVisibility({visibilityProperty:true,opacityProperty:true})).length);
+  // Native disclosure summaries are real stops. Count the first summary
+  // per details element exactly once, without changing the legacy budget.
+  const selector = 'a[href],button,input,select,textarea,[tabindex]' +
+    (diagnostic ? ',details > summary:first-of-type' : '');
+  const focusable = await page.evaluate(selector => [...document.querySelectorAll(selector)]
+    .filter(el => !el.disabled && el.tabIndex >= 0 && el.checkVisibility({visibilityProperty:true,opacityProperty:true})).length,selector);
   const limit = Math.max(180, focusable + 2);
   for (let tabs = 0; tabs < limit; tabs++) {
     if (await locator.evaluate(el => el === document.activeElement)) return tabs;
@@ -378,7 +388,7 @@ try {
     }
     const currentEs88Editions = route.id === 'editions' &&
       await page.evaluate(() => window.VersionCompassEditions.release === '8.8');
-    const qualifiedEditions=route.id==='editions' && editorial.decision===qualified.guidance;
+    const qualifiedEditions=route.id==='editions' && (diagnostic || editorial.decision===qualified.guidance);
     let setup;
     if(qualifiedEditions){
       assert(currentEs88Editions,'Qualified Editions requires ES 8.8');
@@ -426,7 +436,10 @@ try {
     }
     const print = page.locator('#print-report, #edition-print').first();
     assert.equal(await page.evaluate(() => document.documentElement.classList.contains('theme-cisco')), theme === 'cisco');
-    entry.screen = relative(path.join(directory, 'desktop.png')); await page.screenshot({path:path.join(output,entry.screen)});
+    entry.screen = relative(path.join(directory, 'desktop.png'));
+    if (route.id.startsWith('advisor')) {
+      entry.advisorFrames = {desktop:await captureAdvisor(page,route,path.join(output,entry.screen))};
+    } else await page.screenshot({path:path.join(output,entry.screen)});
     await page.setViewportSize({width:390,height:844});
     // Check the expanded content too, then restore the user's disclosure state.
     const disclosureState = await page.evaluate(() => [...document.querySelectorAll('main details')].filter(d=>!d.closest('#release-report,.edition-report')).map(d=>{const open=d.open;d.open=true;return open;}));
@@ -459,7 +472,8 @@ try {
       console.error('Overflow elements '+id+': '+JSON.stringify(outside));
     }
     fs.writeFileSync(path.join(directory,'narrow-layout.json'),JSON.stringify(narrow,null,2));
-    await page.screenshot({path:path.join(directory,'narrow.png')});
+    if (entry.advisorFrames) entry.advisorFrames.narrow = await captureAdvisor(page,route,path.join(directory,'narrow.png'));
+    else await page.screenshot({path:path.join(directory,'narrow.png')});
     assert(narrow.scroll <= narrow.width + 3 && !narrow.overflow.length, 'Narrow overflow ' + id + ': ' + JSON.stringify(narrow));
     entry.narrow = {passed:true,viewport:{width:390,height:844},file:relative(path.join(directory,'narrow.png'))};
     await page.evaluate(states=>[...document.querySelectorAll('main details')].filter(d=>!d.closest('#release-report,.edition-report')).forEach((d,i)=>{d.open=states[i];}),disclosureState);
@@ -759,7 +773,11 @@ finally {
   receipt.artifacts=collect(output).filter(f=>!f.endsWith('/evidence.json')).map(file=>({file:relative(file),sha256:hash(fs.readFileSync(file))}));
   receipt.completedAt=new Date().toISOString(); fs.writeFileSync(path.join(output,'evidence.json'),JSON.stringify(receipt,null,2)+'\n');
   if (receipt.outcome!=='failed') {
-    if (hosted) verify(output); else verifyLocal(output);
-    console.log('Verified '+receipt.cases.length+' rendered export cases ('+(hosted?'CI':'local only')+'): '+receipt.target.fingerprint);
+    if (verification) require('../../scripts/export-evidence.cjs').verifyFollowup(output);
+    else if (hosted) verify(output); else {
+      verifyLocal(output);
+      if(diagnostic)require('../../scripts/lib/milestone-b-cloud.cjs').frames(receipt,output);
+    }
+    console.log('Verified '+receipt.cases.length+' rendered export cases ('+(hosted?'CI':diagnostic?'local diagnostic only':'local only')+'): '+receipt.target.fingerprint);
   }
 }

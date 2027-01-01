@@ -2,3 +2,79 @@
 @media(max-width:760px){.ai-body{padding:0 18px 30px}.ai-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-card-grid{grid-template-columns:1fr}.ai-hero h1{font-size:1.9rem!important}.ai-card{padding:18px}.ai-section h2{font-size:1.5rem}}
 @media(max-width:480px){.ai-controls{grid-template-columns:1fr}.ai-card-meta{display:grid;justify-content:start}}
 @media print{.ai-view .ai-report{display:block!important}.ai-view .site-footer{display:none!important}.ai-report .ai-card{padding:9pt 0;border:0;border-bottom:1px solid #b7c7bd;border-radius:0;break-inside:auto}.ai-report .ai-card h3{font-size:11pt;break-after:avoid}.ai-report .ai-card p,.ai-report .ai-card li{font-size:9pt;line-height:1.4}.ai-report .ai-card-meta,.ai-report .ai-version,.ai-report .ai-evidence{font-size:8pt!important}.ai-report .ai-status{background:transparent;color:inherit;padding:0}.ai-report .ai-table-scroll{overflow:visible}.ai-report .ai-matrix{min-width:0;width:100%;table-layout:fixed;font-size:7.5pt}.ai-report .ai-matrix td,.ai-report .ai-matrix th{min-width:0;padding:5pt;overflow-wrap:anywhere}.ai-report .ai-matrix p,.ai-report .ai-matrix a{font-size:7pt}.ai-report .ai-sources p,.ai-report .ai-sources a{font-size:8pt}.ai-report .ai-sources li{break-inside:avoid}.ai-report .ai-assessment{padding-left:6pt}.ai-report .ai-card details>summary{display:none}.ai-report .ai-card h4{break-after:avoid}.ai-report .ai-sources{columns:1}}
+
+/* Capability controls and evidence cards. Keep the print and saved report
+   independent of the on-screen selection, jump target and disclosure state. */
+@media screen {
+  html.vc21 .ai-body {max-width:none; width:var(--vc-width); padding:0 0 38px; margin:24px auto 0}
+  html.vc21 .ai-lens {display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr) auto; align-items:end; gap:12px; max-width:min(100%,730px); margin-top:18px}
+  html.vc21 .ai-lens label {display:grid; gap:6px; min-width:0; font-size:13px; font-weight:540; color:var(--vc-frost)}
+  html.vc21 .ai-lens select {width:100%; min-width:0; min-height:44px; padding:8px 11px; font-size:16px; font-weight:570; border:1px solid #ffffff55; background:#ffffff12; color:white; border-radius:9px; color-scheme:dark; text-overflow:ellipsis}
+  html.vc21 .ai-lens option {color:var(--ink); background:var(--white)}
+  html.vc21 .ai-lens button {background:var(--vc-mint); color:var(--vc-forest); font-weight:680; font-size:14px; border:1px solid transparent; border-radius:9px; min-height:44px; padding:8px 18px}
+  html.vc21 .ai-lens button:disabled {background:#ffffff12; color:var(--vc-frost); border-color:#ffffff2b; cursor:default}
+  html.vc21 .ai-lens :focus-visible {outline:3px solid var(--vc-mint); outline-offset:3px}
+  html.vc21 #ai-content {display:grid; grid-template-columns:minmax(0,2.05fr) minmax(330px,1fr); gap:22px; align-items:start}
+  html.vc21 .ai-section,html.vc21 #ai-cards .ai-card {min-width:0; padding:22px 23px; border:1px solid var(--line); border-radius:16px; background:var(--white); color:var(--ink)}
+  html.vc21 .ai-section h2 {color:var(--ink); font-size:1.2rem; font-weight:660; letter-spacing:-.032em; margin:0}
+  html.vc21 .ai-section p {line-height:1.55; margin:10px 0; font-size:15px}
+  html.vc21 .ai-section p:last-child {margin-bottom:0}
+  html.vc21 .ai-section .ai-note:empty {display:none}
+  html.vc21 #ai-selection {grid-column:2; grid-row:1; align-self:start}
+  html.vc21 #ai-results {grid-column:1; grid-row:1; padding:0; border:none; background:transparent}
+  html.vc21 :is(#ai-boundaries,#ai-sources) {grid-column:1 / -1}
+  html.vc21 .ai-controls {grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 10px; margin:15px 0}
+  html.vc21 .ai-controls label {font-size:13px; line-height:1.35; align-content:space-between; align-items:end; font-weight:570; color:var(--ink)}
+  html.vc21 .ai-controls label:nth-child(-n+2) {grid-column:1 / -1}
+  html.vc21 .ai-controls :is(select,input) {border-radius:8px; border:1px solid color-mix(in srgb,var(--line),var(--muted) 42%); font-size:14px; font-weight:470; padding:8px; text-overflow:ellipsis; color:var(--ink); background:var(--white)}
+  html.vc21 #ai-context-feedback {font-weight:610; color:var(--ink)}
+  html.vc21 .ai-jump-link {display:inline-block; font-size:14px; font-weight:630; padding-block:9px; color:var(--vc-accent)}
+  html.vc21 .ai-results-heading {display:flex; justify-content:space-between; align-items:baseline; gap:4px 16px; flex-wrap:wrap}
+  html.vc21 #ai-count {margin:0; color:var(--muted); font-size:13px}
+  html.vc21 #ai-context {margin:6px 0 16px}
+  html.vc21 #ai-cards {grid-template-columns:minmax(0,1fr); gap:16px}
+  html.vc21 #ai-cards .ai-card {scroll-margin-top:calc(var(--perspective-header-height,84px) + var(--report-nav-height,54px) + 20px)}
+  html.vc21 #ai-cards .ai-picked {border-color:var(--vc-accent); box-shadow:0 0 0 1px var(--vc-accent)}
+  html.vc21 #ai-cards .ai-card-meta {align-items:center; color:var(--vc-accent); font-size:13px; letter-spacing:0}
+  html.vc21 #ai-cards h3 {font-size:1.25rem; letter-spacing:-.03em; margin:10px 0}
+  html.vc21 #ai-cards .vc21-note {margin:13px 0; padding:15px 17px; border-radius:12px}
+  html.vc21 #ai-cards .vc21-note h4 {font-size:.98rem; margin:0}
+  html.vc21 #ai-cards .ai-assessment {font-size:15px; border:0; padding-left:0; margin:4px 0 0}
+  html.vc21 #ai-cards .ai-version {font-size:14px!important}
+  html.vc21 #ai-cards .ai-next {font-weight:530; margin:12px 0 15px}
+  html.vc21 #ai-cards .ai-recorded {font-size:13px; color:var(--muted)}
+  html.vc21 #ai-cards summary {color:var(--vc-accent); border-top:1px solid var(--line)}
+  html.vc21 #ai-cards details h4 {margin:8px 0}
+  html.vc21 #ai-cards details ul {margin:6px 0; padding-inline-start:1.25em}
+  html.vc21 #ai-cards details p {font-size:14px}
+  html.vc21 #ai-cards .ai-evidence {font-size:13px!important}
+  html.vc21 .ai-empty {grid-column:1 / -1; background:var(--white)}
+  html.vc21 #ai-comparison {min-width:0}
+  html.vc21 .ai-table-scroll {border-radius:12px; background:var(--white); border:1px solid var(--line)}
+  html.vc21 .ai-matrix {border-collapse:separate; border-spacing:0; width:100%; min-width:1230px}
+  html.vc21 .ai-matrix caption {margin:0; padding:12px 15px}
+  html.vc21 .ai-matrix :is(td,th) {min-width:210px; max-width:320px; border:0; border-top:1px solid var(--line); border-right:1px solid var(--line)}
+  html.vc21 .ai-matrix p {font-size:14px}
+  html.vc21 .ai-matrix a {font-size:13px; color:var(--vc-accent)}
+  html.vc21 .ai-matrix th:first-child {background:var(--soft,var(--paper)); min-width:145px; max-width:165px; position:sticky; left:0; z-index:1}
+}
+@media screen and (max-width:930px) {
+  html.vc21 #ai-content {grid-template-columns:minmax(0,1fr)}
+  html.vc21 #ai-content > section {grid-column:1; grid-row:auto}
+  html.vc21 .ai-controls {grid-template-columns:repeat(4,minmax(0,1fr))}
+  html.vc21 .ai-controls label:nth-child(-n+2) {grid-column:span 2}
+  html.vc21 .ai-controls label:nth-last-child(-n+2) {grid-column:span 2}
+}
+@media screen and (max-width:740px) {
+  html.vc21 .ai-body {margin-top:16px}
+  html.vc21 .ai-lens {grid-template-columns:minmax(0,1fr) auto; gap:10px}
+  html.vc21 .ai-lens label:first-child {grid-column:1 / -1}
+  html.vc21 #ai-content {gap:16px}
+  html.vc21 .ai-section,html.vc21 #ai-cards .ai-card {padding:16px}
+  html.vc21 #ai-cards .vc21-note {padding:12px}
+  html.vc21 .ai-controls {grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  html.vc21 .ai-controls label:nth-child(n) {grid-column:auto}
+  html.vc21 .ai-controls :is(select,input) {font-size:16px}
+  html.vc21 .ai-matrix th:first-child {position:static}
+  html.vc21 .ai-section h2 {font-size:18px}
+}

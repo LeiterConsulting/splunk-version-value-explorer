@@ -25,7 +25,11 @@ test('The successor rejects modified decisions, sources, controls and historical
 });
 test('Historical replay grants no future export credit outside the exact evidence window',t=>{
   const qualified=require('../scripts/lib/qualified-review.cjs');
-  const editorial=history.requireIndependentReview(root);
+  const milestone=history.requireIndependentReview(root),{scope,audit}=qualified.load(root);
+  assert.equal(milestone.qualifiedScope,audit.scopeSHA256);
+  assert.equal(milestone.expiresAt,scope.expiresAt);
+  assert.throws(()=>qualified.requireCurrent(milestone));
+  const editorial={decision:audit.guidance,checkedAt:audit.checkedAt,expiresAt:scope.expiresAt};
   assert.equal(editorial.decision,qualified.guidance);
   assert.throws(()=>stage.requireCurrent(editorial));
   const {checkedAt,expiresAt}=editorial;
@@ -40,7 +44,9 @@ test('Historical replay grants no future export credit outside the exact evidenc
   }
   clock.mock.mockImplementation(()=>end);
   assert.throws(()=>qualified.requireCurrent(editorial));
-  assert.deepEqual(history.requireIndependentReview(root),editorial);
+  assert.deepEqual(qualified.load(root).audit,audit);
+  clock.mock.restore();
+  assert.deepEqual(history.requireIndependentReview(root),milestone);
 });
 
 test('The previous reader still enforces its own evidence window',t=>{

@@ -7,6 +7,10 @@ const c2 = require('./lib/c2-review.cjs');
 const enterprise = require('./lib/enterprise-104-review.cjs');
 const stage = require('./lib/stage1-review.cjs');
 const successor = require('./lib/stage2-review.cjs');
+const milestone = require('./lib/milestone-b-review.cjs');
+const draft = require('./lib/milestone-b-pr.cjs');
+const historical = require('./lib/milestone-b-main.cjs');
+const followup = require('./lib/milestone-b-cloud.cjs');
 const qualified = require('./lib/qualified-review.cjs');
 const gates = ['html-reopen', 'pdf-rendering', 'themes-and-narrow-screens'];
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
@@ -31,6 +35,11 @@ function target(root = process.cwd(), proofs = readerExpectations(root)) {
     for (const file of ['scripts/lib/reader-review.cjs','scripts/lib/editorial-history.cjs','scripts/lib/rc2-review.cjs',
       'scripts/lib/c2-review.cjs',c2.record,enterprise.gate,enterprise.record,...enterprise.inputs,
       'content/source-health/policy.json','content/source-health/observations.json']) readerFiles.add(file);
+  }
+  if (fs.existsSync(path.join(root,milestone.record))) {
+    const {scope}=milestone.load(root);
+    for (const file of [milestone.record,milestone.gate,...milestone.inputs,...draft.additions,...historical.additions,...followup.delta,draft.candidate,...Object.keys(scope.application),
+      ...Object.keys(scope.protected)]) readerFiles.add(file);
   }
   if (fs.existsSync(path.join(root,qualified.record))) {
     const {scope}=qualified.load(root);
@@ -86,9 +95,10 @@ function reviewedInputs(root = process.cwd()) {
   const expected = target(root,original);
   const assessment = require('./lib/editorial-history.cjs').requireIndependentReview(root);
   if (!assessment) throw Error('Missing RC2 assessment');
-  const reviewer = assessment.decision===qualified.guidance ? qualified : assessment.decision===successor.guidance ? successor : assessment.decision===stage.guidance ? stage : assessment.decision===enterprise.guidance ? enterprise :
+  const reviewer = assessment.decision===milestone.guidance ? milestone : assessment.decision===qualified.guidance ? qualified : assessment.decision===successor.guidance ? successor : assessment.decision===stage.guidance ? stage : assessment.decision===enterprise.guidance ? enterprise :
     assessment.decision==='accept-qualified-warning-only' ? c2 : rc2;
-  const proofs = reviewer.project(root,original,exportReader(root));
+  const proofs = reviewer===milestone ? milestone.projectHeader(root,original,exportReader(root)) :
+    reviewer.project(root,original,exportReader(root));
   const revised = proofs.filter(p=>p.priorProofId).map(({proofId,priorProofId,routeId})=>({proofId,priorProofId,routeId}));
   return {proofs,editorial:{...assessment,revised},expected};
 }
@@ -108,20 +118,37 @@ function assertInteractions(receipt,review) {
 }
 function verify(directory, root = process.cwd()) { return validate(directory,root,false); }
 function verifyLocal(directory, root = process.cwd()) { return validate(directory,root,true); }
-function validate(directory, root, local) {
+function verifyDraft(directory, root = process.cwd()) {
+  return validate(directory,root,false,draft.current(root));
+}
+function verifyFollowup(directory, root = process.cwd()) {
+  return validate(directory,root,false,null,followup.current(root));
+}
+function validate(directory, root, local, binding = null, execution = null) {
   const receipt = JSON.parse(fs.readFileSync(path.join(directory, 'evidence.json')));
   const {proofs,editorial,expected} = reviewedInputs(root);
   const scope = rc2.load(root);
   const identity = execFileSync('git',['--no-replace-objects','show','-s','--format=%H %T','HEAD'],{cwd:root,encoding:'utf8'}).trim();
-  const mode = local ? receipt.schemaVersion==='local-rc2-v1' && receipt.outcome==='local-passed' && receipt.runId===null :
+  const diagnostic = editorial.decision===milestone.guidance;
+  const mode = execution ? diagnostic && receipt.schemaVersion===execution.schema :
+    binding ? diagnostic && receipt.schemaVersion===draft.schema :
+    local ? receipt.schemaVersion===(diagnostic ? milestone.schema : 'local-rc2-v1') && receipt.outcome==='local-passed' && receipt.runId===null :
     receipt.schemaVersion===1 && receipt.outcome==='passed' && typeof receipt.runId==='string' && /^[1-9][0-9]*$/.test(receipt.runId);
-  if (!mode || receipt.publicationAllowed!==false || receipt.error || !equal(receipt.target,expected) ||
+  if (!mode || (!execution && Object.hasOwn(receipt,'verification')) || (!binding && Object.hasOwn(receipt,'draft')) || receipt.publicationAllowed!==false || receipt.error || !equal(receipt.target,expected) ||
       !equal(receipt.editorial,editorial) || identity!==receipt.commit+' '+receipt.tree)
     throw Error('Export evidence does not cover these report inputs or execution identity');
+  if (execution) followup.receiptMatches(receipt,execution,Date.now());
+  else if (binding) draft.receiptMatches(receipt,binding,Date.now());
+  else if (diagnostic) milestone.requireDiagnostic(editorial,local,receipt);
   if (editorial.decision===qualified.guidance) qualified.requireCurrent(editorial,receipt);
   if (editorial.decision===successor.guidance) successor.requireCurrent(editorial,receipt);
   if (editorial.decision===stage.guidance) stage.requireCurrent(editorial,receipt);
   assertInteractions(receipt,scope);
+  if (diagnostic) {
+    if (!(Date.parse(receipt.startedAt)>=Date.parse(editorial.header.checkedAt)) ||
+        !receipt.navigation.cases.every(c=>c.headerDisclosure===true))
+      throw Error('Missing current header disclosure or verification interval');
+  }
   if (!/^[a-f0-9]{40}$/.test(receipt.commit || '') || !/^[a-f0-9]{40}$/.test(receipt.tree || '')
     || !Number.isFinite(Date.parse(receipt.completedAt)) || Date.parse(receipt.completedAt) > Date.now()) throw Error('Invalid export evidence provenance');
   const routes = JSON.parse(fs.readFileSync(path.join(root, 'tools/export-verification/routes.json')));
@@ -164,6 +191,18 @@ function validate(directory, root, local) {
       }
     }
   }
+  if (execution) {
+    followup.frames(receipt,directory);
+    draft.keyboard(receipt.cases);
+    followup.receiptMatches(receipt,followup.current(root),Date.now());
+    return {receipt,execution,diagnosticOnly:true,publicationAllowed:false};
+  }
+  if (binding) {
+    draft.keyboard(receipt.cases);
+    draft.receiptMatches(receipt,draft.current(root),Date.now());
+    return {receipt,draftOnly:true,diagnosticOnly:true,publicationAllowed:false};
+  }
+  if (diagnostic) return {receipt,localOnly:true,diagnosticOnly:true,publicationAllowed:false};
   if (local) return {receipt,localOnly:true,publicationAllowed:false};
   return { receipt, checks: Object.fromEntries(gates.map(g => [g, { outcome: 'passed', checkedAt: receipt.completedAt,
     evidence: { type: 'ci-rendered-export-verification', commit: receipt.commit, tree: receipt.tree, runId: receipt.runId,
@@ -174,4 +213,4 @@ if (require.main === module) {
   try { const args = process.argv.slice(2); console.log(JSON.stringify(args[0] === 'target' ? target() : verify(args[0]), null, 2)); }
   catch (error) { console.error(error.message); process.exitCode = 1; }
 }
-module.exports = { target, verify, verifyLocal, reviewedInputs, hash, gates, assertReaderAssertions, exportReader, deliverySteps, assertDelivery };
+module.exports = { target, verify, verifyLocal, verifyDraft, verifyFollowup, reviewedInputs, hash, gates, assertReaderAssertions, exportReader, deliverySteps, assertDelivery };
