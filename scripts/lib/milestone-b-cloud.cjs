@@ -1,14 +1,16 @@
 'use strict';
-// Draft-only consistency check. Authorization, remote provenance and visual
-// acceptance are separate decisions. This gate cannot validate a main push.
+// Check one draft synchronization or a separately authorized exact main push.
+// No cross-event reuse. Neither a diagnostic nor its signature admits a release.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto'),{execFileSync}=require('node:child_process');
 const sha=x=>createHash('sha256').update(x).digest('hex');
-const pin='f82b1ca7f59e7c763d950040a7320aeec656e128e75119defd8c852400a043c8';
-const gate='scripts/lib/milestone-b-cloud.cjs',record='docs/audits/milestone-b-compact-draft.json';
+const pin='f418161ea82af436413d0b935e53ce5bc13ad344b481bf7c38b60a58562c13e5';
+const draftPin='f82b1ca7f59e7c763d950040a7320aeec656e128e75119defd8c852400a043c8';
+const gate='scripts/lib/milestone-b-cloud.cjs',record='docs/audits/milestone-b-compact-main.json';
+const draftRecord='docs/audits/milestone-b-compact-draft.json';
 const predecessor='docs/audits/milestone-b-cloud.json';
 const workflowFile='.github/workflows/validate.yml';
-const additions=[gate,record,predecessor,'scripts/compact_codec.py','scripts/compact_exports.py',
+const additions=[gate,record,draftRecord,predecessor,'scripts/compact_codec.py','scripts/compact_exports.py',
  'tests/compact-receipts.test.cjs','tests/test_compact_export_attestation.py','tests/milestone-b-compact-draft.test.cjs','tests/milestone-b-cloud.test.cjs','tools/export-verification/visual-evidence.mjs'];
 const changes=['dist/content-revision.js','dist/site-chrome.css','scripts/check-soak.cjs',
  'scripts/export-evidence.cjs','scripts/lib/milestone-b-pr.cjs','scripts/lib/milestone-b-review.cjs',
@@ -17,6 +19,8 @@ const changes=['dist/content-revision.js','dist/site-chrome.css','scripts/check-
 changes.push(workflowFile,'scripts/lib/release-receipts.cjs','scripts/qualify_admission_exports.py',
  'tests/test_admission_export_attestation.py');
 changes.sort();
+const edits=[gate,'scripts/compact_exports.py','tests/milestone-b-compact-draft.test.cjs','tests/milestone-b-cloud.test.cjs'].sort();
+const direct=[record,...edits].sort();
 const delta=[...changes,...additions].sort();
 const repo='LeiterConsulting/splunk-version-value-explorer',branch='codex/milestone-b-header-2fc370f8e285';
 const base='202b19c77fe83f639c9038b3554e56ca4565199e',reader='vc-41bb5422d30a2b5d';
@@ -29,7 +33,20 @@ const previous=Object.freeze({
  visual:'8dcd032d0f4801b81e0d4f1ed5441153302d210123630a67ffcbbd727609aac4'
 });
 const workflow=repo+'/.github/workflows/validate.yml@';
-const schemas={draft:'milestone-b-453-compact-draft-v1'};
+const title='Merge pull request #453 from LeiterConsulting/'+branch;
+const latest=Object.freeze({
+  "head": "a658d97a7d98f60f9db6cc85a13ad7c55e5d37a0",
+  "tree": "51128cbc1edc8dca99c7982a61022e988c2ad0a1",
+  "merge": "fbff2f5f31e41d9d99c42a8325382b0e07d761fa",
+  "run": "53063466261",
+  "job": "164313783758",
+  "attempt": 1,
+  "receipt": "c06d4ef5ff009a93c62fd508ece8c1fc0ed68a340a401f128987a119057de601",
+  "exports": "ef3f2e274c165bfb441e075cee25d40f0231c35a814f0363d4628624fdbacb33",
+  "visual": "304fa8a49dab5b459d024cd495e745000082ad97e2b1a8886b839a87b954bb61",
+  "verifiedAt": "2027-01-01T00:52:56.171Z"
+});
+const schemas={draft:'milestone-b-453-compact-sync-v1',main:'milestone-b-453-compact-main-v1'};
 const limits={publicationAllowed:false,releaseApproval:false,exportCredit:false,reviewCredit:0,
   sourceDatesAdvanced:0,transfer:false,signed:false,editorialAuthority:false,hostedRunAuthorized:false};
 function time(s){
@@ -43,12 +60,13 @@ function bytes(root,name){
   return fs.readFileSync(f);
 }
 function audit(s,a){
-  assert.deepEqual(a,{role:'Independent Codex Guidance Audit',decision:'qualified-compact-draft-verification-only',
+  assert.deepEqual(a,{role:'Independent Codex Guidance Audit',decision:'qualified-compact-draft-and-main-verification-only',
     scopeSHA256:sha(JSON.stringify(s)),checkedAt:a.checkedAt,findings:a.findings,limits});
   assert(Array.isArray(a.findings)&&a.findings.length&&a.findings.every(x=>typeof x==='string'&&x.trim()));
   assert.deepEqual([s.pr,s.branch,s.base,s.previous,s.schemas,s.limits],[453,branch,base,previous,schemas,limits]);
   assert.deepEqual([s.holds,s.pauses,s.archives,s.deferred],[8,14,2,'SPL-313801']);
   assert.equal(s.expiresAt,'2027-01-01T15:12:53Z');
+  assert.deepEqual(s.latest,latest);
   assert.equal(s.reader.reader,reader);
   assert.equal(s.acceptance,'48f7b1bdf61f744309acdf0cde6f874329977bc0ba729fe4c2944091958d12f4');
   assert.equal(s.localReceipt,'3e107289d1130b514874a964444f2d422c71bf0caddc6f0e0142c5f98d89f843');
@@ -61,12 +79,12 @@ function audit(s,a){
   assert(time(s.refresh.first)+86400000===time(s.refresh.recheckBy));
   assert(time(s.expiresAt)<=time(s.refresh.recheckBy));
   assert(time(s.refresh.first)<=time(s.refresh.completed)&&time(s.refresh.completed)<=time(s.recheckedAt));
-  const timestamps=[s.localCompleted,s.acceptedAt,t.completed,t.accepted,s.recheckedAt,s.preparedAt,a.checkedAt,s.expiresAt].map(time);
+  const timestamps=[s.localCompleted,s.acceptedAt,t.completed,t.accepted,s.recheckedAt,latest.verifiedAt,s.confirmedAt,s.preparedAt,a.checkedAt,s.expiresAt].map(time);
   assert(timestamps.every((v,i)=>i===0||timestamps[i-1]<=v)&&time(a.checkedAt)<time(s.expiresAt));
 }
 function load(root){
   const raw=bytes(root,record);
-  assert.equal(sha(raw),pin,'Unreviewed compact draft assessment');
+  assert.equal(sha(raw),pin,'Unreviewed compact successor assessment');
   const {scope:s,audit:a}=JSON.parse(raw);
   audit(s,a);
   const token="const pin='"+pin+"';",code=bytes(root,gate).toString();
@@ -76,6 +94,18 @@ function load(root){
   assert.deepEqual(Object.keys(s.before).sort(),changes);
   for(const [f,h]of Object.entries(s.files))assert.equal(sha(bytes(root,f)),h,f);
   for(const [f,h]of Object.entries(s.protected))assert.equal(sha(bytes(root,f)),h,f);
+  // Keep all accepted bindings except the four explicitly replaced files.
+  const draft=bytes(root,draftRecord);
+  assert.equal(sha(draft),draftPin);
+  const {scope:held,audit:historicalAudit}=JSON.parse(draft);
+  assert.equal(historicalAudit.scopeSHA256,sha(JSON.stringify(held)));
+  assert.equal(historicalAudit.scopeSHA256,s.compactDraftScope);
+  assert.deepEqual(Object.keys(s.fromParent).sort(),edits);
+  for(const key of Object.keys(held)){
+    if(!['template','files','schemas','preparedAt'].includes(key))assert.deepEqual(s[key],held[key],key);
+  }
+  for(const [f,h]of Object.entries(held.files))
+    assert.equal((edits.includes(f)?s.fromParent:s.files)[f],h,f);
   // The earlier draft assessment stays historical. Its workflow is a parent
   // input, never the workflow accepted for the compact receipt.
   const old=bytes(root,predecessor);
@@ -85,7 +115,7 @@ function load(root){
   assert.equal(decision.scopeSHA256,s.priorDraftScope);
   for(const k of ['reader','acceptance','localReceipt','worker','expiresAt','inputsSHA256','previous','limits'])
     assert.deepEqual(prior[k],s[k],k);
-  for(const [f,h]of Object.entries(prior.files))assert.equal(s.files[f],h,f);
+  for(const [f,h]of Object.entries(prior.files))assert.equal(held.files[f],h,f);
   for(const [f,h]of Object.entries(prior.before))assert.equal(s.before[f],h,f);
   for(const [f,h]of Object.entries(prior.protected))
     assert.equal((f===workflowFile?s.before:s.protected)[f],h,f);
@@ -115,8 +145,8 @@ function git(root,...args){
 function commitBody(tree,at){
   assert.match(tree,/^[0-9a-f]{40}$/);
   const who='VersionCompass local engineering <engineering@localhost.invalid> '+Math.floor(time(at)/1000)+' +0000';
-  return ['tree '+tree,'parent '+previous.head,'author '+who,'committer '+who,'',
-    'Verify lossless compact exports on draft #453. Hold publication.',''].join('\n');
+  return ['tree '+tree,'parent '+latest.head,'author '+who,'committer '+who,'',
+    'Verify separate compact draft and main receipts for #453. Hold publication.',''].join('\n');
 }
 function inventory(root,s){
   const legacy=require('./milestone-b-pr.cjs');
@@ -126,6 +156,12 @@ function inventory(root,s){
     assert.equal(git(root,'ls-files','--',source).trim(),source);
   }
   const {s:prior}=historical(root);
+  assert.equal(git(root,'show','-s','--format=%T %P',latest.head).trim(),latest.tree+' '+previous.head);
+  assert.deepEqual(git(root,'diff','--no-renames','--name-only',latest.head,'HEAD').trim().split('\n'),direct);
+  for(const f of edits)assert.equal(sha(git(root,'show',latest.head+':'+f)),s.fromParent[f],f);
+  const token="const pin='"+draftPin+"';",parentCode=git(root,'show',latest.head+':'+gate);
+  assert.equal(parentCode.split(token).length,2);
+  assert.equal(sha(parentCode.replace(token,"const pin='"+'0'.repeat(64)+"';")),JSON.parse(bytes(root,draftRecord)).scope.template);
   assert.equal(git(root,'show','-s','--format=%T %P',previous.head).trim(),previous.tree+' '+prior.failed.head);
   assert.equal(git(root,'show','-s','--format=%T %P',prior.failed.head).trim(),prior.failed.tree+' '+prior.prior);
   assert.equal(git(root,'show','-s','--format=%T %P',prior.prior).trim(),prior.previousTree+' '+base);
@@ -149,30 +185,43 @@ function context(env,event,frame,review,now){
   assert(time(a.checkedAt)<=now&&now<time(s.expiresAt),'Outside #453 verification window');
   const {merge,tree,head,parents,headTree,headParents}=frame;
   for(const value of [merge,head,tree])assert.match(value,/^[a-f0-9]{40}$/);
-  const known=[base,previous.head,previous.tree,previous.merge,...s.retiredObjects,s.transport.commit,s.transport.tree];
+  const known=[base,previous.head,previous.tree,previous.merge,latest.head,latest.tree,latest.merge,...s.retiredObjects,s.transport.commit,s.transport.tree];
   assert.equal(new Set([...known,merge,head,tree]).size,known.length+3);
-  assert.deepEqual([parents,headTree,headParents],[[base,head],tree,[previous.head]]);
+  assert.deepEqual([parents,headTree,headParents],[[base,head],tree,[latest.head]]);
   const id=env.GITHUB_RUN_ID;
-  assert(typeof id==='string'&&/^[1-9]\d{0,19}$/.test(id)&&!['53013462466','53023393443',previous.run].includes(id));
+  assert(typeof id==='string'&&/^[1-9]\d{0,19}$/.test(id)&&!['53013462466','53023393443',previous.run,latest.run].includes(id));
   const repository=r=>assert.deepEqual([r.id,r.full_name,r.owner.id],[1366223729,repo,152733483]);
-  const ref='refs/pull/453/merge',phase='draft',pr=event.pull_request;
-  repository(event.repository);repository(pr.base.repo);repository(pr.head.repo);
+  repository(event.repository);
+  const isDraft=env.GITHUB_EVENT_NAME==='pull_request';
+  const phase=isDraft?'draft':'main',ref=isDraft?'refs/pull/453/merge':'refs/heads/main';
   assert.deepEqual([env.GITHUB_ACTIONS,env.GITHUB_EVENT_NAME,env.GITHUB_RUN_ATTEMPT,env.GITHUB_JOB,
     env.GITHUB_REPOSITORY,env.GITHUB_REPOSITORY_ID,env.GITHUB_REF,env.GITHUB_SHA,
     env.GITHUB_WORKFLOW_REF,env.GITHUB_WORKFLOW_SHA],
-    ['true','pull_request','1','validate',repo,'1366223729',ref,merge,workflow+ref,merge]);
-  assert.deepEqual([event.action,event.number,event.before,event.after,pr.number,pr.state,pr.draft,pr.merged,
-    pr.base.ref,pr.base.sha,pr.head.ref,pr.head.sha,env.GITHUB_HEAD_REF,env.GITHUB_BASE_REF],
-    ['synchronize',453,previous.head,head,453,'open',true,false,'main',base,branch,head,branch,'main']);
-  assert(pr.auto_merge==null);
-  const hint=pr.merge_commit_sha;
-  assert(hint==null||hint===merge||hint===previous.merge,'Unrecognized #453 merge hint');
-  return {schema:schemas[phase],phase,repository:repo,pr:453,ref,base,prior:previous.head,head,merge,tree,runId:id,attempt:1,
+    ['true',isDraft?'pull_request':'push','1','validate',repo,'1366223729',ref,merge,workflow+ref,merge]);
+  if(isDraft){
+    const pr=event.pull_request;
+    assert(pr.auto_merge==null);
+    repository(pr.base.repo);repository(pr.head.repo);
+    assert.deepEqual([event.action,event.number,event.before,event.after,pr.number,pr.state,pr.draft,pr.merged,
+      pr.base.ref,pr.base.sha,pr.head.ref,pr.head.sha,env.GITHUB_HEAD_REF,env.GITHUB_BASE_REF],
+      ['synchronize',453,latest.head,head,453,'open',true,false,'main',base,branch,head,branch,'main']);
+    // GitHub can snapshot the preceding test merge before recomputing it.
+    // This hint never supplies the checkout, tree, parents or receipt identity.
+    const hint=pr.merge_commit_sha;
+    assert(hint==null||hint===merge||hint===latest.merge,'Unrecognized #453 merge hint');
+  }else{
+    assert(!env.GITHUB_HEAD_REF&&!env.GITHUB_BASE_REF&&!event.pull_request);
+    assert.deepEqual([event.ref,event.before,event.after,event.head_commit.id,event.created,event.deleted,event.forced],
+      [ref,base,merge,merge,false,false,false]);
+    assert.equal(frame.subject,title);
+    assert.equal(event.head_commit.message.split('\n')[0],title);
+  }
+  return {schema:schemas[phase],phase,repository:repo,pr:453,ref,base,prior:latest.head,head,merge,tree,runId:id,attempt:1,
     scopeSHA256:a.scopeSHA256,checkedAt:a.checkedAt,expiresAt:s.expiresAt,...limits};
 }
 function current(root){
   const env=process.env;
-  assert(env.GITHUB_ACTIONS==='true'&&env.GITHUB_EVENT_NAME==='pull_request','Only #453 validation');
+  assert(env.GITHUB_ACTIONS==='true'&&['pull_request','push'].includes(env.GITHUB_EVENT_NAME),'Only #453 validation');
   const review=load(root);
   inventory(root,review.s);
   const show=ref=>git(root,'show','-s','--format=%H %T %P',ref).trim().split(' ');
@@ -185,12 +234,13 @@ function current(root){
     {merge,tree,parents,head,headTree,headParents,subject},review,Date.now());
 }
 function receiptMatches(r,binding,now){
-  assert(binding.phase==='draft'&&binding.schema===schemas[binding.phase]);
+  assert(['draft','main'].includes(binding.phase)&&binding.schema===schemas[binding.phase]);
   assert.equal(binding.attempt,1);
   for(const [key,value] of Object.entries(limits))assert.equal(binding[key],value,key);
   assert.deepEqual([r.schemaVersion,r.outcome,r.publicationAllowed,r.runId,r.commit,r.tree,r.verification],
     [binding.schema,'passed',false,binding.runId,binding.merge,binding.tree,binding]);
-  for(const k of ['draft','checks','signed','releaseApproval','error','admission','exportCredit','simulated','synthetic'])
+  for(const k of ['draft','checks','error','admission','simulated','synthetic',
+    ...Object.keys(limits).filter(k=>k!=='publicationAllowed')])
     assert(!Object.hasOwn(r,k),'Mixed validation receipt');
   assert.equal(r.navigation?.cases?.length,6);
   assert(r.navigation.cases.every(c=>c.passed===true&&c.headerDisclosure===true),'Missing date disclosure');
@@ -269,4 +319,4 @@ function raster(bytes,w,h){
  for(let i=5;i<data.length;i+=4)if(Math.abs(data[i]-data[i-4])>30)edges++;
  assert(edges>500,'Blank or sparse Advisor image');
 }
-module.exports={additions,changes,delta,schemas,limits,previous,base,branch,load,historical,audit,inventory,commitBody,context,current,receiptMatches,evaluate,frames};
+module.exports={direct,edits,latest,additions,changes,delta,schemas,limits,previous,base,branch,load,historical,audit,inventory,commitBody,context,current,receiptMatches,evaluate,frames};

@@ -6,13 +6,20 @@ const gate=require('../scripts/lib/milestone-b-cloud.cjs');
 const history=require('../scripts/lib/editorial-history.cjs');
 test('The draft source check runs before build and binds every transport and verifier input',()=>{
   const {s,a}=gate.load('.');
-  assert.equal(s.schemas.draft,'milestone-b-453-compact-draft-v1');
+  assert.equal(s.schemas.draft,'milestone-b-453-compact-sync-v1');
+  assert.equal(s.schemas.main,'milestone-b-453-compact-main-v1');
+  const draft=require('../docs/audits/milestone-b-compact-draft.json');
+  assert.equal(draft.scope.schemas.draft,'milestone-b-453-compact-draft-v1');
+  assert.equal(draft.audit.scopeSHA256,s.compactDraftScope);
+  assert.equal(s.latest.head,'a658d97a7d98f60f9db6cc85a13ad7c55e5d37a0');
+  assert.equal(s.latest.merge,'fbff2f5f31e41d9d99c42a8325382b0e07d761fa');
+  assert.equal(s.latest.run,'53063466261');
   assert.equal(s.transport.commit,'252d38e04412d93fbbd0228568c63217c8e674c4');
   assert.equal(s.transport.tree,'ab19bce4c5e6649911f4856d07eebe695e594d0f');
   assert.equal(s.transport.limit,512*1024*1024);
   assert.equal(s.files['.github/workflows/validate.yml'],'f3f00929f31bf77b9a580c117a6cc92aa59b4252770567d18d91bbca1ec9e5fd');
   assert.equal(s.before['.github/workflows/validate.yml'],'e02ddaf30c346fe69406bfd0c52bcd3fd9d027ef9281c747890f54f2e6e3e760');
-  assert.equal(gate.delta.length,26);
+  assert.equal(gate.delta.length,27);
   const {editorial:e,proofs,expected}=api.reviewedInputs();
   assert.equal(e.header.checkedAt,a.checkedAt);
   assert.equal(e.header.verifier,a.scopeSHA256);
@@ -57,7 +64,7 @@ test('A local decision, old schema, later attempt or authority flag cannot suppl
     gate.receiptMatches(r,binding,now);
   }
   check(b);
-  for(const schema of ['local-milestone-b-diagnostic-v1','milestone-b-453-cloud-draft-v1',1])
+  for(const schema of ['milestone-b-453-compact-draft-v1',s.schemas.main,'local-milestone-b-diagnostic-v1','milestone-b-453-cloud-draft-v1',1])
     assert.throws(()=>check({...b,schema}));
   for(const k of Object.keys(gate.limits))assert.throws(()=>check({...b,[k]:true}));
   assert.throws(()=>check({...b,attempt:2}));

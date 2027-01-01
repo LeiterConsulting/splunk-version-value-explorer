@@ -127,14 +127,16 @@ def unpack(archive, output, trusted_zip, policy, expected_physical=None):
 
 
 def validate_source(folder,root,local):
-    # Retain the same gate as the preceding full matrix. A diagnostic receipt
-    # cannot be supplied by a hosted job, and a PR cannot impersonate main.
+    # Select the diagnostic path from the reviewed checkout, never the upload.
+    # Ordinary main evidence must still have release checks. No fallback.
     code = """
     const a = require('node:assert/strict'), api = require('./scripts/export-evidence.cjs');
     const [dir,mode] = process.argv.slice(1);
     const local = mode==='local';
-    const result = local ? api.verifyLocal(dir) :
-      process.env.GITHUB_EVENT_NAME==='pull_request' ? api.verifyFollowup(dir) : api.verify(dir);
+    const push = process.env.GITHUB_EVENT_NAME==='push';
+    const milestone = require('./scripts/lib/milestone-b-review.cjs');
+    const diagnostic = !local && (!push || api.reviewedInputs().editorial.decision===milestone.guidance);
+    const result = local ? api.verifyLocal(dir) : diagnostic ? api.verifyFollowup(dir) : api.verify(dir);
     const r = result.receipt;
     a.equal(r.publicationAllowed,false);
     if(local){
@@ -143,8 +145,11 @@ def validate_source(folder,root,local):
     }else{
       a.equal(r.outcome,'passed');a.equal(r.runId,process.env.GITHUB_RUN_ID);
       a.equal(r.commit,process.env.GITHUB_SHA);
-      if(process.env.GITHUB_EVENT_NAME==='push')a.ok(result.checks);
-      else a.ok(result.execution && result.diagnosticOnly && result.publicationAllowed===false);
+      if(diagnostic){
+        a.equal(result.execution.phase,push?'main':'draft');
+        a.equal(result.diagnosticOnly,true);a.equal(result.publicationAllowed,false);
+        a.equal(result.checks,undefined);
+      }else a.ok(push && result.checks);
     }
     require('./scripts/lib/milestone-b-cloud.cjs').frames(r,dir);
     require('./scripts/lib/milestone-b-pr.cjs').keyboard(r.cases);
