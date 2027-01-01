@@ -39,6 +39,69 @@
     return views.length===1 && views[0]==='about' ? 'about' : 'comparison';
   }
   const section = sectionForSelection();
+  // The browser first jumps into the empty comparison. Correct the heading
+  // once after rendering, without changing focus, history or disclosure state.
+  function pendingTechnicalLink() {
+    if (section !== 'comparison' || window.location.hash !== '#technical-title' ||
+        params.get('platform') !== 'cloud' ||
+        !['platform', 'observability'].includes(params.get('product')) ||
+        window.performance?.getEntriesByType?.('navigation')?.[0]?.type !== 'navigate') return;
+    const stop = new AbortController();
+    const cancel = () => stop.abort();
+    const options = { capture: true, passive: true, signal: stop.signal };
+    for (const type of ['keydown', 'pointerdown', 'wheel', 'touchstart', 'hashchange', 'popstate', 'pagehide']) {
+      window.addEventListener(type, cancel, options);
+    }
+    return {
+      cancel,
+      async settle() {
+        if (stop.signal.aborted) return;
+        const css = document.querySelector('link[rel="stylesheet"][href="perspectives.css"]');
+        if (css && !css.sheet) {
+          await new Promise(resolve => {
+            const timer = setTimeout(() => { cancel(); resolve(); }, 1500);
+            const done = () => { clearTimeout(timer); resolve(); };
+            stop.signal.addEventListener('abort', done, { once: true });
+            css.addEventListener('load', done, options);
+            css.addEventListener('error', cancel, options);
+          });
+        }
+        if (stop.signal.aborted) return;
+        await document.fonts.ready;
+        // Let the initial fragment motion finish before moving the final heading.
+        const end = performance.now() + 2400;
+        let y = window.scrollY, quiet = performance.now();
+        do {
+          await new Promise(resolve => requestAnimationFrame(resolve));
+          if (stop.signal.aborted) return;
+          if (performance.now() >= end) return cancel();
+          if (window.scrollY !== y) { y = window.scrollY; quiet = performance.now(); }
+        } while (performance.now() - quiet < 100);
+        if (stop.signal.aborted) return;
+        cancel();
+        const title = document.getElementById('technical-title');
+        const selection = window.VersionCompassPage?.getSelection();
+        const link = window.VersionCompassPage?.getLinkContext();
+        if (!selection || !link?.hasRoute || link.needsConfirmation || selection.environmentErrors?.length ||
+            selection.platform !== 'cloud' || selection.product !== params.get('product') ||
+            window.location.hash !== '#technical-title' || !title?.getClientRects().length ||
+            title.closest('[hidden],[inert]') || !window.VersionCompassContent?.loaded ||
+            (document.activeElement !== document.body && document.activeElement !== title)) return;
+        title.scrollIntoView({block:'start', behavior:'instant'});
+        // Reveal the matching tab without focusing it or opening the panel.
+        const nav = document.querySelector('.report-navigator');
+        const tab = nav?.querySelector('button[data-target="technical-title"]');
+        if (tab) {
+          const bar = nav.getBoundingClientRect(), button = tab.getBoundingClientRect();
+          if (button.right > bar.right || button.left < bar.left) {
+            nav.scrollBy({left: button.left + button.width / 2 - bar.left - bar.width / 2, behavior:'instant'});
+          }
+        }
+      }
+    };
+  }
+  const technicalLink = pendingTechnicalLink();
+
   const plans = {
     'es-editions': ['content-revision.js','source-register.js','evidence.js','report-tools.js','decision-support.js','environment-data.js','environment.js','perspectives.js','editions-data.js','editions.js','navigation.js'],
     'exact-releases': ['content-revision.js','source-register.js','report-tools.js','data.js','guidance-data.js','exact-releases.js','exact-releases-view.js','exact-releases-ui.js','exact-releases-webmcp.js','navigation.js'],
@@ -104,7 +167,7 @@
     return;
   }
   const queue = current?.loaded ? common : files;
-  if (!valid(queue)) return fail();
+  if (!valid(queue)) { technicalLink?.cancel(); return fail(); }
   preload(queue);
   // Reuse the same evidence model for this entry point. Failure of an
   // optional dependency may suppress the note, never the comparison.
@@ -124,6 +187,7 @@
           if(value)window.VersionCompassAdvisorNote?.show(value);
         }else{
           window.VersionCompassAnswers?.mount();
+          if (technicalLink) technicalLink.settle().catch(technicalLink.cancel);
           if(handoffFiles.length&&valid(handoffFiles))load(handoffFiles,true);
           else note=null;
         }
@@ -138,7 +202,7 @@
         // advance the queue or change versions unless integrity succeeds.
         if (direct) script.src+='&direct=1';
         script.onload=next;
-        script.onerror=!direct && hinted.has(file) ? ()=>append(true) : optional ? ()=>{note=null;} : fail;
+        script.onerror=!direct && hinted.has(file) ? ()=>append(true) : optional ? ()=>{note=null;} : () => { technicalLink?.cancel(); fail(); };
         document.body.appendChild(script);
       }
       append(false);

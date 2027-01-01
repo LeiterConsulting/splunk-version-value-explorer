@@ -1,4 +1,6 @@
 'use strict';
+require('./helpers/technical-history.cjs')(__filename);
+'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
 const gate=require('../scripts/lib/milestone-b-main.cjs');
 const {assess}=require('../scripts/check-soak.cjs');

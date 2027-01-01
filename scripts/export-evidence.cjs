@@ -41,6 +41,13 @@ function target(root = process.cwd(), proofs = readerExpectations(root)) {
     for (const file of [milestone.record,milestone.gate,...milestone.inputs,...draft.additions,...historical.additions,...followup.delta,draft.candidate,...Object.keys(scope.application),
       ...Object.keys(scope.protected)]) readerFiles.add(file);
   }
+  const technical='docs/audits/technical-link-local.json';
+  if (fs.existsSync(path.join(root,technical))) {
+    if (fs.existsSync(path.join(root,'docs/audits/technical-draft.json')))
+      for (const f of require('./lib/technical-draft.cjs').additions) readerFiles.add(f);
+    const {scope} = JSON.parse(fs.readFileSync(path.join(root,technical)));
+    for (const f of [technical,'scripts/lib/technical-local.cjs',...Object.keys(scope.controls)]) readerFiles.add(f);
+  }
   if (fs.existsSync(path.join(root,qualified.record))) {
     const {scope}=qualified.load(root);
     for (const file of [qualified.record,qualified.gate,...qualified.inputs,...Object.keys(scope.application)]) readerFiles.add(file);
@@ -121,8 +128,11 @@ function verifyLocal(directory, root = process.cwd()) { return validate(director
 function verifyDraft(directory, root = process.cwd()) {
   return validate(directory,root,false,draft.current(root));
 }
+function executionGate(root) {
+  return fs.existsSync(path.join(root,'docs/audits/technical-draft.json')) ? require('./lib/technical-draft.cjs') : followup;
+}
 function verifyFollowup(directory, root = process.cwd()) {
-  return validate(directory,root,false,null,followup.current(root));
+  return validate(directory,root,false,null,executionGate(root).current(root));
 }
 function validate(directory, root, local, binding = null, execution = null) {
   const receipt = JSON.parse(fs.readFileSync(path.join(directory, 'evidence.json')));
@@ -137,12 +147,19 @@ function validate(directory, root, local, binding = null, execution = null) {
   if (!mode || (!execution && Object.hasOwn(receipt,'verification')) || (!binding && Object.hasOwn(receipt,'draft')) || receipt.publicationAllowed!==false || receipt.error || !equal(receipt.target,expected) ||
       !equal(receipt.editorial,editorial) || identity!==receipt.commit+' '+receipt.tree)
     throw Error('Export evidence does not cover these report inputs or execution identity');
-  if (execution) followup.receiptMatches(receipt,execution,Date.now());
+  if (execution) executionGate(root).receiptMatches(receipt,execution,Date.now());
   else if (binding) draft.receiptMatches(receipt,binding,Date.now());
   else if (diagnostic) milestone.requireDiagnostic(editorial,local,receipt);
   if (editorial.decision===qualified.guidance) qualified.requireCurrent(editorial,receipt);
   if (editorial.decision===successor.guidance) successor.requireCurrent(editorial,receipt);
   if (editorial.decision===stage.guidance) stage.requireCurrent(editorial,receipt);
+  if (editorial.header?.technicalDraft && execution) {
+    if (local || binding || execution.phase!=='draft' || execution.schema!==executionGate(root).schema ||
+        execution.scopeSHA256!==editorial.header.verifier) throw Error('Incorrect technical draft binding');
+  } else if (editorial.header?.technicalRecord) {
+    if (!local || execution || binding) throw Error('Technical link review is local only');
+    require('./lib/technical-local.cjs').requireLocal(editorial.header,receipt);
+  }
   assertInteractions(receipt,scope);
   if (diagnostic) {
     if (!(Date.parse(receipt.startedAt)>=Date.parse(editorial.header.checkedAt)) ||
@@ -166,6 +183,13 @@ function validate(directory, root, local, binding = null, execution = null) {
   for (const c of receipt.cases) {
     const route = routes.find(r => c.id === r.id + '-default' || c.id === r.id + '-cisco');
     assertDelivery(c, route, reader);
+    if (editorial.header?.technicalRecord && ['cloud-107','cloud-108-service-table','observability-october','observability-november'].includes(route.id)) {
+      const l=c.technicalLanding;
+      if (!l || l.hash!=='#technical-title' || l.activeVisible!==true || l.frames!==8 || l.height!==1000 ||
+          ![l.bar,l.label,l.title,l.bottom].every(Number.isFinite) ||
+          !(0<l.bar && l.bar<=l.label && l.label<=l.title && l.title<l.bottom && l.bottom<=l.height))
+        throw Error('Missing or obscured Technical landing');
+    }
     assertReaderAssertions(proofs.filter(proof => proof.routeId === route.id), c.readerChecks);
     const invalid = route?.invalid || route?.exportsBlocked;
     if (!c.narrow?.passed || !verifiedArtifacts.has(c.screen) || !verifiedArtifacts.has(c.narrow.file)) throw Error('Missing rendered viewport evidence');
@@ -194,7 +218,7 @@ function validate(directory, root, local, binding = null, execution = null) {
   if (execution) {
     followup.frames(receipt,directory);
     draft.keyboard(receipt.cases);
-    followup.receiptMatches(receipt,followup.current(root),Date.now());
+    executionGate(root).receiptMatches(receipt,executionGate(root).current(root),Date.now());
     return {receipt,execution,diagnosticOnly:true,publicationAllowed:false};
   }
   if (binding) {

@@ -1,4 +1,6 @@
 'use strict';
+require('./helpers/technical-history.cjs')(__filename);
+'use strict';
 const assert=require('node:assert/strict'),test=require('node:test');
 const fs=require('node:fs'),path=require('node:path');
 const api=require('../scripts/export-evidence.cjs');

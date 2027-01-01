@@ -3,6 +3,10 @@ const { target, verify, verifyLocal, reviewedInputs, hash, gates, assertReaderAs
 const { assess } = require('../scripts/check-soak.cjs');
 const policy = JSON.parse(fs.readFileSync('content/soak-policy.json'));
 function fixture(t) {
+  // This fixture exercises local-only receipts, including under the CI test runner.
+  const originalEnv=process.env;
+  process.env=Object.fromEntries(Object.entries(originalEnv).filter(([k])=>!/^(?:CI$|GITHUB_|ACTIONS_|SITES_MANAGED_)/.test(k)));
+  t.after(()=>{process.env=originalEnv;});
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vc-export-evidence-')); t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   const routes = JSON.parse(fs.readFileSync('tools/export-verification/routes.json'));
   fs.writeFileSync(path.join(dir,'fixture.txt'),'Synthetic integrity fixture, not browser verification');
@@ -32,6 +36,8 @@ function fixture(t) {
   for(const c of receipt.cases) {
     const route=routes.find(r=>c.id===r.id+'-default'||c.id===r.id+'-cisco');
     c.publications=deliverySteps(route).map(step=>({caseId:c.id,step,...reader,delivery:'bundled',representation:'compact'}));
+    if (['cloud-107','cloud-108-service-table','observability-october','observability-november'].includes(route.id))
+      c.technicalLanding={hash:'#technical-title',activeVisible:true,frames:8,height:1000,bar:110,label:114,title:145,bottom:185};
   }
   for(const c of receipt.cases) if(c.html)c.snapshotComparison={units:1,uses:0,entries:0};
   for (const c of receipt.cases) c.readerChecks = proofs.filter(p => c.id === p.routeId+'-default' || c.id === p.routeId+'-cisco');
@@ -157,6 +163,10 @@ test('RC2 separates real local results, hosted provenance and the reviewed proof
   const pause=r=>r.cases.find(c=>c.advisorPause?.reason==='source-hold').advisorPause;
   const baseline=JSON.stringify(receipt);
   for(const mutate of [
+    r=>delete r.cases.find(c=>c.id==='cloud-107-default').technicalLanding,
+    r=>r.cases.find(c=>c.id==='observability-october-cisco').technicalLanding.label=80,
+    r=>r.cases.find(c=>c.id==='cloud-108-service-table-cisco').technicalLanding.bottom=1001,
+    r=>r.cases.find(c=>c.id==='observability-november-default').technicalLanding.activeVisible=false,
     r=>r.editorial.revised.pop(),
     r=>r.cases.flatMap(c=>c.readerChecks).find(p=>p.capabilityId==='prep11.discovery').receipt=prior.receipt,r=>r.editorial.holds--,r=>r.editorial.guidanceAuditSHA256='0'.repeat(64),
     r=>delete r.navigation.cases[0].headerDisclosure,r=>r.startedAt=r.editorial.checkedAt,
