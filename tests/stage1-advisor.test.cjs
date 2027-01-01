@@ -71,19 +71,25 @@ test('matching an ID alone cannot admit an altered, stale, or fallback Advisor r
   const {checkAdvisorScreen} = await verifier;
   const reader = window.VersionCompassRevision;
   setClock(asOf);
-  assert.equal(reader.id, 'vc-41bb5422d30a2b5d');
+  assert.equal(reader.id, 'vc-3dda4ea72eed8223');
   assert.equal(reader.publication, '2026-12-27');
-  assert.equal(reader.readerDigest, 'bb216d74dd85a25144bb51a7dab7c77842ecb6a48822ca3a7d44493c29e5cfbd');
-  assert.equal(reader.pin.revision, 'content-4aab0094bbc1d21611a9dc97');
-  assert.equal(reader.pin.engineRevision, 'engine-9d373bab781ebc16f58b');
+  assert.equal(reader.readerDigest, 'b62af27ae6e06b395401c96c0057aebfa1b6aa18532b8d0ef99e25e2954166ab');
+  assert.equal(reader.pin.revision, 'content-f8719d6a8ee63828166a1d6f');
+  assert.equal(reader.pin.engineRevision, 'engine-a41b4d9246085c2081db');
   assert.equal(reader.pin.recordCount, 1084);
   for (const [target, key, value] of [
+    [reader,'id','vc-6d04da73e29cb24c'], [reader,'id','vc-3dda4ea72eed8224'],
+    [reader,'readerDigest','97cffcf10de64d872ecb4daa546a684ca1fa7955a22866d4e4dbee46112516e9'],
+    [reader.pin,'revision','content-39b4cc8c04f206cd50d64ad5'], [reader.pin,'engineRevision','engine-73a8e6ad2ecd18142e21'],
     [reader, 'id', 'vc-b6fbbac9b26d521f'], [reader, 'id', 'vc-3fc8a3acc594d717'],
     [reader, 'id', 'vc-3fc8a3acc594d716'], [reader, 'id', 'vc-6f84011e7abaa140'],
     [reader,'id','vc-6f84011e7abaa141'], [reader,'id','vc-9e3ecf632b98e10e'],
     [reader, 'id', 'vc-9e3ecf632b98e10f'], [reader, 'id', 'vc-3cfc5c0f81503fa4'],
     [reader, 'id', 'vc-3cfc5c0f81503fa5'], [reader, 'id', 'vc-2fc370f8e285d21f'],
     [reader, 'id', 'vc-2fc370f8e285d21e'], [reader, 'id', 'vc-41bb5422d30a2b5e'],
+    [reader, 'id', 'vc-41bb5422d30a2b5d'], [reader, 'id', 'vc-6d04da73e29cb24d'],
+    [reader, 'readerDigest', 'bb216d74dd85a25144bb51a7dab7c77842ecb6a48822ca3a7d44493c29e5cfbd'],
+    [reader.pin, 'revision', 'content-4aab0094bbc1d21611a9dc97'], [reader.pin, 'engineRevision', 'engine-9d373bab781ebc16f58b'],
     [reader, 'publication', '2026-12-28'],
     [reader.pin, 'revision', 'content-1724772981e531e118d6e5ff'],
     [reader.pin, 'engineRevision', 'engine-a7661f9c3ce79f345bd9'],

@@ -77,7 +77,15 @@ function validateScope(root,differences,s){
 }
 function recognize(root,differences){
   const {scope:s,audit}=load(root);
-  const header=validateScope(root,differences,s);
+  const header=fs.existsSync(path.join(root,'docs/audits/cloud-technical-draft.json'))
+    ? require('./cloud-technical-draft.cjs').validate(root,differences)
+    : fs.existsSync(path.join(root,'docs/audits/cloud-technical-local.json'))
+    ? require('./cloud-technical-local.cjs').validate(root,differences)
+    : fs.existsSync(path.join(root,'docs/audits/technical-draft.json'))
+    ? require('./technical-draft.cjs').validate(root,differences)
+    : fs.existsSync(path.join(root,'docs/audits/technical-link-local.json'))
+    ? require('./technical-local.cjs').validate(root,differences)
+    : validateScope(root,differences,s);
   const b=second.load(root).scope;
   return {decision:guidance,header,scopeSHA256:audit.scopeSHA256,recordSHA256:pin,
     guidanceAuditSHA256:digest(audit),historicalOwnerDecisionSHA256:s.historicalOwnerDecisionSHA256,
@@ -104,6 +112,15 @@ function project(root,original,actual){
   return projectFor(root,original,reader);
 }
 function projectHeader(root,original,actual){
+  if(fs.existsSync(path.join(root,'docs/audits/technical-link-local.json'))){
+    const technical=fs.existsSync(path.join(root,'docs/audits/cloud-technical-draft.json'))
+      ? require('./cloud-technical-draft.cjs').projectReader(root)
+      : fs.existsSync(path.join(root,'docs/audits/cloud-technical-local.json'))
+      ? require('./cloud-technical-local.cjs').projectReader(root)
+      : require('./technical-local.cjs').projectReader(root);
+    assert.deepEqual(actual,technical);
+    return projectFor(root,original,technical);
+  }
   const {active:s}=require('./milestone-b-pr.cjs').load(root);
   assert.deepEqual(actual,s.reader);
   return projectFor(root,original,s.reader);

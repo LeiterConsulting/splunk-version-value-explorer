@@ -19,7 +19,7 @@ import { captureAdvisor } from './visual-evidence.mjs';
 import { prepareReadOnlyTools, soarReadOnlyRecord, esMaintenanceRoute, verifyExact } from './exact-releases.mjs';
 import { verifyPrep11Oversized } from './prep11-print.mjs';
 import { verifyAdvisorOversized } from './advisor-print.mjs';
-const require = createRequire(import.meta.url), { hash, verify, verifyLocal, reviewedInputs, exportReader, assertDelivery } = require('../../scripts/export-evidence.cjs');
+const require = createRequire(import.meta.url), { hash, verify, verifyLocal, reviewedInputs, exportReader, assertDelivery, assertCloudExecution } = require('../../scripts/export-evidence.cjs');
 if (process.env.SITES_MANAGED_LINUX_CONTAINER === '1') throw Error('Run export verification in dedicated application CI, not managed Sites preview.');
 const root = process.cwd(), output = path.resolve('export-artifacts');
 const hosted = process.env.GITHUB_ACTIONS === 'true';
@@ -30,7 +30,16 @@ const successor=require('../../scripts/lib/stage2-review.cjs');
 const qualified=require('../../scripts/lib/qualified-review.cjs');
 const milestone=require('../../scripts/lib/milestone-b-review.cjs');
 const diagnostic=editorial.decision===milestone.guidance;
-const verification=diagnostic && hosted ? require('../../scripts/lib/milestone-b-cloud.cjs').current(root) : null;
+if(editorial.header?.technicalRecord) {
+  const worker='dist/server/index.js';
+  assert(fs.lstatSync(worker).isFile()&&fs.realpathSync(worker)===path.join(fs.realpathSync(root),worker));
+  assert.equal(hash(fs.readFileSync(worker)),editorial.header.worker);
+}
+const executionGate=editorial.header?.cloudDraft ? require('../../scripts/lib/cloud-technical-draft.cjs') :
+  editorial.header?.technicalDraft ? require('../../scripts/lib/technical-draft.cjs') : require('../../scripts/lib/milestone-b-cloud.cjs');
+if((editorial.header?.cloudDraft||editorial.header?.technicalDraft)&&!hosted)require('../../scripts/lib/technical-local.cjs').local(process.env);
+const verification=diagnostic && hosted ? executionGate.current(root) : null;
+if(hosted&&editorial.header?.cloudLocal)assertCloudExecution(editorial.header,verification);
 if(diagnostic&&!verification)milestone.requireDiagnostic(editorial,!hosted);
 if(editorial.decision===qualified.guidance)qualified.requireCurrent(editorial);
 if(editorial.decision===successor.guidance)successor.requireCurrent(editorial);
@@ -177,6 +186,82 @@ try {
     }
     const exact=route.id.startsWith('exact-') ? {route,theme,started:Date.now()} : null;
     await page.goto(url); await settled('selection');
+    // Measure the actual landing before an interaction can scroll it into view.
+    if (editorial.header?.technicalRecord && ['cloud-107','cloud-108-service-table','observability-october','observability-november'].includes(route.id)) {
+      assert.equal(routeUrl.hash,'#technical-title');
+      entry.technicalLanding=await page.evaluate(async()=>{
+        const until=performance.now()+5000;
+        let frames=0,last=null;
+        const box = selector => {
+          const el=document.querySelector(selector);
+          if (!el) return;
+          const r=el.getBoundingClientRect();
+          const center=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+          if (!(r.height>0 && r.width>0 && el.contains(center))) return;
+          return r;
+        };
+        while(performance.now()<until){
+          await new Promise(resolve=>requestAnimationFrame(resolve));
+          const bar=document.querySelector('.report-navigator')?.getBoundingClientRect();
+          const button=box('.report-navigator button[aria-current="location"][data-target="technical-title"]');
+          const label=box('#technical-kicker'), title=box('#technical-title');
+          if (location.hash!=='#technical-title'||!bar||!button||!label||!title||
+              button.left<bar.left||button.right>bar.right||label.top<bar.bottom||
+              title.top<label.top||title.bottom>innerHeight) {
+            last=null;frames=0;continue;
+          }
+          const snap={bar:bar.bottom,label:label.top,title:title.top,bottom:title.bottom,height:innerHeight,
+            activeVisible:true,hash:location.hash};
+          const sample=JSON.stringify(snap);
+          frames=sample===last?frames+1:1;
+          last=sample;
+          if(frames>=8)return {...snap,frames};
+        }
+        throw Error('The Technical label, active tab and title did not settle together in view');
+      });
+      if (editorial.header?.cloudLocal) {
+        assert.equal(reader.reader,'vc-3dda4ea72eed8223');
+        const {landing,checkLanding}=await import('./cloud-technical.mjs');
+        const measure=async view=>{
+          await view.locator('.report-navigator button[data-target="technical-title"]').waitFor();
+          await view.evaluate(()=>document.fonts.ready);
+          const before=view.url();
+          const state=await landing(view);
+          checkLanding(state);
+          assert.equal(view.url(),before);
+          assert.equal(await view.evaluate(()=>document.documentElement.classList.contains('theme-cisco')),theme==='cisco');
+          assert((await view.locator('#technical-intro').innerText()).startsWith(
+            route.id.startsWith('cloud-')?'Splunk manages the underlying service.':'SaaS milestones are separated'));
+          assert(await view.evaluate(()=>['#technical-kicker','#technical-title','#technical-intro'].every(
+            s=>document.querySelector(s).checkVisibility({opacityProperty:true,visibilityProperty:true}))));
+          return state;
+        };
+        const desktop=await measure(page);
+        // A desktop resize cannot prove a narrow first load. Verify a separate
+        // compact response without moving focus, clicking or scrolling either page.
+        const narrow=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block',acceptDownloads:false});
+        let watch;
+        try {
+          const mobile=await narrow.newPage(), faults=[];
+          watch=watchExportReader(mobile,reader,routeUrl.origin);
+          mobile.on('pageerror',()=>faults.push('page error'));
+          await narrow.route('**/*',r=>{
+            if(new URL(r.request().url()).origin===routeUrl.origin && r.request().method()==='GET')return r.continue();
+            faults.push('unexpected request');
+            return r.abort();
+          });
+          await mobile.goto(url);
+          const phonePublication=await watch.capture(id,'direct-phone');
+          const phone=await measure(mobile);
+          await watch.confirm();
+          assert.deepEqual(faults,[]);
+          entry.cloudLanding={caseId:id,desktop,phone,phonePublication};
+        } finally {
+          watch?.dispose();
+          await narrow.close();
+        }
+      }
+    }
     const advisorPause = await configureAdvisorRoute(page,route,{verifyScopedPause:true});
     if(advisorPause?.receipt)entry.advisorPause=advisorPause.receipt;
     const routeProofs = proofs.filter(proof => proof.routeId === route.id);
